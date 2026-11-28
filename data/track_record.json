@@ -1,36 +1,36 @@
 {
   "calibration": {
-    "as_of": "2026-11-27",
-    "intercept": 0.262418,
-    "results": 295,
-    "slope": 0.715179
+    "as_of": "2026-11-28",
+    "intercept": 0.275943,
+    "results": 300,
+    "slope": 0.730721
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20523609522717678,
+      "brier": 0.20474453780442167,
       "coin_flip_brier": 0.25,
       "forecasts": 370,
       "label": "Combined forecast",
       "last_forecast_on": "2026-11-27",
       "method": "combined_median_v1",
-      "resolved": 300,
-      "right": 208,
+      "resolved": 306,
+      "right": 213,
       "toss_ups": 3,
-      "wrong": 89
+      "wrong": 90
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.20026576271186441,
+      "brier": 0.19986511627906975,
       "coin_flip_brier": 0.25,
       "forecasts": 365,
       "label": "Claude alone",
       "last_forecast_on": "2026-11-27",
       "method": "claude_code_forecaster_v1",
-      "resolved": 295,
-      "right": 198,
+      "resolved": 301,
+      "right": 203,
       "toss_ups": 7,
-      "wrong": 90
+      "wrong": 91
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
@@ -47,16 +47,16 @@
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.15821527515229789,
+      "brier": 0.15708235232009432,
       "coin_flip_brier": 0.25,
       "forecasts": 89,
       "label": "Learned model",
       "last_forecast_on": "2026-11-25",
       "method": "learned_model_v1",
-      "resolved": 47,
-      "right": 39,
+      "resolved": 53,
+      "right": 43,
       "toss_ups": 0,
-      "wrong": 8
+      "wrong": 10
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -216,29 +216,29 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.18324122992183334,
+      "brier": 0.18281189226396877,
       "coin_flip_brier": 0.25,
       "forecasts": 140,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-11-27",
       "method": "claude_calibrated_v1",
-      "resolved": 90,
-      "right": 68,
+      "resolved": 96,
+      "right": 73,
       "toss_ups": 0,
-      "wrong": 22
+      "wrong": 23
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16250105140186916,
+      "brier": 0.16197896022727273,
       "coin_flip_brier": 0.25,
       "forecasts": 264,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-11-25",
       "method": "market_price_v1",
-      "resolved": 214,
-      "right": 163,
+      "resolved": 220,
+      "right": 168,
       "toss_ups": 0,
-      "wrong": 51
+      "wrong": 52
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
@@ -267,18 +267,18 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-11-27",
+  "generated_on": "2026-11-28",
   "learned_model": {
-    "as_of": "2026-11-27",
-    "intercept": 0.118227,
-    "results": 268,
-    "slope": 0.935464,
+    "as_of": "2026-11-28",
+    "intercept": 0.133433,
+    "results": 273,
+    "slope": 0.952696,
     "weights": {
-      "Crypto": -0.158017,
-      "Economy": -0.269261,
-      "Politics": -0.350814,
-      "Tech": 0.515555,
-      "World": -0.465771
+      "Crypto": -0.157585,
+      "Economy": -0.145413,
+      "Politics": -0.344831,
+      "Tech": 0.525103,
+      "World": -0.463801
     }
   },
   "learning": {
@@ -396,6 +396,362 @@
     "reviews": 5
   },
   "questions": [
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.9
+      },
+      "detail": "This market will resolve to \"Yes\" if Donald Trump makes a public statement in which he insults any non-fictional individual on the specified date (ET). Otherwise, this market will resolve to \"No\".\n\nA qualifying public statement is any written, verbal, or recorded statement which is either made in a public setting, published by the speaker, or on the record to media, and the direct language of which is made publicly available on the specified date (ET). Pre-recorded public statements will count for the date (ET) that they are made publicly available. Statements made in private that are subsequently leaked will not qualify, even if credibly reported. Narrations and paraphrasings do not qualify.\n\nImages and videos posted on verified social media accounts will only qualify if they contain insulting language clearly directed at the individual, whether within the content itself or in an accompanying caption. Language within the content of a video will only qualify if Donald Trump is clearly portrayed as saying it. Insulting language within the content of a video said by anyone other than Donald Trump or a portrayal thereof will not qualify.\n\nA quote post will qualify if added language independently qualifies as an insult, or endorses insulting language directed at the individual within the quoted post; a repost of another account's post will not qualify.\n\nA public statement qualifies as an insult if it mocks, degrades, or disparages the individual either personally or professionally. This includes calling the individual a clearly insulting trait (e.g., weak, stupid, disloyal, a failure), using an insulting nickname (e.g., Crooked Hillary), using other clearly derogatory language, or using the negative form of a positive trait in a clearly derogatory manner (e.g., \u201cHe isn\u2019t smart\u201d, \u201cHe has no judgment\u201d). Disparaging the individual in their professional capacity will qualify (e.g., \"He is a disaster candidate,\" \"He is terrible at his job\"); however, negative comments directed at the individual's specific actions, policies, or decisions will not qualify (e.g., \"He has bad policies,\" \"He is wrong about healthcare\").\n\nA statement made in direct reference to the individual will qualify even if they are not named, so long as it is reasonably clear from context that they are the subject. \n\nThe resolution sources will be public statements made by Donald Trump and a consensus of credible reporting.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-24T13:11:48+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.9,
+          "rationale": "Trump posts about 19 times a day on Truth Social (https://www.npr.org/2026/05/08/nx-s1-5749358/trump-truth-social-online-posts-iran-white-house-ballroom, 2026-05-08), and 2026 insults of named people appear regularly, such as Newsom on Oct 9 (https://atlantablackstar.com/2026/10/15/trump-claims-he-doesnt-call-people-names-then-newsom-throws-his-nastiest-insults-back-in-his-face-with-receipts/) and Ossoff and Talarico nicknames. No verified November 2026 insult was found and no public schedule for Nov 27 exists, so a quiet holiday-Friday is the main risk, along with the strict rule that reposts and policy criticism do not count.",
+          "sources": [
+            "https://www.npr.org/2026/05/08/nx-s1-5749358/trump-truth-social-online-posts-iran-white-house-ballroom",
+            "https://atlantablackstar.com/2026/10/15/trump-claims-he-doesnt-call-people-names-then-newsom-throws-his-nastiest-insults-back-in-his-face-with-receipts/",
+            "https://www.thedailybeast.com/donald-trump-80-hurls-obscene-nickname-at-rising-dem-star-jon-ossoff-in-morning-meltdown/"
+          ]
+        },
+        {
+          "as_of": "2026-11-24",
+          "claude": 0.9,
+          "claude_weight": -0.35576,
+          "intercept": 0.102992,
+          "market": 0.635,
+          "method": "learned_model_v1",
+          "probability": 0.507861,
+          "results": 259,
+          "slope": 0.926713
+        },
+        {
+          "as_of": "2026-11-24",
+          "intercept": 0.244908,
+          "method": "claude_calibrated_v1",
+          "probability": 0.855712,
+          "raw": 0.9,
+          "results": 285,
+          "slope": 0.698708
+        },
+        {
+          "made_at": "2026-11-24T10:24:52.124692+00:00",
+          "method": "market_price_v1",
+          "probability": 0.635
+        }
+      ],
+      "id": "polymarket-6596314",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-11-28",
+      "scored": true,
+      "source": "prospective_markets_20261124",
+      "source_url": "https://polymarket.com/event/will-trump-publicly-insult-someone-on-november-2026",
+      "status": "resolved",
+      "title": "Will Donald Trump publicly insult someone on November 27, 2026?",
+      "topic": "Politics",
+      "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.06
+      },
+      "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 23 2026, any 1-minute candle for Gold (XAUUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during an applicable trading session of the specified timeframe's business days will be considered. The trading session for a given business day typically begins at 6:00 PM ET on the prior calendar date. Under the standard schedule, trading is open from 6:00:00 PM ET Sunday through 5:00:00 PM ET Friday, with a daily break from 5:00:00 PM ET to 6:00:00 PM ET, except where modified by holiday or special-session hours.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIf Gold (XAUUSD) does not trade at all during the listed time frame, this market will resolve to \"No\".\n\nIn the event of a contract specification change, feed change, or similar structural modification affecting the market during the listed time frame, this market will resolve based on adjusted prices as displayed on Pyth.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Gold (XAUUSD) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Metal.XAU%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter.\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published for the relevant CME COMEX futures contract for the underlying metal\u2014COMEX Gold Futures (GC)\u2014may be used to determine whether the listed price was reached during the applicable trading session.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-24T13:11:48+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.06,
+          "rationale": "Spot gold fell about 9% in the week to 2026-11-20, touching about 3,513 with a close near 3,538 (https://ancstockinvestments.com/blog/2026/11/20/gold-price-this-week-worst-drop-since-march/), so 3,850 is roughly 9% above the last level. A rebound of that size inside one holiday-shortened week is a tail even with high volatility; it was last above the line on 2026-11-17 (Kitco snippet, https://www.kitco.com/charts/gold?sitetype=fullsite). No FOMC decision falls in the window (Dec 8-9), and no price after Nov 20 was found.",
+          "sources": [
+            "https://ancstockinvestments.com/blog/2026/11/20/gold-price-this-week-worst-drop-since-march/",
+            "https://www.kitco.com/charts/gold?sitetype=fullsite",
+            "https://goldrates.com/news/gold-prices-plunge-14-month-low-november-2026/"
+          ]
+        },
+        {
+          "as_of": "2026-11-24",
+          "claude": 0.06,
+          "claude_weight": -0.288074,
+          "intercept": 0.102992,
+          "market": 0.08,
+          "method": "learned_model_v1",
+          "probability": 0.111918,
+          "results": 259,
+          "slope": 0.926713
+        },
+        {
+          "as_of": "2026-11-24",
+          "intercept": 0.244908,
+          "method": "claude_calibrated_v1",
+          "probability": 0.157412,
+          "raw": 0.06,
+          "results": 285,
+          "slope": 0.698708
+        },
+        {
+          "made_at": "2026-11-24T10:24:52.124692+00:00",
+          "method": "market_price_v1",
+          "probability": 0.08
+        }
+      ],
+      "id": "polymarket-7210779",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-11-27",
+      "scored": true,
+      "source": "prospective_markets_20261124",
+      "source_url": "https://polymarket.com/event/will-xauusd-hit-week-of-november-23-2026",
+      "status": "resolved",
+      "title": "Will Gold (XAUUSD) hit (HIGH) $3,850 Week of November 23 2026?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.77
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-24T13:11:48+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.77,
+          "rationale": "Fortune had ETH at $1,716.20 on the morning of 2026-11-23 and about $1,731 on Nov 20 (https://fortune.com/article/price-of-ethereum-11-23-2026/, https://fortune.com/article/price-of-ethereum-11-20-2026/), about 7% above 1,600. ETH is down about 28% in a month with ETF outflows, and a 7% fall in three to four days is plausible at this volatility; the Nov 25 PCE release falls in the window (BEA snippet). This stays consistent with my 12% for a dip to 1,500 in November.",
+          "sources": [
+            "https://fortune.com/article/price-of-ethereum-11-23-2026/",
+            "https://fortune.com/article/price-of-ethereum-11-20-2026/",
+            "https://en.coinotag.com/ethereum-spot-etfs-8-4m-net-outflow-nov-16"
+          ]
+        },
+        {
+          "as_of": "2026-11-24",
+          "claude": 0.77,
+          "claude_weight": -0.163141,
+          "intercept": 0.102992,
+          "market": 0.807,
+          "method": "learned_model_v1",
+          "probability": 0.812304,
+          "results": 259,
+          "slope": 0.926713
+        },
+        {
+          "as_of": "2026-11-24",
+          "intercept": 0.244908,
+          "method": "claude_calibrated_v1",
+          "probability": 0.748224,
+          "raw": 0.77,
+          "results": 285,
+          "slope": 0.698708
+        },
+        {
+          "made_at": "2026-11-24T10:24:52.124692+00:00",
+          "method": "market_price_v1",
+          "probability": 0.807
+        }
+      ],
+      "id": "polymarket-7203504",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-11-27",
+      "scored": true,
+      "source": "prospective_markets_20261124",
+      "source_url": "https://polymarket.com/event/ethereum-above-on-november-27-2026",
+      "status": "resolved",
+      "title": "Will the price of Ethereum be above $1,600 on November 27?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.1
+      },
+      "detail": "This market will resolve to \"Yes\" if the Close price for NVIDIA (NVDA) on the final day of trading of the week specified in the title (normally Friday) is higher than the listed price. Otherwise, this market will resolve to \"No.\"\n\nIf the two specified prices are exactly equal, this market will resolve to \"No\".\n\nClosing prices will be used exactly as published by Pyth, without rounding.\n\nIf NVIDIA (NVDA) does not trade at all during the regular session of the final trading day of the week, the market will resolve 50-50.\n\nFor a standard full trading session, the closing price refers to the Pyth \"Close\" value of the 1-minute candle corresponding to the final minute of regular trading hours on the primary exchange. If the relevant session is shortened (for example, due to a market-holiday schedule), the Pyth \"Close\" value of the 1-minute candle corresponding to the final minute of that shortened session will be used.\n\nIf the relevant day has no valid Pyth Close value for the 1-minute candle corresponding to the end of regular trading hours on the primary exchange, the market will use the last valid Pyth price achieved during the regular trading hours of the primary exchange as the effective closing price. If no valid Pyth price exists for that trading day due to a system outage, data failure, or other technical disruption, the official closing price published by the primary exchange on which the listed security trades will be used to determine the closing price for that day.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed security during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth. The target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market will be Pyth, specifically the \"Close\" values for the relevant 1-minute candle for NVIDIA (NVDA) available at https://pythdata.app/explore/Equity.US.NVDA%2FUSD.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-24T13:11:48+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.1,
+          "rationale": "NVDA closed 150.96 on 2026-11-18, down from 162.85 on Nov 13 (https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-november-19-2026/), and it made a low below 148 during the week of Nov 16 (my 148 call resolved yes), so it is likely below 150 now. A close above 160 on the shortened 2026-11-27 session needs a rebound of roughly 6% to 12% in about four sessions amid CEO succession worries (https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition, 2026-11-12). No close after Nov 18 was found, so the gap is uncertain.",
+          "sources": [
+            "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-november-19-2026/",
+            "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+            "https://www.nyse.com/markets/hours-calendars"
+          ]
+        },
+        {
+          "as_of": "2026-11-24",
+          "claude": 0.1,
+          "claude_weight": -0.288074,
+          "intercept": 0.102992,
+          "market": 0.465,
+          "method": "learned_model_v1",
+          "probability": 0.637749,
+          "results": 259,
+          "slope": 0.926713
+        },
+        {
+          "as_of": "2026-11-24",
+          "intercept": 0.244908,
+          "method": "claude_calibrated_v1",
+          "probability": 0.2158,
+          "raw": 0.1,
+          "results": 285,
+          "slope": 0.698708
+        },
+        {
+          "made_at": "2026-11-24T10:24:52.124692+00:00",
+          "method": "market_price_v1",
+          "probability": 0.465
+        }
+      ],
+      "id": "polymarket-7210452",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-11-27",
+      "scored": true,
+      "source": "prospective_markets_20261124",
+      "source_url": "https://polymarket.com/event/nvda-above-on-november-27-2026",
+      "status": "resolved",
+      "title": "Will NVIDIA (NVDA) finish week of November 23 above $160?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.63
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-25T12:40:46+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.63,
+          "rationale": "Binance BTCUSDT ticker read 58,839.53 on 2026-11-25 about 10:54 UTC (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT), roughly 1.4% above 58,000, with 30-day daily vol of 2.47% (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=32). Over about 2.2 days that gives a normal-model chance near 65%; I shade it down for the steady slide from 65,650 on 2026-11-14 to 60,458.70 on 2026-11-24 (https://fortune.com/article/price-of-bitcoin-11-24-2026/), continued ETF outflows and fat downside tails.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=32",
+            "https://fortune.com/article/price-of-bitcoin-11-24-2026/",
+            "https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337"
+          ]
+        },
+        {
+          "as_of": "2026-11-25",
+          "claude": 0.63,
+          "claude_weight": -0.157673,
+          "intercept": 0.123285,
+          "market": 0.645,
+          "method": "learned_model_v1",
+          "probability": 0.666527,
+          "results": 264,
+          "slope": 0.936135
+        },
+        {
+          "as_of": "2026-11-25",
+          "intercept": 0.25918,
+          "method": "claude_calibrated_v1",
+          "probability": 0.654426,
+          "raw": 0.63,
+          "results": 290,
+          "slope": 0.712815
+        },
+        {
+          "made_at": "2026-11-25T10:49:21.262111+00:00",
+          "method": "market_price_v1",
+          "probability": 0.645
+        }
+      ],
+      "id": "polymarket-7203524",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-11-27",
+      "scored": true,
+      "source": "prospective_markets_20261125",
+      "source_url": "https://polymarket.com/event/bitcoin-above-on-november-27-2026",
+      "status": "resolved",
+      "title": "Will the price of Bitcoin be above $58,000 on November 27?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.74
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for SOL/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the SOL/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/SOL_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance SOL/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-25T12:40:46+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.74,
+          "rationale": "Binance SOLUSDT was 67.73 at 10:52 UTC on 2026-11-25 (https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT), about 4.2% above 65, with 30-day daily vol of 3.45% (https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=31). The normal model gives about 80%, matching the 80.5% historical 2-day count; I lower it for the fall from 100.95 on 2026-10-26 to 69.69 on 2026-11-24, the 64.87 low on 2026-11-21, and ETF outflow and China-scrutiny headlines.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=31",
+            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=1000",
+            "https://www.crowdfundinsider.com/2026/11/323271-solana-sol-price-reaches-multi-month-lows-as-etf-outflows-china-scrutiny-crypto-market-selloff-increase-pressure/"
+          ]
+        },
+        {
+          "as_of": "2026-11-25",
+          "claude": 0.74,
+          "claude_weight": -0.157673,
+          "intercept": 0.123285,
+          "market": 0.7335,
+          "method": "learned_model_v1",
+          "probability": 0.743796,
+          "results": 264,
+          "slope": 0.936135
+        },
+        {
+          "as_of": "2026-11-25",
+          "intercept": 0.25918,
+          "method": "claude_calibrated_v1",
+          "probability": 0.731994,
+          "raw": 0.74,
+          "results": 290,
+          "slope": 0.712815
+        },
+        {
+          "made_at": "2026-11-25T10:49:21.262111+00:00",
+          "method": "market_price_v1",
+          "probability": 0.7335
+        }
+      ],
+      "id": "polymarket-7203543",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-11-27",
+      "scored": true,
+      "source": "prospective_markets_20261125",
+      "source_url": "https://polymarket.com/event/solana-above-on-november-27-2026",
+      "status": "resolved",
+      "title": "Will the price of Solana be above $65 on November 27?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
     {
       "actual": "189,000 claims",
       "call": {
@@ -20320,303 +20676,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.06
-      },
-      "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of the week of November 23 2026, any 1-minute candle for Gold (XAUUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during an applicable trading session of the specified timeframe's business days will be considered. The trading session for a given business day typically begins at 6:00 PM ET on the prior calendar date. Under the standard schedule, trading is open from 6:00:00 PM ET Sunday through 5:00:00 PM ET Friday, with a daily break from 5:00:00 PM ET to 6:00:00 PM ET, except where modified by holiday or special-session hours.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIf Gold (XAUUSD) does not trade at all during the listed time frame, this market will resolve to \"No\".\n\nIn the event of a contract specification change, feed change, or similar structural modification affecting the market during the listed time frame, this market will resolve based on adjusted prices as displayed on Pyth.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Gold (XAUUSD) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Metal.XAU%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter.\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published for the relevant CME COMEX futures contract for the underlying metal\u2014COMEX Gold Futures (GC)\u2014may be used to determine whether the listed price was reached during the applicable trading session.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-24T13:11:48+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.06,
-          "rationale": "Spot gold fell about 9% in the week to 2026-11-20, touching about 3,513 with a close near 3,538 (https://ancstockinvestments.com/blog/2026/11/20/gold-price-this-week-worst-drop-since-march/), so 3,850 is roughly 9% above the last level. A rebound of that size inside one holiday-shortened week is a tail even with high volatility; it was last above the line on 2026-11-17 (Kitco snippet, https://www.kitco.com/charts/gold?sitetype=fullsite). No FOMC decision falls in the window (Dec 8-9), and no price after Nov 20 was found.",
-          "sources": [
-            "https://ancstockinvestments.com/blog/2026/11/20/gold-price-this-week-worst-drop-since-march/",
-            "https://www.kitco.com/charts/gold?sitetype=fullsite",
-            "https://goldrates.com/news/gold-prices-plunge-14-month-low-november-2026/"
-          ]
-        },
-        {
-          "as_of": "2026-11-24",
-          "claude": 0.06,
-          "claude_weight": -0.288074,
-          "intercept": 0.102992,
-          "market": 0.08,
-          "method": "learned_model_v1",
-          "probability": 0.111918,
-          "results": 259,
-          "slope": 0.926713
-        },
-        {
-          "as_of": "2026-11-24",
-          "intercept": 0.244908,
-          "method": "claude_calibrated_v1",
-          "probability": 0.157412,
-          "raw": 0.06,
-          "results": 285,
-          "slope": 0.698708
-        },
-        {
-          "made_at": "2026-11-24T10:24:52.124692+00:00",
-          "method": "market_price_v1",
-          "probability": 0.08
-        }
-      ],
-      "id": "polymarket-7210779",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-27",
-      "scored": true,
-      "source": "prospective_markets_20261124",
-      "source_url": "https://polymarket.com/event/will-xauusd-hit-week-of-november-23-2026",
-      "status": "pending",
-      "title": "Will Gold (XAUUSD) hit (HIGH) $3,850 Week of November 23 2026?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.77
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-24T13:11:48+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.77,
-          "rationale": "Fortune had ETH at $1,716.20 on the morning of 2026-11-23 and about $1,731 on Nov 20 (https://fortune.com/article/price-of-ethereum-11-23-2026/, https://fortune.com/article/price-of-ethereum-11-20-2026/), about 7% above 1,600. ETH is down about 28% in a month with ETF outflows, and a 7% fall in three to four days is plausible at this volatility; the Nov 25 PCE release falls in the window (BEA snippet). This stays consistent with my 12% for a dip to 1,500 in November.",
-          "sources": [
-            "https://fortune.com/article/price-of-ethereum-11-23-2026/",
-            "https://fortune.com/article/price-of-ethereum-11-20-2026/",
-            "https://en.coinotag.com/ethereum-spot-etfs-8-4m-net-outflow-nov-16"
-          ]
-        },
-        {
-          "as_of": "2026-11-24",
-          "claude": 0.77,
-          "claude_weight": -0.163141,
-          "intercept": 0.102992,
-          "market": 0.807,
-          "method": "learned_model_v1",
-          "probability": 0.812304,
-          "results": 259,
-          "slope": 0.926713
-        },
-        {
-          "as_of": "2026-11-24",
-          "intercept": 0.244908,
-          "method": "claude_calibrated_v1",
-          "probability": 0.748224,
-          "raw": 0.77,
-          "results": 285,
-          "slope": 0.698708
-        },
-        {
-          "made_at": "2026-11-24T10:24:52.124692+00:00",
-          "method": "market_price_v1",
-          "probability": 0.807
-        }
-      ],
-      "id": "polymarket-7203504",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-27",
-      "scored": true,
-      "source": "prospective_markets_20261124",
-      "source_url": "https://polymarket.com/event/ethereum-above-on-november-27-2026",
-      "status": "pending",
-      "title": "Will the price of Ethereum be above $1,600 on November 27?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.1
-      },
-      "detail": "This market will resolve to \"Yes\" if the Close price for NVIDIA (NVDA) on the final day of trading of the week specified in the title (normally Friday) is higher than the listed price. Otherwise, this market will resolve to \"No.\"\n\nIf the two specified prices are exactly equal, this market will resolve to \"No\".\n\nClosing prices will be used exactly as published by Pyth, without rounding.\n\nIf NVIDIA (NVDA) does not trade at all during the regular session of the final trading day of the week, the market will resolve 50-50.\n\nFor a standard full trading session, the closing price refers to the Pyth \"Close\" value of the 1-minute candle corresponding to the final minute of regular trading hours on the primary exchange. If the relevant session is shortened (for example, due to a market-holiday schedule), the Pyth \"Close\" value of the 1-minute candle corresponding to the final minute of that shortened session will be used.\n\nIf the relevant day has no valid Pyth Close value for the 1-minute candle corresponding to the end of regular trading hours on the primary exchange, the market will use the last valid Pyth price achieved during the regular trading hours of the primary exchange as the effective closing price. If no valid Pyth price exists for that trading day due to a system outage, data failure, or other technical disruption, the official closing price published by the primary exchange on which the listed security trades will be used to determine the closing price for that day.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed security during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth. The target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market will be Pyth, specifically the \"Close\" values for the relevant 1-minute candle for NVIDIA (NVDA) available at https://pythdata.app/explore/Equity.US.NVDA%2FUSD.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-24T13:11:48+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.1,
-          "rationale": "NVDA closed 150.96 on 2026-11-18, down from 162.85 on Nov 13 (https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-november-19-2026/), and it made a low below 148 during the week of Nov 16 (my 148 call resolved yes), so it is likely below 150 now. A close above 160 on the shortened 2026-11-27 session needs a rebound of roughly 6% to 12% in about four sessions amid CEO succession worries (https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition, 2026-11-12). No close after Nov 18 was found, so the gap is uncertain.",
-          "sources": [
-            "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-november-19-2026/",
-            "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
-            "https://www.nyse.com/markets/hours-calendars"
-          ]
-        },
-        {
-          "as_of": "2026-11-24",
-          "claude": 0.1,
-          "claude_weight": -0.288074,
-          "intercept": 0.102992,
-          "market": 0.465,
-          "method": "learned_model_v1",
-          "probability": 0.637749,
-          "results": 259,
-          "slope": 0.926713
-        },
-        {
-          "as_of": "2026-11-24",
-          "intercept": 0.244908,
-          "method": "claude_calibrated_v1",
-          "probability": 0.2158,
-          "raw": 0.1,
-          "results": 285,
-          "slope": 0.698708
-        },
-        {
-          "made_at": "2026-11-24T10:24:52.124692+00:00",
-          "method": "market_price_v1",
-          "probability": 0.465
-        }
-      ],
-      "id": "polymarket-7210452",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-27",
-      "scored": true,
-      "source": "prospective_markets_20261124",
-      "source_url": "https://polymarket.com/event/nvda-above-on-november-27-2026",
-      "status": "pending",
-      "title": "Will NVIDIA (NVDA) finish week of November 23 above $160?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.63
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-25T12:40:46+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.63,
-          "rationale": "Binance BTCUSDT ticker read 58,839.53 on 2026-11-25 about 10:54 UTC (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT), roughly 1.4% above 58,000, with 30-day daily vol of 2.47% (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=32). Over about 2.2 days that gives a normal-model chance near 65%; I shade it down for the steady slide from 65,650 on 2026-11-14 to 60,458.70 on 2026-11-24 (https://fortune.com/article/price-of-bitcoin-11-24-2026/), continued ETF outflows and fat downside tails.",
-          "sources": [
-            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
-            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=32",
-            "https://fortune.com/article/price-of-bitcoin-11-24-2026/",
-            "https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337"
-          ]
-        },
-        {
-          "as_of": "2026-11-25",
-          "claude": 0.63,
-          "claude_weight": -0.157673,
-          "intercept": 0.123285,
-          "market": 0.645,
-          "method": "learned_model_v1",
-          "probability": 0.666527,
-          "results": 264,
-          "slope": 0.936135
-        },
-        {
-          "as_of": "2026-11-25",
-          "intercept": 0.25918,
-          "method": "claude_calibrated_v1",
-          "probability": 0.654426,
-          "raw": 0.63,
-          "results": 290,
-          "slope": 0.712815
-        },
-        {
-          "made_at": "2026-11-25T10:49:21.262111+00:00",
-          "method": "market_price_v1",
-          "probability": 0.645
-        }
-      ],
-      "id": "polymarket-7203524",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-27",
-      "scored": true,
-      "source": "prospective_markets_20261125",
-      "source_url": "https://polymarket.com/event/bitcoin-above-on-november-27-2026",
-      "status": "pending",
-      "title": "Will the price of Bitcoin be above $58,000 on November 27?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.74
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for SOL/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the SOL/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/SOL_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance SOL/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-25T12:40:46+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.74,
-          "rationale": "Binance SOLUSDT was 67.73 at 10:52 UTC on 2026-11-25 (https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT), about 4.2% above 65, with 30-day daily vol of 3.45% (https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=31). The normal model gives about 80%, matching the 80.5% historical 2-day count; I lower it for the fall from 100.95 on 2026-10-26 to 69.69 on 2026-11-24, the 64.87 low on 2026-11-21, and ETF outflow and China-scrutiny headlines.",
-          "sources": [
-            "https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT",
-            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=31",
-            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=1000",
-            "https://www.crowdfundinsider.com/2026/11/323271-solana-sol-price-reaches-multi-month-lows-as-etf-outflows-china-scrutiny-crypto-market-selloff-increase-pressure/"
-          ]
-        },
-        {
-          "as_of": "2026-11-25",
-          "claude": 0.74,
-          "claude_weight": -0.157673,
-          "intercept": 0.123285,
-          "market": 0.7335,
-          "method": "learned_model_v1",
-          "probability": 0.743796,
-          "results": 264,
-          "slope": 0.936135
-        },
-        {
-          "as_of": "2026-11-25",
-          "intercept": 0.25918,
-          "method": "claude_calibrated_v1",
-          "probability": 0.731994,
-          "raw": 0.74,
-          "results": 290,
-          "slope": 0.712815
-        },
-        {
-          "made_at": "2026-11-25T10:49:21.262111+00:00",
-          "method": "market_price_v1",
-          "probability": 0.7335
-        }
-      ],
-      "id": "polymarket-7203543",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-27",
-      "scored": true,
-      "source": "prospective_markets_20261125",
-      "source_url": "https://polymarket.com/event/solana-above-on-november-27-2026",
-      "status": "pending",
-      "title": "Will the price of Solana be above $65 on November 27?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.9
       },
       "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
@@ -20668,65 +20727,6 @@
       "status": "pending",
       "title": "Will the price of Bitcoin be above $54,000 on November 28?",
       "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.9
-      },
-      "detail": "This market will resolve to \"Yes\" if Donald Trump makes a public statement in which he insults any non-fictional individual on the specified date (ET). Otherwise, this market will resolve to \"No\".\n\nA qualifying public statement is any written, verbal, or recorded statement which is either made in a public setting, published by the speaker, or on the record to media, and the direct language of which is made publicly available on the specified date (ET). Pre-recorded public statements will count for the date (ET) that they are made publicly available. Statements made in private that are subsequently leaked will not qualify, even if credibly reported. Narrations and paraphrasings do not qualify.\n\nImages and videos posted on verified social media accounts will only qualify if they contain insulting language clearly directed at the individual, whether within the content itself or in an accompanying caption. Language within the content of a video will only qualify if Donald Trump is clearly portrayed as saying it. Insulting language within the content of a video said by anyone other than Donald Trump or a portrayal thereof will not qualify.\n\nA quote post will qualify if added language independently qualifies as an insult, or endorses insulting language directed at the individual within the quoted post; a repost of another account's post will not qualify.\n\nA public statement qualifies as an insult if it mocks, degrades, or disparages the individual either personally or professionally. This includes calling the individual a clearly insulting trait (e.g., weak, stupid, disloyal, a failure), using an insulting nickname (e.g., Crooked Hillary), using other clearly derogatory language, or using the negative form of a positive trait in a clearly derogatory manner (e.g., \u201cHe isn\u2019t smart\u201d, \u201cHe has no judgment\u201d). Disparaging the individual in their professional capacity will qualify (e.g., \"He is a disaster candidate,\" \"He is terrible at his job\"); however, negative comments directed at the individual's specific actions, policies, or decisions will not qualify (e.g., \"He has bad policies,\" \"He is wrong about healthcare\").\n\nA statement made in direct reference to the individual will qualify even if they are not named, so long as it is reasonably clear from context that they are the subject. \n\nThe resolution sources will be public statements made by Donald Trump and a consensus of credible reporting.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-24T13:11:48+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.9,
-          "rationale": "Trump posts about 19 times a day on Truth Social (https://www.npr.org/2026/05/08/nx-s1-5749358/trump-truth-social-online-posts-iran-white-house-ballroom, 2026-05-08), and 2026 insults of named people appear regularly, such as Newsom on Oct 9 (https://atlantablackstar.com/2026/10/15/trump-claims-he-doesnt-call-people-names-then-newsom-throws-his-nastiest-insults-back-in-his-face-with-receipts/) and Ossoff and Talarico nicknames. No verified November 2026 insult was found and no public schedule for Nov 27 exists, so a quiet holiday-Friday is the main risk, along with the strict rule that reposts and policy criticism do not count.",
-          "sources": [
-            "https://www.npr.org/2026/05/08/nx-s1-5749358/trump-truth-social-online-posts-iran-white-house-ballroom",
-            "https://atlantablackstar.com/2026/10/15/trump-claims-he-doesnt-call-people-names-then-newsom-throws-his-nastiest-insults-back-in-his-face-with-receipts/",
-            "https://www.thedailybeast.com/donald-trump-80-hurls-obscene-nickname-at-rising-dem-star-jon-ossoff-in-morning-meltdown/"
-          ]
-        },
-        {
-          "as_of": "2026-11-24",
-          "claude": 0.9,
-          "claude_weight": -0.35576,
-          "intercept": 0.102992,
-          "market": 0.635,
-          "method": "learned_model_v1",
-          "probability": 0.507861,
-          "results": 259,
-          "slope": 0.926713
-        },
-        {
-          "as_of": "2026-11-24",
-          "intercept": 0.244908,
-          "method": "claude_calibrated_v1",
-          "probability": 0.855712,
-          "raw": 0.9,
-          "results": 285,
-          "slope": 0.698708
-        },
-        {
-          "made_at": "2026-11-24T10:24:52.124692+00:00",
-          "method": "market_price_v1",
-          "probability": 0.635
-        }
-      ],
-      "id": "polymarket-6596314",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-28",
-      "scored": true,
-      "source": "prospective_markets_20261124",
-      "source_url": "https://polymarket.com/event/will-trump-publicly-insult-someone-on-november-2026",
-      "status": "pending",
-      "title": "Will Donald Trump publicly insult someone on November 27, 2026?",
-      "topic": "Politics",
       "verdict": null
     },
     {
@@ -23277,7 +23277,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20523609522717678,
+    "brier": 0.20474453780442167,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -23335,16 +23335,16 @@
           "rule": 0.16358129204651162
         },
         "counted": {
-          "dates": 13,
-          "difference": -0.0007659454716981151,
+          "dates": 15,
+          "difference": -0.0005617349152542417,
           "interval": [
-            -0.012607,
-            0.01049
+            -0.011429,
+            0.00903
           ],
-          "market": 0.18752313679245283,
+          "market": 0.1830317372881356,
           "meets_bar": false,
-          "questions": 53,
-          "rule": 0.18675719132075472
+          "questions": 59,
+          "rule": 0.18247000237288136
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -23389,16 +23389,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 12,
-          "difference": -0.009546403187510627,
+          "dates": 14,
+          "difference": -0.008846857895622645,
           "interval": [
-            -0.024983,
-            0.001628
+            -0.024051,
+            0.000913
           ],
-          "market": 0.1705298085106383,
+          "market": 0.1674537216981132,
           "meets_bar": false,
-          "questions": 47,
-          "rule": 0.16098340532312766
+          "questions": 53,
+          "rule": 0.15860686380249056
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -23406,7 +23406,7 @@
         "status": "testing"
       }
     ],
-    "pending": 63,
+    "pending": 57,
     "progress": {
       "changes": [
         {
@@ -23432,10 +23432,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.19256034482758622,
-          "market": 0.1751243053448276,
-          "ours": 0.18384769823515518,
-          "questions": 58
+          "claude": 0.1913984375,
+          "market": 0.172146186875,
+          "ours": 0.18350260152560938,
+          "questions": 64
         },
         "before": {
           "claude": 0.2016852380952381,
@@ -23510,36 +23510,36 @@
           "wrong": 5
         },
         {
-          "claude": 0.42250000000000004,
-          "market": 0.13749264000000003,
-          "ours": 0.42250000000000004,
-          "questions": 1,
-          "right": 0,
+          "claude": 0.2147857142857143,
+          "market": 0.14251984142857144,
+          "ours": 0.2147857142857143,
+          "questions": 7,
+          "right": 5,
           "start": "2026-11-23",
-          "wrong": 1
+          "wrong": 2
         }
       ]
     },
-    "resolved": 300,
-    "right": 208,
+    "resolved": 306,
+    "right": 213,
     "toss_ups": 3,
     "total": 371,
     "unscored": 6,
     "vs_market": {
-      "claude": 0.199710447761194,
-      "claude_questions": 268,
-      "market": 0.15795146093283582,
-      "ours": 0.1996551921553694,
-      "questions": 268,
+      "claude": 0.1992824817518248,
+      "claude_questions": 274,
+      "market": 0.1576318897080292,
+      "ours": 0.19922843612277008,
+      "questions": 274,
       "since_anchored": {
-        "claude": 0.20673962264150944,
+        "claude": 0.20403728813559321,
         "date": "2026-11-10",
-        "market": 0.18752313679245283,
-        "ours": 0.19290063415094338,
-        "questions": 53
+        "market": 0.1830317372881356,
+        "ours": 0.19160565440677965,
+        "questions": 59
       }
     },
-    "wrong": 89
+    "wrong": 90
   },
   "version": "track_record_v2"
 }
