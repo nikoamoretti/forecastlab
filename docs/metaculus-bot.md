@@ -13,7 +13,7 @@ The forecast is posted, then a private comment with the reasoning and research h
 and resolve times, today). Community prediction, aggregations and forecaster counts are never passed on. Digests are
 told to drop any market or forecasting-platform odds.
 
-**Schedule:** `.github/workflows/metaculus-bot.yml`, cron `7,27,47 * * * *` plus manual dispatch (inputs: `dry_run`,
+**Schedule:** `.github/workflows/metaculus-bot.yml`, cron `8,28,48 * * * *` plus manual dispatch (inputs: `dry_run`,
 `tournament`, `max_questions`; use `bot-testing-area` to test). Read-only repo permissions; it never pushes. The run
 log JSON is uploaded as an artifact (30 days) and never committed.
 
