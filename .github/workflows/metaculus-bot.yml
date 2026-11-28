@@ -3,8 +3,10 @@ name: Metaculus bot
 # Forecasts open binary questions in the Metaculus FutureEval tournament (docs/metaculus-bot.md).
 # Skips with a green run until the METACULUS_TOKEN secret exists. Never pushes anything.
 on:
+  # Tournament questions open at about five past the hour and stay open for a little over two hours,
+  # so three tries an hour catch each one even when GitHub delays a scheduled run.
   schedule:
-    - cron: "7,27,47 * * * *"
+    - cron: "8,28,48 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
