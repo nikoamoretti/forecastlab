@@ -1,34 +1,34 @@
 {
   "calibration": {
-    "as_of": "2026-11-28",
-    "intercept": 0.275943,
-    "results": 300,
-    "slope": 0.730721
+    "as_of": "2026-11-29",
+    "intercept": 0.262097,
+    "results": 303,
+    "slope": 0.718014
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20474453780442167,
+      "brier": 0.20227815760694526,
       "coin_flip_brier": 0.25,
       "forecasts": 370,
       "label": "Combined forecast",
       "last_forecast_on": "2026-11-27",
       "method": "combined_median_v1",
-      "resolved": 306,
-      "right": 213,
+      "resolved": 310,
+      "right": 217,
       "toss_ups": 3,
       "wrong": 90
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.19986511627906975,
+      "brier": 0.1975822950819672,
       "coin_flip_brier": 0.25,
       "forecasts": 365,
       "label": "Claude alone",
       "last_forecast_on": "2026-11-27",
       "method": "claude_code_forecaster_v1",
-      "resolved": 301,
-      "right": 203,
+      "resolved": 305,
+      "right": 207,
       "toss_ups": 7,
       "wrong": 91
     },
@@ -47,14 +47,14 @@
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.15708235232009432,
+      "brier": 0.14702600588121054,
       "coin_flip_brier": 0.25,
       "forecasts": 89,
       "label": "Learned model",
       "last_forecast_on": "2026-11-25",
       "method": "learned_model_v1",
-      "resolved": 53,
-      "right": 43,
+      "resolved": 57,
+      "right": 47,
       "toss_ups": 0,
       "wrong": 10
     },
@@ -216,40 +216,40 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.18281189226396877,
+      "brier": 0.17689455687227,
       "coin_flip_brier": 0.25,
       "forecasts": 140,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-11-27",
       "method": "claude_calibrated_v1",
-      "resolved": 96,
-      "right": 73,
+      "resolved": 100,
+      "right": 77,
       "toss_ups": 0,
       "wrong": 23
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16197896022727273,
+      "brier": 0.15997279147982063,
       "coin_flip_brier": 0.25,
       "forecasts": 264,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-11-25",
       "method": "market_price_v1",
-      "resolved": 220,
-      "right": 168,
+      "resolved": 223,
+      "right": 171,
       "toss_ups": 0,
       "wrong": 52
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
-      "brier": 0.14239134962264152,
+      "brier": 0.1398651262962963,
       "coin_flip_brier": 0.25,
       "forecasts": 63,
       "label": "Manifold (benchmark)",
       "last_forecast_on": "2026-11-23",
       "method": "manifold_price_v1",
-      "resolved": 53,
-      "right": 40,
+      "resolved": 54,
+      "right": 41,
       "toss_ups": 0,
       "wrong": 13
     },
@@ -267,37 +267,37 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-11-28",
+  "generated_on": "2026-11-29",
   "learned_model": {
-    "as_of": "2026-11-28",
-    "intercept": 0.133433,
-    "results": 273,
-    "slope": 0.952696,
+    "as_of": "2026-11-29",
+    "intercept": 0.119904,
+    "results": 276,
+    "slope": 0.951152,
     "weights": {
-      "Crypto": -0.157585,
-      "Economy": -0.145413,
-      "Politics": -0.344831,
-      "Tech": 0.525103,
-      "World": -0.463801
+      "Crypto": -0.165916,
+      "Economy": -0.1499,
+      "Politics": -0.419199,
+      "Tech": 0.521388,
+      "World": -0.465241
     }
   },
   "learning": {
     "causes": [
       {
         "cause": "unlucky",
-        "count": 34
+        "count": 37
       },
       {
         "cause": "wrong_base_rate",
-        "count": 23
+        "count": 24
       },
       {
         "cause": "stale_data",
-        "count": 10
+        "count": 11
       },
       {
         "cause": "overconfident",
-        "count": 10
+        "count": 11
       },
       {
         "cause": "other",
@@ -373,29 +373,202 @@
       "updated": "2026-11-22"
     },
     "first_review": "2026-11-01",
-    "last_review": "2026-11-22",
+    "last_review": "2026-11-29",
     "latest": {
-      "added": {
-        "Crypto": [
-          "For a price-above or price-below question more than one day ahead, give the chance from the last 7 days' realised daily volatility as well as the 30-day figure, and count how often a move of the needed size happened over the same number of days in the last 90 days; if the exchange's price or daily closes cannot be opened, say so first instead of taking the level from a news report."
-        ],
-        "Economy": [
-          "For an earnings-beat question, find the exact per-share threshold and the consensus it is based on from a page you opened, with its date and the release time, and count the last 8 results against that same measure; if the threshold cannot be confirmed, say so and stay near the base rate."
-        ]
-      },
-      "dropped": {
-        "Economy": [
-          "For a central-bank decision, find the bank's own calendar date, its last decision with the vote split, and the most recent economists' survey (Reuters, Bloomberg or the bank's own expectations survey) from a page you opened, with its date; a survey seen only in a search summary does not count, so say so if that is all you found."
-        ]
-      },
-      "misses": 13,
-      "reviewed_on": "2026-11-22",
-      "summary": "Four of the 13 misses were Bitcoin price levels called at 77% to 94% three to six days before one sharp fall; in two of them the exchange's price and volatility could not be read that day. The rest were close calls or one-off events."
+      "added": {},
+      "dropped": {},
+      "misses": 6,
+      "reviewed_on": "2026-11-29",
+      "summary": "Six misses, none sharing a pattern that the checklists do not already cover; the two confident misses both had the latest figure or status, so no new items."
     },
-    "misses_reviewed": 85,
-    "reviews": 5
+    "misses_reviewed": 91,
+    "reviews": 6
   },
   "questions": [
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "claude": 0.72,
+        "market": 0.845,
+        "max_move": 0.0,
+        "members": 1,
+        "method": "market_anchored_call_v1",
+        "probability": 0.845
+      },
+      "detail": "As of market creation, four referenda are scheduled to be held in Switzerland on November 29, 2026: \n\n- Issue 1: Federal decree of 19 June 2026 on additional funding for the AVS through an increase in VAT\n- Issue 2: Popular initiative \u2018For a restriction on fireworks\u2019\n- Issue 3: Popular initiative \u2018Yes to fair federal taxation for married couples \u2013 To finally put an end to marriage discrimination!\u2019\n- Issue 4: Amendment of 19 December 2025 to the Federal Act on War Material (LFMG)\n\nThis market will resolve to \u201cYes\u201d if the listed referendum is approved under the applicable legal threshold in the specified popular vote. Otherwise, this market will resolve to \u201cNo.\u201d\n\nThis market will resolve to \u201cYes\u201d if either the popular initiative or, where applicable, the federal counter-proposal is approved under the applicable legal threshold, regardless of any tie-breaker vote.\n\nIf the referendum is officially rescheduled, the same rule applies to the new ballot and its corresponding deadlines. This market will resolve to \u201cNo\u201d if, for any reason, the results of the respective vote are not known definitively by the date the subsequent Referendum in Switzerland is scheduled to be held.\n\nThe resolution source will be based on a consensus of credible reporting. In the event of ambiguity, this market will resolve solely based on the official certified referendum results published by Swiss government authorities, such as the Swiss Federal Chancellery and the information portal provided by the Swiss authorities (https://www.ch.ch/en/votes-and-elections/). Subsequent litigation, administrative challenges, or failure of any post-approval implementation steps will not be considered.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-19T12:40:13+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.72,
+          "rationale": "The second SRG/gfs.bern wave (2026-11-18) says the initiative would have been clearly approved on 7 Nov (https://www.gfsbern.ch/en/news/2nd-srg-survey-on-the-federal-votes-of-29-november-2026), after 69% yes in the first wave (https://www.srf.ch/news/erste-srg-umfrage-ja-vorteil-fuer-feuerwerksinitiative-meinungen-fast-gemacht, 2026-10-23); YouGov (2026-11-17) had 59% yes, 36% no. Initiatives usually lose support late and only about 10% pass overall, and the cross-party No campaign plus the Standemehr add risk, but a 59-69% lead with no counter-proposal usually carries a cantonal majority too. The exact second-wave percentages were not read.",
+          "sources": [
+            "https://www.gfsbern.ch/en/news/2nd-srg-survey-on-the-federal-votes-of-29-november-2026",
+            "https://yougov.com/de-de/artikel/56001-fairness-initiative-bricht-ein-kriegsmaterialgesetz-bleibt-offen-wie-will-die-schweiz-am-29-november-abstimmen",
+            "https://www.srf.ch/news/erste-srg-umfrage-ja-vorteil-fuer-feuerwerksinitiative-meinungen-fast-gemacht",
+            "https://www.srf.ch/news/schweiz/verbot-von-boellern-nein-kampagne-gegen-feuerwerksinitiative-lanciert"
+          ]
+        },
+        {
+          "as_of": "2026-11-19",
+          "claude": 0.72,
+          "claude_weight": -0.365922,
+          "intercept": 0.103635,
+          "market": 0.845,
+          "method": "learned_model_v1",
+          "probability": 0.875304,
+          "results": 233,
+          "slope": 0.925808
+        },
+        {
+          "as_of": "2026-11-19",
+          "intercept": 0.20926,
+          "method": "claude_calibrated_v1",
+          "probability": 0.703247,
+          "raw": 0.72,
+          "results": 258,
+          "slope": 0.691977
+        },
+        {
+          "made_at": "2026-11-19T10:09:56.658463+00:00",
+          "method": "market_price_v1",
+          "probability": 0.845
+        }
+      ],
+      "id": "polymarket-2915400",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-11-29",
+      "scored": true,
+      "source": "prospective_markets_20261119",
+      "source_url": "https://polymarket.com/event/switzerlands-november-referendum-what-will-pass-20260713145059520",
+      "status": "resolved",
+      "title": "Will the Popular initiative \u2018For a restriction on fireworks\u2019 be approved in Switzerland\u2019s November 29, 2026 popular vote?",
+      "topic": "Politics",
+      "verdict": "right"
+    },
+    {
+      "actual": "Manifold: No",
+      "call": {
+        "claude": 0.02,
+        "market": 0.0773,
+        "max_move": 0.0,
+        "members": 1,
+        "method": "market_anchored_call_v1",
+        "probability": 0.0773
+      },
+      "detail": "Resolves as the Manifold market resolves: https://manifold.markets/LeeBressler/will-ritchie-torres-be-the-next-gov",
+      "forecasts": [
+        {
+          "made_at": "2026-11-19T12:40:13+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.02,
+          "rationale": "Kathy Hochul won the 2026-11-03 New York governor's race over Bruce Blakeman, called at poll close (https://www.wamc.org/2026-11-03/kathy-hochul-re-elected-new-york-governor-defeats-bruce-blakeman). Ritchie Torres was not a candidate: he said on 2025-07-03 he was unlikely to run (https://www.bxtimes.com/torres-wont-run-for-governor/) and endorsed Hochul on 2025-08-19 (https://bronx.news12.com/news-12-exclusive-rep-ritchie-torres-endorses-kathy-hochul-for-governor). Only a very unlikely resolution quirk could make this Yes.",
+          "sources": [
+            "https://www.wamc.org/2026-11-03/kathy-hochul-re-elected-new-york-governor-defeats-bruce-blakeman",
+            "https://www.cityandstateny.com/politics/2026/11/hochul-cruises-reelection/417017/",
+            "https://bronx.news12.com/news-12-exclusive-rep-ritchie-torres-endorses-kathy-hochul-for-governor",
+            "https://www.bxtimes.com/torres-wont-run-for-governor/"
+          ]
+        },
+        {
+          "as_of": "2026-11-19",
+          "claude": 0.02,
+          "claude_weight": -0.365922,
+          "intercept": 0.103635,
+          "market": 0.0773,
+          "method": "learned_model_v1",
+          "probability": 0.157726,
+          "results": 233,
+          "slope": 0.925808
+        },
+        {
+          "as_of": "2026-11-19",
+          "intercept": 0.20926,
+          "method": "claude_calibrated_v1",
+          "probability": 0.077002,
+          "raw": 0.02,
+          "results": 258,
+          "slope": 0.691977
+        },
+        {
+          "made_at": "2026-11-19T10:09:56.658463+00:00",
+          "method": "manifold_price_v1",
+          "probability": 0.0773
+        }
+      ],
+      "id": "manifold-NP9CqulZcA",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-11-29",
+      "scored": true,
+      "source": "prospective_markets_20261119",
+      "source_url": "https://manifold.markets/LeeBressler/will-ritchie-torres-be-the-next-gov",
+      "status": "resolved",
+      "title": "Will Ritchie Torres be the next governor of New York?",
+      "topic": "Politics",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.9
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-24T13:11:48+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.9,
+          "rationale": "BTC was about 60k-61k on 2026-11-23 and 11-24 after a brief spike to 64,427 (https://kucoin.com/news/articles/crypto-daily-market-report-november-24-2026), with a recent low near 55,100-55,300 (https://ceoeconomy.com/article/crypto-week-in-review-nov-21-2026). The 54,000 line is about 11% below spot with four days to the noon ET close on 2026-11-28, which a fall of that size in a downtrend with ETF outflows could still reach but is a tail outcome. It is consistent with my 94% for above 56,000 on Nov 25 and my low odds of a dip to 55,000 in November.",
+          "sources": [
+            "https://kucoin.com/news/articles/crypto-daily-market-report-november-24-2026",
+            "https://ceoeconomy.com/article/crypto-week-in-review-nov-21-2026"
+          ]
+        },
+        {
+          "as_of": "2026-11-24",
+          "claude": 0.9,
+          "claude_weight": -0.163141,
+          "intercept": 0.102992,
+          "market": 0.9155,
+          "method": "learned_model_v1",
+          "probability": 0.912244,
+          "results": 259,
+          "slope": 0.926713
+        },
+        {
+          "as_of": "2026-11-24",
+          "intercept": 0.244908,
+          "method": "claude_calibrated_v1",
+          "probability": 0.855712,
+          "raw": 0.9,
+          "results": 285,
+          "slope": 0.698708
+        },
+        {
+          "made_at": "2026-11-24T10:24:52.124692+00:00",
+          "method": "market_price_v1",
+          "probability": 0.9155
+        }
+      ],
+      "id": "polymarket-7233246",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-11-28",
+      "scored": true,
+      "source": "prospective_markets_20261124",
+      "source_url": "https://polymarket.com/event/bitcoin-above-on-november-28-2026",
+      "status": "resolved",
+      "title": "Will the price of Bitcoin be above $54,000 on November 28?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
     {
       "actual": "Polymarket: No",
       "call": {
@@ -454,6 +627,66 @@
       "title": "Will Donald Trump publicly insult someone on November 27, 2026?",
       "topic": "Politics",
       "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.88
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-25T12:40:46+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.88,
+          "rationale": "Binance's price page showed ETH at 1,641.24 at 2026-11-25 10:55 UTC (https://www.binance.com/price/ethereum), about 9.4% above 1,500, with daily vol near 3.5% (https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31). Over about 3.2 days the normal model gives roughly 92-94%; I trim it for the downtrend (1,929.88 on 2026-11-13 to 1,623.09 on 2026-11-20 on Binance daily closes), ETF outflows and fat tails. This is lower than before because ETH fell from about 1,703 on 2026-11-24 (https://fortune.com/article/price-of-ethereum-11-24-2026/).",
+          "sources": [
+            "https://www.binance.com/price/ethereum",
+            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
+            "https://fortune.com/article/price-of-ethereum-11-24-2026/",
+            "https://crypto.news/ethereum-tests-1500-support-as-etf-selling-and-whale-losses-mount-will-it-crash/"
+          ]
+        },
+        {
+          "as_of": "2026-11-25",
+          "claude": 0.88,
+          "claude_weight": -0.157673,
+          "intercept": 0.123285,
+          "market": 0.914,
+          "method": "learned_model_v1",
+          "probability": 0.916394,
+          "results": 264,
+          "slope": 0.936135
+        },
+        {
+          "as_of": "2026-11-25",
+          "intercept": 0.25918,
+          "method": "claude_calibrated_v1",
+          "probability": 0.842827,
+          "raw": 0.88,
+          "results": 290,
+          "slope": 0.712815
+        },
+        {
+          "made_at": "2026-11-25T10:49:21.262111+00:00",
+          "method": "market_price_v1",
+          "probability": 0.914
+        }
+      ],
+      "id": "polymarket-7233228",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-11-28",
+      "scored": true,
+      "source": "prospective_markets_20261125",
+      "source_url": "https://polymarket.com/event/ethereum-above-on-november-28-2026",
+      "status": "resolved",
+      "title": "Will the price of Ethereum be above $1,500 on November 28?",
+      "topic": "Crypto",
+      "verdict": "right"
     },
     {
       "actual": "Polymarket: No",
@@ -20676,250 +20909,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.9
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-24T13:11:48+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.9,
-          "rationale": "BTC was about 60k-61k on 2026-11-23 and 11-24 after a brief spike to 64,427 (https://kucoin.com/news/articles/crypto-daily-market-report-november-24-2026), with a recent low near 55,100-55,300 (https://ceoeconomy.com/article/crypto-week-in-review-nov-21-2026). The 54,000 line is about 11% below spot with four days to the noon ET close on 2026-11-28, which a fall of that size in a downtrend with ETF outflows could still reach but is a tail outcome. It is consistent with my 94% for above 56,000 on Nov 25 and my low odds of a dip to 55,000 in November.",
-          "sources": [
-            "https://kucoin.com/news/articles/crypto-daily-market-report-november-24-2026",
-            "https://ceoeconomy.com/article/crypto-week-in-review-nov-21-2026"
-          ]
-        },
-        {
-          "as_of": "2026-11-24",
-          "claude": 0.9,
-          "claude_weight": -0.163141,
-          "intercept": 0.102992,
-          "market": 0.9155,
-          "method": "learned_model_v1",
-          "probability": 0.912244,
-          "results": 259,
-          "slope": 0.926713
-        },
-        {
-          "as_of": "2026-11-24",
-          "intercept": 0.244908,
-          "method": "claude_calibrated_v1",
-          "probability": 0.855712,
-          "raw": 0.9,
-          "results": 285,
-          "slope": 0.698708
-        },
-        {
-          "made_at": "2026-11-24T10:24:52.124692+00:00",
-          "method": "market_price_v1",
-          "probability": 0.9155
-        }
-      ],
-      "id": "polymarket-7233246",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-28",
-      "scored": true,
-      "source": "prospective_markets_20261124",
-      "source_url": "https://polymarket.com/event/bitcoin-above-on-november-28-2026",
-      "status": "pending",
-      "title": "Will the price of Bitcoin be above $54,000 on November 28?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.88
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-25T12:40:46+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.88,
-          "rationale": "Binance's price page showed ETH at 1,641.24 at 2026-11-25 10:55 UTC (https://www.binance.com/price/ethereum), about 9.4% above 1,500, with daily vol near 3.5% (https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31). Over about 3.2 days the normal model gives roughly 92-94%; I trim it for the downtrend (1,929.88 on 2026-11-13 to 1,623.09 on 2026-11-20 on Binance daily closes), ETF outflows and fat tails. This is lower than before because ETH fell from about 1,703 on 2026-11-24 (https://fortune.com/article/price-of-ethereum-11-24-2026/).",
-          "sources": [
-            "https://www.binance.com/price/ethereum",
-            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
-            "https://fortune.com/article/price-of-ethereum-11-24-2026/",
-            "https://crypto.news/ethereum-tests-1500-support-as-etf-selling-and-whale-losses-mount-will-it-crash/"
-          ]
-        },
-        {
-          "as_of": "2026-11-25",
-          "claude": 0.88,
-          "claude_weight": -0.157673,
-          "intercept": 0.123285,
-          "market": 0.914,
-          "method": "learned_model_v1",
-          "probability": 0.916394,
-          "results": 264,
-          "slope": 0.936135
-        },
-        {
-          "as_of": "2026-11-25",
-          "intercept": 0.25918,
-          "method": "claude_calibrated_v1",
-          "probability": 0.842827,
-          "raw": 0.88,
-          "results": 290,
-          "slope": 0.712815
-        },
-        {
-          "made_at": "2026-11-25T10:49:21.262111+00:00",
-          "method": "market_price_v1",
-          "probability": 0.914
-        }
-      ],
-      "id": "polymarket-7233228",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-28",
-      "scored": true,
-      "source": "prospective_markets_20261125",
-      "source_url": "https://polymarket.com/event/ethereum-above-on-november-28-2026",
-      "status": "pending",
-      "title": "Will the price of Ethereum be above $1,500 on November 28?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "claude": 0.72,
-        "market": 0.845,
-        "max_move": 0.0,
-        "members": 1,
-        "method": "market_anchored_call_v1",
-        "probability": 0.845
-      },
-      "detail": "As of market creation, four referenda are scheduled to be held in Switzerland on November 29, 2026: \n\n- Issue 1: Federal decree of 19 June 2026 on additional funding for the AVS through an increase in VAT\n- Issue 2: Popular initiative \u2018For a restriction on fireworks\u2019\n- Issue 3: Popular initiative \u2018Yes to fair federal taxation for married couples \u2013 To finally put an end to marriage discrimination!\u2019\n- Issue 4: Amendment of 19 December 2025 to the Federal Act on War Material (LFMG)\n\nThis market will resolve to \u201cYes\u201d if the listed referendum is approved under the applicable legal threshold in the specified popular vote. Otherwise, this market will resolve to \u201cNo.\u201d\n\nThis market will resolve to \u201cYes\u201d if either the popular initiative or, where applicable, the federal counter-proposal is approved under the applicable legal threshold, regardless of any tie-breaker vote.\n\nIf the referendum is officially rescheduled, the same rule applies to the new ballot and its corresponding deadlines. This market will resolve to \u201cNo\u201d if, for any reason, the results of the respective vote are not known definitively by the date the subsequent Referendum in Switzerland is scheduled to be held.\n\nThe resolution source will be based on a consensus of credible reporting. In the event of ambiguity, this market will resolve solely based on the official certified referendum results published by Swiss government authorities, such as the Swiss Federal Chancellery and the information portal provided by the Swiss authorities (https://www.ch.ch/en/votes-and-elections/). Subsequent litigation, administrative challenges, or failure of any post-approval implementation steps will not be considered.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-19T12:40:13+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.72,
-          "rationale": "The second SRG/gfs.bern wave (2026-11-18) says the initiative would have been clearly approved on 7 Nov (https://www.gfsbern.ch/en/news/2nd-srg-survey-on-the-federal-votes-of-29-november-2026), after 69% yes in the first wave (https://www.srf.ch/news/erste-srg-umfrage-ja-vorteil-fuer-feuerwerksinitiative-meinungen-fast-gemacht, 2026-10-23); YouGov (2026-11-17) had 59% yes, 36% no. Initiatives usually lose support late and only about 10% pass overall, and the cross-party No campaign plus the Standemehr add risk, but a 59-69% lead with no counter-proposal usually carries a cantonal majority too. The exact second-wave percentages were not read.",
-          "sources": [
-            "https://www.gfsbern.ch/en/news/2nd-srg-survey-on-the-federal-votes-of-29-november-2026",
-            "https://yougov.com/de-de/artikel/56001-fairness-initiative-bricht-ein-kriegsmaterialgesetz-bleibt-offen-wie-will-die-schweiz-am-29-november-abstimmen",
-            "https://www.srf.ch/news/erste-srg-umfrage-ja-vorteil-fuer-feuerwerksinitiative-meinungen-fast-gemacht",
-            "https://www.srf.ch/news/schweiz/verbot-von-boellern-nein-kampagne-gegen-feuerwerksinitiative-lanciert"
-          ]
-        },
-        {
-          "as_of": "2026-11-19",
-          "claude": 0.72,
-          "claude_weight": -0.365922,
-          "intercept": 0.103635,
-          "market": 0.845,
-          "method": "learned_model_v1",
-          "probability": 0.875304,
-          "results": 233,
-          "slope": 0.925808
-        },
-        {
-          "as_of": "2026-11-19",
-          "intercept": 0.20926,
-          "method": "claude_calibrated_v1",
-          "probability": 0.703247,
-          "raw": 0.72,
-          "results": 258,
-          "slope": 0.691977
-        },
-        {
-          "made_at": "2026-11-19T10:09:56.658463+00:00",
-          "method": "market_price_v1",
-          "probability": 0.845
-        }
-      ],
-      "id": "polymarket-2915400",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-29",
-      "scored": true,
-      "source": "prospective_markets_20261119",
-      "source_url": "https://polymarket.com/event/switzerlands-november-referendum-what-will-pass-20260713145059520",
-      "status": "pending",
-      "title": "Will the Popular initiative \u2018For a restriction on fireworks\u2019 be approved in Switzerland\u2019s November 29, 2026 popular vote?",
-      "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "claude": 0.02,
-        "market": 0.0773,
-        "max_move": 0.0,
-        "members": 1,
-        "method": "market_anchored_call_v1",
-        "probability": 0.0773
-      },
-      "detail": "Resolves as the Manifold market resolves: https://manifold.markets/LeeBressler/will-ritchie-torres-be-the-next-gov",
-      "forecasts": [
-        {
-          "made_at": "2026-11-19T12:40:13+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.02,
-          "rationale": "Kathy Hochul won the 2026-11-03 New York governor's race over Bruce Blakeman, called at poll close (https://www.wamc.org/2026-11-03/kathy-hochul-re-elected-new-york-governor-defeats-bruce-blakeman). Ritchie Torres was not a candidate: he said on 2025-07-03 he was unlikely to run (https://www.bxtimes.com/torres-wont-run-for-governor/) and endorsed Hochul on 2025-08-19 (https://bronx.news12.com/news-12-exclusive-rep-ritchie-torres-endorses-kathy-hochul-for-governor). Only a very unlikely resolution quirk could make this Yes.",
-          "sources": [
-            "https://www.wamc.org/2026-11-03/kathy-hochul-re-elected-new-york-governor-defeats-bruce-blakeman",
-            "https://www.cityandstateny.com/politics/2026/11/hochul-cruises-reelection/417017/",
-            "https://bronx.news12.com/news-12-exclusive-rep-ritchie-torres-endorses-kathy-hochul-for-governor",
-            "https://www.bxtimes.com/torres-wont-run-for-governor/"
-          ]
-        },
-        {
-          "as_of": "2026-11-19",
-          "claude": 0.02,
-          "claude_weight": -0.365922,
-          "intercept": 0.103635,
-          "market": 0.0773,
-          "method": "learned_model_v1",
-          "probability": 0.157726,
-          "results": 233,
-          "slope": 0.925808
-        },
-        {
-          "as_of": "2026-11-19",
-          "intercept": 0.20926,
-          "method": "claude_calibrated_v1",
-          "probability": 0.077002,
-          "raw": 0.02,
-          "results": 258,
-          "slope": 0.691977
-        },
-        {
-          "made_at": "2026-11-19T10:09:56.658463+00:00",
-          "method": "manifold_price_v1",
-          "probability": 0.0773
-        }
-      ],
-      "id": "manifold-NP9CqulZcA",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-29",
-      "scored": true,
-      "source": "prospective_markets_20261119",
-      "source_url": "https://manifold.markets/LeeBressler/will-ritchie-torres-be-the-next-gov",
-      "status": "pending",
-      "title": "Will Ritchie Torres be the next governor of New York?",
-      "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.95
       },
       "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
@@ -23277,7 +23266,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20474453780442167,
+    "brier": 0.20227815760694526,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -23335,16 +23324,16 @@
           "rule": 0.16358129204651162
         },
         "counted": {
-          "dates": 15,
-          "difference": -0.0005617349152542417,
+          "dates": 16,
+          "difference": 0.00023589904761905922,
           "interval": [
-            -0.011429,
-            0.00903
+            -0.00937,
+            0.009382
           ],
-          "market": 0.1830317372881356,
+          "market": 0.17211760380952382,
           "meets_bar": false,
-          "questions": 59,
-          "rule": 0.18247000237288136
+          "questions": 63,
+          "rule": 0.17235350285714288
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -23389,16 +23378,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 14,
-          "difference": -0.008846857895622645,
+          "dates": 15,
+          "difference": -0.008381849347649156,
           "interval": [
-            -0.024051,
-            0.000913
+            -0.020696,
+            0.000469
           ],
-          "market": 0.1674537216981132,
+          "market": 0.1564839261403509,
           "meets_bar": false,
-          "questions": 53,
-          "rule": 0.15860686380249056
+          "questions": 57,
+          "rule": 0.14810207679270174
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -23406,7 +23395,7 @@
         "status": "testing"
       }
     ],
-    "pending": 57,
+    "pending": 53,
     "progress": {
       "changes": [
         {
@@ -23432,10 +23421,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.1913984375,
-          "market": 0.172146186875,
-          "ours": 0.18350260152560938,
-          "questions": 64
+          "claude": 0.18165735294117646,
+          "market": 0.16267488970588237,
+          "ours": 0.17350833511233824,
+          "questions": 68
         },
         "before": {
           "claude": 0.2016852380952381,
@@ -23501,42 +23490,42 @@
           "wrong": 7
         },
         {
-          "claude": 0.13351785714285716,
-          "market": 0.1274528392857143,
-          "ours": 0.1274528392857143,
-          "questions": 28,
-          "right": 23,
+          "claude": 0.12724333333333332,
+          "market": 0.11995599300000001,
+          "ours": 0.11995599300000001,
+          "questions": 30,
+          "right": 25,
           "start": "2026-11-16",
           "wrong": 5
         },
         {
-          "claude": 0.2147857142857143,
-          "market": 0.14251984142857144,
-          "ours": 0.2147857142857143,
-          "questions": 7,
-          "right": 5,
+          "claude": 0.16976666666666668,
+          "market": 0.11246390444444446,
+          "ours": 0.16976666666666668,
+          "questions": 9,
+          "right": 7,
           "start": "2026-11-23",
           "wrong": 2
         }
       ]
     },
-    "resolved": 306,
-    "right": 213,
+    "resolved": 310,
+    "right": 217,
     "toss_ups": 3,
     "total": 371,
     "unscored": 6,
     "vs_market": {
-      "claude": 0.1992824817518248,
-      "claude_questions": 274,
-      "market": 0.1576318897080292,
-      "ours": 0.19922843612277008,
-      "questions": 274,
+      "claude": 0.1967863309352518,
+      "claude_questions": 278,
+      "market": 0.15552400834532373,
+      "ours": 0.1965575244159676,
+      "questions": 278,
       "since_anchored": {
-        "claude": 0.20403728813559321,
+        "claude": 0.19272063492063493,
         "date": "2026-11-10",
-        "market": 0.1830317372881356,
-        "ours": 0.19160565440677965,
-        "questions": 59
+        "market": 0.17211760380952382,
+        "ours": 0.1803037126984127,
+        "questions": 63
       }
     },
     "wrong": 90
