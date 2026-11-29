@@ -1,0 +1,65 @@
+{
+  "reviewed_on": "2026-11-29",
+  "summary": "Six misses, none sharing a pattern that the checklists do not already cover; the two confident misses both had the latest figure or status, so no new items.",
+  "misses": [
+    {
+      "id": "polymarket-6403128",
+      "cause": "unlucky",
+      "note": "Gave the hold 38% after reading a sharp inflation drop; a hold was a live outcome and the primary calendar page was unreadable, not a missed figure.",
+      "topic": "Economy",
+      "resolves_on": "2026-11-23",
+      "probability": 0.38,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-6942345",
+      "cause": "wrong_base_rate",
+      "note": "No counted weekly series of notices existed; the 4 to 7 band rested on an assumed pace of about 7 a week and three early-week notices.",
+      "topic": "World",
+      "resolves_on": "2026-11-23",
+      "probability": 0.57,
+      "outcome": 0
+    },
+    {
+      "id": "polymarket-7085177",
+      "cause": "unlucky",
+      "note": "Latest price and day low were read on the forecast day; a roughly 12% fall in a week is about the 5 to 10% base rate it quoted, so 6% was fair.",
+      "topic": "Crypto",
+      "resolves_on": "2026-11-23",
+      "probability": 0.06,
+      "outcome": 1
+    },
+    {
+      "id": "manifold-nd2EnyRhcu",
+      "cause": "stale_data",
+      "note": "Latest index close it had was uncorroborated and two sessions old, and the Nov 23 close was unknown, so a rebound of 1.3% was priced too low.",
+      "topic": "Economy",
+      "resolves_on": "2026-11-25",
+      "probability": 0.35,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-6390045",
+      "cause": "unlucky",
+      "note": "Nowcast of 0.27 pointed to the band that resolved; 44% for the single most likely print was reasonable, the miss is sampling.",
+      "topic": "Economy",
+      "resolves_on": "2026-11-25",
+      "probability": 0.44,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-6596314",
+      "cause": "overconfident",
+      "note": "Gave 90% with no verified November insult and no pages opened, and flagged a quiet holiday as the main risk without lowering the number enough.",
+      "topic": "Politics",
+      "resolves_on": "2026-11-28",
+      "probability": 0.9,
+      "outcome": 0
+    }
+  ],
+  "checklist_items": {},
+  "checklist_added": {},
+  "checklist_dropped": {},
+  "checklist_version": 3,
+  "saved_on": "2026-11-29"
+}
