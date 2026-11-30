@@ -1,0 +1,444 @@
+{
+  "note": "Questions borrowed from a prediction market (Polymarket, Manifold or Kalshi) and resolved by it. The market price at selection is a benchmark, not part of our call; our forecasters did not look at it.",
+  "questions": [
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.89
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.94,
+          "rationale": "Binance BTCUSDT was 59,520 to 59,526 on 2026-11-30, about 6% above 56,000, with roughly 55 hours to the Dec 2 noon ET print; all 31 daily closes since Oct 31 were above 56,000 (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31). That is about 1.7 standard deviations of 2-day volatility at 2.4% daily, and 7-day volatility is lower at 1.24%, but ETF outflows and the Nov 20 intraday low near 55,130 argue for fat tails. No FOMC, CPI or jobs print falls before the window ends (https://www.bls.gov/schedule/2026/12_sched_list.htm).",
+          "sources": [
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+            "https://cryptobriefing.com/bitcoin-falls-23-november-2026-bear-market/"
+          ]
+        }
+      ],
+      "id": "polymarket-7350099",
+      "market_id": "7350099",
+      "outcome": null,
+      "question": "Will the price of Bitcoin be above $56,000 on December 2?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-02",
+      "resolution_source": "https://polymarket.com/event/bitcoin-above-on-december-2-2026",
+      "topic": "Crypto",
+      "volume": 25432.838271,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.155
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.62,
+          "rationale": "The Bank of Canada hiked to 2.50% on 2026-10-28 and said more increases could be needed, but would decide one meeting at a time (https://www.bankofcanada.ca/2026/11/summary-of-governing-council-deliberations-fixed-announcement-date-of-october-28-2026/, 2026-11-10). October CPI of 3.1% came in under the 3.2% consensus with core measures near 2%, and unemployment rose to 6.7% (https://www.mpamag.com/ca/mortgage-industry/industry-trends/october-inflation-steady-complicating-bocs-december-call/597526, 2026-11-16). Forecasters split, with CIBC for a hold and RBC for a hike, so a hold is modestly favoured.",
+          "sources": [
+            "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+            "https://www.bankofcanada.ca/2026/11/summary-of-governing-council-deliberations-fixed-announcement-date-of-october-28-2026/",
+            "https://www150.statcan.gc.ca/n1/daily-quotidien/261116/dq261116a-eng.htm",
+            "https://www.mpamag.com/ca/mortgage-industry/industry-trends/october-inflation-steady-complicating-bocs-december-call/597526",
+            "https://www150.statcan.gc.ca/n1/daily-quotidien/261106/dq261106a-eng.htm"
+          ]
+        }
+      ],
+      "id": "polymarket-4393420",
+      "market_id": "4393420",
+      "outcome": null,
+      "question": "Will the Bank of Canada make no change to the target for the overnight rate at the December interest rate announcement?",
+      "resolution_criteria": "This market will resolve according to the change in basis points in the target for the overnight rate resulting from the December 2026 interest rate announcement of the Bank of Canada, relative to the level it was prior to this announcement.\n\nThe resolution source will be official information from the Bank of Canada, including the statement or release from its December 2026 interest rate announcement, scheduled for December 9, 2026, as listed on the official Bank of Canada calendar (https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/#target-dates). This market may resolve as soon as the statement or release of the Bank of Canada resulting from its December 2026 interest rate decision with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified announcement is postponed to a date and time before the start of the next scheduled announcement, this market will resolve based on the outcome of that postponed announcement. If the specified announcement is cancelled, or postponed such that no decision is announced by the start of the next scheduled announcement, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified announcement will not be considered.",
+      "resolution_date": "2026-12-09",
+      "resolution_source": "https://polymarket.com/event/bank-of-canada-decision-in-december-20260908230600011",
+      "topic": "Economy",
+      "volume": 136968.06109300003,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.8
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.5,
+          "rationale": "338Canada's 2026-11-29 update has the riding a toss-up at Conservative 42% to Liberal 41%, though it is a national-swing model, not a by-election poll (https://338canada.com/35015e.htm). Conservative Larry Brock won it by 52.4% to 41.1% in 2025, but the Conservative candidate was appointed and a local Conservative, Dave Carroll, is running as an independent (https://www.cp24.com/local/hamilton/2026/11/02/conservative-candidate-controversy-could-shake-up-brantford-brant-south-byelection/, 2026-11-02). The Liberals swept the Aug 31 by-elections, including a flip in Chicoutimi at 51.3% (https://www.cp24.com/news/canada/2026/09/01/a-great-time-to-be-a-liberal-pm-carney-sweeps-all-three-byelections-holds-onto-majority/), which keeps this close to even.",
+          "sources": [
+            "https://338canada.com/35015e.htm",
+            "https://www.elections.ca/res/rep/off/ovrGE45/62/12438f.html",
+            "https://www.cp24.com/local/hamilton/2026/11/02/conservative-candidate-controversy-could-shake-up-brantford-brant-south-byelection/",
+            "https://www.cp24.com/news/canada/2026/09/01/a-great-time-to-be-a-liberal-pm-carney-sweeps-all-three-byelections-holds-onto-majority/"
+          ]
+        }
+      ],
+      "id": "polymarket-6618795",
+      "market_id": "6618795",
+      "outcome": null,
+      "question": "Will Joy O'Donnell win the 2026 Brantford\u2014Brant South by-election?",
+      "resolution_criteria": "A by-election for the Canadian federal electoral district of Brantford\u2014Brant South is currently scheduled to be held on December 7, 2026.\n\nThis market will resolve according to the candidate who wins the 2026 Brantford\u2014Brant South by-election.\n\nIf the election results are not known definitively by December 31, 2026, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be a consensus of credible reporting. In case of ambiguity, this market will resolve solely based on official election results as published by Elections Canada (https://www.elections.ca/).",
+      "resolution_date": "2026-12-07",
+      "resolution_source": "https://polymarket.com/event/brantfordbrant-south-by-election-winner-1793634149133",
+      "topic": "Politics",
+      "volume": 20330.405392999997,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.455
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.4,
+          "rationale": "Grok 4.7 is still the newest model on the xAI release notes as of 2026-11-30 (https://docs.x.ai/release-notes). Musk said on 2026-11-10 that 4.8 was coming within the week, and by 2026-11-20 only a soft rollout to some Bot users had happened, with Musk saying a week or two of polish remained (https://kju.ai/story/grok-4-8-reaches-some-bot-users-in-soft-rollout, 2026-11-20). Musk timelines have slipped repeatedly (4.7 had at least five delays, https://decrypt.co/378824/xai-launches-grok-4-7), and the rules exclude closed access, so a public 4.8 by Dec 7 is somewhat less likely than not.",
+          "sources": [
+            "https://docs.x.ai/release-notes",
+            "https://docs.x.ai/developers/models",
+            "https://kju.ai/story/grok-4-8-reaches-some-bot-users-in-soft-rollout",
+            "https://teslanorth.com/2026/11/10/grok-4-8-coming-this-week-rebuild/",
+            "https://decrypt.co/378824/xai-launches-grok-4-7"
+          ]
+        },
+        {
+          "created_at": "2026-11-30T12:44:41.854250+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.4,
+          "rationale": "As of 11-30 release notes still list 4.7 as newest; Musk's 'week or two' of polish from ~11-20 points to Dec 1-4 but his timelines slip often and Bot-only or closed access is excluded. Close to market; no memory of the outcome used.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-6907476",
+      "market_id": "6907476",
+      "outcome": null,
+      "question": "Next Grok Model (4.8+) released by December 7, 2026?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if SpaceXAI's next Grok model (4.8+) is made available to the general public between market creation and the specified date (ET). Otherwise, this market will resolve to \"No\".\n\nA qualifying model must have a name or model identifier that includes \"Grok\" and be designated as version 4.8 or higher, regardless of capitalization or surrounding prefixes, suffixes, dates, or descriptors. For example, a version 4.8 or higher named in the same manner as Grok 4.5, Grok 4.6, or Grok 4.7 would qualify, including reasoning, Fast, Heavy, or similar variants carrying a 4.8 or higher designation and a new whole-number generation such as Grok 5, while models whose name does not include \"Grok\" or which retain a version designation below 4.8, such as Grok 4.7 (released September 21, 2026), including any rollout, promotion, or snapshot of it, will not qualify. Separately numbered product lines that do not carry the core Grok version designation, such as Grok Code Fast or Grok Imagine, will not qualify, and version numbers of the Grok app, website, or other products that do not correspond to a new underlying model will not qualify.\n\nA qualifying model must be launched and publicly accessible, including via open beta or open rolling waitlist signups. A closed beta or any form of private access will not suffice. The release must either be clearly defined and publicly announced by SpaceXAI as accessible to the general public, or otherwise be made publicly accessible and explicitly labeled on the company's official website. Labeling errors, placeholder text, or version names displayed on the website that do not correspond to a model that is actually accessible to the general public will not qualify.\n\nThe primary resolution source for this market will be official information from SpaceXAI, with additional verification from a consensus of credible reporting.",
+      "resolution_date": "2026-12-08",
+      "resolution_source": "https://polymarket.com/event/next-grok-model-4pt8-released-by",
+      "topic": "Tech",
+      "volume": 7503.060224000001,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.9465
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.97,
+          "rationale": "Binance BTCUSDT was about 59,660 at 10:19 UTC on 2026-11-30, so 52,000 is 12.8% below spot, about 2.6 five-day standard deviations on 30-day volatility (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000). Only about 1.0% of 994 five-day windows since 2024 saw a drop that large, and 1.9% over the last 365 windows. ETF outflows were $5.8B in November (https://www.tftc.io/bitcoin-etf-flows/november-2026), and Dec 5 is a Saturday, so I leave a small tail.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=91",
+            "https://www.tftc.io/bitcoin-etf-flows/november-2026"
+          ]
+        }
+      ],
+      "id": "polymarket-7425145",
+      "market_id": "7425145",
+      "outcome": null,
+      "question": "Will the price of Bitcoin be above $52,000 on December 5?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-05",
+      "resolution_source": "https://polymarket.com/event/bitcoin-above-on-december-5-2026",
+      "topic": "Crypto",
+      "volume": 14744.345238,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.2695
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.05,
+          "rationale": "The SNB held at 0% on 2026-09-24 and its forecast, which assumes 0% throughout, has inflation at 0.7% to 0.8% through 2028 (https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924). October CPI rose to 1.5% but core stayed at 0.5% (https://www.swissinfo.ch/eng/various/inflation-soars-to-1-5-per-cent-in-october/92318356, 2026-11-03), and on 2026-11-05 Schlegel saw no clear broadening of price pressure (https://www.swissinfo.ch/eng/snbs-schlegel-says-franc-ensures-rate-impact-on-growth/92342854). Some hike bets have built (https://investinglive.com/central-banks/snb-watches-for-second-round-swiss-inflation-effects-as-december-rate-hike-bets-build/), but a hike from 0% with headline inflation inside the range is a very low-probability move.",
+          "sources": [
+            "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
+            "https://www.snb.ch/en/publications/communication/summaries/zus_20261022",
+            "https://www.swissinfo.ch/eng/various/inflation-soars-to-1-5-per-cent-in-october/92318356",
+            "https://www.swissinfo.ch/eng/snbs-schlegel-says-franc-ensures-rate-impact-on-growth/92342854",
+            "https://investinglive.com/central-banks/snb-watches-for-second-round-swiss-inflation-effects-as-december-rate-hike-bets-build/"
+          ]
+        }
+      ],
+      "id": "polymarket-4911209",
+      "market_id": "4911209",
+      "outcome": null,
+      "question": "Will the Swiss National Bank increase the SNB policy rate by 25 bps at the December meeting?",
+      "resolution_criteria": "This market will resolve according to the change in basis points in the SNB policy rate resulting from the December 2026 meeting of the Swiss National Bank, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Swiss National Bank, including the statement or release from its December 2026 monetary policy assessment, scheduled for December 10, 2026, as listed on the official Swiss National Bank calendar (https://www.snb.ch/en/services-events/digital-services/event-schedule). This market may resolve as soon as the statement or release of the Swiss National Bank resulting from its December 2026 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+      "resolution_date": "2026-12-10",
+      "resolution_source": "https://polymarket.com/event/swiss-national-bank-decision-in-december-2026",
+      "topic": "Economy",
+      "volume": 55038.754539999994,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.915
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.2,
+          "rationale": "Chairman Scott asked Huang to appear on Dec 3 (https://fortune.com/2026/11/13/senate-banking-committee-nvidia-jensen-huang-howard-lutnick/, 2026-11-13). The 2026-11-18 report says Huang, by then a former CEO after his 2026-11-12 resignation (https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm), agreed to appear but gave no date (https://thenextweb.com/news/jensen-huang-senate-banking-committee-lutnick-tim-scott), and the hearing page could not be opened. He declined a June invitation, so the Dec 3 appearance is unconfirmed. If he does testify on export controls, saying 'H200' is likely, but the hearing itself is the main uncertainty.",
+          "sources": [
+            "https://fortune.com/2026/11/13/senate-banking-committee-nvidia-jensen-huang-howard-lutnick/",
+            "https://thenextweb.com/news/jensen-huang-senate-banking-committee-lutnick-tim-scott",
+            "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm",
+            "https://thenextweb.com/news/jensen-huang-wont-testify-before-the-senate-on-nvidias-china-chip-sales-he-offered-a-tour-of-headquarters-instead",
+            "https://www.aljazeera.com/news/2026/11/13/nvidias-huang-lutnick-summoned-to-testify-to-us-senate"
+          ]
+        },
+        {
+          "created_at": "2026-11-30T12:44:41.854250+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.8,
+          "rationale": "The question itself states the hearing is scheduled for Dec 3 with a named hearing page, and the 11-18 report says Huang agreed to appear; the first forecast likely underweighted this. Residual risk is a postponement or no-show, plus a small chance he never says 'H200' in a hearing centered on export controls. Ends 11.5 points under the market because the digest could not verify the hearing page and notes Huang's June refusal.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-7433133",
+      "market_id": "7433133",
+      "outcome": null,
+      "question": "Will Jensen Huang say \"H200\" during his Senate hearing?",
+      "resolution_criteria": "Jensen Huang is scheduled to testify before the Senate Committee on Banking, Housing, and Urban Affairs at the hearing \"Protecting America's AI Advantage: Oversight of U.S. Export Controls\" on December 3, 2026, at 10:00 AM ET (see: https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls).\n\nThis market will resolve to \"Yes\" if Jensen Huang says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Jensen Huang's testimony at the Senate Banking Committee hearing on December 3, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
+      "resolution_date": "2026-12-04",
+      "resolution_source": "https://polymarket.com/event/what-will-jensen-huang-say-during-his-senate-hearing",
+      "topic": "Tech",
+      "volume": 4233.566255,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.415
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.27,
+          "rationale": "Binance BTCUSDT was 59,641 at 10:22 UTC on 2026-11-30, 6.1% above 56,000, with about 162 hours left in the window (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT). The lowest 1-minute low so far in the window is 59,247, and the Nov 20 intraday low of 55,130 shows a wick through this level is possible. Historical 7-day windows show a drop this size in about 30% to 37% of cases, while 7-day realised volatility is only about half the 30-day figure. The Dec 4 jobs report and continued ETF outflows keep the risk live, so I settle slightly below the base rate.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1m&startTime=1796014800000&limit=1000",
+            "https://www.binance.com/en/price/bitcoin",
+            "https://theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337"
+          ]
+        }
+      ],
+      "id": "polymarket-7468905",
+      "market_id": "7468905",
+      "outcome": null,
+      "question": "Will Bitcoin dip to $56,000 November 30-December 6?",
+      "resolution_criteria": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Bitcoin (BTC/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Low\" prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "resolution_date": "2026-12-07",
+      "resolution_source": "https://polymarket.com/event/what-price-will-bitcoin-hit-november-30-december-6-2026",
+      "topic": "Crypto",
+      "volume": 5384.840453000001,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.93
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.85,
+          "rationale": "Copom held Selic at 13.75% unanimously on 2026-11-04, ending a run of cuts, and its own IPCA projection of 5.6% for 2026 is well above target (https://www.bcb.gov.br/content/copom/atascopom/Copom282-not20261104282.pdf, 2026-11-10). October IPCA 12-month inflation edged up to 4.63% (https://ftp.ibge.gov.br/Precos_Indices_de_Precos_ao_Consumidor/INPC/Fasciculo_Indicadores_IBGE/ipca-inpc_202610caderno.pdf, 2026-11-12), and the Focus year-end Selic median was 13.75% on 16 Nov, with analysts seeing rate cuts only around mid-2027 (https://sbtnews.sbt.com.br/noticia/economia/analistas-projetam-selic-estavel-em-13-75-no-inicio-de-2027, 2026-11-10). A hold is strongly favoured; I keep a margin because a 13.50% Focus report is unconfirmed.",
+          "sources": [
+            "https://www.bcb.gov.br/content/copom/atascopom/Copom282-not20261104282.pdf",
+            "https://ftp.ibge.gov.br/Precos_Indices_de_Precos_ao_Consumidor/INPC/Fasciculo_Indicadores_IBGE/ipca-inpc_202610caderno.pdf",
+            "https://sbtnews.sbt.com.br/noticia/economia/analistas-projetam-selic-estavel-em-13-75-no-inicio-de-2027",
+            "https://www.acritica.net/economia/focus-16-novembro-selic-13-75-pib-1-72-dolar-5-40-ipca/",
+            "https://valorfinal.com.br/copom"
+          ]
+        }
+      ],
+      "id": "polymarket-4713379",
+      "market_id": "4713379",
+      "outcome": null,
+      "question": "Will the Bank of Brazil make no change to the target for the Selic rate at the December meeting?",
+      "resolution_criteria": "This market will resolve according to the change in basis points in the target for the Selic rate resulting from the December 2026 meeting of the Bank of Brazil\u2019s Monetary Policy Committee (COPOM), relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Bank of Brazil, including the statement or release from its December 2026 Monetary Policy Committee meeting, scheduled for December 8-9, 2026, as listed on the official Bank of Brazil calendar (https://www.bcb.gov.br/en/about/bcb-calendar?categoria=Monetary%20Policy%20Committee%20(Copom)). This market may resolve as soon as the statement or release of the Bank of Brazil\u2019s Monetary Policy Committee resulting from its December 2026 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+      "resolution_date": "2026-12-09",
+      "resolution_source": "https://polymarket.com/event/bank-of-brazil-decision-in-december-20260918",
+      "topic": "Economy",
+      "volume": 51602.00293099999,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.215
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.5,
+          "rationale": "The last RCP-linked figures are 38.4% for polls of Oct 9-28 and 38.7% cited by Newsweek around Nov 12, when Silver Bulletin had 37.6% (https://newsweek.com/donald-trump-approval-rating-falling-midterm-losses-12709719). Poliwave's average fell to 37.8% by Nov 23 from 38.9% a month earlier (https://www.poliwave.com/us/approval/donald-trump), and Economist/YouGov hit record lows of 32% on Nov 9-11 (https://yougov.com/en-us/articles/55976-looking-to-2028-presidential-election-donald-trump-approval-nears-all-time-low-november-9-11-2026-economist-yougov-poll). RCP usually runs about a point above Silver Bulletin, but no dated RCP value after mid-November was read, so I put this near even.",
+          "sources": [
+            "https://newsweek.com/donald-trump-approval-rating-falling-midterm-losses-12709719",
+            "https://www.poliwave.com/us/approval/donald-trump",
+            "https://yougov.com/en-us/articles/55976-looking-to-2028-presidential-election-donald-trump-approval-nears-all-time-low-november-9-11-2026-economist-yougov-poll",
+            "https://newsweek.com/trump-approval-rating-final-weeks-before-midterms-12638540"
+          ]
+        }
+      ],
+      "id": "polymarket-7389632",
+      "market_id": "7389632",
+      "outcome": null,
+      "question": "Will Trump's approval rating be at least 38.0 on December 4, 2026?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if Donald Trump's approval rating according to RealClearPolling is equal to or higher than the listed value at 5:00 PM ET on December 4, 2026. Otherwise, this market will resolve to \"No\".\n\nThis market's resolution source will be RealClearPolling's presidential job approval poll average, https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating, specifically the value in the \"Approve\" column of the \"RCP Average\" row of the table titled \"President Trump Job Approval\" as displayed at 5:00 PM ET on the resolution date. Any updates or revisions to the RCP Average published after this time will not be considered, except for corrections of data integrity issues as described below. Changes in the methodology by which RealClearPolling calculates its average will have no bearing on the resolution of this market.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after the date on which such data is first released to allow for corrections. Data integrity issues refer only to clerical or other similar errors in the underlying data, and do not include cases where RealClearPolling differs from alternative sources.\n\nIf the RCP Average is unavailable at 5:00 PM ET on the resolution date, this market may remain open until the end of the third calendar day (ET) after the resolution date. If the RCP Average has not been updated by then, the most recent RCP Average published prior to 5:00 PM ET on the resolution date will be used.\n\nThe resolution source reports the rating value to only one decimal point (e.g., 42.8%, 33.9%, etc.). Thus, this is the level of precision that will be used when resolving the market.",
+      "resolution_date": "2026-12-05",
+      "resolution_source": "https://polymarket.com/event/trump-approval-rating-at-least-on-december-4",
+      "topic": "Politics",
+      "volume": 3448.599316,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.665
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.76,
+          "rationale": "Binance BTCUSDT was about 59,640 on 2026-11-30, 2.75% above 58,000, with about 78 hours to the Dec 3 noon ET print (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT). That is roughly 0.66 of a 3-day standard deviation on 30-day volatility, or about 1 on the lower 7-day volatility, and daily closes from Nov 24-29 stayed between 59,373 and 60,577 (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=40). Persistent ETF outflows (https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337) and the month's downtrend keep this well below certainty, and it stays below my higher figure for the lower 56,000 threshold on Dec 2.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=40",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=100",
+            "https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337",
+            "https://www.forklog.com/en/bitcoin-etfs-break-outflow-streak-amid-market-decline/"
+          ]
+        }
+      ],
+      "id": "polymarket-7372252",
+      "market_id": "7372252",
+      "outcome": null,
+      "question": "Will the price of Bitcoin be above $58,000 on December 3?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-03",
+      "resolution_source": "https://polymarket.com/event/bitcoin-above-on-december-3-2026",
+      "topic": "Crypto",
+      "volume": 3879.814443,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.9
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.68,
+          "rationale": "The RBNZ held at 2.75% on 2026-10-28 in a 4-3 vote with three members for a hike, and said further increases were likely (https://www.mpamag.com/nz/specialty/residential/split-rbnz-holds-ocr-at-275-but-economists-still-tip-december-hike/595213, 2026-10-28). Economists on 2026-11-17 said firm core inflation keeps a December hike on track (https://www.mpamag.com/nz/specialty/residential/long-term-inflation-expectations-ease-as-cash-rate-hikes-loom/597649), and Kiwibank expects 3% by year end. Against that, Q3 CPI of 3.7% was below the RBNZ's 3.9% projection (https://www.interest.co.nz/economy/140863/rbnz%E2%80%99s-christmas-present-nz-will-be-ocr-hike-december-bnz%E2%80%99s-stephen-toplis-says), and the official RBNZ pages could not be opened, so it is a lean to hike, not a lock.",
+          "sources": [
+            "https://tradingeconomics.com/new-zealand/interest-rate/news/595574",
+            "https://www.mpamag.com/nz/specialty/residential/split-rbnz-holds-ocr-at-275-but-economists-still-tip-december-hike/595213",
+            "https://www.mpamag.com/nz/specialty/residential/banks-still-tip-cash-rate-hikes-despite-reserve-bank-pause/595751",
+            "https://www.mpamag.com/nz/specialty/residential/long-term-inflation-expectations-ease-as-cash-rate-hikes-loom/597649",
+            "https://www.interest.co.nz/economy/140863/rbnz%E2%80%99s-christmas-present-nz-will-be-ocr-hike-december-bnz%E2%80%99s-stephen-toplis-says"
+          ]
+        }
+      ],
+      "id": "polymarket-4393683",
+      "market_id": "4393683",
+      "outcome": null,
+      "question": "Reserve Bank of New Zealand increases interest rates by 25 bps at the December 2026 meeting?",
+      "resolution_criteria": "This market will resolve according to the change in basis points in the official cash rate (OCR) resulting from the December 2026 meeting of the Reserve Bank of New Zealand, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Reserve Bank of New Zealand, including the statement or release from its December 2026 meeting, scheduled for December 9, 2026, as listed on the official RBNZ calendar (https://www.rbnz.govt.nz/news-and-events/events). This market may resolve as soon as the statement or release of the Reserve Bank of New Zealand resulting from its December 2026 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+      "resolution_date": "2026-12-09",
+      "resolution_source": "https://polymarket.com/event/reserve-bank-of-new-zealand-decision-in-december-20260908230600001",
+      "topic": "Economy",
+      "volume": 36842.76301900001,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "manifold_price_v1",
+          "probability": 0.6644
+        },
+        {
+          "created_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.2,
+          "rationale": "GTA VI launched on 2026-11-19 (https://www.take2games.com/ir), and quantitative HR data exist: BrightHR reported a 56% rise in sickness absence and Employment Hero 24% more leave booked (https://www.irishnews.com/news/uk/leave-requests-and-absences-soar-as-gamers-get-their-hands-on-gta-vi-data-UQR6KIFYNVKBXAMV2TIKRW4N3I/, 2026-11-19; https://www.hcamag.com/au/news/general/the-gta-vi-leave-spike-is-real-but-the-gta-flu-was-oversold/597988). But the market needs original reporting from at least 3 listed Tier-1 outlets, and the research found none; the coverage came from wire, trade and non-listed outlets. Three qualifying articles by Dec 3 is a high bar, so No is favoured.",
+          "sources": [
+            "https://www.take2games.com/ir",
+            "https://www.irishnews.com/news/uk/leave-requests-and-absences-soar-as-gamers-get-their-hands-on-gta-vi-data-UQR6KIFYNVKBXAMV2TIKRW4N3I/",
+            "https://www.hcamag.com/au/news/general/the-gta-vi-leave-spike-is-real-but-the-gta-flu-was-oversold/597988",
+            "https://remote.com/gta",
+            "https://www.bamboohr.com/resources/data-at-work/data-stories/gta-pto"
+          ]
+        }
+      ],
+      "id": "manifold-Np0QUuA96q",
+      "market_id": "Np0QUuA96q",
+      "outcome": null,
+      "question": "Will large amounts of GTA VI-related time-off requests be reported within two weeks of release?",
+      "resolution_criteria": "This market resolves YES if, between Nov 5 and Dec 3, 2026 (Pacific time), which is 14 days before through 14 days after the Nov 19 release:\n\n1. At least 3 distinct \u201cTier-1\u201d English-language news outlets publish original reporting that explicitly attributes an unusually high number of employee vacation days, PTO requests, or sick-day call-outs to the release of GTA VI.\n\nTier-1 outlets list (any 3 count):\n\nAssociated Press, Reuters, Bloomberg, CNBC, BBC, The Guardian, NY Times, Wall Street Journal, Washington Post, Financial Times.\n\n2. The articles must cite either\n\nquantitative data (e.g., internal HR metrics, survey results, absence percentages) or\n\non-the-record statements from large employers (\u226510 000 employees) or national statistics offices indicating an above-baseline spike.\n\n3. Mere op-eds, speculative pieces, or viral social-media posts do not count unless incorporated into such an article by one of the outlets above.\n\nIf these conditions are not met by the end of the window, the market resolves NO.\n\nJudgement & evidence\n\nMarket creator will post links or archived copies of qualifying articles in the comments before resolving.\n\nIf qualifying evidence emerges after close-date but by Dec 3, 2026, it still counts (traders just can\u2019t bet on it).\n\nUpdate 2026-11-21 (PST) (AI summary of creator comment): - Qualifying Tier-1 articles published between November 5 and December 3, 2026 (Pacific time) will count toward resolution.\n\nThe market will resolve on December 3, 2026 (YES if 3 or more qualify, otherwise NO).",
+      "resolution_date": "2026-12-04",
+      "resolution_source": "https://manifold.markets/super61/will-large-amounts-of-gta-virelated",
+      "topic": "Economy",
+      "volume": 3997.7038803464416,
+      "volume_floor": 1000,
+      "volume_unit": "mana"
+    }
+  ],
+  "schema": "market_questions_v1",
+  "selection": "polymarket_selection_v9+manifold_selection_v4+kalshi_selection_v1",
+  "skipped": [
+    {
+      "id": "polymarket-7389618",
+      "reason": "research failed or timed out"
+    },
+    {
+      "id": "polymarket-7389640",
+      "reason": "research failed or timed out"
+    }
+  ]
+}
