@@ -8,27 +8,27 @@
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.2042090091023982,
+      "brier": 0.20401913923223186,
       "coin_flip_brier": 0.25,
       "forecasts": 383,
       "label": "Combined forecast",
       "last_forecast_on": "2026-11-30",
       "method": "combined_median_v1",
-      "resolved": 314,
-      "right": 219,
+      "resolved": 315,
+      "right": 220,
       "toss_ups": 3,
       "wrong": 92
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.19896148867313918,
+      "brier": 0.19878548387096776,
       "coin_flip_brier": 0.25,
       "forecasts": 378,
       "label": "Claude alone",
       "last_forecast_on": "2026-11-30",
       "method": "claude_code_forecaster_v1",
-      "resolved": 309,
-      "right": 209,
+      "resolved": 310,
+      "right": 210,
       "toss_ups": 8,
       "wrong": 92
     },
@@ -203,27 +203,27 @@
     },
     {
       "about": "A fixed rule based on past data, with no AI. The bar to beat.",
-      "brier": 0.25128525143747354,
+      "brier": 0.2507381689960077,
       "coin_flip_brier": 0.25,
       "forecasts": 34,
       "label": "Statistical baseline",
       "last_forecast_on": "2026-11-27",
       "method": "statistical_baseline_v1",
-      "resolved": 28,
-      "right": 12,
+      "resolved": 29,
+      "right": 13,
       "toss_ups": 0,
       "wrong": 16
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.1815203762745385,
+      "brier": 0.18100767624229525,
       "coin_flip_brier": 0.25,
       "forecasts": 153,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-11-30",
       "method": "claude_calibrated_v1",
-      "resolved": 104,
-      "right": 79,
+      "resolved": 105,
+      "right": 80,
       "toss_ups": 0,
       "wrong": 25
     },
@@ -385,6 +385,54 @@
     "reviews": 6
   },
   "questions": [
+    {
+      "actual": "4.94%",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.62
+      },
+      "detail": "Will the first published U.S. 10-year Treasury constant-maturity yield (FRED DGS10) for 2026-11-27 be above 4.92 percent?",
+      "forecasts": [
+        {
+          "made_at": "2026-11-24T13:11:35+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.62,
+          "rationale": "The latest dated level is 5.051% on 2026-11-19 after four straight daily declines (https://www.morningstar.com/news/dow-jones/202611198503/10-year-treasury-yield-falls-to-5051-data-talk), with a FRED snippet of 5.10 for 2026-11-17 (https://fred.stlouisfed.org/series/DGS10). The 4.92 line is about 13 bp below that level with roughly six sessions left and no scheduled rate-moving release before the shortened 2026-11-27 session, but nothing after 11-19 was found and the series was 4.84 to 4.90 earlier in November. My earlier thresholds set near the then-current level resolved mixed, so I stay well short of confident.",
+          "sources": [
+            "https://www.morningstar.com/news/dow-jones/202611198503/10-year-treasury-yield-falls-to-5051-data-talk",
+            "https://fred.stlouisfed.org/series/DGS10",
+            "https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-thanksgiving-day-2026"
+          ]
+        },
+        {
+          "method": "statistical_baseline_v1",
+          "probability": 0.514799154334038
+        },
+        {
+          "as_of": "2026-11-24",
+          "intercept": 0.244908,
+          "method": "claude_calibrated_v1",
+          "probability": 0.642667,
+          "raw": 0.62,
+          "results": 285,
+          "slope": 0.698708
+        }
+      ],
+      "id": "ac2a98632cbd32cd",
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-11-30",
+      "scored": true,
+      "series": "treasury_10y",
+      "series_label": "10-year U.S. Treasury yield",
+      "source": "prospective_daily_20261124",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10",
+      "status": "resolved",
+      "title": "Will the 10-year U.S. Treasury yield on Nov 27, 2026 be above 4.92%?",
+      "topic": "Interest rates",
+      "verdict": "right"
+    },
     {
       "actual": "Polymarket: No",
       "call": {
@@ -21164,54 +21212,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.62
-      },
-      "detail": "Will the first published U.S. 10-year Treasury constant-maturity yield (FRED DGS10) for 2026-11-27 be above 4.92 percent?",
-      "forecasts": [
-        {
-          "made_at": "2026-11-24T13:11:35+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.62,
-          "rationale": "The latest dated level is 5.051% on 2026-11-19 after four straight daily declines (https://www.morningstar.com/news/dow-jones/202611198503/10-year-treasury-yield-falls-to-5051-data-talk), with a FRED snippet of 5.10 for 2026-11-17 (https://fred.stlouisfed.org/series/DGS10). The 4.92 line is about 13 bp below that level with roughly six sessions left and no scheduled rate-moving release before the shortened 2026-11-27 session, but nothing after 11-19 was found and the series was 4.84 to 4.90 earlier in November. My earlier thresholds set near the then-current level resolved mixed, so I stay well short of confident.",
-          "sources": [
-            "https://www.morningstar.com/news/dow-jones/202611198503/10-year-treasury-yield-falls-to-5051-data-talk",
-            "https://fred.stlouisfed.org/series/DGS10",
-            "https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-thanksgiving-day-2026"
-          ]
-        },
-        {
-          "method": "statistical_baseline_v1",
-          "probability": 0.514799154334038
-        },
-        {
-          "as_of": "2026-11-24",
-          "intercept": 0.244908,
-          "method": "claude_calibrated_v1",
-          "probability": 0.642667,
-          "raw": 0.62,
-          "results": 285,
-          "slope": 0.698708
-        }
-      ],
-      "id": "ac2a98632cbd32cd",
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-30",
-      "scored": true,
-      "series": "treasury_10y",
-      "series_label": "10-year U.S. Treasury yield",
-      "source": "prospective_daily_20261124",
-      "source_url": "https://fred.stlouisfed.org/series/DGS10",
-      "status": "pending",
-      "title": "Will the 10-year U.S. Treasury yield on Nov 27, 2026 be above 4.92%?",
-      "topic": "Interest rates",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.11
       },
       "detail": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for BTC/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59 PM ET on the last), has a final Low price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the BTC/USDT Low prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
@@ -24067,7 +24067,7 @@
     }
   ],
   "summary": {
-    "brier": 0.2042090091023982,
+    "brier": 0.20401913923223186,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -24196,7 +24196,7 @@
         "status": "testing"
       }
     ],
-    "pending": 62,
+    "pending": 61,
     "progress": {
       "changes": [
         {
@@ -24310,8 +24310,8 @@
         }
       ]
     },
-    "resolved": 314,
-    "right": 219,
+    "resolved": 315,
+    "right": 220,
     "toss_ups": 3,
     "total": 384,
     "unscored": 6,
