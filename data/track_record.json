@@ -1,34 +1,34 @@
 {
   "calibration": {
     "as_of": "2026-12-01",
-    "intercept": 0.270443,
-    "results": 310,
-    "slope": 0.702707
+    "intercept": 0.274238,
+    "results": 311,
+    "slope": 0.705683
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.2017952099333934,
+      "brier": 0.20024298748686717,
       "coin_flip_brier": 0.25,
       "forecasts": 394,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-01",
       "method": "combined_median_v1",
-      "resolved": 328,
-      "right": 230,
+      "resolved": 331,
+      "right": 233,
       "toss_ups": 3,
       "wrong": 95
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.19673777089783281,
+      "brier": 0.19520828220858896,
       "coin_flip_brier": 0.25,
       "forecasts": 389,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-01",
       "method": "claude_code_forecaster_v1",
-      "resolved": 323,
-      "right": 220,
+      "resolved": 326,
+      "right": 223,
       "toss_ups": 8,
       "wrong": 95
     },
@@ -47,14 +47,14 @@
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.14458088797672974,
+      "brier": 0.1408808740450395,
       "coin_flip_brier": 0.25,
       "forecasts": 112,
       "label": "Learned model",
       "last_forecast_on": "2026-12-01",
       "method": "learned_model_v1",
-      "resolved": 74,
-      "right": 60,
+      "resolved": 76,
+      "right": 62,
       "toss_ups": 0,
       "wrong": 14
     },
@@ -86,14 +86,14 @@
     },
     {
       "about": "Open-weights model (DeepSeek V4 Pro) that forecasts from Claude's research notes.",
-      "brier": 0.21493105590062114,
+      "brier": 0.21361975308641976,
       "coin_flip_brier": 0.25,
       "forecasts": 170,
       "label": "DeepSeek V4 Pro (judge)",
       "last_forecast_on": "2026-10-30",
       "method": "judge_deepseek_v4_pro_v1",
-      "resolved": 161,
-      "right": 107,
+      "resolved": 162,
+      "right": 108,
       "toss_ups": 1,
       "wrong": 53
     },
@@ -112,27 +112,27 @@
     },
     {
       "about": "Open-weights model (Alibaba Qwen3.8 27B) that forecasts from Claude's research notes.",
-      "brier": 0.21041392405063294,
+      "brier": 0.2092320754716981,
       "coin_flip_brier": 0.25,
       "forecasts": 167,
       "label": "Qwen 3.8 27B (judge)",
       "last_forecast_on": "2026-10-30",
       "method": "judge_qwen38_27b_v1",
-      "resolved": 158,
-      "right": 114,
+      "resolved": 159,
+      "right": 115,
       "toss_ups": 0,
       "wrong": 44
     },
     {
       "about": "Open-weights model (MiniMax M3) that forecasts from Claude's research notes.",
-      "brier": 0.21327361963190186,
+      "brier": 0.21245121951219512,
       "coin_flip_brier": 0.25,
       "forecasts": 171,
       "label": "MiniMax M3 (judge)",
       "last_forecast_on": "2026-10-30",
       "method": "judge_minimax_m3_v1",
-      "resolved": 163,
-      "right": 114,
+      "resolved": 164,
+      "right": 115,
       "toss_ups": 2,
       "wrong": 47
     },
@@ -216,40 +216,40 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.17557879532785595,
+      "brier": 0.17368411070453332,
       "coin_flip_brier": 0.25,
       "forecasts": 164,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-01",
       "method": "claude_calibrated_v1",
-      "resolved": 118,
-      "right": 92,
+      "resolved": 120,
+      "right": 94,
       "toss_ups": 0,
       "wrong": 26
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.15831493410041841,
+      "brier": 0.1570379387966805,
       "coin_flip_brier": 0.25,
       "forecasts": 285,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-01",
       "method": "market_price_v1",
-      "resolved": 239,
-      "right": 183,
+      "resolved": 241,
+      "right": 185,
       "toss_ups": 0,
       "wrong": 56
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
-      "brier": 0.13736757854545453,
+      "brier": 0.13735526625,
       "coin_flip_brier": 0.25,
       "forecasts": 64,
       "label": "Manifold (benchmark)",
       "last_forecast_on": "2026-11-30",
       "method": "manifold_price_v1",
-      "resolved": 55,
-      "right": 42,
+      "resolved": 56,
+      "right": 43,
       "toss_ups": 0,
       "wrong": 13
     },
@@ -270,15 +270,15 @@
   "generated_on": "2026-12-01",
   "learned_model": {
     "as_of": "2026-12-01",
-    "intercept": 0.101999,
-    "results": 282,
-    "slope": 0.961637,
+    "intercept": 0.117248,
+    "results": 283,
+    "slope": 0.966817,
     "weights": {
-      "Crypto": -0.162458,
-      "Economy": -0.153955,
-      "Politics": -0.411057,
-      "Tech": 0.389028,
-      "World": -0.466889
+      "Crypto": -0.157747,
+      "Economy": -0.148363,
+      "Politics": -0.359577,
+      "Tech": 0.394047,
+      "World": -0.465187
     }
   },
   "learning": {
@@ -872,6 +872,66 @@
       "verdict": "right"
     },
     {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.12
+      },
+      "detail": "This market will resolve to \"Yes\" if Anthropic's private market valuation, as measured by the NPM Price reported by Nasdaq Private Market, LLC (NPM) for any date between market creation and November 30, 2026, is equal to or beyond (equal to or above for \u2191 HIGH valuations, equal to or below for \u2193 LOW valuations) the listed amount. Otherwise, this market will resolve to \"No\".\n\nNPM Prices are published for trading days only and are updated once daily at 1:00 PM ET on the following calendar day.\n\nIf NPM has not published relevant data for all business dates in the specified period by 1:00 PM ET on the calendar date following the specified date, this market will remain open until 11:59 PM ET on the third business day following the specified date. If no further data is released by that time, the market will resolve according to the data available.\n\nIf NPM ceases publishing relevant data prior to the end of the specified period, this market will resolve based on the NPM data published for the period prior to the cessation of coverage, as well as any applicable public market capitalization data following an IPO or direct listing.\n\nIf the company completes an IPO or direct listing before the end of the specified period, this market will consider, in addition to the relevant NPM valuations published between market creation and the IPO or direct listing date, the valuation implied by the official IPO or direct listing price, and the company\u2019s public market capitalization between the IPO or direct listing date and the end of the specified period.\n\nPublic market capitalization will be determined through appropriate calculation using official regular-hours trading prices published for the company\u2019s listed equities on its primary exchange for any trading day during the specified period, multiplied by the company's total number of shares outstanding at the relevant time. If necessary, to accurately capture the company\u2019s total market capitalization, rather than a stock-class-specific market capitalization, the calculation will include all outstanding share classes and apply any stated conversion ratios to the publicly traded class. Where no conversion right exists, such shares will be counted at their stated outstanding amount without discount, unless official filings explicitly specify differently. The number of outstanding shares will be determined from official company filings or disclosures (e.g., SEC filings).\n\nIf the listed company merges with or acquires another entity and remains the parent company, no change to resolution methodology applies.\n\nIf the listed company is acquired, merges into another entity and is no longer the surviving parent company, or otherwise ceases to exist as an independent entity prior to the end of the period, only NPM valuations and applicable public market capitalizations achieved prior to completion of the transaction will be considered for resolution. No transaction, acquisition, or merger consideration will be considered for resolution.\n\nThe resolution source for this market is NPM data published here: (https://fe.secondmarket.com/companies/company-3e197763-4ff8-4d8c-bd1f-cc2792937757/data). The resolution source for any period following an IPO, direct listing, or relevant corporate action, will be the relevant Market Cap figure displayed on https://www.nasdaq.com/ as well as official exchange trading data and publicly reported share counts.\n\nRevisions to previously published NPM data made after their initial release will not be considered, unless made to correct clearly erroneous data.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.12,
+          "rationale": "On the 424B4 count of about 13.2-13.37 billion shares (https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm), $1.575T needs about $118 a share, while ANT closed at $97.17 on 2026-11-19 and about $88.91 on 2026-11-20 (https://query1.finance.yahoo.com/v8/finance/chart/ANT?range=5d&interval=1d, not checked), a gain of about a third in six sessions. The route to Yes is a different share base, since CNBC put the fully diluted value near $1.5T at the $83 IPO price (https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html, 2026-11-18) and NPM's own conversion is unknown. Under the stated outstanding-shares rule that reading is unlikely to be used.",
+          "sources": [
+            "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+            "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+            "https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo",
+            "https://www.nasdaqprivatemarket.com/?p=96625"
+          ]
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.12,
+          "claude_weight": -0.263512,
+          "intercept": 0.10498,
+          "market": 0.075,
+          "method": "learned_model_v1",
+          "probability": 0.084032,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.237964,
+          "raw": 0.12,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.075
+        }
+      ],
+      "id": "polymarket-6600819",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/will-anthropics-valuation-hit-by-november-30-2026",
+      "status": "resolved",
+      "title": "Will Anthropic's valuation hit (HIGH) $1.575T by November 30?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
+    {
       "actual": "Polymarket: Yes",
       "call": {
         "members": 1,
@@ -1053,6 +1113,65 @@
       "status": "resolved",
       "title": "Will NVIDIA (NVDA) hit (HIGH) $200 in November?",
       "topic": "Economy",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.76
+      },
+      "detail": "This market will resolve according to the number of U.S. Navy aircraft carriers physically located within the U.S. Central Command (CENTCOM) area of responsibility at 12:00 PM ET on November 30, 2026.\n\nFor the purposes of this market, \u201caircraft carriers\u201d refers only to U.S. Navy aircraft carriers designated CVN (e.g., Nimitz-class and Gerald R. Ford-class carriers). Amphibious assault ships (LHA/LHD), other vessels, and ships of any other country will not count.\n\nA carrier will count if it is within the CENTCOM area of responsibility at the specified time, including while making a port call or other stop within the area. A carrier outside the CENTCOM area of responsibility at the specified time (e.g., in transit, or making a port call in the U.S. Indo-Pacific Command or U.S. European Command areas of responsibility) will not count, regardless of whether it is assigned to CENTCOM operations. A carrier that enters the area on November 30, 2026 will count only if it entered at or before 12:00 PM ET; a carrier that departs the area on November 30, 2026 will count only if it departed after 12:00 PM ET.\n\nCarrier locations will be determined by official information from the U.S. Navy, the U.S. Department of Defense, U.S. Central Command, U.S. Indo-Pacific Command, or U.S. European Command, or by a consensus of credible reporting, and may be established by information published after the specified time. In the event of ambiguity as to the number of carriers within the area at the specified time, this market will remain open until the earlier of: (i) confirmation of the relevant carriers' locations at the specified time, or (ii) the end of the seventh calendar day (ET) following November 30, 2026. The market will resolve based on the totality of information available at that time. Any carrier whose presence within the area at the specified time remains materially ambiguous at that point will not be counted.\n\nThe resolution sources for this market will be official information from the United States government and military, including the U.S. Navy, the Department of Defense, U.S. Central Command, U.S. Indo-Pacific Command, and U.S. European Command, and a consensus of credible reporting.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-24T13:11:48+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.76,
+          "rationale": "USNI reported on 2026-11-18 that USS George Washington left the Middle East, leaving two carriers, USS George H.W. Bush and USS Theodore Roosevelt (https://news.usni.org/2026/11/18/carrier-uss-george-washington-leaves-middle-east-after-three-months). Roosevelt arrived around 2026-11-15 on a scheduled deployment (https://www.aljazeera.com/news/2026/11/16/uss-roosevelt-arrives-in-middle-east-is-the-us-iran-war-about-to-resume), so it is unlikely to leave within two weeks. The risk is Bush, deployed since 2026-03-31 and reportedly extended with the Navy declining to say more (https://www.stripes.com/branches/navy/2026-11-16/roosevelt-middle-east-iran-attacks-bahrain-23481485.html); a departure would make one carrier, and a new arrival three. Nothing after 11-19 was found.",
+          "sources": [
+            "https://news.usni.org/2026/11/18/carrier-uss-george-washington-leaves-middle-east-after-three-months",
+            "https://www.aljazeera.com/news/2026/11/16/uss-roosevelt-arrives-in-middle-east-is-the-us-iran-war-about-to-resume",
+            "https://www.stripes.com/branches/navy/2026-11-16/roosevelt-middle-east-iran-attacks-bahrain-23481485.html"
+          ]
+        },
+        {
+          "as_of": "2026-11-24",
+          "claude": 0.76,
+          "claude_weight": -0.467612,
+          "intercept": 0.102992,
+          "market": 0.943,
+          "method": "learned_model_v1",
+          "probability": 0.970011,
+          "results": 259,
+          "slope": 0.926713
+        },
+        {
+          "as_of": "2026-11-24",
+          "intercept": 0.244908,
+          "method": "claude_calibrated_v1",
+          "probability": 0.740831,
+          "raw": 0.76,
+          "results": 285,
+          "slope": 0.698708
+        },
+        {
+          "made_at": "2026-11-24T10:24:52.124692+00:00",
+          "method": "market_price_v1",
+          "probability": 0.943
+        }
+      ],
+      "id": "polymarket-5238401",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261124",
+      "source_url": "https://polymarket.com/event/how-many-us-aircraft-carriers-in-centcom-on-november-30",
+      "status": "resolved",
+      "title": "Will there be 2 US aircraft carriers in CENTCOM on November 30, 2026?",
+      "topic": "World",
       "verdict": "right"
     },
     {
@@ -11028,6 +11147,68 @@
       "title": "Will Democrat Angie Nixon win Miami Dade County in the Florida Senate Election?",
       "topic": "Politics",
       "verdict": "wrong"
+    },
+    {
+      "actual": "Manifold: Yes",
+      "call": {
+        "members": 4,
+        "method": "combined_weighted_v1",
+        "probability": 0.86,
+        "weights": {
+          "claude_code_forecaster_v1": 31.14,
+          "judge_deepseek_v4_pro_v1": 28.47,
+          "judge_minimax_m3_v1": 27.07,
+          "judge_qwen38_27b_v1": 31.97
+        }
+      },
+      "detail": "Resolves n/a if democrats do not control the senate after the 2026 elections.\n\nResolves yes if chuck schumer is the first senate democratic leader after the 2026 elections\n\nResolves no if anyone else is the first senate democratic leader after the 2026 elections",
+      "forecasts": [
+        {
+          "made_at": "2026-10-26T11:14:05+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.86,
+          "rationale": "AP reported on 2026-10-12, after interviews with more than a dozen Democratic senators, that Schumer has regained standing in his caucus, that Senate Democratic insiders expect him to stay as leader, and that if Democrats win a majority another term would be nearly assured. No Democrat had stepped up to challenge him as of that date, and the leadership vote is likely the week after Election Day. The risks are nominees who say they will not back him (Stratton, El-Sayed, Flanagan, Jackson), colleagues pressing him to announce a last term, and a challenger emerging after the results; the question resolves n/a if Democrats do not win the Senate.",
+          "sources": [
+            "https://www.wcax.com/2026/10/12/chuck-schumer-has-broad-support-his-caucus-midterms-could-decide-his-future-leader/",
+            "https://abcnews.com/amp/US/wireStory/chuck-schumer-broad-support-caucus-midterms-decide-future-137189528"
+          ]
+        },
+        {
+          "made_at": "2026-10-26T11:20:46.657694+00:00",
+          "method": "judge_deepseek_v4_pro_v1",
+          "probability": 0.95,
+          "rationale": "The base rate for a sitting Senate party leader being re-elected when their party wins a majority is near 100%, with no historical case of a leader being dropped. Schumer has broad caucus support and no challenger as of mid-October 2026, and insiders say another term is 'nearly assured' if Democrats win the majority. A few nominees oppose him, but they are too few to block him unless a major rebellion emerges, which is unlikely given the secret ballot and the credit he would get for the win."
+        },
+        {
+          "made_at": "2026-10-26T11:20:46.657694+00:00",
+          "method": "judge_qwen38_27b_v1",
+          "probability": 0.85,
+          "rationale": "The base rate is very strong: no sitting Senate party leader has been dropped in a leadership vote right after winning a majority, and the evidence shows Schumer has broad caucus support with no formal challenger as of Oct 12. The main risks are that several Democratic candidates (Stratton, El-Sayed, Flanagan, Jackson) have publicly opposed him, the 2025 shutdown vote left him vulnerable with the base, and the leadership vote likely occurs the week after Election Day\u2014after the Nov 3 resolution date\u2014creating some timing uncertainty. These factors pull the probability down from near-certain to high confidence."
+        },
+        {
+          "made_at": "2026-10-26T11:20:46.657694+00:00",
+          "method": "judge_minimax_m3_v1",
+          "probability": 0.72,
+          "rationale": "Base rate: sitting Senate party leaders who win a majority are almost always re-elected as leader (Reid 2006, McConnell 2014, Schumer 2020-21). Evidence: AP reports Schumer has broad caucus support, no challenger has emerged, and if Democrats win a majority another term would be 'nearly assured.' However, several Democratic nominees have publicly refused to back him, the leadership vote occurs after the resolution date, and Schumer is unusually weak for a leader about to win a majority due to the 2025 shutdown backlash. A challenger emerging or a bloc of dissenters could change the answer, but conditional on Democrats winning the Senate, Schumer remaining leader is the most likely outcome."
+        },
+        {
+          "made_at": "2026-10-26T09:09:42.523434+00:00",
+          "method": "manifold_price_v1",
+          "probability": 0.6303
+        }
+      ],
+      "id": "manifold-9ZLpqZRtyl",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-11-03",
+      "scored": true,
+      "source": "prospective_markets_20261026",
+      "source_url": "https://manifold.markets/Jack1/if-democrats-win-the-senate-will-ch",
+      "status": "resolved",
+      "title": "IF Democrats win the senate, will Chuck Schumer be their leader?",
+      "topic": "Politics",
+      "verdict": "right"
     },
     {
       "actual": "Manifold: Yes",
@@ -21645,68 +21826,6 @@
     {
       "actual": null,
       "call": {
-        "members": 4,
-        "method": "combined_weighted_v1",
-        "probability": 0.86,
-        "weights": {
-          "claude_code_forecaster_v1": 31.14,
-          "judge_deepseek_v4_pro_v1": 28.47,
-          "judge_minimax_m3_v1": 27.07,
-          "judge_qwen38_27b_v1": 31.97
-        }
-      },
-      "detail": "Resolves n/a if democrats do not control the senate after the 2026 elections.\n\nResolves yes if chuck schumer is the first senate democratic leader after the 2026 elections\n\nResolves no if anyone else is the first senate democratic leader after the 2026 elections",
-      "forecasts": [
-        {
-          "made_at": "2026-10-26T11:14:05+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.86,
-          "rationale": "AP reported on 2026-10-12, after interviews with more than a dozen Democratic senators, that Schumer has regained standing in his caucus, that Senate Democratic insiders expect him to stay as leader, and that if Democrats win a majority another term would be nearly assured. No Democrat had stepped up to challenge him as of that date, and the leadership vote is likely the week after Election Day. The risks are nominees who say they will not back him (Stratton, El-Sayed, Flanagan, Jackson), colleagues pressing him to announce a last term, and a challenger emerging after the results; the question resolves n/a if Democrats do not win the Senate.",
-          "sources": [
-            "https://www.wcax.com/2026/10/12/chuck-schumer-has-broad-support-his-caucus-midterms-could-decide-his-future-leader/",
-            "https://abcnews.com/amp/US/wireStory/chuck-schumer-broad-support-caucus-midterms-decide-future-137189528"
-          ]
-        },
-        {
-          "made_at": "2026-10-26T11:20:46.657694+00:00",
-          "method": "judge_deepseek_v4_pro_v1",
-          "probability": 0.95,
-          "rationale": "The base rate for a sitting Senate party leader being re-elected when their party wins a majority is near 100%, with no historical case of a leader being dropped. Schumer has broad caucus support and no challenger as of mid-October 2026, and insiders say another term is 'nearly assured' if Democrats win the majority. A few nominees oppose him, but they are too few to block him unless a major rebellion emerges, which is unlikely given the secret ballot and the credit he would get for the win."
-        },
-        {
-          "made_at": "2026-10-26T11:20:46.657694+00:00",
-          "method": "judge_qwen38_27b_v1",
-          "probability": 0.85,
-          "rationale": "The base rate is very strong: no sitting Senate party leader has been dropped in a leadership vote right after winning a majority, and the evidence shows Schumer has broad caucus support with no formal challenger as of Oct 12. The main risks are that several Democratic candidates (Stratton, El-Sayed, Flanagan, Jackson) have publicly opposed him, the 2025 shutdown vote left him vulnerable with the base, and the leadership vote likely occurs the week after Election Day\u2014after the Nov 3 resolution date\u2014creating some timing uncertainty. These factors pull the probability down from near-certain to high confidence."
-        },
-        {
-          "made_at": "2026-10-26T11:20:46.657694+00:00",
-          "method": "judge_minimax_m3_v1",
-          "probability": 0.72,
-          "rationale": "Base rate: sitting Senate party leaders who win a majority are almost always re-elected as leader (Reid 2006, McConnell 2014, Schumer 2020-21). Evidence: AP reports Schumer has broad caucus support, no challenger has emerged, and if Democrats win a majority another term would be 'nearly assured.' However, several Democratic nominees have publicly refused to back him, the leadership vote occurs after the resolution date, and Schumer is unusually weak for a leader about to win a majority due to the 2025 shutdown backlash. A challenger emerging or a bloc of dissenters could change the answer, but conditional on Democrats winning the Senate, Schumer remaining leader is the most likely outcome."
-        },
-        {
-          "made_at": "2026-10-26T09:09:42.523434+00:00",
-          "method": "manifold_price_v1",
-          "probability": 0.6303
-        }
-      ],
-      "id": "manifold-9ZLpqZRtyl",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-03",
-      "scored": true,
-      "source": "prospective_markets_20261026",
-      "source_url": "https://manifold.markets/Jack1/if-democrats-win-the-senate-will-ch",
-      "status": "pending",
-      "title": "IF Democrats win the senate, will Chuck Schumer be their leader?",
-      "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
         "members": 5,
         "method": "combined_weighted_v1",
         "probability": 0.02,
@@ -22177,66 +22296,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.12
-      },
-      "detail": "This market will resolve to \"Yes\" if Anthropic's private market valuation, as measured by the NPM Price reported by Nasdaq Private Market, LLC (NPM) for any date between market creation and November 30, 2026, is equal to or beyond (equal to or above for \u2191 HIGH valuations, equal to or below for \u2193 LOW valuations) the listed amount. Otherwise, this market will resolve to \"No\".\n\nNPM Prices are published for trading days only and are updated once daily at 1:00 PM ET on the following calendar day.\n\nIf NPM has not published relevant data for all business dates in the specified period by 1:00 PM ET on the calendar date following the specified date, this market will remain open until 11:59 PM ET on the third business day following the specified date. If no further data is released by that time, the market will resolve according to the data available.\n\nIf NPM ceases publishing relevant data prior to the end of the specified period, this market will resolve based on the NPM data published for the period prior to the cessation of coverage, as well as any applicable public market capitalization data following an IPO or direct listing.\n\nIf the company completes an IPO or direct listing before the end of the specified period, this market will consider, in addition to the relevant NPM valuations published between market creation and the IPO or direct listing date, the valuation implied by the official IPO or direct listing price, and the company\u2019s public market capitalization between the IPO or direct listing date and the end of the specified period.\n\nPublic market capitalization will be determined through appropriate calculation using official regular-hours trading prices published for the company\u2019s listed equities on its primary exchange for any trading day during the specified period, multiplied by the company's total number of shares outstanding at the relevant time. If necessary, to accurately capture the company\u2019s total market capitalization, rather than a stock-class-specific market capitalization, the calculation will include all outstanding share classes and apply any stated conversion ratios to the publicly traded class. Where no conversion right exists, such shares will be counted at their stated outstanding amount without discount, unless official filings explicitly specify differently. The number of outstanding shares will be determined from official company filings or disclosures (e.g., SEC filings).\n\nIf the listed company merges with or acquires another entity and remains the parent company, no change to resolution methodology applies.\n\nIf the listed company is acquired, merges into another entity and is no longer the surviving parent company, or otherwise ceases to exist as an independent entity prior to the end of the period, only NPM valuations and applicable public market capitalizations achieved prior to completion of the transaction will be considered for resolution. No transaction, acquisition, or merger consideration will be considered for resolution.\n\nThe resolution source for this market is NPM data published here: (https://fe.secondmarket.com/companies/company-3e197763-4ff8-4d8c-bd1f-cc2792937757/data). The resolution source for any period following an IPO, direct listing, or relevant corporate action, will be the relevant Market Cap figure displayed on https://www.nasdaq.com/ as well as official exchange trading data and publicly reported share counts.\n\nRevisions to previously published NPM data made after their initial release will not be considered, unless made to correct clearly erroneous data.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.12,
-          "rationale": "On the 424B4 count of about 13.2-13.37 billion shares (https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm), $1.575T needs about $118 a share, while ANT closed at $97.17 on 2026-11-19 and about $88.91 on 2026-11-20 (https://query1.finance.yahoo.com/v8/finance/chart/ANT?range=5d&interval=1d, not checked), a gain of about a third in six sessions. The route to Yes is a different share base, since CNBC put the fully diluted value near $1.5T at the $83 IPO price (https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html, 2026-11-18) and NPM's own conversion is unknown. Under the stated outstanding-shares rule that reading is unlikely to be used.",
-          "sources": [
-            "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
-            "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
-            "https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo",
-            "https://www.nasdaqprivatemarket.com/?p=96625"
-          ]
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.12,
-          "claude_weight": -0.263512,
-          "intercept": 0.10498,
-          "market": 0.075,
-          "method": "learned_model_v1",
-          "probability": 0.084032,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.237964,
-          "raw": 0.12,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.075
-        }
-      ],
-      "id": "polymarket-6600819",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/will-anthropics-valuation-hit-by-november-30-2026",
-      "status": "pending",
-      "title": "Will Anthropic's valuation hit (HIGH) $1.575T by November 30?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.58
       },
       "detail": "This market will resolve according to the cause or causes to which the U.S. government officially attributes the FAA's nationwide ground stop on November 13, 2026, between market creation and November 30, 2026, 11:59 PM ET.\n\nEach market will resolve to \"Yes\" if the U.S. government officially attributes the ground stop to the listed cause within this timeframe. Otherwise, this market will resolve to \"No\". More than one market may resolve to \"Yes\".\n\nThe ground stop refers to the nationwide departure ground stop the Federal Aviation Administration (FAA) issued on November 13, 2026. A cause qualifies if it is attributed as a cause of the ground stop or of the radio, radar, communications, or other system outage behind it.\n\nThe listed causes are defined as follows:\nEquipment or system failure: a malfunction of hardware, software, power, or telecommunications equipment used by the FAA or its contractors, including one set off by maintenance work or accidental damage. A cyberattack, jamming, or sabotage is not a failure.\nMaintenance or upgrade work: planned maintenance, an upgrade, a configuration change, or a cutover on an FAA or contractor system.\nCable cut or physical damage: accidental damage to a cable, line, antenna, or other physical equipment, including by construction work or weather.\nSoftware or configuration error: a fault in software, or a wrong setting or configuration, in an FAA or contractor system, including one introduced by an update or upgrade.\nTelecom carrier or contractor fault: the failure, damage, error, or work behind the outage was in equipment, a network, or a system run by a company other than the FAA, such as a telecommunications carrier or an FAA contractor.\nSMART AI system: a malfunction or error in, or the deployment or rollout of, the FAA's SMART air traffic management system, including its interaction with other FAA systems.\nEMP: an electromagnetic pulse (EMP), including one produced by a nuclear or non-nuclear weapon or device, that disrupted or damaged electrical or electronic equipment used by the FAA or its contractors. Solar storms and other natural geomagnetic disturbances will not count.\n\nA qualifying attribution is a public statement by an authorized representative of the U.S. federal government acting in an official capacity stating that the listed cause caused the ground stop or the outage behind it. Criminal charges filed by U.S. federal prosecutors alleging that the outage was caused by a cyberattack, jamming, or sabotage will also qualify for the relevant market.\n\nStatements describing a cause as suspected, likely, probable, under investigation, or not ruled out, or stating only that the outage bears the hallmarks of or is consistent with a cause, will not qualify. A statement that the ground stop followed a communication, radio, or radar outage or issue, without saying what caused that outage, will not qualify. A cause of a different outage or ground stop will not qualify. Statements by anonymous or unnamed officials or by governments of other countries will not qualify on their own.\n\nOnce a qualifying attribution is made, the relevant market will resolve to \"Yes\" regardless of any later retraction or the outcome of legal proceedings.\n\nThe primary resolution source for this market will be official statements and publications from the U.S. government; however, a consensus of credible reporting may also be used.",
@@ -22467,65 +22526,6 @@
       "status": "pending",
       "title": "Military action against King Khalid International Airport (RUH) by November 30?",
       "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.76
-      },
-      "detail": "This market will resolve according to the number of U.S. Navy aircraft carriers physically located within the U.S. Central Command (CENTCOM) area of responsibility at 12:00 PM ET on November 30, 2026.\n\nFor the purposes of this market, \u201caircraft carriers\u201d refers only to U.S. Navy aircraft carriers designated CVN (e.g., Nimitz-class and Gerald R. Ford-class carriers). Amphibious assault ships (LHA/LHD), other vessels, and ships of any other country will not count.\n\nA carrier will count if it is within the CENTCOM area of responsibility at the specified time, including while making a port call or other stop within the area. A carrier outside the CENTCOM area of responsibility at the specified time (e.g., in transit, or making a port call in the U.S. Indo-Pacific Command or U.S. European Command areas of responsibility) will not count, regardless of whether it is assigned to CENTCOM operations. A carrier that enters the area on November 30, 2026 will count only if it entered at or before 12:00 PM ET; a carrier that departs the area on November 30, 2026 will count only if it departed after 12:00 PM ET.\n\nCarrier locations will be determined by official information from the U.S. Navy, the U.S. Department of Defense, U.S. Central Command, U.S. Indo-Pacific Command, or U.S. European Command, or by a consensus of credible reporting, and may be established by information published after the specified time. In the event of ambiguity as to the number of carriers within the area at the specified time, this market will remain open until the earlier of: (i) confirmation of the relevant carriers' locations at the specified time, or (ii) the end of the seventh calendar day (ET) following November 30, 2026. The market will resolve based on the totality of information available at that time. Any carrier whose presence within the area at the specified time remains materially ambiguous at that point will not be counted.\n\nThe resolution sources for this market will be official information from the United States government and military, including the U.S. Navy, the Department of Defense, U.S. Central Command, U.S. Indo-Pacific Command, and U.S. European Command, and a consensus of credible reporting.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-24T13:11:48+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.76,
-          "rationale": "USNI reported on 2026-11-18 that USS George Washington left the Middle East, leaving two carriers, USS George H.W. Bush and USS Theodore Roosevelt (https://news.usni.org/2026/11/18/carrier-uss-george-washington-leaves-middle-east-after-three-months). Roosevelt arrived around 2026-11-15 on a scheduled deployment (https://www.aljazeera.com/news/2026/11/16/uss-roosevelt-arrives-in-middle-east-is-the-us-iran-war-about-to-resume), so it is unlikely to leave within two weeks. The risk is Bush, deployed since 2026-03-31 and reportedly extended with the Navy declining to say more (https://www.stripes.com/branches/navy/2026-11-16/roosevelt-middle-east-iran-attacks-bahrain-23481485.html); a departure would make one carrier, and a new arrival three. Nothing after 11-19 was found.",
-          "sources": [
-            "https://news.usni.org/2026/11/18/carrier-uss-george-washington-leaves-middle-east-after-three-months",
-            "https://www.aljazeera.com/news/2026/11/16/uss-roosevelt-arrives-in-middle-east-is-the-us-iran-war-about-to-resume",
-            "https://www.stripes.com/branches/navy/2026-11-16/roosevelt-middle-east-iran-attacks-bahrain-23481485.html"
-          ]
-        },
-        {
-          "as_of": "2026-11-24",
-          "claude": 0.76,
-          "claude_weight": -0.467612,
-          "intercept": 0.102992,
-          "market": 0.943,
-          "method": "learned_model_v1",
-          "probability": 0.970011,
-          "results": 259,
-          "slope": 0.926713
-        },
-        {
-          "as_of": "2026-11-24",
-          "intercept": 0.244908,
-          "method": "claude_calibrated_v1",
-          "probability": 0.740831,
-          "raw": 0.76,
-          "results": 285,
-          "slope": 0.698708
-        },
-        {
-          "made_at": "2026-11-24T10:24:52.124692+00:00",
-          "method": "market_price_v1",
-          "probability": 0.943
-        }
-      ],
-      "id": "polymarket-5238401",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261124",
-      "source_url": "https://polymarket.com/event/how-many-us-aircraft-carriers-in-centcom-on-november-30",
-      "status": "pending",
-      "title": "Will there be 2 US aircraft carriers in CENTCOM on November 30, 2026?",
-      "topic": "World",
       "verdict": null
     },
     {
@@ -24732,7 +24732,7 @@
     }
   ],
   "summary": {
-    "brier": 0.2017952099333934,
+    "brier": 0.20024298748686717,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -24780,26 +24780,26 @@
         "about": "On every question, move up to 10 points from the market\u2019s price toward Claude\u2019s forecast.",
         "before": {
           "dates": 29,
-          "difference": 0.012919593069767421,
+          "difference": 0.012563761620370345,
           "interval": [
-            0.003845,
-            0.020637
+            0.00378,
+            0.019962
           ],
-          "market": 0.1506616989767442,
-          "questions": 215,
-          "rule": 0.16358129204651162
+          "market": 0.1505969600462963,
+          "questions": 216,
+          "rule": 0.16316072166666665
         },
         "counted": {
           "dates": 18,
-          "difference": -0.0026234451249999846,
+          "difference": -0.0024524464634146648,
           "interval": [
-            -0.010764,
-            0.005525
+            -0.010229,
+            0.005509
           ],
-          "market": 0.162615572375,
+          "market": 0.15875755841463415,
           "meets_bar": false,
-          "questions": 80,
-          "rule": 0.15999212725
+          "questions": 82,
+          "rule": 0.1563051119512195
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -24845,15 +24845,15 @@
         },
         "counted": {
           "dates": 17,
-          "difference": -0.003109626462445919,
+          "difference": -0.0030088944894341996,
           "interval": [
-            -0.013815,
-            0.00538
+            -0.013721,
+            0.005236
           ],
-          "market": 0.14980298027027025,
+          "market": 0.1459775597368421,
           "meets_bar": false,
-          "questions": 74,
-          "rule": 0.14669335380782433
+          "questions": 76,
+          "rule": 0.1429686652474079
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -24861,7 +24861,7 @@
         "status": "testing"
       }
     ],
-    "pending": 59,
+    "pending": 56,
     "progress": {
       "changes": [
         {
@@ -24887,16 +24887,16 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.18225882352941178,
-          "market": 0.15562034411764705,
-          "ours": 0.1780796092663412,
-          "questions": 85
+          "claude": 0.17889655172413793,
+          "market": 0.15214486494252874,
+          "ours": 0.1748134113521724,
+          "questions": 87
         },
         "before": {
-          "claude": 0.2016852380952381,
-          "market": 0.15320848485714286,
-          "ours": 0.20402107142857143,
-          "questions": 210
+          "claude": 0.20082227488151658,
+          "market": 0.1531301417535545,
+          "ours": 0.20314703791469194,
+          "questions": 211
         },
         "date": "2026-11-06"
       },
@@ -24929,11 +24929,11 @@
           "wrong": 9
         },
         {
-          "claude": 0.23161752577319586,
-          "market": 0.16698087639175258,
-          "ours": 0.2335556701030928,
-          "questions": 97,
-          "right": 62,
+          "claude": 0.22945408163265305,
+          "market": 0.16667166428571428,
+          "ours": 0.23137244897959183,
+          "questions": 98,
+          "right": 63,
           "start": "2026-10-26",
           "wrong": 34
         },
@@ -24965,33 +24965,33 @@
           "wrong": 6
         },
         {
-          "claude": 0.176688,
-          "market": 0.1091644756,
-          "ours": 0.176688,
-          "questions": 25,
-          "right": 19,
+          "claude": 0.16626666666666667,
+          "market": 0.10140688481481482,
+          "ours": 0.16626666666666667,
+          "questions": 27,
+          "right": 21,
           "start": "2026-11-23",
           "wrong": 6
         }
       ]
     },
-    "resolved": 328,
-    "right": 230,
+    "resolved": 331,
+    "right": 233,
     "toss_ups": 3,
     "total": 395,
     "unscored": 6,
     "vs_market": {
-      "claude": 0.19608779661016948,
-      "claude_questions": 295,
-      "market": 0.1539034273559322,
-      "ours": 0.19654641283945423,
-      "questions": 295,
+      "claude": 0.1944211409395973,
+      "claude_questions": 298,
+      "market": 0.15284249382550336,
+      "ours": 0.1948751402269765,
+      "questions": 298,
       "since_anchored": {
-        "claude": 0.19100875,
+        "claude": 0.18722804878048782,
         "date": "2026-11-10",
-        "market": 0.162615572375,
-        "ours": 0.18371667375,
-        "questions": 80
+        "market": 0.15875755841463415,
+        "ours": 0.18011382804878048,
+        "questions": 82
       }
     },
     "wrong": 95
