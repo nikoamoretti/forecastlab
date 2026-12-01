@@ -1,0 +1,34 @@
+{
+  "id": "prospective_daily_20261201",
+  "interpretation": "Daily zero-cost set; small, correlated sample.",
+  "manifest_hash": "d9e1f5290221f6e042663bb5cc7b30c5b40ed46833b722488edc3b8b2ccccb48",
+  "methods": [
+    "statistical_baseline_v1"
+  ],
+  "questions": [
+    {
+      "cells": [
+        {
+          "interval_80": [
+            4.83,
+            5.06
+          ],
+          "method": "statistical_baseline_v1",
+          "probability": 0.5169133192389006,
+          "snapshot": {
+            "observations": 510,
+            "raw_hash": "66a1841acb85a7e02750c00c1a1915572971417010e9b8adc4ed4e6266b5c11d",
+            "request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2024-11-12",
+            "retrieved_at": "2026-12-01T10:11:50.518265+00:00",
+            "revision_basis": "latest_observed_revisions_not_first_release",
+            "source_lineage": "agency:frb",
+            "source_url": "https://fred.stlouisfed.org/series/DGS10"
+          },
+          "status": "forecasted"
+        }
+      ],
+      "id": "e13ca0db7b60dd57",
+      "release_event": "dgs10-2026-12-04"
+    }
+  ]
+}
