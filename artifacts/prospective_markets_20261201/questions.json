@@ -1,0 +1,86 @@
+{
+  "questions": [
+    {
+      "closes_at": "2026-12-04T17:00:00Z",
+      "id": "polymarket-7397530",
+      "market_url": "https://polymarket.com/event/ethereum-above-on-december-4-2026",
+      "question": "Will the price of Ethereum be above $1,800 on December 4?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "topic": "Crypto"
+    },
+    {
+      "closes_at": "2026-12-10T13:30:00Z",
+      "id": "polymarket-7004032",
+      "market_url": "https://polymarket.com/event/november-inflation-us-annual",
+      "question": "Will annual inflation be 3.6% in November?",
+      "resolution_criteria": "This is a market about inflation over the 12-month period ending November 2026, before seasonal adjustment, as reported by the Bureau of Labor Statistics.\n\nThis market will resolve to the percentage change in the Consumer Price Index (CPI) over the 12-month period ending in November 2026 according to the monthly Bureau of Labor Statistics (BLS) report.\n\nThe resolution source for this market will be the BLS Consumer Price Index report released for November 2026 (https://www.bls.gov/bls/news-release/cpi.htm), currently scheduled to be released on December 10, 2026, at 8:30 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly BLS CPI news release, which reports inflation over 12-month periods to only one decimal point (e.g., 2.9%). Thus, this is the level of precision that will be used when resolving the market.\n\nIf the BLS does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next CPI report (https://www.bls.gov/schedule). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "topic": "Economy"
+    },
+    {
+      "closes_at": "2026-12-07T23:59:00Z",
+      "id": "polymarket-6618898",
+      "market_url": "https://polymarket.com/event/saint-hyacinthebagotacton-by-election-winner-1793634152133",
+      "question": "Will Chantal Soucy win the 2026 Saint-Hyacinthe\u2014Bagot\u2014Acton by-election?",
+      "resolution_criteria": "A by-election for the Canadian federal electoral district of Saint-Hyacinthe\u2014Bagot\u2014Acton is currently scheduled to be held on December 7, 2026.\n\nThis market will resolve according to the candidate who wins the 2026 Saint-Hyacinthe\u2014Bagot\u2014Acton by-election.\n\nIf the election results are not known definitively by December 31, 2026, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be a consensus of credible reporting. In case of ambiguity, this market will resolve solely based on official election results as published by Elections Canada (https://www.elections.ca/).",
+      "topic": "Politics"
+    },
+    {
+      "closes_at": "2026-12-08T17:00:00Z",
+      "id": "polymarket-7471223",
+      "market_url": "https://polymarket.com/event/top-ai-lab-by-openrouter-market-share-week-of-november-30",
+      "question": "Will DeepSeek have the highest OpenRouter market share the week of November 30?",
+      "resolution_criteria": "This market will resolve to the AI lab with the highest market share on OpenRouter for the week of November 30 to December 6, 2026.\n\nA lab's market share is the percentage displayed for that lab in the Market Share chart, set to Percentage, for the week of November 30 to December 6, 2026. The \"stealth\" and \"others\" groupings are not labs; if either occupies the relevant rank, it will be skipped and the next ranked lab will be used.\n\nThis market will resolve according to the figures displayed for the week of November 30 to December 6, 2026 once the figures for the week of December 7, 2026 are first displayed. If the figures for the week of December 7, 2026 have not been displayed by 11:59 PM ET on December 11, 2026, this market will resolve according to the figures displayed for the week of November 30 to December 6, 2026 at that time. If no data is available for the week of November 30 to December 6, 2026 at that time, this market will resolve to \"Other\".\n\nThe AI labs will be primarily ranked by the percentage displayed in the Market Share chart, set to Percentage. If two or more labs are tied on market share in percentage terms, the lab with the larger token count displayed in the Absolute view of the chart will be ranked higher. If a tie still remains, the lab whose listed name comes first alphabetically will be ranked higher. This market will resolve to the AI lab ranked 1st after applying this ranking.\n\nThe resolution source for this market is https://openrouter.ai/rankings.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2026-12-07T05:00:00Z",
+      "id": "polymarket-7468931",
+      "market_url": "https://polymarket.com/event/what-price-will-ethereum-hit-november-30-december-6-2026",
+      "question": "Will Ethereum reach $1,800 November 30-December 6?",
+      "resolution_criteria": "This market will immediately resolve to \"Yes\" if any Binance 1-minute candle for ETH/USDT during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"High\" price equal to or greater than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"High\" prices available at https://www.binance.com/en/trade/ETH_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance ETH/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "topic": "Crypto"
+    },
+    {
+      "closes_at": "2026-12-11T04:59:00Z",
+      "id": "polymarket-7024549",
+      "market_url": "https://polymarket.com/event/price-of-dozen-eggs-in-november-2026",
+      "question": "Will a dozen eggs cost between $2.30 and $2.40 in November?",
+      "resolution_criteria": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies for November 2026, as published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The November 2026 release is presently scheduled for December 10, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value is exactly equal to the boundary between two brackets (e.g., $2.100), this market will resolve to the higher range bracket.",
+      "topic": "Economy"
+    },
+    {
+      "closes_at": "2026-12-05T17:00:00Z",
+      "id": "polymarket-7425133",
+      "market_url": "https://polymarket.com/event/ethereum-above-on-december-5-2026",
+      "question": "Will the price of Ethereum be above $1,800 on December 5?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "topic": "Crypto"
+    },
+    {
+      "closes_at": "2026-12-11T04:59:00Z",
+      "id": "polymarket-7001287",
+      "market_url": "https://polymarket.com/event/november-inflation-us-monthly",
+      "question": "Will November 2026 CPI MoM be 0.0%?",
+      "resolution_criteria": "This is a market about the one-month percent change in the seasonally adjusted Consumer Price Index for All Urban Consumers (CPI-U) published by the Bureau of Labor Statistics (BLS).\n\nThis market will resolve to the one-month percent change in the seasonally adjusted Consumer Price Index for All Urban Consumers (CPI-U) in November 2026 according to the monthly BLS report.\n\nThe resolution source for this market will be the BLS Consumer Price Index report released for November 2026 (https://www.bls.gov/bls/news-release/cpi.htm), currently scheduled to be released on December 10, 2026, at 8:30 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly Consumer Price Index for All Urban Consumers (CPI-U) which BLS reports to one decimal point (e.g. 0.4%). Thus, this is the level of precision that will be used when resolving the market.\n\nIf the BLS does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next CPI report (https://www.bls.gov/schedule). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "topic": "Economy"
+    },
+    {
+      "closes_at": "2026-12-04T17:00:00Z",
+      "id": "polymarket-7397589",
+      "market_url": "https://polymarket.com/event/solana-above-on-december-4-2026",
+      "question": "Will the price of Solana be above $80 on December 4?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for SOL/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the SOL/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/SOL_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance SOL/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "topic": "Crypto"
+    },
+    {
+      "closes_at": "2026-12-07T04:59:00Z",
+      "id": "kalshi-KXTOPUSAGEAI-26NOV30-DEEP",
+      "market_url": "https://kalshi.com/events/KXTOPUSAGEAI-26NOV30",
+      "question": "Most popular AI this week: DeepSeek?",
+      "resolution_criteria": "If DeepSeek is the Highest usage model company model on OpenRouter Top Model by weekly usage on week of Nov 30, 2026, then the market resolves to Yes.\n\nThis event will resolve based on the updated values for the week of Nov 30, 2026. The \"Highest usage model company\" refers to the model author company of the single model with the greatest weekly token volume as displayed on the OpenRouter Top Models chart, not the company with the greatest aggregate token volume across all of its models.\n\nTied rankings shall be resolved using the publisher's official tie-breaking methodology; if none exists, all tied entities share the highest rank among them.\n\nIf multiple candidates are tied for a given rank, then their Contracts will resolve to $1/(the number of candidates tied), rounded down.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+      "topic": "Tech"
+    }
+  ],
+  "selected_at": "2026-12-01T10:11:50.803434+00:00",
+  "selection": "polymarket_selection_v9+manifold_selection_v4+kalshi_selection_v1"
+}

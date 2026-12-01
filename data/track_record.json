@@ -1,62 +1,62 @@
 {
   "calibration": {
-    "as_of": "2026-11-30",
-    "intercept": 0.269289,
-    "results": 306,
-    "slope": 0.725407
+    "as_of": "2026-12-01",
+    "intercept": 0.270443,
+    "results": 310,
+    "slope": 0.702707
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20401913923223186,
+      "brier": 0.2017952099333934,
       "coin_flip_brier": 0.25,
-      "forecasts": 383,
+      "forecasts": 394,
       "label": "Combined forecast",
-      "last_forecast_on": "2026-11-30",
+      "last_forecast_on": "2026-12-01",
       "method": "combined_median_v1",
-      "resolved": 315,
-      "right": 220,
+      "resolved": 328,
+      "right": 230,
       "toss_ups": 3,
-      "wrong": 92
+      "wrong": 95
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.19878548387096776,
+      "brier": 0.19673777089783281,
       "coin_flip_brier": 0.25,
-      "forecasts": 378,
+      "forecasts": 389,
       "label": "Claude alone",
-      "last_forecast_on": "2026-11-30",
+      "last_forecast_on": "2026-12-01",
       "method": "claude_code_forecaster_v1",
-      "resolved": 310,
-      "right": 210,
+      "resolved": 323,
+      "right": 220,
       "toss_ups": 8,
-      "wrong": 92
+      "wrong": 95
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
-      "brier": 0.10395625000000001,
+      "brier": 0.09371578947368422,
       "coin_flip_brier": 0.25,
-      "forecasts": 23,
+      "forecasts": 25,
       "label": "Claude, second look",
-      "last_forecast_on": "2026-11-30",
+      "last_forecast_on": "2026-12-01",
       "method": "claude_second_look_v1",
-      "resolved": 16,
-      "right": 13,
+      "resolved": 19,
+      "right": 16,
       "toss_ups": 1,
       "wrong": 2
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.14786038965872134,
+      "brier": 0.14458088797672974,
       "coin_flip_brier": 0.25,
-      "forecasts": 102,
+      "forecasts": 112,
       "label": "Learned model",
-      "last_forecast_on": "2026-11-30",
+      "last_forecast_on": "2026-12-01",
       "method": "learned_model_v1",
-      "resolved": 61,
-      "right": 49,
+      "resolved": 74,
+      "right": 60,
       "toss_ups": 0,
-      "wrong": 12
+      "wrong": 14
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -205,9 +205,9 @@
       "about": "A fixed rule based on past data, with no AI. The bar to beat.",
       "brier": 0.2507381689960077,
       "coin_flip_brier": 0.25,
-      "forecasts": 34,
+      "forecasts": 35,
       "label": "Statistical baseline",
-      "last_forecast_on": "2026-11-27",
+      "last_forecast_on": "2026-12-01",
       "method": "statistical_baseline_v1",
       "resolved": 29,
       "right": 13,
@@ -216,29 +216,29 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.18100767624229525,
+      "brier": 0.17557879532785595,
       "coin_flip_brier": 0.25,
-      "forecasts": 153,
+      "forecasts": 164,
       "label": "Claude, confidence-corrected",
-      "last_forecast_on": "2026-11-30",
+      "last_forecast_on": "2026-12-01",
       "method": "claude_calibrated_v1",
-      "resolved": 105,
-      "right": 80,
+      "resolved": 118,
+      "right": 92,
       "toss_ups": 0,
-      "wrong": 25
+      "wrong": 26
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.15989181194690266,
+      "brier": 0.15831493410041841,
       "coin_flip_brier": 0.25,
-      "forecasts": 276,
+      "forecasts": 285,
       "label": "Prediction market (benchmark)",
-      "last_forecast_on": "2026-11-30",
+      "last_forecast_on": "2026-12-01",
       "method": "market_price_v1",
-      "resolved": 226,
-      "right": 173,
+      "resolved": 239,
+      "right": 183,
       "toss_ups": 0,
-      "wrong": 53
+      "wrong": 56
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
@@ -257,9 +257,9 @@
       "about": "Kalshi's price when we forecast: the midpoint of its best bid and ask. Used for questions that come from Kalshi. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
       "brier": 0.009025,
       "coin_flip_brier": 0.25,
-      "forecasts": 1,
+      "forecasts": 2,
       "label": "Kalshi (benchmark)",
-      "last_forecast_on": "2026-11-11",
+      "last_forecast_on": "2026-12-01",
       "method": "kalshi_price_v1",
       "resolved": 1,
       "right": 1,
@@ -267,18 +267,18 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-11-30",
+  "generated_on": "2026-12-01",
   "learned_model": {
-    "as_of": "2026-11-30",
-    "intercept": 0.123173,
-    "results": 279,
-    "slope": 0.960689,
+    "as_of": "2026-12-01",
+    "intercept": 0.101999,
+    "results": 282,
+    "slope": 0.961637,
     "weights": {
-      "Crypto": -0.163631,
-      "Economy": -0.147422,
-      "Politics": -0.406389,
-      "Tech": 0.525456,
-      "World": -0.464699
+      "Crypto": -0.162458,
+      "Economy": -0.153955,
+      "Politics": -0.411057,
+      "Tech": 0.389028,
+      "World": -0.466889
     }
   },
   "learning": {
@@ -385,6 +385,794 @@
     "reviews": 6
   },
   "questions": [
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.11
+      },
+      "detail": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for BTC/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59 PM ET on the last), has a final Low price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the BTC/USDT Low prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.11,
+          "rationale": "Binance BTCUSDT was 61,352 on 2026-11-23 (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT), 10.4% above 55,000, with about 7.7 days left. The November low so far is a 55,130 daily low on 2026-11-21, which rebounded to 61,271 by the 22nd (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=8). A zero-drift barrier calculation with 2.46% daily volatility gives about 10%, and ETF outflows (https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337, 2026-11-14) plus fat tails keep it slightly above that.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=8",
+            "https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337"
+          ]
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.11,
+          "claude_weight": -0.140806,
+          "intercept": 0.10498,
+          "market": 0.171,
+          "method": "learned_model_v1",
+          "probability": 0.213537,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.225536,
+          "raw": 0.11,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.171
+        }
+      ],
+      "id": "polymarket-6507392",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-november-2026",
+      "status": "resolved",
+      "title": "Will Bitcoin dip to $55,000 in November?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.58
+      },
+      "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during a Pyth market session of November 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nOnly prices achieved during the Pyth market session on the specified timeframe's business days will be considered. The Pyth market session for a given business day can be seen under \"Schedule\" in the \"Data Coverage\" section of the respective CLL price feed on Pyth (See: https://app.pyth.com/explore?search=CLL), and may be modified for holiday or other special hours.\n\nThe Active Month is the nearest listed contract, except during that contract's final three trading sessions. At the open of the third-to-last trading session, the next listed contract becomes the Active Month.\n\nEach contract's last trading day will be determined by ICE Futures Europe per the WTI Crude Futures contract specification (generally the 4th US business day prior to the 25th calendar day of the month preceding the contract month, or five US business days prior if the 25th calendar day is not a US business day). The last trading day for each contract is posted at https://www.ice.com/products/213/WTI-Crude-Futures/expiry.\n\nFor example, if the last trading session for the nearest listed contract is the session for Monday the 20th, the next listed contract would become the Active Month at the start of the trading session for Thursday the 16th (8:00 PM ET on Wednesday), assuming a standard trading calendar.\n\nIf Pyth data is unavailable during the Pyth market session due to a system outage, data failure, or other disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published for the Active Month WTI Crude Oil Futures contract by ICE Futures Europe may be used to determine whether the listed price was reached during the Pyth market session (See: https://www.ice.com/report/10 with \"T-West Texas Intermediate Light Sweet Crude Future\" selected). The scheduled close of the Pyth market session does not constitute a system outage, data failure, or other disruption, and the ICE Futures Europe daily high/low will not be used to account for prices after this close.\n\nIn the event of a contract specification change, feed change, or similar structural modification affecting the underlying market during the listed time frame, this market will resolve based on adjusted prices as displayed on Pyth.\n\nIf the Active Month contract does not trade at all during the listed time frame, this market will resolve to \"No\".\n\nThe resolution source for this market is Pyth \u2014 specifically, the ICE Futures Europe WTI Crude Futures Active Month \"High\" and \"Low\" prices available at https://app.pyth.com/explore?search=CLL, with the chart settings configured for 1-minute candles. Historical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.58,
+          "rationale": "WTI Jan27 settled at 83.26 on 2026-11-18 with an intraday low of 81.20, its lowest settle since August (https://www.newsquawk.com/headlines/crude-wrap-wti-f7-settles-usd-275-lower-at-usd-8326bbl, 2026-11-18). Oil was trending down, and the broad risk-off move later that week (S&P 500 fell about 2% and then 3.7%, https://fred.stlouisfed.org/series/SP500) suggests prices did not recover. Against that, the Hormuz tanker-mine report (https://gvwire.com/2026/11/19/oil-prices-inch-up-as-tanker-disruptions-offset-surplus-supply-outlook/, 2026-11-19) and the OPEC+ meeting on 2026-11-29 are upside risks, and no price after 2026-11-18 or any Pyth CLL data was verified.",
+          "sources": [
+            "https://www.newsquawk.com/headlines/crude-wrap-wti-f7-settles-usd-275-lower-at-usd-8326bbl",
+            "https://gvwire.com/2026/11/19/oil-prices-inch-up-as-tanker-disruptions-offset-surplus-supply-outlook/",
+            "https://www.opec.org/pr-detail/2033620-1-november-2026.html"
+          ]
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.58,
+          "claude_weight": -0.263512,
+          "intercept": 0.10498,
+          "market": 0.545,
+          "method": "learned_model_v1",
+          "probability": 0.558925,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.617838,
+          "raw": 0.58,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.545
+        }
+      ],
+      "id": "polymarket-6172754",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/what-price-will-wti-hit-in-november-2026",
+      "status": "resolved",
+      "title": "Will WTI Crude Oil (WTI) hit (LOW) $80 in November?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.87
+      },
+      "detail": "This market will resolve according to the calendar date (ET) on which Meta's next Muse Spark model (1.4+) is made available to the general public.\n\nA qualifying model must have a name or model identifier that includes \"Muse Spark\" and be designated as version 1.4 or higher, regardless of capitalization, hyphenation, spacing, or surrounding prefixes, suffixes, dates, or descriptors. For example, a version 1.4 or higher named in the same manner as Muse Spark 1.2 or Muse Spark 1.3 would qualify, including a new whole-number generation such as Muse Spark 2, while models whose name does not include \"Muse Spark\" or which retain a version designation below 1.4, such as Muse Spark 1.3 (released September 2, 2026, including any of its reasoning modes, open-weight re-releases, rollouts, promotions, or snapshots), Muse Glimmer, or Muse Image, will not qualify.\n\nA qualifying model must be launched and publicly accessible, including via open beta or open rolling waitlist signups. A closed beta or any form of private access will not suffice. The release must either be clearly defined and publicly announced by Meta as accessible to the general public, or otherwise be made publicly accessible and explicitly labeled on the company's official website. Labeling errors, placeholder text, or version names displayed on the website that do not correspond to a model that is actually accessible to the general public will not qualify.\n\nThe primary resolution source for this market will be official information from Meta, with additional verification from a consensus of credible reporting.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.87,
+          "rationale": "This question resolves Yes if no Muse Spark 1.4 or higher is publicly launched by 2026-11-30. Meta's newest Muse Spark release is 1.3 on 2026-09-02 (https://research.meta.ai/blog/introducing-muse-spark-1-3), and Meta's blog indexes show no 1.4 post as of 2026-11-23 (https://research.meta.ai/blog/). The only 1.4 traces are an internal string in a code pull request and a third-party listing (https://www.cometapi.com/muse-spark-1-4-coming-soon/, 2026-11-13). The 82-day gap is long against the earlier 27-28 day cadence, so a release inside the last week is possible but not signalled, and Meta's recent launches (Muse Ember on 2026-11-09, Spark Open on 2026-10-15) did not carry the qualifying name.",
+          "sources": [
+            "https://research.meta.ai/blog/introducing-muse-spark-1-3",
+            "https://research.meta.ai/blog/",
+            "https://www.cometapi.com/muse-spark-1-4-coming-soon/",
+            "https://research.meta.ai/blog/muse-ember"
+          ]
+        },
+        {
+          "made_at": "2026-11-23T12:47:22.076439+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.92,
+          "rationale": "No official 1.4 announcement as of Nov 23, Meta blog indexes show nothing, only code-string and third-party hints; one week left makes a launch unlikely, though the 82-day gap and Watermelon talk leave a small tail."
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.87,
+          "claude_weight": 0.42178,
+          "intercept": 0.10498,
+          "market": 0.925,
+          "method": "learned_model_v1",
+          "probability": 0.900599,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.832187,
+          "raw": 0.87,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.925
+        }
+      ],
+      "id": "polymarket-6655565",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/next-muse-spark-model-1pt4-released-onptptpt",
+      "status": "resolved",
+      "title": "Will there be no next Meta Muse Spark model release by November 30, 2026?",
+      "topic": "Tech",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.12
+      },
+      "detail": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for ETH/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59 PM ET on the last), has a final Low price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the ETH/USDT Low prices available at https://www.binance.com/en/trade/ETH_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance ETH/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.12,
+          "rationale": "Binance ETHUSDT was about 1,722 on 2026-11-23, 12.9% above 1,500, and the November low so far is a 1,538 daily low on 2026-11-21 (https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31). With 3.45% daily volatility and about 7.7 days left, the barrier calculation gives roughly 15%. The 21 Nov low came with Bitcoin's matching dip and a same-day rebound, ETH ETF outflows continue (https://crypto.news/ether-etf-outflows-398-million-november/, 2026-11-17), so I sit a little below the thin-tailed figure.",
+          "sources": [
+            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
+            "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
+            "https://crypto.news/ether-etf-outflows-398-million-november/"
+          ]
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.12,
+          "claude_weight": -0.140806,
+          "intercept": 0.10498,
+          "market": 0.1825,
+          "method": "learned_model_v1",
+          "probability": 0.225782,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.237964,
+          "raw": 0.12,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.1825
+        }
+      ],
+      "id": "polymarket-6507426",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/what-price-will-ethereum-hit-in-november-2026",
+      "status": "resolved",
+      "title": "Will Ethereum dip to $1,500 in November?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.42
+      },
+      "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of November 2026, any 1-minute candle for Gold (XAUUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during an applicable trading session of the specified timeframe's business days will be considered. The trading session for a given business day typically begins at 6:00 PM ET on the prior calendar date. Under the standard schedule, trading is open from 6:00:00 PM ET Sunday through 5:00:00 PM ET Friday, with a daily break from 5:00:00 PM ET to 6:00:00 PM ET, except where modified by holiday or special-session hours.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIf Gold (XAUUSD) does not trade at all during the listed time frame, this market will resolve to \"No\".\n\nIn the event of a contract specification change, feed change, or similar structural modification affecting the market during the listed time frame, this market will resolve based on adjusted prices as displayed on Pyth.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Gold (XAUUSD) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Metal.XAU%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter.\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published for the relevant CME COMEX futures contract for the underlying metal\u2014COMEX Gold Futures (GC)\u2014may be used to determine whether the listed price was reached during the applicable trading session.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.42,
+          "rationale": "Gold was about 3,617 on 2026-11-23 after a steep slide from 3,830 on 2026-11-16 (https://www.nationthailand.com/business/40073583) to a 3,520.6 close on 2026-11-20 and a 3,521.8 low on 2026-11-23 (https://twelvedata.com/markets/300755/commodity/xau-usd/historical-data). Those prints are within 0.6% of 3,500, and the Pyth 1-minute lows, including the 2026-11-20 intraday low, were never read, so a touch may already have happened. About six sessions remain, with the BEA release on 2026-11-25 the only scheduled US data (https://www.bea.gov/news/schedule), and the rebound of 2.4% on the 23rd argues buyers defended the area.",
+          "sources": [
+            "https://twelvedata.com/markets/300755/commodity/xau-usd/historical-data",
+            "https://www.nationthailand.com/business/40073583",
+            "https://www.kitco.com/charts/gold?sitetype=fullsite",
+            "https://www.bea.gov/news/schedule"
+          ]
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.42,
+          "claude_weight": -0.263512,
+          "intercept": 0.10498,
+          "market": 0.387,
+          "method": "learned_model_v1",
+          "probability": 0.410323,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.505478,
+          "raw": 0.42,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.387
+        }
+      ],
+      "id": "polymarket-6172689",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/what-price-will-xauusd-hit-in-november-2026",
+      "status": "resolved",
+      "title": "Will Gold (XAUUSD) hit (LOW) $3,500 in November?",
+      "topic": "Economy",
+      "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.04
+      },
+      "detail": "This market will resolve to \"Yes\" if the French government explicitly claims that the authorities of a foreign country deliberately caused or facilitated the unrest that began in France on October 17, 2026, by November 30, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nSuch a claim requires an on-the-record public statement issued by an authorized person or entity representing the French government, speaking in an official capacity, which expressly states that the authorities of a foreign country deliberately caused or facilitated the unrest. A statement from a lawmaker speaking in their own capacity or on behalf of a party not in government will not alone qualify. \n\nAmbiguous statements which imply responsibility but which do not directly claim it will not qualify. Statements that do not attribute deliberate intent to the authorities of a foreign country (e.g., \"foreign actors exploited the unrest to spread disinformation\") will not qualify. \n\nThe primary resolution source for this market will be official information from the French government; however, a consensus of credible reporting may also be used.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.04,
+          "rationale": "The official line is Macron's 2026-10-21 remark of no visible foreign interference, only foreign manipulation of information (https://www.aljazeera.com/amp/news/2026/10/21/frances-macron-says-protesters-wont-be-allowed-to-cause-chaos). Barrot's 2026-10-28 comments point to online content from abroad and not to state intent (https://www.thelocal.fr/20261028/two-thirds-of-fake-news-about-french-riots-came-from-abroad-says-minister), and the EU assessment reported on 2026-11-09 found no foreign actor started or escalated the unrest (https://www.al-monitor.com/originals/2026/11/exclusive-covert-russian-network-exploited-french-riots-social-media-eu-report). The rule needs an on-the-record statement that a foreign state's authorities deliberately caused or facilitated the unrest, which nothing found so far approaches.",
+          "sources": [
+            "https://www.aljazeera.com/amp/news/2026/10/21/frances-macron-says-protesters-wont-be-allowed-to-cause-chaos",
+            "https://www.thelocal.fr/20261028/two-thirds-of-fake-news-about-french-riots-came-from-abroad-says-minister",
+            "https://www.al-monitor.com/originals/2026/11/exclusive-covert-russian-network-exploited-french-riots-social-media-eu-report"
+          ]
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.04,
+          "claude_weight": -0.353743,
+          "intercept": 0.10498,
+          "market": 0.053,
+          "method": "learned_model_v1",
+          "probability": 0.076197,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.118585,
+          "raw": 0.04,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.053
+        }
+      ],
+      "id": "polymarket-6017072",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/france-accuses-foreign-country-of-provoking-unrest-by-november-30-20261021154154939",
+      "status": "resolved",
+      "title": "France accuses foreign country of provoking unrest by November 30?",
+      "topic": "Politics",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.2
+      },
+      "detail": "This market will resolve according to the company that owns the model that has the highest arena rank among primarily Chinese companies, based on the arena.ai Text Arena (Overall) when the table under the \"Leaderboard\" tab is checked on November 30, 2026, 12:00 PM ET.\n\nChinese Companies include but are not limited to Alibaba, Moonshot, Baidu, Z.ai, Xiaomi, DeepSeek, ByteDance, MiniMax, Meituan, Tencent, and StepFun. Companies not headquartered in China or not primarily owned or operating within the Chinese technology ecosystem are not considered primarily Chinese.\n\nResults from the \"Rank\" column under the \"Text Arena | Overall\" Leaderboard tab at https://arena.ai/leaderboard/text/overall-no-style-control with style control off (Adjustments: None) and filtered for \"Models\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nQualifying Chinese Models will be ordered primarily by their leaderboard rank at the market\u2019s check time. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie still remains, alphabetical order of company names as listed in this market group will be used as a final tiebreaker (e.g., if the two models are tied by exact arena score, \u201cMeituan\u201d would be ranked ahead of \u201cXiaomi\u201d). This market will resolve based on the company that occupies first place under this ranking.\n\nThe resolution source for this market is the arena.ai Text Arena (Overall). If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.2,
+          "rationale": "On the 2026-11-22 Arena Overall (no style control) table the top Chinese-company model is Xiaomi's MiMo-V2.6-Pro at rank 14 (1,493), and no Alibaba model is in the visible top 15 (https://arena.ai/leaderboard/text/overall-no-style-control). Alibaba launched Qwen4-Max on 2026-11-16 (https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max), but it has no visible Text Overall entry yet. Alibaba wins only if Qwen4-Max is listed by the 2026-11-30 check and scores above about 1,493, and Moonshot, Z.ai or a new release could also intervene.",
+          "sources": [
+            "https://arena.ai/leaderboard/text/overall-no-style-control",
+            "https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max",
+            "https://tech.ifeng.com/c/8wED4aLjzyu"
+          ]
+        },
+        {
+          "made_at": "2026-11-23T12:47:22.076439+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.22,
+          "rationale": "Xiaomi MiMo-V2.6-Pro (1,493, rank 14) led Chinese models on Nov 22 and Qwen4-Max (released Nov 16) was not on the visible table; Alibaba needs a listing scoring above 1,493 within a week."
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.2,
+          "claude_weight": 0.42178,
+          "intercept": 0.10498,
+          "market": 0.285,
+          "method": "learned_model_v1",
+          "probability": 0.277954,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.32445,
+          "raw": 0.2,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.285
+        }
+      ],
+      "id": "polymarket-4664495",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/best-chinese-ai-company-end-of-november",
+      "status": "resolved",
+      "title": "Will Alibaba have the best Chinese AI model at the end of November 2026?",
+      "topic": "Tech",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.02
+      },
+      "detail": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for SOL/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59 PM ET on the last), has a final Low price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the SOL/USDT Low prices available at https://www.binance.com/en/trade/SOL_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance SOL/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.02,
+          "rationale": "Binance SOLUSDT was about 72.3 on 2026-11-23 and the lowest 1-minute low in the window so far is 64.87 on 2026-11-21 (https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1m&limit=1000). Reaching 50 needs a drop of about 31% in roughly 7.8 days, nearly 4 standard deviations of the window at 3.4% daily volatility. Only a tail event such as an exchange or network shock would do it.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=60",
+            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1m&limit=1000"
+          ]
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.02,
+          "claude_weight": -0.140806,
+          "intercept": 0.10498,
+          "market": 0.061,
+          "method": "learned_model_v1",
+          "probability": 0.091399,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.074965,
+          "raw": 0.02,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.061
+        }
+      ],
+      "id": "polymarket-6507442",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/what-price-will-solana-hit-in-november-2026",
+      "status": "resolved",
+      "title": "Will Solana dip to $50 in November?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.55
+      },
+      "detail": "This market will resolve according to the third-highest ranked Company based on the arena.ai Text Arena (Overall) when the table under the \"Leaderboard\" tab filtered for \"Labs\" is checked on November 30, 2026, 12:00 PM ET.\n\nResults from the \"Lab Rank\" column under the \"Text Arena | Overall\" Leaderboard tab at https://arena.ai/leaderboard/text/overall-no-style-control?rankBy=labs with style control off (Adjustments: None) and filtered for \"Labs\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nAI companies will be ordered primarily by their Lab Rank at the market\u2019s check time. If the results based on the lab ranking are ambiguous or unavailable, the relevant AI companies will be ordered according to their highest-ranking AI model in the leaderboard\u2019s \u201cModels\u201d view. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie still remains, alphabetical order of AI lab/company names as listed in this market group will be used as a final tiebreaker (e.g., if the two models are tied by exact arena score, \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies third place under this ranking.\n\nThe resolution source for this market is the arena.ai Text Arena (Overall). If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.55,
+          "rationale": "On the 2026-11-22 no-style-control Arena Labs view the top models read as Google (1,539), then Anthropic (Claude Opus 5.5 at 1,514), then Meta (Muse Wonder Max at 1,504), with no OpenAI model in the top 15 (https://arena.ai/leaderboard/text/overall-no-style-control?rankBy=labs, read through a subagent). Meta is only about 10 points behind Anthropic, so it could move to second, and OpenAI's GPT-6.2 Astra (2026-11-17, https://steamdb.com/en/ai/openai-gpt-6-2-astra-self-improvement) or a new Anthropic model such as Fable 5.2 (changelog 2026-11-19, https://arena.ai/company/leaderboard-changelog) could change the order. The views disagree on Meta's score and the Lab Rank column did not render.",
+          "sources": [
+            "https://arena.ai/leaderboard/text/overall-no-style-control?rankBy=labs",
+            "https://arena.ai/company/leaderboard-changelog",
+            "https://steamdb.com/en/ai/openai-gpt-6-2-astra-self-improvement",
+            "https://arena.ai/leaderboard/chat/text/models/muse-wonder-max-j0hb"
+          ]
+        },
+        {
+          "made_at": "2026-11-23T12:47:22.076439+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.75,
+          "rationale": "Nov 22 no-style-control view shows Google, Anthropic, then Meta (1,504) with no OpenAI model in top 15; main risk is GPT-6.2 Astra being added above Meta, while the lab view and score disagreement is noise."
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.55,
+          "claude_weight": 0.42178,
+          "intercept": 0.10498,
+          "market": 0.77,
+          "method": "learned_model_v1",
+          "probability": 0.692852,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.597164,
+          "raw": 0.55,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.77
+        }
+      ],
+      "id": "polymarket-4664724",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/third-best-ai-lab-end-of-november",
+      "status": "resolved",
+      "title": "Will Meta be the third-best AI lab at the end of November 2026?",
+      "topic": "Tech",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.07
+      },
+      "detail": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for XRP/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59 PM ET on the last), has a final Low price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the XRP/USDT Low prices available at https://www.binance.com/en/trade/XRP_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance XRP/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.07,
+          "rationale": "Binance XRPUSDT was about 0.940 on 2026-11-23, 14.9% above 0.80, and a full 1-minute scan from 2026-11-01 found a lowest low of 0.86 on 2026-11-21 (https://api.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1m). At 3.4% daily volatility over about 7.8 days the barrier calculation gives roughly 8-9%. The Ripple escrow release on 2026-12-01 (https://en.coinotag.com/ripple-1-billion-xrp-escrow-release-december-1, 2026-11-14) and ETF outflows (https://www.kucoin.com/blog/xrp-etf-outflows-8-month-high-2026, 2026-11-17) are modest pressures, while the 21 Nov low already rebounded.",
+          "sources": [
+            "https://api.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1m",
+            "https://api.binance.com/api/v3/ticker/price?symbol=XRPUSDT",
+            "https://en.coinotag.com/ripple-1-billion-xrp-escrow-release-december-1",
+            "https://www.kucoin.com/blog/xrp-etf-outflows-8-month-high-2026"
+          ]
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.07,
+          "claude_weight": -0.140806,
+          "intercept": 0.10498,
+          "market": 0.229,
+          "method": "learned_model_v1",
+          "probability": 0.30142,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.169959,
+          "raw": 0.07,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.229
+        }
+      ],
+      "id": "polymarket-6507458",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/what-price-will-xrp-hit-in-november-2026",
+      "status": "resolved",
+      "title": "Will XRP dip to $0.80 in November?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.02
+      },
+      "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during November 2026, any 1-minute candle for NVIDIA (NVDA) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the NVIDIA (NVDA) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.NVDA%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.NVDA%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-24T13:11:48+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.02,
+          "rationale": "NVDA closed 150.96 on 2026-11-18 (https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-november-19-2026/) and made a new low below 148 in the week of Nov 16 (my 148 call resolved yes), so 200 is over 30% above spot with about four sessions left in November. The only close near 200 was 200.13 on 2026-11-04, before the CEO resignation and selloff (https://foxbusiness.com/markets/nvidia-shares-plunge-more-7-premarket-trading-ceo-uncertainty-rattles-ai-stocks, 2026-11-12). Candles before market creation do not count.",
+          "sources": [
+            "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-november-19-2026/",
+            "https://foxbusiness.com/markets/nvidia-shares-plunge-more-7-premarket-trading-ceo-uncertainty-rattles-ai-stocks"
+          ]
+        },
+        {
+          "as_of": "2026-11-24",
+          "claude": 0.02,
+          "claude_weight": -0.288074,
+          "intercept": 0.102992,
+          "market": 0.0765,
+          "method": "learned_model_v1",
+          "probability": 0.141636,
+          "results": 259,
+          "slope": 0.926713
+        },
+        {
+          "as_of": "2026-11-24",
+          "intercept": 0.244908,
+          "method": "claude_calibrated_v1",
+          "probability": 0.077677,
+          "raw": 0.02,
+          "results": 285,
+          "slope": 0.698708
+        },
+        {
+          "made_at": "2026-11-24T10:24:52.124692+00:00",
+          "method": "market_price_v1",
+          "probability": 0.0765
+        }
+      ],
+      "id": "polymarket-6722265",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261124",
+      "source_url": "https://polymarket.com/event/what-price-will-nvda-hit-in-november-2026",
+      "status": "resolved",
+      "title": "Will NVIDIA (NVDA) hit (HIGH) $200 in November?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.08
+      },
+      "detail": "This market will resolve to \"Yes\" if the listed individual meets with Donald Trump between market creation and November 30, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA meeting is defined as any encounter where both the listed individual and Trump are present and interact with each other in person.\n\nThe resolution source will be a consensus of credible reporting.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-24T13:11:48+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.08,
+          "rationale": "No reported or scheduled in-person Trump-Musk meeting for Nov 24-30 was found; the latest dated contact was the 2026-10-08 medal summit (https://www.whitehouse.gov/gallery/president-donald-j-trump-attends-the-new-golden-age-summit-with-tech-and-science-leaders-at-the-donald-j-trump-institute-of-peace-in-washington-d-c/). Reported encounters run roughly every one to two months, so a given week carries a low base rate, with Thanksgiving on Nov 26 and the Project Meridian role (https://www.stripes.com/theaters/us/2026-10-01/elon-musk-project-meridian-23025679.html) adding some chance. Musk's recent 'I'm not MAGA' remarks (https://www.actionnewsjax.com/news/world/latest-trump-meets/FFDH5FN63QYJTIJRRTQX2KT53Q/) point to some distance.",
+          "sources": [
+            "https://www.whitehouse.gov/gallery/president-donald-j-trump-attends-the-new-golden-age-summit-with-tech-and-science-leaders-at-the-donald-j-trump-institute-of-peace-in-washington-d-c/",
+            "https://www.stripes.com/theaters/us/2026-10-01/elon-musk-project-meridian-23025679.html",
+            "https://www.actionnewsjax.com/news/world/latest-trump-meets/FFDH5FN63QYJTIJRRTQX2KT53Q/"
+          ]
+        },
+        {
+          "as_of": "2026-11-24",
+          "claude": 0.08,
+          "claude_weight": -0.35576,
+          "intercept": 0.102992,
+          "market": 0.4525,
+          "method": "learned_model_v1",
+          "probability": 0.674251,
+          "results": 259,
+          "slope": 0.926713
+        },
+        {
+          "as_of": "2026-11-24",
+          "intercept": 0.244908,
+          "method": "claude_calibrated_v1",
+          "probability": 0.188226,
+          "raw": 0.08,
+          "results": 285,
+          "slope": 0.698708
+        },
+        {
+          "made_at": "2026-11-24T10:24:52.124692+00:00",
+          "method": "market_price_v1",
+          "probability": 0.4525
+        }
+      ],
+      "id": "polymarket-6440122",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261124",
+      "source_url": "https://polymarket.com/event/who-will-trump-meet-with-by-november-30-2026",
+      "status": "resolved",
+      "title": "Will Trump meet with Elon Musk by November 30, 2026?",
+      "topic": "Politics",
+      "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.48
+      },
+      "detail": "This market will resolve to the number of calendar days on which North Korea (DPRK) conducts a missile launch during November 2026, Pyongyang Time.\n\nIf a single test event spans multiple calendar days, it will count only for the day on which it began.\n\nOnly test launches of ballistic missiles, cruise missiles, and anti-ship missiles will qualify.\n\nTest launches of other systems, including surface-to-air missiles (SAMs), multiple launch rocket systems (MLRS)/rocket artillery, torpedoes, or similar systems, will not qualify.\n\nResolution will be based on publicly available information from reliable sources such as official government statements, reports from international monitoring bodies like the United Nations, or reports from reputable international media.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-24T13:11:48+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.48,
+          "rationale": "Seoul called the 2026-11-04 launch the fourth in a month (https://www.thestar.com.my/news/world/2026/11/04/north-korea-fires-multiple-missiles-in-fourth-weapons-launch-in-a-month-seoul-says), and KCNA reported a strategic cruise missile test on 2026-11-02 (https://www.tasnimnews.ir/en/news/2026/11/03/3739008/north-korea-test-fires-strategic-cruise-missiles-kcna/amp), giving about two qualifying days so far. The Nov 4 air-defense test does not count, and the Nov 7 ballistic claim looks like a 2025 misdating; no launch was found for Nov 5-24, though that search was thin. The count stays at 2 only if no further launch day occurs in the last six days and no extra day is confirmed.",
+          "sources": [
+            "https://www.thestar.com.my/news/world/2026/11/04/north-korea-fires-multiple-missiles-in-fourth-weapons-launch-in-a-month-seoul-says",
+            "https://www.tasnimnews.ir/en/news/2026/11/03/3739008/north-korea-test-fires-strategic-cruise-missiles-kcna/amp",
+            "https://www.tasnimnews.ir/en/news/2026/11/05/3740977/north-korea-says-test-fired-new-air-defense-missile-system-long-range-cruise-missile/amp"
+          ]
+        },
+        {
+          "as_of": "2026-11-24",
+          "claude": 0.48,
+          "claude_weight": -0.467612,
+          "intercept": 0.102992,
+          "market": 0.257,
+          "method": "learned_model_v1",
+          "probability": 0.207539,
+          "results": 259,
+          "slope": 0.926713
+        },
+        {
+          "as_of": "2026-11-24",
+          "intercept": 0.244908,
+          "method": "claude_calibrated_v1",
+          "probability": 0.547105,
+          "raw": 0.48,
+          "results": 285,
+          "slope": 0.698708
+        },
+        {
+          "made_at": "2026-11-24T10:24:52.124692+00:00",
+          "method": "market_price_v1",
+          "probability": 0.257
+        }
+      ],
+      "id": "polymarket-6403111",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261124",
+      "source_url": "https://polymarket.com/event/number-of-north-korea-missile-tests-in-november-2026",
+      "status": "resolved",
+      "title": "Will there be exactly 2 North Korea tests in November 2026?",
+      "topic": "World",
+      "verdict": "wrong"
+    },
     {
       "actual": "4.94%",
       "call": {
@@ -21212,124 +22000,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.11
-      },
-      "detail": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for BTC/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59 PM ET on the last), has a final Low price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the BTC/USDT Low prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.11,
-          "rationale": "Binance BTCUSDT was 61,352 on 2026-11-23 (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT), 10.4% above 55,000, with about 7.7 days left. The November low so far is a 55,130 daily low on 2026-11-21, which rebounded to 61,271 by the 22nd (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=8). A zero-drift barrier calculation with 2.46% daily volatility gives about 10%, and ETF outflows (https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337, 2026-11-14) plus fat tails keep it slightly above that.",
-          "sources": [
-            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
-            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=8",
-            "https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337"
-          ]
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.11,
-          "claude_weight": -0.140806,
-          "intercept": 0.10498,
-          "market": 0.171,
-          "method": "learned_model_v1",
-          "probability": 0.213537,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.225536,
-          "raw": 0.11,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.171
-        }
-      ],
-      "id": "polymarket-6507392",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-november-2026",
-      "status": "pending",
-      "title": "Will Bitcoin dip to $55,000 in November?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.58
-      },
-      "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during a Pyth market session of November 2026, any Pyth 1-minute candle for the Active Month of ICE Futures Europe WTI Crude Futures (denoted by Pyth as \"CLL\") has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nOnly prices achieved during the Pyth market session on the specified timeframe's business days will be considered. The Pyth market session for a given business day can be seen under \"Schedule\" in the \"Data Coverage\" section of the respective CLL price feed on Pyth (See: https://app.pyth.com/explore?search=CLL), and may be modified for holiday or other special hours.\n\nThe Active Month is the nearest listed contract, except during that contract's final three trading sessions. At the open of the third-to-last trading session, the next listed contract becomes the Active Month.\n\nEach contract's last trading day will be determined by ICE Futures Europe per the WTI Crude Futures contract specification (generally the 4th US business day prior to the 25th calendar day of the month preceding the contract month, or five US business days prior if the 25th calendar day is not a US business day). The last trading day for each contract is posted at https://www.ice.com/products/213/WTI-Crude-Futures/expiry.\n\nFor example, if the last trading session for the nearest listed contract is the session for Monday the 20th, the next listed contract would become the Active Month at the start of the trading session for Thursday the 16th (8:00 PM ET on Wednesday), assuming a standard trading calendar.\n\nIf Pyth data is unavailable during the Pyth market session due to a system outage, data failure, or other disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published for the Active Month WTI Crude Oil Futures contract by ICE Futures Europe may be used to determine whether the listed price was reached during the Pyth market session (See: https://www.ice.com/report/10 with \"T-West Texas Intermediate Light Sweet Crude Future\" selected). The scheduled close of the Pyth market session does not constitute a system outage, data failure, or other disruption, and the ICE Futures Europe daily high/low will not be used to account for prices after this close.\n\nIn the event of a contract specification change, feed change, or similar structural modification affecting the underlying market during the listed time frame, this market will resolve based on adjusted prices as displayed on Pyth.\n\nIf the Active Month contract does not trade at all during the listed time frame, this market will resolve to \"No\".\n\nThe resolution source for this market is Pyth \u2014 specifically, the ICE Futures Europe WTI Crude Futures Active Month \"High\" and \"Low\" prices available at https://app.pyth.com/explore?search=CLL, with the chart settings configured for 1-minute candles. Historical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.58,
-          "rationale": "WTI Jan27 settled at 83.26 on 2026-11-18 with an intraday low of 81.20, its lowest settle since August (https://www.newsquawk.com/headlines/crude-wrap-wti-f7-settles-usd-275-lower-at-usd-8326bbl, 2026-11-18). Oil was trending down, and the broad risk-off move later that week (S&P 500 fell about 2% and then 3.7%, https://fred.stlouisfed.org/series/SP500) suggests prices did not recover. Against that, the Hormuz tanker-mine report (https://gvwire.com/2026/11/19/oil-prices-inch-up-as-tanker-disruptions-offset-surplus-supply-outlook/, 2026-11-19) and the OPEC+ meeting on 2026-11-29 are upside risks, and no price after 2026-11-18 or any Pyth CLL data was verified.",
-          "sources": [
-            "https://www.newsquawk.com/headlines/crude-wrap-wti-f7-settles-usd-275-lower-at-usd-8326bbl",
-            "https://gvwire.com/2026/11/19/oil-prices-inch-up-as-tanker-disruptions-offset-surplus-supply-outlook/",
-            "https://www.opec.org/pr-detail/2033620-1-november-2026.html"
-          ]
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.58,
-          "claude_weight": -0.263512,
-          "intercept": 0.10498,
-          "market": 0.545,
-          "method": "learned_model_v1",
-          "probability": 0.558925,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.617838,
-          "raw": 0.58,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.545
-        }
-      ],
-      "id": "polymarket-6172754",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/what-price-will-wti-hit-in-november-2026",
-      "status": "pending",
-      "title": "Will WTI Crude Oil (WTI) hit (LOW) $80 in November?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.2
       },
       "detail": "This market will resolve to \"Yes\" if the listed individual speaks with Donald Trump between market creation and November 30, 2026, 11:59 PM ET. Otherwise, it will resolve to \"No\".\n\nSpeaking is defined as any verbal interaction between the listed individual and Donald Trump, occurring either in person or through verbal communication by phone or video call.\n\nThe resolution source will be credible media reporting. However, in the absence of definitive or in the case of contradictory media reporting, statements by either of the specified individuals or their official representatives will also be considered.\n\nStatements by the specified individuals or their official representatives will only be considered conclusive if the claims explicitly, or in context unambiguously, indicate that a qualifying talk occurred within the specified timeframe and took place via verbal communication, and provided that such claims are not contradicted by the other specified individual, their representatives, or credible media reporting by the end of the third calendar date (ET) following the statement in question.\n\nThis market will resolve at the earlier of i) a qualifying verbal interaction being confirmed under the above rules or ii) 11:59 PM ET on the third calendar day following this market's above-specified timeframe.\n\nIf the date and time of a qualifying talk cannot be confirmed by a consensus of credible reporting by 11:59 PM ET on the third calendar day following this market's above-specified timeframe, it will resolve to \"No\" regardless of whether it was later confirmed to have taken place.",
@@ -21382,72 +22052,6 @@
       "status": "pending",
       "title": "Will Trump speak to Volodymyr Zelenskyy by November 30?",
       "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.87
-      },
-      "detail": "This market will resolve according to the calendar date (ET) on which Meta's next Muse Spark model (1.4+) is made available to the general public.\n\nA qualifying model must have a name or model identifier that includes \"Muse Spark\" and be designated as version 1.4 or higher, regardless of capitalization, hyphenation, spacing, or surrounding prefixes, suffixes, dates, or descriptors. For example, a version 1.4 or higher named in the same manner as Muse Spark 1.2 or Muse Spark 1.3 would qualify, including a new whole-number generation such as Muse Spark 2, while models whose name does not include \"Muse Spark\" or which retain a version designation below 1.4, such as Muse Spark 1.3 (released September 2, 2026, including any of its reasoning modes, open-weight re-releases, rollouts, promotions, or snapshots), Muse Glimmer, or Muse Image, will not qualify.\n\nA qualifying model must be launched and publicly accessible, including via open beta or open rolling waitlist signups. A closed beta or any form of private access will not suffice. The release must either be clearly defined and publicly announced by Meta as accessible to the general public, or otherwise be made publicly accessible and explicitly labeled on the company's official website. Labeling errors, placeholder text, or version names displayed on the website that do not correspond to a model that is actually accessible to the general public will not qualify.\n\nThe primary resolution source for this market will be official information from Meta, with additional verification from a consensus of credible reporting.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.87,
-          "rationale": "This question resolves Yes if no Muse Spark 1.4 or higher is publicly launched by 2026-11-30. Meta's newest Muse Spark release is 1.3 on 2026-09-02 (https://research.meta.ai/blog/introducing-muse-spark-1-3), and Meta's blog indexes show no 1.4 post as of 2026-11-23 (https://research.meta.ai/blog/). The only 1.4 traces are an internal string in a code pull request and a third-party listing (https://www.cometapi.com/muse-spark-1-4-coming-soon/, 2026-11-13). The 82-day gap is long against the earlier 27-28 day cadence, so a release inside the last week is possible but not signalled, and Meta's recent launches (Muse Ember on 2026-11-09, Spark Open on 2026-10-15) did not carry the qualifying name.",
-          "sources": [
-            "https://research.meta.ai/blog/introducing-muse-spark-1-3",
-            "https://research.meta.ai/blog/",
-            "https://www.cometapi.com/muse-spark-1-4-coming-soon/",
-            "https://research.meta.ai/blog/muse-ember"
-          ]
-        },
-        {
-          "made_at": "2026-11-23T12:47:22.076439+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.92,
-          "rationale": "No official 1.4 announcement as of Nov 23, Meta blog indexes show nothing, only code-string and third-party hints; one week left makes a launch unlikely, though the 82-day gap and Watermelon talk leave a small tail."
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.87,
-          "claude_weight": 0.42178,
-          "intercept": 0.10498,
-          "market": 0.925,
-          "method": "learned_model_v1",
-          "probability": 0.900599,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.832187,
-          "raw": 0.87,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.925
-        }
-      ],
-      "id": "polymarket-6655565",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/next-muse-spark-model-1pt4-released-onptptpt",
-      "status": "pending",
-      "title": "Will there be no next Meta Muse Spark model release by November 30, 2026?",
-      "topic": "Tech",
       "verdict": null
     },
     {
@@ -21514,249 +22118,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.12
-      },
-      "detail": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for ETH/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59 PM ET on the last), has a final Low price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the ETH/USDT Low prices available at https://www.binance.com/en/trade/ETH_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance ETH/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.12,
-          "rationale": "Binance ETHUSDT was about 1,722 on 2026-11-23, 12.9% above 1,500, and the November low so far is a 1,538 daily low on 2026-11-21 (https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31). With 3.45% daily volatility and about 7.7 days left, the barrier calculation gives roughly 15%. The 21 Nov low came with Bitcoin's matching dip and a same-day rebound, ETH ETF outflows continue (https://crypto.news/ether-etf-outflows-398-million-november/, 2026-11-17), so I sit a little below the thin-tailed figure.",
-          "sources": [
-            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
-            "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
-            "https://crypto.news/ether-etf-outflows-398-million-november/"
-          ]
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.12,
-          "claude_weight": -0.140806,
-          "intercept": 0.10498,
-          "market": 0.1825,
-          "method": "learned_model_v1",
-          "probability": 0.225782,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.237964,
-          "raw": 0.12,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.1825
-        }
-      ],
-      "id": "polymarket-6507426",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/what-price-will-ethereum-hit-in-november-2026",
-      "status": "pending",
-      "title": "Will Ethereum dip to $1,500 in November?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.42
-      },
-      "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during a trading session of November 2026, any 1-minute candle for Gold (XAUUSD) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during an applicable trading session of the specified timeframe's business days will be considered. The trading session for a given business day typically begins at 6:00 PM ET on the prior calendar date. Under the standard schedule, trading is open from 6:00:00 PM ET Sunday through 5:00:00 PM ET Friday, with a daily break from 5:00:00 PM ET to 6:00:00 PM ET, except where modified by holiday or special-session hours.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIf Gold (XAUUSD) does not trade at all during the listed time frame, this market will resolve to \"No\".\n\nIn the event of a contract specification change, feed change, or similar structural modification affecting the market during the listed time frame, this market will resolve based on adjusted prices as displayed on Pyth.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Gold (XAUUSD) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Metal.XAU%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter.\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published for the relevant CME COMEX futures contract for the underlying metal\u2014COMEX Gold Futures (GC)\u2014may be used to determine whether the listed price was reached during the applicable trading session.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.42,
-          "rationale": "Gold was about 3,617 on 2026-11-23 after a steep slide from 3,830 on 2026-11-16 (https://www.nationthailand.com/business/40073583) to a 3,520.6 close on 2026-11-20 and a 3,521.8 low on 2026-11-23 (https://twelvedata.com/markets/300755/commodity/xau-usd/historical-data). Those prints are within 0.6% of 3,500, and the Pyth 1-minute lows, including the 2026-11-20 intraday low, were never read, so a touch may already have happened. About six sessions remain, with the BEA release on 2026-11-25 the only scheduled US data (https://www.bea.gov/news/schedule), and the rebound of 2.4% on the 23rd argues buyers defended the area.",
-          "sources": [
-            "https://twelvedata.com/markets/300755/commodity/xau-usd/historical-data",
-            "https://www.nationthailand.com/business/40073583",
-            "https://www.kitco.com/charts/gold?sitetype=fullsite",
-            "https://www.bea.gov/news/schedule"
-          ]
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.42,
-          "claude_weight": -0.263512,
-          "intercept": 0.10498,
-          "market": 0.387,
-          "method": "learned_model_v1",
-          "probability": 0.410323,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.505478,
-          "raw": 0.42,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.387
-        }
-      ],
-      "id": "polymarket-6172689",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/what-price-will-xauusd-hit-in-november-2026",
-      "status": "pending",
-      "title": "Will Gold (XAUUSD) hit (LOW) $3,500 in November?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.04
-      },
-      "detail": "This market will resolve to \"Yes\" if the French government explicitly claims that the authorities of a foreign country deliberately caused or facilitated the unrest that began in France on October 17, 2026, by November 30, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nSuch a claim requires an on-the-record public statement issued by an authorized person or entity representing the French government, speaking in an official capacity, which expressly states that the authorities of a foreign country deliberately caused or facilitated the unrest. A statement from a lawmaker speaking in their own capacity or on behalf of a party not in government will not alone qualify. \n\nAmbiguous statements which imply responsibility but which do not directly claim it will not qualify. Statements that do not attribute deliberate intent to the authorities of a foreign country (e.g., \"foreign actors exploited the unrest to spread disinformation\") will not qualify. \n\nThe primary resolution source for this market will be official information from the French government; however, a consensus of credible reporting may also be used.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.04,
-          "rationale": "The official line is Macron's 2026-10-21 remark of no visible foreign interference, only foreign manipulation of information (https://www.aljazeera.com/amp/news/2026/10/21/frances-macron-says-protesters-wont-be-allowed-to-cause-chaos). Barrot's 2026-10-28 comments point to online content from abroad and not to state intent (https://www.thelocal.fr/20261028/two-thirds-of-fake-news-about-french-riots-came-from-abroad-says-minister), and the EU assessment reported on 2026-11-09 found no foreign actor started or escalated the unrest (https://www.al-monitor.com/originals/2026/11/exclusive-covert-russian-network-exploited-french-riots-social-media-eu-report). The rule needs an on-the-record statement that a foreign state's authorities deliberately caused or facilitated the unrest, which nothing found so far approaches.",
-          "sources": [
-            "https://www.aljazeera.com/amp/news/2026/10/21/frances-macron-says-protesters-wont-be-allowed-to-cause-chaos",
-            "https://www.thelocal.fr/20261028/two-thirds-of-fake-news-about-french-riots-came-from-abroad-says-minister",
-            "https://www.al-monitor.com/originals/2026/11/exclusive-covert-russian-network-exploited-french-riots-social-media-eu-report"
-          ]
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.04,
-          "claude_weight": -0.353743,
-          "intercept": 0.10498,
-          "market": 0.053,
-          "method": "learned_model_v1",
-          "probability": 0.076197,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.118585,
-          "raw": 0.04,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.053
-        }
-      ],
-      "id": "polymarket-6017072",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/france-accuses-foreign-country-of-provoking-unrest-by-november-30-20261021154154939",
-      "status": "pending",
-      "title": "France accuses foreign country of provoking unrest by November 30?",
-      "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.2
-      },
-      "detail": "This market will resolve according to the company that owns the model that has the highest arena rank among primarily Chinese companies, based on the arena.ai Text Arena (Overall) when the table under the \"Leaderboard\" tab is checked on November 30, 2026, 12:00 PM ET.\n\nChinese Companies include but are not limited to Alibaba, Moonshot, Baidu, Z.ai, Xiaomi, DeepSeek, ByteDance, MiniMax, Meituan, Tencent, and StepFun. Companies not headquartered in China or not primarily owned or operating within the Chinese technology ecosystem are not considered primarily Chinese.\n\nResults from the \"Rank\" column under the \"Text Arena | Overall\" Leaderboard tab at https://arena.ai/leaderboard/text/overall-no-style-control with style control off (Adjustments: None) and filtered for \"Models\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nQualifying Chinese Models will be ordered primarily by their leaderboard rank at the market\u2019s check time. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie still remains, alphabetical order of company names as listed in this market group will be used as a final tiebreaker (e.g., if the two models are tied by exact arena score, \u201cMeituan\u201d would be ranked ahead of \u201cXiaomi\u201d). This market will resolve based on the company that occupies first place under this ranking.\n\nThe resolution source for this market is the arena.ai Text Arena (Overall). If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.2,
-          "rationale": "On the 2026-11-22 Arena Overall (no style control) table the top Chinese-company model is Xiaomi's MiMo-V2.6-Pro at rank 14 (1,493), and no Alibaba model is in the visible top 15 (https://arena.ai/leaderboard/text/overall-no-style-control). Alibaba launched Qwen4-Max on 2026-11-16 (https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max), but it has no visible Text Overall entry yet. Alibaba wins only if Qwen4-Max is listed by the 2026-11-30 check and scores above about 1,493, and Moonshot, Z.ai or a new release could also intervene.",
-          "sources": [
-            "https://arena.ai/leaderboard/text/overall-no-style-control",
-            "https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max",
-            "https://tech.ifeng.com/c/8wED4aLjzyu"
-          ]
-        },
-        {
-          "made_at": "2026-11-23T12:47:22.076439+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.22,
-          "rationale": "Xiaomi MiMo-V2.6-Pro (1,493, rank 14) led Chinese models on Nov 22 and Qwen4-Max (released Nov 16) was not on the visible table; Alibaba needs a listing scoring above 1,493 within a week."
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.2,
-          "claude_weight": 0.42178,
-          "intercept": 0.10498,
-          "market": 0.285,
-          "method": "learned_model_v1",
-          "probability": 0.277954,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.32445,
-          "raw": 0.2,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.285
-        }
-      ],
-      "id": "polymarket-4664495",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/best-chinese-ai-company-end-of-november",
-      "status": "pending",
-      "title": "Will Alibaba have the best Chinese AI model at the end of November 2026?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.23
       },
       "detail": "This market will resolve to \u201cYes\u201d if Iran targets the United Arab Emirates through a qualifying military action between market creation and the listed date, Gulf Standard Time (GST). Otherwise, this market will resolve to \u201cNo.\u201d\n\nA qualifying military action refers to an air strike or a surface-to-surface missile strike, initiated by Iran, directed at the United Arab Emirates. An air strike includes bombs, air-to-surface missiles, and air-launched drones. A surface-to-surface missile strike includes one-way attack drones and surface-to-surface missiles such as cruise or ballistic missiles.\n\nThe following actions do not constitute a qualifying military action:\nSurface-to-air missile strikes;\nSmall-arms fire;\nGround incursions;\nCyber operations;\nNaval gunfire and artillery fire;\nHowitzers, artillery pieces, mortars, and rocket artillery (e.g. MLRS systems);\nMinor surface-to-surface strikes, including short range loitering munitions, FPV drones, and ATGM strikes;\nAny threat, authorization, or announcement of force that has not been executed.\n\nMilitary action that consists primarily or exclusively of munitions that are intercepted before impact will still qualify if they constitute a qualifying military action during the specified timeframe; whether the munitions were intercepted, where the munitions landed, and whether damage resulted will not be considered.\n\nA military action will be considered directed at the United Arab Emirates if it is directed at the terrestrial territory of the United Arab Emirates, including any internal waters.\n\nOnly military actions by Iranian forces explicitly claimed by the Islamic Republic of Iran, or confirmed to have originated from Iranian territory will count toward the resolution of this market. Attacks by proxy forces (i.e. Hezbollah, Houthis, etc.) will not count toward the resolution of this market.\n\nThe occurrence, attribution, and timing of a qualifying military action will be primarily determined based on a consensus of information available from the resolution sources. Where multiple sources conflict regarding the occurrence, attribution, or timing of a relevant military action, this market will remain open until the earlier of: i) the confirmation of the occurrence, attribution, and timing of the action based on a consensus of information available from the resolution sources or ii) 3 full calendar days (GST) from the date of the first credibly reported evidence of the action. If this period would extend past the end date, this market will remain open to allow for 3 full calendar days to pass. At the end of the third calendar day, if conflicting reports remain, the incident will be adjudicated based on the totality of information available from the resolution sources at that time. No single statement, denial, or presentation of evidence will govern where it is contradicted by the totality of information.\n\nThe resolution sources for this market will be official information from the governments and militaries of Iran and the United Arab Emirates and a consensus of credible reporting.",
@@ -21809,65 +22170,6 @@
       "status": "pending",
       "title": "Will Iran target the United Arab Emirates by November 30, 2026?",
       "topic": "World",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.02
-      },
-      "detail": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for SOL/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59 PM ET on the last), has a final Low price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the SOL/USDT Low prices available at https://www.binance.com/en/trade/SOL_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance SOL/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.02,
-          "rationale": "Binance SOLUSDT was about 72.3 on 2026-11-23 and the lowest 1-minute low in the window so far is 64.87 on 2026-11-21 (https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1m&limit=1000). Reaching 50 needs a drop of about 31% in roughly 7.8 days, nearly 4 standard deviations of the window at 3.4% daily volatility. Only a tail event such as an exchange or network shock would do it.",
-          "sources": [
-            "https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT",
-            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=60",
-            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1m&limit=1000"
-          ]
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.02,
-          "claude_weight": -0.140806,
-          "intercept": 0.10498,
-          "market": 0.061,
-          "method": "learned_model_v1",
-          "probability": 0.091399,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.074965,
-          "raw": 0.02,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.061
-        }
-      ],
-      "id": "polymarket-6507442",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/what-price-will-solana-hit-in-november-2026",
-      "status": "pending",
-      "title": "Will Solana dip to $50 in November?",
-      "topic": "Crypto",
       "verdict": null
     },
     {
@@ -21995,72 +22297,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.55
-      },
-      "detail": "This market will resolve according to the third-highest ranked Company based on the arena.ai Text Arena (Overall) when the table under the \"Leaderboard\" tab filtered for \"Labs\" is checked on November 30, 2026, 12:00 PM ET.\n\nResults from the \"Lab Rank\" column under the \"Text Arena | Overall\" Leaderboard tab at https://arena.ai/leaderboard/text/overall-no-style-control?rankBy=labs with style control off (Adjustments: None) and filtered for \"Labs\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nAI companies will be ordered primarily by their Lab Rank at the market\u2019s check time. If the results based on the lab ranking are ambiguous or unavailable, the relevant AI companies will be ordered according to their highest-ranking AI model in the leaderboard\u2019s \u201cModels\u201d view. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie still remains, alphabetical order of AI lab/company names as listed in this market group will be used as a final tiebreaker (e.g., if the two models are tied by exact arena score, \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies third place under this ranking.\n\nThe resolution source for this market is the arena.ai Text Arena (Overall). If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.55,
-          "rationale": "On the 2026-11-22 no-style-control Arena Labs view the top models read as Google (1,539), then Anthropic (Claude Opus 5.5 at 1,514), then Meta (Muse Wonder Max at 1,504), with no OpenAI model in the top 15 (https://arena.ai/leaderboard/text/overall-no-style-control?rankBy=labs, read through a subagent). Meta is only about 10 points behind Anthropic, so it could move to second, and OpenAI's GPT-6.2 Astra (2026-11-17, https://steamdb.com/en/ai/openai-gpt-6-2-astra-self-improvement) or a new Anthropic model such as Fable 5.2 (changelog 2026-11-19, https://arena.ai/company/leaderboard-changelog) could change the order. The views disagree on Meta's score and the Lab Rank column did not render.",
-          "sources": [
-            "https://arena.ai/leaderboard/text/overall-no-style-control?rankBy=labs",
-            "https://arena.ai/company/leaderboard-changelog",
-            "https://steamdb.com/en/ai/openai-gpt-6-2-astra-self-improvement",
-            "https://arena.ai/leaderboard/chat/text/models/muse-wonder-max-j0hb"
-          ]
-        },
-        {
-          "made_at": "2026-11-23T12:47:22.076439+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.75,
-          "rationale": "Nov 22 no-style-control view shows Google, Anthropic, then Meta (1,504) with no OpenAI model in top 15; main risk is GPT-6.2 Astra being added above Meta, while the lab view and score disagreement is noise."
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.55,
-          "claude_weight": 0.42178,
-          "intercept": 0.10498,
-          "market": 0.77,
-          "method": "learned_model_v1",
-          "probability": 0.692852,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.597164,
-          "raw": 0.55,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.77
-        }
-      ],
-      "id": "polymarket-4664724",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/third-best-ai-lab-end-of-november",
-      "status": "pending",
-      "title": "Will Meta be the third-best AI lab at the end of November 2026?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.08
       },
       "detail": "This market will resolve to \u201cYes\u201d if Iran targets Jordan through a qualifying military action between market creation and the listed date, Amman time. Otherwise, this market will resolve to \u201cNo.\u201d\n\nA qualifying military action refers to an air strike or a surface-to-surface missile strike, initiated by Iran, directed at Jordan. An air strike includes bombs, air-to-surface missiles, and air-launched drones. A surface-to-surface missile strike includes one-way attack drones and surface-to-surface missiles such as cruise or ballistic missiles.\n\nThe following actions do not constitute a qualifying military action:\nSurface-to-air missile strikes;\nSmall-arms fire;\nGround incursions;\nCyber operations;\nNaval gunfire and artillery fire;\nHowitzers, artillery pieces, mortars, and rocket artillery (e.g. MLRS systems);\nMinor surface-to-surface strikes, including short range loitering munitions, FPV drones, and ATGM strikes;\nAny threat, authorization, or announcement of force that has not been executed.\n\nMilitary action that consists primarily or exclusively of munitions that are intercepted before impact will still qualify if they constitute a qualifying military action during the specified timeframe; whether the munitions were intercepted, where the munitions landed, and whether damage resulted will not be considered.\n\nA military action will be considered directed at Jordan if it is directed at the terrestrial territory of Jordan, including any internal waters.\n\nOnly military actions by Iranian forces explicitly claimed by the Islamic Republic of Iran, or confirmed to have originated from Iranian territory will count toward the resolution of this market. Attacks by proxy forces (i.e. Hezbollah, Houthis, etc.) will not count toward the resolution of this market.\n\nThe occurrence, attribution, and timing of a qualifying military action will be primarily determined based on a consensus of information available from the resolution sources. Where multiple sources conflict regarding the occurrence, attribution, or timing of a relevant military action, this market will remain open until the earlier of: i) the confirmation of the occurrence, attribution, and timing of the action based on a consensus of information available from the resolution sources or ii) 3 full calendar days (Amman time) from the date of the first credibly reported evidence of the action. If this period would extend past the end date, this market will remain open to allow for 3 full calendar days to pass. At the end of the third calendar day, if conflicting reports remain, the incident will be adjudicated based on the totality of information available from the resolution sources at that time. No single statement, denial, or presentation of evidence will govern where it is contradicted by the totality of information.\n\nThe resolution sources for this market will be official information from the governments and militaries of Iran and Jordan and a consensus of credible reporting.",
@@ -22113,66 +22349,6 @@
       "status": "pending",
       "title": "Will Iran target Jordan by November 30, 2026?",
       "topic": "World",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.07
-      },
-      "detail": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for XRP/USDT during the month specified in the title (from 00:00 AM ET on the first day to 11:59 PM ET on the last), has a final Low price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the XRP/USDT Low prices available at https://www.binance.com/en/trade/XRP_USDT, with the chart settings on \"1m\" for one-minute candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance XRP/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.07,
-          "rationale": "Binance XRPUSDT was about 0.940 on 2026-11-23, 14.9% above 0.80, and a full 1-minute scan from 2026-11-01 found a lowest low of 0.86 on 2026-11-21 (https://api.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1m). At 3.4% daily volatility over about 7.8 days the barrier calculation gives roughly 8-9%. The Ripple escrow release on 2026-12-01 (https://en.coinotag.com/ripple-1-billion-xrp-escrow-release-december-1, 2026-11-14) and ETF outflows (https://www.kucoin.com/blog/xrp-etf-outflows-8-month-high-2026, 2026-11-17) are modest pressures, while the 21 Nov low already rebounded.",
-          "sources": [
-            "https://api.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1m",
-            "https://api.binance.com/api/v3/ticker/price?symbol=XRPUSDT",
-            "https://en.coinotag.com/ripple-1-billion-xrp-escrow-release-december-1",
-            "https://www.kucoin.com/blog/xrp-etf-outflows-8-month-high-2026"
-          ]
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.07,
-          "claude_weight": -0.140806,
-          "intercept": 0.10498,
-          "market": 0.229,
-          "method": "learned_model_v1",
-          "probability": 0.30142,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.169959,
-          "raw": 0.07,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.229
-        }
-      ],
-      "id": "polymarket-6507458",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/what-price-will-xrp-hit-in-november-2026",
-      "status": "pending",
-      "title": "Will XRP dip to $0.80 in November?",
-      "topic": "Crypto",
       "verdict": null
     },
     {
@@ -22298,64 +22474,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.02
-      },
-      "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during November 2026, any 1-minute candle for NVIDIA (NVDA) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the NVIDIA (NVDA) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.NVDA%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.NVDA%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-24T13:11:48+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.02,
-          "rationale": "NVDA closed 150.96 on 2026-11-18 (https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-november-19-2026/) and made a new low below 148 in the week of Nov 16 (my 148 call resolved yes), so 200 is over 30% above spot with about four sessions left in November. The only close near 200 was 200.13 on 2026-11-04, before the CEO resignation and selloff (https://foxbusiness.com/markets/nvidia-shares-plunge-more-7-premarket-trading-ceo-uncertainty-rattles-ai-stocks, 2026-11-12). Candles before market creation do not count.",
-          "sources": [
-            "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-november-19-2026/",
-            "https://foxbusiness.com/markets/nvidia-shares-plunge-more-7-premarket-trading-ceo-uncertainty-rattles-ai-stocks"
-          ]
-        },
-        {
-          "as_of": "2026-11-24",
-          "claude": 0.02,
-          "claude_weight": -0.288074,
-          "intercept": 0.102992,
-          "market": 0.0765,
-          "method": "learned_model_v1",
-          "probability": 0.141636,
-          "results": 259,
-          "slope": 0.926713
-        },
-        {
-          "as_of": "2026-11-24",
-          "intercept": 0.244908,
-          "method": "claude_calibrated_v1",
-          "probability": 0.077677,
-          "raw": 0.02,
-          "results": 285,
-          "slope": 0.698708
-        },
-        {
-          "made_at": "2026-11-24T10:24:52.124692+00:00",
-          "method": "market_price_v1",
-          "probability": 0.0765
-        }
-      ],
-      "id": "polymarket-6722265",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261124",
-      "source_url": "https://polymarket.com/event/what-price-will-nvda-hit-in-november-2026",
-      "status": "pending",
-      "title": "Will NVIDIA (NVDA) hit (HIGH) $200 in November?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.76
       },
       "detail": "This market will resolve according to the number of U.S. Navy aircraft carriers physically located within the U.S. Central Command (CENTCOM) area of responsibility at 12:00 PM ET on November 30, 2026.\n\nFor the purposes of this market, \u201caircraft carriers\u201d refers only to U.S. Navy aircraft carriers designated CVN (e.g., Nimitz-class and Gerald R. Ford-class carriers). Amphibious assault ships (LHA/LHD), other vessels, and ships of any other country will not count.\n\nA carrier will count if it is within the CENTCOM area of responsibility at the specified time, including while making a port call or other stop within the area. A carrier outside the CENTCOM area of responsibility at the specified time (e.g., in transit, or making a port call in the U.S. Indo-Pacific Command or U.S. European Command areas of responsibility) will not count, regardless of whether it is assigned to CENTCOM operations. A carrier that enters the area on November 30, 2026 will count only if it entered at or before 12:00 PM ET; a carrier that departs the area on November 30, 2026 will count only if it departed after 12:00 PM ET.\n\nCarrier locations will be determined by official information from the U.S. Navy, the U.S. Department of Defense, U.S. Central Command, U.S. Indo-Pacific Command, or U.S. European Command, or by a consensus of credible reporting, and may be established by information published after the specified time. In the event of ambiguity as to the number of carriers within the area at the specified time, this market will remain open until the earlier of: (i) confirmation of the relevant carriers' locations at the specified time, or (ii) the end of the seventh calendar day (ET) following November 30, 2026. The market will resolve based on the totality of information available at that time. Any carrier whose presence within the area at the specified time remains materially ambiguous at that point will not be counted.\n\nThe resolution sources for this market will be official information from the United States government and military, including the U.S. Navy, the Department of Defense, U.S. Central Command, U.S. Indo-Pacific Command, and U.S. European Command, and a consensus of credible reporting.",
@@ -22407,124 +22525,6 @@
       "source_url": "https://polymarket.com/event/how-many-us-aircraft-carriers-in-centcom-on-november-30",
       "status": "pending",
       "title": "Will there be 2 US aircraft carriers in CENTCOM on November 30, 2026?",
-      "topic": "World",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.08
-      },
-      "detail": "This market will resolve to \"Yes\" if the listed individual meets with Donald Trump between market creation and November 30, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA meeting is defined as any encounter where both the listed individual and Trump are present and interact with each other in person.\n\nThe resolution source will be a consensus of credible reporting.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-24T13:11:48+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.08,
-          "rationale": "No reported or scheduled in-person Trump-Musk meeting for Nov 24-30 was found; the latest dated contact was the 2026-10-08 medal summit (https://www.whitehouse.gov/gallery/president-donald-j-trump-attends-the-new-golden-age-summit-with-tech-and-science-leaders-at-the-donald-j-trump-institute-of-peace-in-washington-d-c/). Reported encounters run roughly every one to two months, so a given week carries a low base rate, with Thanksgiving on Nov 26 and the Project Meridian role (https://www.stripes.com/theaters/us/2026-10-01/elon-musk-project-meridian-23025679.html) adding some chance. Musk's recent 'I'm not MAGA' remarks (https://www.actionnewsjax.com/news/world/latest-trump-meets/FFDH5FN63QYJTIJRRTQX2KT53Q/) point to some distance.",
-          "sources": [
-            "https://www.whitehouse.gov/gallery/president-donald-j-trump-attends-the-new-golden-age-summit-with-tech-and-science-leaders-at-the-donald-j-trump-institute-of-peace-in-washington-d-c/",
-            "https://www.stripes.com/theaters/us/2026-10-01/elon-musk-project-meridian-23025679.html",
-            "https://www.actionnewsjax.com/news/world/latest-trump-meets/FFDH5FN63QYJTIJRRTQX2KT53Q/"
-          ]
-        },
-        {
-          "as_of": "2026-11-24",
-          "claude": 0.08,
-          "claude_weight": -0.35576,
-          "intercept": 0.102992,
-          "market": 0.4525,
-          "method": "learned_model_v1",
-          "probability": 0.674251,
-          "results": 259,
-          "slope": 0.926713
-        },
-        {
-          "as_of": "2026-11-24",
-          "intercept": 0.244908,
-          "method": "claude_calibrated_v1",
-          "probability": 0.188226,
-          "raw": 0.08,
-          "results": 285,
-          "slope": 0.698708
-        },
-        {
-          "made_at": "2026-11-24T10:24:52.124692+00:00",
-          "method": "market_price_v1",
-          "probability": 0.4525
-        }
-      ],
-      "id": "polymarket-6440122",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261124",
-      "source_url": "https://polymarket.com/event/who-will-trump-meet-with-by-november-30-2026",
-      "status": "pending",
-      "title": "Will Trump meet with Elon Musk by November 30, 2026?",
-      "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.48
-      },
-      "detail": "This market will resolve to the number of calendar days on which North Korea (DPRK) conducts a missile launch during November 2026, Pyongyang Time.\n\nIf a single test event spans multiple calendar days, it will count only for the day on which it began.\n\nOnly test launches of ballistic missiles, cruise missiles, and anti-ship missiles will qualify.\n\nTest launches of other systems, including surface-to-air missiles (SAMs), multiple launch rocket systems (MLRS)/rocket artillery, torpedoes, or similar systems, will not qualify.\n\nResolution will be based on publicly available information from reliable sources such as official government statements, reports from international monitoring bodies like the United Nations, or reports from reputable international media.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-24T13:11:48+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.48,
-          "rationale": "Seoul called the 2026-11-04 launch the fourth in a month (https://www.thestar.com.my/news/world/2026/11/04/north-korea-fires-multiple-missiles-in-fourth-weapons-launch-in-a-month-seoul-says), and KCNA reported a strategic cruise missile test on 2026-11-02 (https://www.tasnimnews.ir/en/news/2026/11/03/3739008/north-korea-test-fires-strategic-cruise-missiles-kcna/amp), giving about two qualifying days so far. The Nov 4 air-defense test does not count, and the Nov 7 ballistic claim looks like a 2025 misdating; no launch was found for Nov 5-24, though that search was thin. The count stays at 2 only if no further launch day occurs in the last six days and no extra day is confirmed.",
-          "sources": [
-            "https://www.thestar.com.my/news/world/2026/11/04/north-korea-fires-multiple-missiles-in-fourth-weapons-launch-in-a-month-seoul-says",
-            "https://www.tasnimnews.ir/en/news/2026/11/03/3739008/north-korea-test-fires-strategic-cruise-missiles-kcna/amp",
-            "https://www.tasnimnews.ir/en/news/2026/11/05/3740977/north-korea-says-test-fired-new-air-defense-missile-system-long-range-cruise-missile/amp"
-          ]
-        },
-        {
-          "as_of": "2026-11-24",
-          "claude": 0.48,
-          "claude_weight": -0.467612,
-          "intercept": 0.102992,
-          "market": 0.257,
-          "method": "learned_model_v1",
-          "probability": 0.207539,
-          "results": 259,
-          "slope": 0.926713
-        },
-        {
-          "as_of": "2026-11-24",
-          "intercept": 0.244908,
-          "method": "claude_calibrated_v1",
-          "probability": 0.547105,
-          "raw": 0.48,
-          "results": 285,
-          "slope": 0.698708
-        },
-        {
-          "made_at": "2026-11-24T10:24:52.124692+00:00",
-          "method": "market_price_v1",
-          "probability": 0.257
-        }
-      ],
-      "id": "polymarket-6403111",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261124",
-      "source_url": "https://polymarket.com/event/number-of-north-korea-missile-tests-in-november-2026",
-      "status": "pending",
-      "title": "Will there be exactly 2 North Korea tests in November 2026?",
       "topic": "World",
       "verdict": null
     },
@@ -23249,6 +23249,126 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
+        "probability": 0.13
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "Binance ETHUSDT was about 1,708 at 10:20 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT), so a noon ET Dec 4 close above 1,800 needs about +5.3%. Historically 143 of 996 three-day windows rose more than that (14%), and the 30-day daily volatility of 3.4% gives roughly 17-19%, but 7-day volatility is only about 1.1-1.3% and ETF outflows continued through Nov 30 (https://crypto.news/ethereum-price-november-2026-etf-outflows). No scheduled catalyst falls before Dec 4.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=1000",
+            "https://crypto.news/ethereum-price-november-2026-etf-outflows",
+            "https://www.federalreserve.gov/newsevents/2026-december.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.13,
+          "claude_weight": -0.162458,
+          "intercept": 0.101999,
+          "market": 0.15,
+          "method": "learned_model_v1",
+          "probability": 0.176676,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.256284,
+          "raw": 0.13,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.15
+        }
+      ],
+      "id": "polymarket-7397530",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-04",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://polymarket.com/event/ethereum-above-on-december-4-2026",
+      "status": "pending",
+      "title": "Will the price of Ethereum be above $1,800 on December 4?",
+      "topic": "Crypto",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.05
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for SOL/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the SOL/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/SOL_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance SOL/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.05,
+          "rationale": "Binance SOLUSDT was 73.35 at 10:29 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT), so a noon ET Dec 4 close above 80 needs about +9.1%. Only 8.7% of historical three-day windows rose that much, daily volatility is 3.35%, no close from Nov 14 to Nov 30 reached 80, and spot SOL ETFs still had net outflows on Nov 30 (https://panews.io/articles/01a22f52-ee75-71f4-a8ec-f50b5f23b40b). The next unlock falls on Dec 11, after resolution.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=31",
+            "https://panews.io/articles/01a22f52-ee75-71f4-a8ec-f50b5f23b40b",
+            "https://www.tradingpedia.com/2026/11/30/solana-falters-as-etf-outflows-bearish-signals-persist/"
+          ]
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.05,
+          "claude_weight": -0.162458,
+          "intercept": 0.101999,
+          "market": 0.09,
+          "method": "learned_model_v1",
+          "probability": 0.117078,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.142017,
+          "raw": 0.05,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.09
+        }
+      ],
+      "id": "polymarket-7397589",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-04",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://polymarket.com/event/solana-above-on-december-4-2026",
+      "status": "pending",
+      "title": "Will the price of Solana be above $80 on December 4?",
+      "topic": "Crypto",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
         "probability": 0.97
       },
       "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
@@ -23362,6 +23482,117 @@
       "status": "pending",
       "title": "Will Trump's approval rating be at least 38.0 on December 4, 2026?",
       "topic": "Politics",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.14
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.14,
+          "rationale": "Binance ETHUSDT was about 1,707 at 10:25 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT), so a noon ET Dec 5 close above 1,800 needs about +5.4%, around 0.8 of a four-day standard deviation at 3.4% daily volatility. Seven-day volatility is only 1.3% and ETF outflows persisted through Nov 30 (https://crypto.news/ethereum-price-november-2026-etf-outflows). No FOMC or CPI event falls before Dec 5, and the estimate is kept one point above the Dec 4 question because of the extra day.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
+            "https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
+            "https://crypto.news/ethereum-price-november-2026-etf-outflows",
+            "https://www.federalreserve.gov/newsevents/2026-december.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.14,
+          "claude_weight": -0.162458,
+          "intercept": 0.101999,
+          "market": 0.165,
+          "method": "learned_model_v1",
+          "probability": 0.193754,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.267925,
+          "raw": 0.14,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.165
+        }
+      ],
+      "id": "polymarket-7425133",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-05",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://polymarket.com/event/ethereum-above-on-december-5-2026",
+      "status": "pending",
+      "title": "Will the price of Ethereum be above $1,800 on December 5?",
+      "topic": "Crypto",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.55
+      },
+      "detail": "Will the first published U.S. 10-year Treasury constant-maturity yield (FRED DGS10) for 2026-12-04 be above 4.94 percent?",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:39:57+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.55,
+          "rationale": "The official 10-year was 4.94 on 2026-11-27 and 4.93 on 2026-11-30 (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611), while CNBC had it near 4.965 on 2026-12-01 (https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html), about 2.5 bp above the strict threshold. Five-day windows rise about 50% of the time, but the November payrolls report lands on the target day itself (https://www.bls.gov/schedule/2026/12_sched_list.htm), so the spread is wide (roughly 12 bp) and a tie at 4.94 counts as NO. A small edge from the pre-open level above the threshold is partly offset by that noise and the earlier 25 bp drop.",
+          "sources": [
+            "https://fred.stlouisfed.org/series/DGS10",
+            "https://www.federalreserve.gov/releases/h15/",
+            "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
+            "https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html",
+            "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+          ]
+        },
+        {
+          "method": "statistical_baseline_v1",
+          "probability": 0.5169133192389006
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.601437,
+          "raw": 0.55,
+          "results": 310,
+          "slope": 0.702707
+        }
+      ],
+      "id": "e13ca0db7b60dd57",
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-07",
+      "scored": true,
+      "series": "treasury_10y",
+      "series_label": "10-year U.S. Treasury yield",
+      "source": "prospective_daily_20261201",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10",
+      "status": "pending",
+      "title": "Will the 10-year U.S. Treasury yield on Dec 4, 2026 be above 4.94%?",
+      "topic": "Interest rates",
       "verdict": null
     },
     {
@@ -23490,6 +23721,193 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
+        "probability": 0.35
+      },
+      "detail": "A by-election for the Canadian federal electoral district of Saint-Hyacinthe\u2014Bagot\u2014Acton is currently scheduled to be held on December 7, 2026.\n\nThis market will resolve according to the candidate who wins the 2026 Saint-Hyacinthe\u2014Bagot\u2014Acton by-election.\n\nIf the election results are not known definitively by December 31, 2026, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be a consensus of credible reporting. In case of ambiguity, this market will resolve solely based on official election results as published by Elections Canada (https://www.elections.ca/).",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.35,
+          "rationale": "338Canada's projection updated 2026-11-29 shows BQ 41% and LPC 38% (both plus or minus 7) with 71% vs 29% win odds for the Bloc (https://338canada.com/24066e.htm); it is a general-election model, not a by-election poll. The Bloc won the seat in 2025 with 43.9%, while Liberal candidate Chantal Soucy is a former CAQ MNA with a name profile (https://www.noovo.info/nouvelles/politique/article/trois-elections-partielles-federales-vont-se-tenir-au-quebec-le-7-decembre/, 2026-11-01). Previous-party retention in federal by-elections is about 77% (10 of 13) in the digest's count, which favors the Bloc, but the gap is within the margin of error and no riding poll exists.",
+          "sources": [
+            "https://338canada.com/24066e.htm",
+            "https://www.noovo.info/nouvelles/politique/article/trois-elections-partielles-federales-vont-se-tenir-au-quebec-le-7-decembre/",
+            "https://www.elections.ca/home.aspx",
+            "https://en.wikipedia.org/wiki/List_of_federal_by-elections_in_Canada"
+          ]
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.35,
+          "claude_weight": -0.411057,
+          "intercept": 0.101999,
+          "market": 0.245,
+          "method": "learned_model_v1",
+          "probability": 0.233536,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.458953,
+          "raw": 0.35,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.245
+        }
+      ],
+      "id": "polymarket-6618898",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-07",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://polymarket.com/event/saint-hyacinthebagotacton-by-election-winner-1793634152133",
+      "status": "pending",
+      "title": "Will Chantal Soucy win the 2026 Saint-Hyacinthe\u2014Bagot\u2014Acton by-election?",
+      "topic": "Politics",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.3
+      },
+      "detail": "This market will immediately resolve to \"Yes\" if any Binance 1-minute candle for ETH/USDT during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"High\" price equal to or greater than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"High\" prices available at https://www.binance.com/en/trade/ETH_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance ETH/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.3,
+          "rationale": "Binance showed ETH at $1,706.91 at 10:21 UTC on 2026-12-01 with a 24h high of $1,713.22 (https://www.binance.com/en/price/ethereum), and the highest hourly high since the window opened was 1,716.40 (Binance 1h klines), so $1,800 needs about +5.3% at any one-minute high before 04:59 UTC Dec 7. A driftless touch probability is about twice the terminal probability: roughly 0.35-0.5 at the 30-day volatility of 3.4%, but lower given 7-day volatility near 1.2% and continued ETF outflows (https://crypto.news/ethereum-price-november-2026-etf-outflows). This is kept above the Dec 4 and Dec 5 above-1,800 closes because a single wick counts.",
+          "sources": [
+            "https://www.binance.com/en/price/ethereum",
+            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&startTime=1796101200000&endTime=1796620000000&limit=200",
+            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
+            "https://crypto.news/ethereum-price-november-2026-etf-outflows"
+          ]
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.3,
+          "claude_weight": -0.162458,
+          "intercept": 0.101999,
+          "market": 0.395,
+          "method": "learned_model_v1",
+          "probability": 0.440385,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.419468,
+          "raw": 0.3,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.395
+        }
+      ],
+      "id": "polymarket-7468931",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-07",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://polymarket.com/event/what-price-will-ethereum-hit-november-30-december-6-2026",
+      "status": "pending",
+      "title": "Will Ethereum reach $1,800 November 30-December 6?",
+      "topic": "Crypto",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.91
+      },
+      "detail": "If DeepSeek is the Highest usage model company model on OpenRouter Top Model by weekly usage on week of Nov 30, 2026, then the market resolves to Yes.\n\nThis event will resolve based on the updated values for the week of Nov 30, 2026. The \"Highest usage model company\" refers to the model author company of the single model with the greatest weekly token volume as displayed on the OpenRouter Top Models chart, not the company with the greatest aggregate token volume across all of its models.\n\nTied rankings shall be resolved using the publisher's official tie-breaking methodology; if none exists, all tied entities share the highest rank among them.\n\nIf multiple candidates are tied for a given rank, then their Contracts will resolve to $1/(the number of candidates tied), rounded down.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.91,
+          "rationale": "The OpenRouter weekly tokens list shows DeepSeek V4.1 Flash 1017 first at 107.3T (https://openrouter.ai/rankings), and for the week of Nov 9 it led at 55.4T tokens, more than three times the runner-up (https://officechai.com/ai/these-are-the-top-ai-models-on-openrouter-by-number-of-tokens-november-2026/, 2026-11-15). It also led the Oct 5-11 and Jul 27-Aug 2 weeks. The risks are that the page is undated, a non-DeepSeek model such as GPT 5.6 Luna could surge, and the author label could differ; the lead is large enough that none of these is likely.",
+          "sources": [
+            "https://openrouter.ai/rankings",
+            "https://openrouter.ai/rankings?view=week",
+            "https://officechai.com/ai/these-are-the-top-ai-models-on-openrouter-by-number-of-tokens-november-2026/",
+            "https://magica.com/news/chinese-models-openrouter-weekly-token-usage",
+            "https://technode.com/2026/08/05/deepseek-v4-flash-tops-openrouter-weekly-ranking-with-7-22-trillion-tokens/"
+          ]
+        },
+        {
+          "made_at": "2026-12-01T12:42:15.954522+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.94,
+          "rationale": "DeepSeek V4.1 Flash 1017 led the Nov 9 week at 55.4T tokens with more than three times the runner-up, and tops the live page at 107.3T; a single-model flip in a week is unlikely. Close to market."
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.91,
+          "claude_weight": 0.389028,
+          "intercept": 0.101999,
+          "market": 0.93,
+          "method": "learned_model_v1",
+          "probability": 0.922958,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.869467,
+          "raw": 0.91,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.93
+        }
+      ],
+      "id": "kalshi-KXTOPUSAGEAI-26NOV30-DEEP",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-07",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://kalshi.com/events/KXTOPUSAGEAI-26NOV30",
+      "status": "pending",
+      "title": "Most popular AI this week: DeepSeek?",
+      "topic": "Tech",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
         "probability": 0.4
       },
       "detail": "This market will resolve to \"Yes\" if SpaceXAI's next Grok model (4.8+) is made available to the general public between market creation and the specified date (ET). Otherwise, this market will resolve to \"No\".\n\nA qualifying model must have a name or model identifier that includes \"Grok\" and be designated as version 4.8 or higher, regardless of capitalization or surrounding prefixes, suffixes, dates, or descriptors. For example, a version 4.8 or higher named in the same manner as Grok 4.5, Grok 4.6, or Grok 4.7 would qualify, including reasoning, Fast, Heavy, or similar variants carrying a 4.8 or higher designation and a new whole-number generation such as Grok 5, while models whose name does not include \"Grok\" or which retain a version designation below 4.8, such as Grok 4.7 (released September 21, 2026), including any rollout, promotion, or snapshot of it, will not qualify. Separately numbered product lines that do not carry the core Grok version designation, such as Grok Code Fast or Grok Imagine, will not qualify, and version numbers of the Grok app, website, or other products that do not correspond to a new underlying model will not qualify.\n\nA qualifying model must be launched and publicly accessible, including via open beta or open rolling waitlist signups. A closed beta or any form of private access will not suffice. The release must either be clearly defined and publicly announced by SpaceXAI as accessible to the general public, or otherwise be made publicly accessible and explicitly labeled on the company's official website. Labeling errors, placeholder text, or version names displayed on the website that do not correspond to a model that is actually accessible to the general public will not qualify.\n\nThe primary resolution source for this market will be official information from SpaceXAI, with additional verification from a consensus of credible reporting.",
@@ -23549,6 +23967,71 @@
       "source_url": "https://polymarket.com/event/next-grok-model-4pt8-released-by",
       "status": "pending",
       "title": "Next Grok Model (4.8+) released by December 7, 2026?",
+      "topic": "Tech",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.88
+      },
+      "detail": "This market will resolve to the AI lab with the highest market share on OpenRouter for the week of November 30 to December 6, 2026.\n\nA lab's market share is the percentage displayed for that lab in the Market Share chart, set to Percentage, for the week of November 30 to December 6, 2026. The \"stealth\" and \"others\" groupings are not labs; if either occupies the relevant rank, it will be skipped and the next ranked lab will be used.\n\nThis market will resolve according to the figures displayed for the week of November 30 to December 6, 2026 once the figures for the week of December 7, 2026 are first displayed. If the figures for the week of December 7, 2026 have not been displayed by 11:59 PM ET on December 11, 2026, this market will resolve according to the figures displayed for the week of November 30 to December 6, 2026 at that time. If no data is available for the week of November 30 to December 6, 2026 at that time, this market will resolve to \"Other\".\n\nThe AI labs will be primarily ranked by the percentage displayed in the Market Share chart, set to Percentage. If two or more labs are tied on market share in percentage terms, the lab with the larger token count displayed in the Absolute view of the chart will be ranked higher. If a tie still remains, the lab whose listed name comes first alphabetically will be ranked higher. This market will resolve to the AI lab ranked 1st after applying this ranking.\n\nThe resolution source for this market is https://openrouter.ai/rankings.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.88,
+          "rationale": "Search snapshots of the OpenRouter author chart show DeepSeek first in all five sampled weeks, with 31.8% for the week of Nov 2 and 29.5% for the week of Nov 23 (https://openrouter.ai/rankings), and the weekly tokens list has DeepSeek V4.1 Flash 1017 first at 107.3T (https://openrouter.ai/rankings?view=week). The lead has narrowed from 31.8% to 29.5% and Google came within 0.3 points on Sep 28, but the digest found no rival near 29% in late November. The snapshots are unverified snippets and the chart basis (requests vs tokens) is unclear, so some risk remains.",
+          "sources": [
+            "https://openrouter.ai/rankings",
+            "https://openrouter.ai/rankings?view=week",
+            "https://openrouter.ai/data/newsletter/the-token-state-of-play"
+          ]
+        },
+        {
+          "made_at": "2026-12-01T12:42:15.954522+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.9,
+          "rationale": "DeepSeek led every sampled week, at 29.5% for Nov 23, with no rival shown near that level in late November; residual risk is the unverified snippets and the requests-versus-tokens basis. Close to market."
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.88,
+          "claude_weight": 0.389028,
+          "intercept": 0.101999,
+          "market": 0.907,
+          "method": "learned_model_v1",
+          "probability": 0.898553,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.841647,
+          "raw": 0.88,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.907
+        }
+      ],
+      "id": "polymarket-7471223",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-08",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://polymarket.com/event/top-ai-lab-by-openrouter-market-share-week-of-november-30",
+      "status": "pending",
+      "title": "Will DeepSeek have the highest OpenRouter market share the week of November 30?",
       "topic": "Tech",
       "verdict": null
     },
@@ -23793,6 +24276,188 @@
       "source_url": "https://polymarket.com/event/swiss-national-bank-decision-in-december-2026",
       "status": "pending",
       "title": "Will the Swiss National Bank increase the SNB policy rate by 25 bps at the December meeting?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.13
+      },
+      "detail": "This is a market about inflation over the 12-month period ending November 2026, before seasonal adjustment, as reported by the Bureau of Labor Statistics.\n\nThis market will resolve to the percentage change in the Consumer Price Index (CPI) over the 12-month period ending in November 2026 according to the monthly Bureau of Labor Statistics (BLS) report.\n\nThe resolution source for this market will be the BLS Consumer Price Index report released for November 2026 (https://www.bls.gov/bls/news-release/cpi.htm), currently scheduled to be released on December 10, 2026, at 8:30 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly BLS CPI news release, which reports inflation over 12-month periods to only one decimal point (e.g., 2.9%). Thus, this is the level of precision that will be used when resolving the market.\n\nIf the BLS does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next CPI report (https://www.bls.gov/schedule). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "The Cleveland Fed nowcast updated 2026-11-30 puts November CPI year over year at 3.79% with month-over-month about 0.00% (https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting), which is about 0.14 above the top of the 3.55-3.65 rounding band for 3.6%. September was 3.7% (https://www.bls.gov/news.release/archives/cpi_10142026.htm) and October added 0.4% m/m, and gasoline fell sharply in November (https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm). The November 2025 base was built after the 2025 data gap (https://www.bls.gov/news.release/archives/cpi_12182025.htm), which adds uncertainty to the nowcast, so 3.6% is possible but not the central outcome.",
+          "sources": [
+            "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+            "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+            "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+            "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+            "https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.13,
+          "claude_weight": -0.153955,
+          "intercept": 0.101999,
+          "market": 0.25,
+          "method": "learned_model_v1",
+          "probability": 0.303446,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.256284,
+          "raw": 0.13,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.25
+        }
+      ],
+      "id": "polymarket-7004032",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-10",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://polymarket.com/event/november-inflation-us-annual",
+      "status": "pending",
+      "title": "Will annual inflation be 3.6% in November?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.42
+      },
+      "detail": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies for November 2026, as published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The November 2026 release is presently scheduled for December 10, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value is exactly equal to the boundary between two brackets (e.g., $2.100), this market will resolve to the higher range bracket.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.42,
+          "rationale": "FRED shows October 2026 at $2.320 and September at $2.272 (https://fred.stlouisfed.org/data/APU0000708111.txt, updated 2026-11-10), so the 2.30-2.40 bracket needs November to move between about -0.9% and +3.4%. Monthly changes in 2026 have had a standard deviation near 3.5%, which implies roughly 40-45%, while the 43-month hand count gave only 23% in a more volatile regime. The Cal-Maine cull of 1.76 million birds (https://www.fooddive.com/news/cal-maine-eggs-bird-flu-florida-production-pause/875172/, 2026-11-19) pushes up but retail lags, and soft wholesale prices push down (unverified).",
+          "sources": [
+            "https://fred.stlouisfed.org/series/APU0000708111",
+            "https://fred.stlouisfed.org/data/APU0000708111.txt",
+            "https://www.fooddive.com/news/cal-maine-eggs-bird-flu-florida-production-pause/875172/",
+            "https://aljazeera.com/economy/2026/11/18/largest-us-egg-producer-to-cull-1-8-million-birds-after-bird-flu-outbreak",
+            "https://www.bls.gov/schedule/news_release/cpi.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.42,
+          "claude_weight": -0.153955,
+          "intercept": 0.101999,
+          "market": 0.455,
+          "method": "learned_model_v1",
+          "probability": 0.487588,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.510905,
+          "raw": 0.42,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.455
+        }
+      ],
+      "id": "polymarket-7024549",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-11",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://polymarket.com/event/price-of-dozen-eggs-in-november-2026",
+      "status": "pending",
+      "title": "Will a dozen eggs cost between $2.30 and $2.40 in November?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.27
+      },
+      "detail": "This is a market about the one-month percent change in the seasonally adjusted Consumer Price Index for All Urban Consumers (CPI-U) published by the Bureau of Labor Statistics (BLS).\n\nThis market will resolve to the one-month percent change in the seasonally adjusted Consumer Price Index for All Urban Consumers (CPI-U) in November 2026 according to the monthly BLS report.\n\nThe resolution source for this market will be the BLS Consumer Price Index report released for November 2026 (https://www.bls.gov/bls/news-release/cpi.htm), currently scheduled to be released on December 10, 2026, at 8:30 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly Consumer Price Index for All Urban Consumers (CPI-U) which BLS reports to one decimal point (e.g. 0.4%). Thus, this is the level of precision that will be used when resolving the market.\n\nIf the BLS does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next CPI report (https://www.bls.gov/schedule). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.27,
+          "rationale": "The Cleveland Fed nowcast of 2026-11-30 puts November CPI month over month at -0.00% with core at 0.21% (https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting), right on the 0.0% rounding band (-0.05 to +0.05). Weekly gasoline fell from about $4.28 in October to about $3.90 in November (https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm), pulling headline down, but October was +0.4% with core 0.3% (https://www.bls.gov/news.release/archives/cpi_11102026.htm), and the nowcast core of 0.21 may be low. Only 6 of 77 Novembers printed 0.0% historically, so the nowcast is the main support.",
+          "sources": [
+            "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+            "https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm",
+            "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+            "https://www.wcax.com/2026/11/10/average-price-gas-falls-below-4-gallon-across-us/?outputType=amp"
+          ]
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.27,
+          "claude_weight": -0.153955,
+          "intercept": 0.101999,
+          "market": 0.22,
+          "method": "learned_model_v1",
+          "probability": 0.239242,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.394488,
+          "raw": 0.27,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.22
+        }
+      ],
+      "id": "polymarket-7001287",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-11",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://polymarket.com/event/november-inflation-us-monthly",
+      "status": "pending",
+      "title": "Will November 2026 CPI MoM be 0.0%?",
       "topic": "Economy",
       "verdict": null
     },
@@ -24067,7 +24732,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20401913923223186,
+    "brier": 0.2017952099333934,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -24095,16 +24760,16 @@
           "rule": 0.11523577566666666
         },
         "counted": {
-          "dates": 8,
-          "difference": -0.020215212352941186,
+          "dates": 9,
+          "difference": -0.0158804305,
           "interval": [
-            -0.040184,
-            -0.001555
+            -0.034686,
+            0.000788
           ],
-          "market": 0.12351962411764707,
+          "market": 0.1119791805,
           "meets_bar": false,
-          "questions": 17,
-          "rule": 0.10330441176470588
+          "questions": 20,
+          "rule": 0.09609875
         },
         "id": "tech_move_v1",
         "label": "Tech questions",
@@ -24125,16 +24790,16 @@
           "rule": 0.16358129204651162
         },
         "counted": {
-          "dates": 17,
-          "difference": -0.0013366322388059793,
+          "dates": 18,
+          "difference": -0.0026234451249999846,
           "interval": [
-            -0.011313,
-            0.007348
+            -0.010764,
+            0.005525
           ],
-          "market": 0.16876904537313434,
+          "market": 0.162615572375,
           "meets_bar": false,
-          "questions": 67,
-          "rule": 0.16743241313432836
+          "questions": 80,
+          "rule": 0.15999212725
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -24152,16 +24817,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 7,
-          "difference": -0.019327100624999996,
+          "dates": 8,
+          "difference": -0.017457032105263143,
           "interval": [
-            -0.04924,
-            0.003054
+            -0.042829,
+            0.001343
           ],
-          "market": 0.129214600625,
+          "market": 0.11616755842105263,
           "meets_bar": false,
-          "questions": 16,
-          "rule": 0.10988750000000001
+          "questions": 19,
+          "rule": 0.09871052631578948
         },
         "id": "tech_second_look_v1",
         "label": "Second look on Tech",
@@ -24179,16 +24844,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 16,
-          "difference": -0.005104663037688556,
+          "dates": 17,
+          "difference": -0.003109626462445919,
           "interval": [
-            -0.017326,
-            0.005217
+            -0.013815,
+            0.00538
           ],
-          "market": 0.1538311604918033,
+          "market": 0.14980298027027025,
           "meets_bar": false,
-          "questions": 61,
-          "rule": 0.14872649745411473
+          "questions": 74,
+          "rule": 0.14669335380782433
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -24196,7 +24861,7 @@
         "status": "testing"
       }
     ],
-    "pending": 61,
+    "pending": 59,
     "progress": {
       "changes": [
         {
@@ -24222,10 +24887,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.1884611111111111,
-          "market": 0.16008346527777778,
-          "ours": 0.1835273164949861,
-          "questions": 72
+          "claude": 0.18225882352941178,
+          "market": 0.15562034411764705,
+          "ours": 0.1780796092663412,
+          "questions": 85
         },
         "before": {
           "claude": 0.2016852380952381,
@@ -24300,36 +24965,36 @@
           "wrong": 6
         },
         {
-          "claude": 0.20786666666666667,
-          "market": 0.08561601166666667,
-          "ours": 0.20786666666666667,
-          "questions": 12,
-          "right": 9,
+          "claude": 0.176688,
+          "market": 0.1091644756,
+          "ours": 0.176688,
+          "questions": 25,
+          "right": 19,
           "start": "2026-11-23",
-          "wrong": 3
+          "wrong": 6
         }
       ]
     },
-    "resolved": 315,
-    "right": 220,
+    "resolved": 328,
+    "right": 230,
     "toss_ups": 3,
-    "total": 384,
+    "total": 395,
     "unscored": 6,
     "vs_market": {
-      "claude": 0.19830886524822694,
-      "claude_questions": 282,
-      "market": 0.1549637990070922,
-      "ours": 0.198788623360422,
-      "questions": 282,
+      "claude": 0.19608779661016948,
+      "claude_questions": 295,
+      "market": 0.1539034273559322,
+      "ours": 0.19654641283945423,
+      "questions": 295,
       "since_anchored": {
-        "claude": 0.1993716417910448,
+        "claude": 0.19100875,
         "date": "2026-11-10",
-        "market": 0.16876904537313434,
-        "ours": 0.19066468507462686,
-        "questions": 67
+        "market": 0.162615572375,
+        "ours": 0.18371667375,
+        "questions": 80
       }
     },
-    "wrong": 92
+    "wrong": 95
   },
   "version": "track_record_v2"
 }

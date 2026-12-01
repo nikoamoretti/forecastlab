@@ -1,0 +1,2032 @@
+{
+ "kalshi-KXTOPUSAGEAI-26NOV30-DEEP": {
+  "against": "The strongest case for a non-DeepSeek resolution is that the only dated company-level data I could open that is not about DeepSeek shows OpenAI's GPT 5.6 Luna as the dominant token model in September 2026: the Sep 22, 2026 OpenRouter newsletter gives it 47% of OpenAI-plus-Anthropic token volume for the week of Sep 14, and The Decoder (Sep 17, 2026) says it had 'recently dominated' OpenRouter token consumption.\nThat shows the leader can change within months.\nHowever, the newsletter's 47% is a share of two companies' combined volume, not a share of all OpenRouter traffic, so it does not establish a #1 single model in that week, and neither source covers the week of Nov 30.\nThe later dated DeepSeek leads (Oct 5-11, and the Nov 9 week reported as 55.4T tokens) are the more recent evidence against this outcome.",
+  "base_rate": "Reference class: the single top model by weekly tokens on OpenRouter, by author company.\nCounted from the dated weekly snapshots I could open: 2 weeks (Jul 28-Aug 3, 2026 and the week of Nov 9, 2026), both DeepSeek; no dated 2026 week with a different company at #1 was found.\nThis is not a full count: I found no archive of weekly leaders covering 2025 through mid-2026, so the count does not cover the whole history.\nUndated 2025-era category snapshots (roleplay, translation, scripting, marketing) show Anthropic's Claude Sonnet 4.5 first in several categories, but none is an overall weekly #1 fo",
+  "brief": "The question resolves on the author company of the single model with the most weekly tokens on the OpenRouter Top Models chart for the week of 2026-11-30; company-level aggregates do not count (https://openrouter.ai/rankings). The opened rankings page on 2026-12-01 shows DeepSeek V4.1 Flash 1017 first at about 107.3T tokens per week, with no date range, so it cannot be tied to the target week. For the week of Nov 9, 2026, DeepSeek V4.1 Flash 1017 led at 55.4T tokens (27.8% of the total), more than three times the runner-up (https://officechai.com/ai/these-are-the-top-ai-models-on-openrouter-by-number-of-tokens-november-2026/, 2026-11-15). DeepSeek V4.1 Flash also led Oct 5-11 with 41 trillion tokens (https://magica.com/news/chinese-models-openrouter-weekly-token-usage, 2026-10-12), and DeepSeek V4 Flash led Jul 27-Aug 2 with 7.22 trillion (https://technode.com/2026/08/05/deepseek-v4-flash-tops-openrouter-weekly-ranking-with-7-22-trillion-tokens/). The dated base rate is 2 of 2 opened weeks, plus the Oct and live-page leads, with no dated 2026 week showing another company first. In mid-September, OpenAI's GPT 5.6 Luna had 47% of combined OpenAI-and-Anthropic token volume and had recently dominated consumption (https://openrouter.ai/data/newsletter/the-token-state-of-play, https://the-decoder.com/openrouters-staggering-token-chart-is-the-ai-bubble-debate-in-a-single-image/), which shows leadership can change within months. Search snippets disagree on figures for some snapshots (56.9T and 50.7T versus 107.3T). The question does not say which snapshot is used, variants are ranked separately, and no source covers weeks between Oct 11 and Nov 30 except Nov 9. A new top model from another lab, or a DeepSeek model split across variants, would change the answer.",
+  "brief_written_at": "2026-12-01T12:40:41+00:00",
+  "different_now": "The dated weekly leaders I could open (Jul 27\u2013Aug 2, Oct 5\u201311) and the live page's top entry are all DeepSeek, so nothing in these sources points to another company.\nThe live page shows a large lead in the snapshot I opened (107.3T), but the page has no date, so that snapshot cannot be tied to the week of Nov 30.\nNo scheduled event before 2026-12-07 bears on this question; the only mechanism is OpenRouter's own weekly refresh, which will set the figure used at resolution.",
+  "facts": [
+   {
+    "fact": "The OpenRouter rankings page describes its leaderboard as ranked by tokens processed through the OpenRouter API across text and media modalities.",
+    "source": 0
+   },
+   {
+    "fact": "The rankings page has a section headed 'Top models (weekly tokens)'.\nWhen opened, its top entry was DeepSeek V4.1 Flash 1017 at about 107.3T tokens per week, with no date range shown on the page.",
+    "source": 0
+   },
+   {
+    "fact": "Search snippets from other OpenRouter ranking snapshots (not opened) disagree with the opened page: one lists DeepSeek V4.1 Flash 1017 first at about 56.9T, and another monthly view lists DeepSeek V4 Flash 0731 first at about 50.7T.",
+    "source": 1
+   },
+   {
+    "fact": "For the week of July 28 to August 3, 2026, DeepSeek's V4-Flash was the top model on OpenRouter by weekly tokens, at 7.1 trillion tokens.",
+    "source": 3
+   },
+   {
+    "fact": "For the week of November 9, 2026, DeepSeek V4.1 Flash 1017 was the top OpenRouter model at 55.4T tokens (27.8% of the total), more than three times the runner-up's tokens; the article was published November 15, 2026.",
+    "source": 2
+   },
+   {
+    "fact": "The undated OpenRouter weekly rankings page lists DeepSeek V4.1 Flash 1017 first, at 107.3T tokens per week.",
+    "source": 1
+   },
+   {
+    "fact": "The OpenRouter rankings page's 'Top models (weekly tokens)' list shows DeepSeek V4.1 Flash 1017 first at 107.3T tokens/week, with no week range or date shown on the page (opened 2026-12-01).",
+    "source": 1
+   },
+   {
+    "fact": "DeepSeek V4 Flash was first in OpenRouter's weekly model-usage ranking for July 27 to Aug.\n2, 2026, with 7.22 trillion tokens.",
+    "source": 4
+   },
+   {
+    "fact": "DeepSeek V4.1 Flash was first in OpenRouter's token ranking for Oct.\n5\u201311, 2026, processing 41 trillion tokens, up 60% from the prior week.",
+    "source": 5
+   },
+   {
+    "fact": "In the week of Sep 14, 2026, OpenAI's GPT 5.6 Luna took 47% of combined OpenAI and Anthropic token volume on OpenRouter, and had been as high as 65% of that spend in prior weeks.",
+    "source": 6
+   },
+   {
+    "fact": "As of Sep 17, 2026, The Decoder reported that OpenAI's GPT 5.6 Luna had recently dominated token consumption on OpenRouter.",
+    "source": 7
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against"
+  ],
+  "quotes_checked_at": "2026-12-01T10:33:03.627405+00:00",
+  "research_cost_usd": 0.2401,
+  "research_failed": null,
+  "research_seconds": 226.5,
+  "researched_at": "2026-12-01T10:30:47+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "",
+    "quotes": [
+     "LLM leaderboards by real-world usage, ranked by tokens processed through the OpenRouter API across text and media modalities.",
+     "Top models (weekly tokens)"
+    ],
+    "title": "OpenRouter AI Model Rankings",
+    "url": "https://openrouter.ai/rankings",
+    "verified": false
+   },
+   {
+    "published": "",
+    "quotes": [
+     "1.\nDeepSeek V4.1 Flash 1017 \u2014 107.3T tokens/week.",
+     "1.\n[DeepSeek V4.1 Flash 1017](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017) \u2014 107.3T tokens/week."
+    ],
+    "title": "OpenRouter AI Model Rankings (weekly view, search result only, not opened)",
+    "url": "https://openrouter.ai/rankings?view=week",
+    "verified": false
+   },
+   {
+    "published": "2026-11-15",
+    "quotes": [
+     "This is the runaway leader.\nOn its own, the model handles more than a quarter of everything flowing through OpenRouter, and more than three times as many tokens as the runner-up."
+    ],
+    "title": "These are the top AI models on OpenRouter by number of tokens, November 2026",
+    "url": "https://officechai.com/ai/these-are-the-top-ai-models-on-openrouter-by-number-of-tokens-november-2026/",
+    "verified": null
+   },
+   {
+    "published": "2026-08-04",
+    "quotes": [
+     "DeepSeek's V4-Flash topped rankings with 7.1 trillion tokens in weekly usage, followed by Xiaomi's MiMo-V2.5 with 5.4 trillion, Tencent's Hy3 with 4.89 trillion, DeepSeek's V4-Pro with 3.1 trillion and Z.AI's GLM-5.2 with 2.87 trillion."
+    ],
+    "title": "China's AI models lead the pack as DeepSeek tops ranking",
+    "url": "https://news.cgtn.com/news/2026-08-04/China-s-AI-models-lead-the-pack-as-DeepSeek-tops-ranking-1PkI2wCJuW4/p.html",
+    "verified": true
+   },
+   {
+    "published": "2026-08-05",
+    "quotes": [
+     "DeepSeek V4 Flash ranked first in OpenRouter\u2019s weekly model-usage ranking for July 27 to Aug.\n2, with 7.22 trillion tokens processed on the multi-model aggregation platform."
+    ],
+    "title": "DeepSeek V4 Flash tops OpenRouter weekly ranking with 7.22 trillion tokens",
+    "url": "https://technode.com/2026/08/05/deepseek-v4-flash-tops-openrouter-weekly-ranking-with-7-22-trillion-tokens/",
+    "verified": true
+   },
+   {
+    "published": "2026-10-12",
+    "quotes": [
+     "DeepSeek V4.1 Flash led OpenRouter's Oct.\n5\u201311 token ranking and Chinese models filled the top five.",
+     "The body also says DeepSeek V4.1 Flash \"processed 41 trillion tokens on OpenRouter from Oct.\n5\u201311, up 60% from the prior week.\""
+    ],
+    "title": "Chinese models lead OpenRouter's weekly token ranking",
+    "url": "https://magica.com/news/chinese-models-openrouter-weekly-token-usage",
+    "verified": false
+   },
+   {
+    "published": "2026-09-22",
+    "quotes": [
+     "On tokens, one model dominates.\nGPT 5.6 Luna took 47% of combined OpenAI and Anthropic token volume in the week of Sep 14 - and has been as high as 65% of spend in prior weeks.",
+     "Measured in tokens, OpenAI models took 78% of combined OpenAI and Anthropic usage in the week of Sep 14."
+    ],
+    "title": "OpenRouter newsletter: The Token State of Play",
+    "url": "https://openrouter.ai/data/newsletter/the-token-state-of-play",
+    "verified": true
+   },
+   {
+    "published": "2026-09-17",
+    "quotes": [
+     "OpenAI's GPT 5.6 Luna recently dominated token consumption on OpenRouter, though that doesn't necessarily mean more people are using it.\nThe model may simply generate more tokens per prompt."
+    ],
+    "title": "OpenRouter's staggering token chart is the AI bubble debate in a single image",
+    "url": "https://the-decoder.com/openrouters-staggering-token-chart-is-the-ai-bubble-debate-in-a-single-image/",
+    "verified": true
+   }
+  ],
+  "unknowns": [
+   "The live rankings page shows no date range, so the week of Nov 30 cannot be confirmed from it; the question does not say which snapshot (captured now or on 2026-12-07) is used.",
+   "The OpenRouter page does not state its time zone or week boundaries.",
+   "Search snippets (not opened, so not cited) disagree on figures for November snapshots, including a Nov 9 week and a week through Nov 16; the FourWeekMBA page that reports the Nov 16 figure returned HTTP 403 and could not be read.",
+   "Variant versus author attribution: the top entry is a variant (DeepSeek V4.1 Flash 1017); the question counts the author company, which the page's URL slug shows as deepseek, but the chart's author label was not directly visible in the opened text.",
+   "No dated source covers the weeks between Oct 11 and Nov 30, or any week in 2025 to mid-2026 where another company led, so the leadership streak's length is unknown.",
+   "Neither opened source covers the week of Nov 30, 2026, or any week between Sep 22 and Nov 30; a switch of leader in that gap is unobserved."
+  ]
+ },
+ "polymarket-6618898": {
+  "against": "The strongest evidence that the Bloc, not the Liberals, holds the outcome in this race: 338Canada's riding projection, last updated 2026-11-29, gives the BQ a 71% chance of winning and the LPC 29%, and projects the BQ ahead on vote share (41% to 38%, both \u00b17).\nThe page says these odds are for a general election held today, not for the by-election.\nThe riding also returned the Bloc in 2025 with 43.9% (per the 338Canada page).\nCandidate-side evidence from the earlier pass: the Bloc candidate Caroline \u00c9mond is a former F\u00e9d\u00e9ration internationale du lait executive; the Liberal candidate Soucy is a recent CAQ-to-Liberal switcher.\nThe base-rate sample also says previous-party retention in federal by-elections is common, though the earlier count is unverified.",
+  "base_rate": "Reference class: federal by-elections in which the seat's previous party kept it.\nCounted by hand from the Wikipedia tables: 43rd Parliament (2019\u20132021) 2 of 2 retained; 44th Parliament (2021\u20132025) 8 of 11 retained; together 10 of 13 (about 77%).\nThe 45th Parliament table has 13 rows, but 6 are dated 2026 and 6 are still pending, so it is not counted.\nThe 42nd Parliament was not counted because the page text I could read stopped partway through.\nThe 37th\u201341st totals (30 of 44 retained) come from a summary I could not check against the rows.\nThe full 2000\u20132025 count is therefore not verified.\nT",
+  "brief": "The by-election in Saint-Hyacinthe-Bagot-Acton is scheduled for Monday 2026-12-07 (https://www.elections.ca/home.aspx). The candidates reported on 2026-11-01 are Chantal Soucy (Liberal), Mathieu Boisvert (NDP), Luc Brodeur-Jourdain (Conservative) and Caroline Emond (Bloc Quebecois) (https://www.noovo.info/nouvelles/politique/article/trois-elections-partielles-federales-vont-se-tenir-au-quebec-le-7-decembre/). The seat was won by the Bloc in 2025 with 43.9%, and Simon-Pierre Savard-Tremblay sat as an independent from 2026-05-28 before resigning to run for the Parti Quebecois (https://en.wikipedia.org/wiki/List_of_federal_by-elections_in_Canada). The 338Canada projection updated 2026-11-29 gives BQ 41% and LPC 38% (both plus or minus 7), CPC 13% and NDP 4%, with 71% win odds for the Bloc and 29% for the Liberals (https://338canada.com/24066e.htm); it is a model run as if for a general election, not a by-election poll. Soucy is a former CAQ MNA with eight years in the Quebec legislature (https://www.noovo.info/nouvelles/politique/article/lex-deputee-caquiste-chantal-soucy-passe-au-parti-liberal-du-canada/, 2026-10-22). By hand count, previous-party retention in federal by-elections was 10 of 13 (about 77%) across the 43rd and 44th Parliaments, but the seat's incumbent party is ambiguous, and one source describes a Liberal candidate named Melanie Bedard, which is unresolved. No standalone riding poll was found. Low by-election turnout, candidate profile and national government standing can all shift results from the model. The official candidate list and any local poll are what would change the picture most.",
+  "brief_written_at": "2026-12-01T12:40:41+00:00",
+  "different_now": "This is a two-party race on paper.\nThe Liberal candidate, Chantal Soucy, is a former CAQ MNA with eight years in the provincial legislature, and the Bloc candidate, Caroline \u00c9mond, is a former director general of the International Dairy Federation.\nThe seat was vacated by Simon-Pierre Savard-Tremblay, a Bloc MP who moved to the Parti Qu\u00e9b\u00e9cois.\nThe 338Canada projection of 29 November puts the Bloc three points ahead of the Liberals, with margins of \u00b17, so it is effectively a close race and does not settle the direction.\nScheduled before resolution: the vote on Monday 7 December 2026 (polls clo",
+  "facts": [
+   {
+    "fact": "Elections Canada's home page lists by-elections on December 7, 2026, and includes Saint-Hyacinthe\u2013Bagot\u2013Acton (QC) among them.",
+    "source": 0
+   },
+   {
+    "fact": "The Elections Canada home page was last modified on November 30, 2026.",
+    "source": 0
+   },
+   {
+    "fact": "Former CAQ MNA Chantal Soucy announced on October 22, 2026 that she will run for the federal Liberals in a by-election; the caption does not name the riding.",
+    "source": 1
+   },
+   {
+    "fact": "Prime Minister Mark Carney called six federal by-elections for December, reported November 1, 2026 (The Canadian Press).",
+    "source": 2
+   },
+   {
+    "fact": "On 2026-10-22, CTV reported that former CAQ MNA Chantal Soucy would run for the federal Liberals in a byelection.",
+    "source": 1
+   },
+   {
+    "fact": "CTV reported on 2026-11-01 that Prime Minister Mark Carney called six federal byelections for December; the article body did not load, so the riding list is not confirmed from that page.",
+    "source": 2
+   },
+   {
+    "fact": "The Wikipedia by-election list gives the Saint-Hyacinthe\u2014Bagot\u2014Acton writ date as 2026-11-01 and the by-election date as 2026-12-07.",
+    "source": 3
+   },
+   {
+    "fact": "The Wikipedia list gives the previous holder as 'Independent (Bloc Qu\u00e9b\u00e9cois before May 28, 2026)' and the cause as resignation to run for the Parti Qu\u00e9b\u00e9cois in the 2026 Quebec general election.\nThis conflicts with some news reports that called the seat Liberal-held.",
+    "source": 3
+   },
+   {
+    "fact": "Counted by hand from the Wikipedia tables: the 43rd Parliament (2019\u20132021) had 2 by-elections, both with the incumbent party retaining the seat; the 44th Parliament (2021\u20132025) had 11, with 8 retained and 3 not.",
+    "source": 3
+   },
+   {
+    "fact": "Noovo/CTV (published 2026-11-01) lists the Saint-Hyacinthe\u2013Bagot\u2013Acton by-election candidates as Chantal Soucy (Liberal), Mathieu Boisvert (NDP), Luc Brodeur-Jourdain (Conservative) and Caroline \u00c9mond (Bloc Qu\u00e9b\u00e9cois).",
+    "source": 4
+   },
+   {
+    "fact": "Noovo (2026-11-01) reports \u00c9lections Canada announced that six by-elections will be held on 7 December, three of them in Quebec; the article does not give a separate date for this riding.",
+    "source": 4
+   },
+   {
+    "fact": "Narcity/Canadian Press (published 2026-10-30) reports the Liberals are running Chantal Soucy and the Bloc has nominated Caroline Emond, former director general of the International Dairy Federation, and that Carney had not yet called the by-elections.",
+    "source": 5
+   },
+   {
+    "fact": "CTV (published 2026-10-22) carried the caption that former CAQ MNA Chantal Soucy will run for the federal Liberals in a by-election; the article body did not load in the fetch.",
+    "source": 1
+   },
+   {
+    "fact": "338Canada's riding page, last updated 2026-11-29, shows a projection (not a poll) of BQ 41% \u00b17 and LPC 38% \u00b17 for this riding, with CPC 13% \u00b14, NDP 4% \u00b13 and GPC 3% \u00b13; the table text is partly garbled, so these figures are approximate.",
+    "source": 6
+   },
+   {
+    "fact": "Noovo (published 2026-11-01) reports that \u00c9lections Canada announced six by-elections on 7 December 2026, three in Quebec, including Saint-Hyacinthe\u2013Bagot\u2013Acton, with Caroline \u00c9mond named as the Bloc qu\u00e9b\u00e9cois candidate.",
+    "source": 4
+   },
+   {
+    "fact": "The 338Canada riding page, last updated 2026-11-29, gives a projected odds-of-winning line of 71% for the BQ and 29% for the LPC in Saint-Hyacinthe\u2013Bagot\u2013Acton, with CPC under 1%.",
+    "source": 6
+   },
+   {
+    "fact": "The same 338Canada page, dated 2026-11-29, projects BQ at 41% \u00b17 and LPC at 38% \u00b17 in this riding, with CPC at 13% \u00b14 and NDP at 4% \u00b13; the page states this is a projection based on polls, not a poll.",
+    "source": 6
+   },
+   {
+    "fact": "The 338Canada riding page lists the BQ 2025 result in this riding at 43.9%, which is the baseline for the projection.",
+    "source": 6
+   },
+   {
+    "fact": "A 338Canada search snippet gave the same 71% BQ / 29% LPC odds but dated it 2026-11-22, a date that conflicts with the 2026-11-29 update on the page itself, so the snippet's date is not relied on.",
+    "source": 6
+   },
+   {
+    "fact": "On 2026-10-22, La Presse Canadienne reported that former CAQ MNA Chantal Soucy would run for the Liberal Party of Canada in Saint-Hyacinthe\u2014Bagot\u2014Acton, and that Carney had not yet called the by-election.",
+    "source": 7
+   },
+   {
+    "fact": "Elections Canada's home page, modified 2026-11-30, lists Saint-Hyacinthe\u2013Bagot\u2013Acton (QC) among the by-elections on December 7, 2026.",
+    "source": 0
+   },
+   {
+    "fact": "Wikipedia reports the seat was won by the Bloc Qu\u00e9b\u00e9cois in 2025; Simon-Pierre Savard-Tremblay sat as an independent from May 28, 2026, and the by-election is set for December 7, 2026.\nThe page is undated.",
+    "source": 8
+   },
+   {
+    "fact": "The Elections Canada home page, modified 2026-11-30, lists a by-election on December 7, 2026 that includes Saint-Hyacinthe\u2013Bagot\u2013Acton (QC).",
+    "source": 0
+   },
+   {
+    "fact": "On 2026-11-06, the Chief Electoral Officer's notice in Canada Gazette Part I gave 85,165 names on the preliminary lists of electors for Saint-Hyacinthe\u2014Bagot\u2014Acton for a pending by-election; the notice does not state the by-election date.",
+    "source": 9
+   },
+   {
+    "fact": "The House of Commons member page for Saint-Hyacinthe\u2014Bagot\u2014Acton shows the seat as vacant, with no Member of Parliament currently assigned; the page has no date.",
+    "source": 10
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against",
+   "gap",
+   "primary"
+  ],
+  "quotes_checked_at": "2026-12-01T10:33:03.627405+00:00",
+  "research_cost_usd": 0.3665,
+  "research_failed": null,
+  "research_seconds": 355.6,
+  "researched_at": "2026-12-01T10:30:47+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "2026-11-30",
+    "quotes": [
+     "By-elections on December 7, 2026",
+     "Saint-Hyacinthe\u2013Bagot\u2013Acton (QC)"
+    ],
+    "title": "Elections Canada home page",
+    "url": "https://www.elections.ca/home.aspx",
+    "verified": false
+   },
+   {
+    "published": "2026-10-22",
+    "quotes": [
+     "Former CAQ MNA Chantal Soucy will run for the federal Liberals in a byelection."
+    ],
+    "title": "Former CAQ vice president Chantal Soucy joins the federal Liberal Party (CTV News Montreal)",
+    "url": "https://www.ctvnews.ca/montreal/article/former-caq-vice-president-chantal-soucy-joins-the-canadian-liberal-party/",
+    "verified": false
+   },
+   {
+    "published": "2026-11-01",
+    "quotes": [
+     "Prime Minister Mark Carney calls six federal byelections for December."
+    ],
+    "title": "Prime Minister Mark Carney calls six federal byelections for December (The Canadian Press, via CTV News)",
+    "url": "https://www.ctvnews.ca/canada/article/prime-minister-mark-carney-calls-six-federal-byelections-for-december/",
+    "verified": false
+   },
+   {
+    "published": "",
+    "quotes": [
+     "This is a list of by-elections in Canada since Confederation.",
+     "By-elections are held to fill a vacancy in the Canadian House of Commons."
+    ],
+    "title": "List of federal by-elections in Canada",
+    "url": "https://en.wikipedia.org/wiki/List_of_federal_by-elections_in_Canada",
+    "verified": true
+   },
+   {
+    "published": "2026-11-01",
+    "quotes": [
+     "Dans la circonscription de Saint-Hyacinthe-Bagot-Acton, Chantal Soucy se pr\u00e9sentera comme candidate lib\u00e9rale, Mathieu Boisvert repr\u00e9sentera le Nouveau Parti d\u00e9mocratique, Luc Brodeur-Jourdain se pr\u00e9sentera comme candidat du Parti conservateur et Caroline \u00c9mond repr\u00e9sentera le Bloc qu\u00e9b\u00e9cois.",
+     "\u00c9lections Canada a annonc\u00e9 dimanche que six \u00e9lections partielles auront lieu le 7 d\u00e9cembre, dont trois au Qu\u00e9bec."
+    ],
+    "title": "Trois \u00e9lections partielles f\u00e9d\u00e9rales vont se tenir au Qu\u00e9bec le 7 d\u00e9cembre",
+    "url": "https://www.noovo.info/nouvelles/politique/article/trois-elections-partielles-federales-vont-se-tenir-au-quebec-le-7-decembre/",
+    "verified": true
+   },
+   {
+    "published": "2026-10-30",
+    "quotes": [
+     "The Liberals are running former provincial politician Chantal Soucy, who represented the Coalition Avenir Qu\u00e9bec in the National Assembly for eight years before choosing not to run again in the election this fall.",
+     "The Bloc has nominated Caroline Emond, the former director general of the International Dairy Federation."
+    ],
+    "title": "Parties line up candidates as federal byelections approach in 6 ridings",
+    "url": "https://www.narcity.com/parties-line-up-candidates-for-coming-byelections",
+    "verified": true
+   },
+   {
+    "published": "2026-11-29",
+    "quotes": [
+     "This is _not_ a poll, but a projection based on polls.",
+     "This projection is calculated using a mostly-proportional swing model adjusted with provincial and regional polls conducted by professional pollsters.\nThis is _not_ a poll, but a projection based on polls.",
+     "These odds of winning are those _if a general election were held today_."
+    ],
+    "title": "Saint-Hyacinthe\u2014Bagot\u2014Acton | 338Canada",
+    "url": "https://338canada.com/24066e.htm",
+    "verified": false
+   },
+   {
+    "published": "2026-10-22",
+    "quotes": [
+     "L\u2019ex-d\u00e9put\u00e9e caquiste Chantal Soucy tentera de se faire \u00e9lire sous la banni\u00e8re du Parti lib\u00e9ral du Canada dans Saint-Hyacinthe\u2014Bagot\u2014Acton, une circonscription laiss\u00e9e vacante par celui qui lui a succ\u00e9d\u00e9 aux derni\u00e8res \u00e9lections provinciales.",
+     "L\u2019\u00e9lection partielle dans Saint-Hyacinthe\u2014Bagot\u2014Acton n\u2019a pas encore \u00e9t\u00e9 convoqu\u00e9e par le premier ministre Mark Carney."
+    ],
+    "title": "L'ex-d\u00e9put\u00e9e caquiste Chantal Soucy passe au Parti lib\u00e9ral du Canada (La Presse Canadienne via Noovo)",
+    "url": "https://www.noovo.info/nouvelles/politique/article/lex-deputee-caquiste-chantal-soucy-passe-au-parti-liberal-du-canada/",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [
+     "The Bloc Qu\u00e9b\u00e9cois won the seat in the 2025 general election, but Savard-Tremblay resigned from the caucus and sat as an independent MP on May 28, 2026.",
+     "The by-election will be held on December 7, 2026."
+    ],
+    "title": "Saint-Hyacinthe\u2014Bagot\u2014Acton (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Saint-Hyacinthe%E2%80%94Bagot%E2%80%94Acton",
+    "verified": true
+   },
+   {
+    "published": "2026-11-06",
+    "quotes": [
+     "Notice is hereby given, pursuant to subsection 93(3) of the Canada Elections Act (S.C.\n2000, c.\n9), that I have determined the number of names appearing on the preliminary lists of electors established for the pending by-elections to be as follows:",
+     "Saint-Hyacinthe\u2014Bagot\u2014Acton, Quebec 85 165"
+    ],
+    "title": "Canada Gazette, Part I, Volume 160, Number 8: Extra (Chief Electoral Officer notice of preliminary elector counts)",
+    "url": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-06-x8/html/extra8-eng.html",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [
+     "This seat is Vacant.",
+     "There is currently no Member of Parliament for this constituency."
+    ],
+    "title": "House of Commons, Members of Parliament: Saint-Hyacinthe\u2014Bagot\u2014Acton",
+    "url": "https://www.ourcommons.ca/Members/en/constituencies/saint-hyacinthe-bagot-acton(1040)",
+    "verified": false
+   }
+  ],
+  "unknowns": [
+   "No standalone public poll of this riding was found; the only quantitative figure is a 338Canada projection, which is a model based on polls rather than a poll, and its page is dated 2026-11-29.",
+   "The Liberal candidate page for M\u00e9lanie B\u00e9dard (melaniebedard.liberal.ca/en) describes her as the Liberal candidate for this riding; it redirected to liberal.ca/ridings/24066 and I did not read it.\nThis conflicts with the Soucy listing and the candidate's status is unresolved in the sources here.",
+   "The official Elections Canada candidate list was not opened, so the ballot line-up is unverified.",
+   "The CTV article body (2026-10-22) did not load, and the Noovo and Narcity quotes above were relayed through a subagent's fetch rather than checked word for word by me.",
+   "The Wikipedia by-election list gives the previous holder as an independent (formerly Bloc before 28 May 2026), while some news reports call the seat Liberal-held; the Narcity piece notes the Bloc held it.",
+   "The 338Canada figures are a general-election model projection, not a by-election poll; no standalone public poll of this by-election was found."
+  ]
+ },
+ "polymarket-7001287": {
+  "against": "Evidence for a flat 0.0% print, the less likely outcome: energy is the swing factor and its direction turned.\nThe BLS release shows gasoline still rising in October 2026 (+1.0%, after +9.1% in September) [source 0], so the reversal is the key question.\nCNN reported on Nov.\n10, 2026 that the AAA national average had fallen below $4 a gallon, to $3.98 [source 1].\nIf the November monthly average stays near October's level or lower, the gasoline component could subtract enough from the headline to offset core inflation of about 0.3% a month, which would make a 0.0% headline reachable.\nThe base rate in the given brief (6 of 77 Novembers at exactly 0.0%) is a small but nonzero path, and the brief's own note that the seasonal adjustment effect on energy is unknown leaves room for a reading that rounds to zero.",
+  "base_rate": "Reference class: the November month-over-month change in the seasonally adjusted CPI-U, computed by me from the BLS CUSR0000SA0 index levels (current revised vintage) as (Nov/Oct \u2212 1), rounded to 0.1.\nPeriod 1948\u20132024, 77 Novembers (2025 excluded because the October 2025 value is missing from the API).\nExactly 0.0% after rounding: 6 of 77 (about 8%), in 1952, 1956, 1959, 1961, 1962 and 2006.\nNegative prints: 9 (1948, 1953, 1982, 2001, 2005, 2008, 2012, 2014, 2018).\nCaveat: these are current-vintage revised seasonally adjusted figures, not the first-published values, so a historical first print",
+  "brief": "The question resolves to the one-decimal BLS month-over-month change in seasonally adjusted CPI-U for November 2026, released Dec 10, 2026 at 8:30 AM ET (https://www.bls.gov/schedule/news_release/cpi.htm); a Yes needs a published 0.0%, so an unrounded value from -0.05% to just under +0.05%. October 2026 CPI was +0.4% after +0.6% in September, with core +0.3% in each of August, September and October, and energy +0.7% after +5.2% (https://www.bls.gov/news.release/archives/cpi_11102026.htm). The Cleveland Fed nowcast updated 2026-11-30 shows November CPI at -0.00% month over month, core at 0.21% and year over year at 3.79% (https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting). EIA weekly regular gasoline fell from $4.284 (10/19) and $4.153 (11/02) to $3.805 (11/16) and $3.642 (11/23), with November weeks averaging about $3.90 against about $4.28 for the October weeks shown (https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm). AAA put the national average at $3.98 on Nov 10, the first reading below $4 (https://www.wcax.com/2026/11/10/average-price-gas-falls-below-4-gallon-across-us/?outputType=amp). Computed from BLS index levels, only 6 of 77 Novembers from 1948 to 2024 (about 8%) rounded to 0.0%, and 9 were negative. The seasonal adjustment effect on November energy is unknown, and no consensus forecast was found. The nowcast's core of 0.21% sits below the recent 0.3% run, and a higher core reading would lift the headline to 0.1% or more, while a larger gasoline drop would push it to -0.1% or lower.",
+  "brief_written_at": "2026-12-01T12:40:41+00:00",
+  "different_now": "The last print (October, +0.4% headline, +0.3% core, energy +0.7% after +5.2% in September) is well above 0.0%, and the Fed's Oct 28 statement calls inflation elevated, so the recent trend argues against a flat reading.\nEnergy is the main swing factor: a snippet from an NPR-syndicated Nov 10 story (not opened) reports AAA's national average gasoline below $4 after a 38-cent fall over a month, which would pull the energy index down in November if the seasonal adjustment does not offset it.\nScheduled before resolution: FOMC decision on Dec 9 (per a secondary FXStreet snippet, not verified on the",
+  "facts": [
+   {
+    "fact": "The CPI-U rose 0.4 percent on a seasonally adjusted basis in October 2026, per the BLS October 2026 release, whose embargo lifted at 8:30 a.m.\nET on Tuesday, November 10, 2026.",
+    "source": 0
+   },
+   {
+    "fact": "BLS did not collect survey data for October 2025 because of a lapse in appropriations, so BLS cannot publish 12-month percent changes for October 2026 for indexes where October 2025 data are unavailable.",
+    "source": 0
+   },
+   {
+    "fact": "The BLS schedule lists the November 2026 CPI reference month for release on Dec.\n10, 2026 at 08:30 AM (ET).",
+    "source": 1
+   },
+   {
+    "fact": "The BLS schedule lists the December 2026 CPI for release on Jan.\n13, 2027 at 08:30 AM, per a secondary search snippet; not verified on the BLS page opened here.",
+    "source": 1
+   },
+   {
+    "fact": "CPI-U seasonally adjusted rose 0.4% month over month in October 2026, after a 0.6% rise in September 2026.",
+    "source": 2
+   },
+   {
+    "fact": "BLS seasonally adjusts CPI each year and revises the prior 5 years of seasonally adjusted data, so the November 2026 figure will be published on the current seasonal factors.",
+    "source": 2
+   },
+   {
+    "fact": "The BLS CPI-U SA series has no October 2025 value in the API response, so November 2025 cannot be computed from it and is excluded from the count.",
+    "source": 3
+   },
+   {
+    "fact": "From the BLS CPI-U SA index levels, the November 2024 month-over-month change is 0.3% (unrounded 0.284%).",
+    "source": 3
+   },
+   {
+    "fact": "Computed from the same series, the rounded-to-0.1 November month-over-month changes were 0.0% in 1952, 1956, 1959, 1961, 1962 and 2006 (2006 unrounded is 0.05%, a borderline rounding case).",
+    "source": 3
+   },
+   {
+    "fact": "CPI-U rose 0.4% seasonally adjusted in October 2026, after a 0.6% rise in September, per the BLS release embargoed to 8:30 a.m.\nET on Nov 10, 2026.",
+    "source": 4
+   },
+   {
+    "fact": "In October 2026 the energy index rose 0.7% month over month, after a 5.2% increase in September.",
+    "source": 4
+   },
+   {
+    "fact": "Core CPI (all items less food and energy) rose 0.3% in October 2026, as it did in September and August 2026.",
+    "source": 4
+   },
+   {
+    "fact": "BLS cannot publish 12-month changes for October 2026 where October 2025 data are unavailable, so the October 2026 year-over-year rate is missing from the release.",
+    "source": 4
+   },
+   {
+    "fact": "On Oct 28, 2026 the FOMC kept the federal funds target range at 3-3/4 to 4 percent and described inflation as remaining elevated.",
+    "source": 5
+   },
+   {
+    "fact": "The BLS schedule lists the November 2026 CPI for release on Dec 10, 2026 at 8:30 a.m.\nET.",
+    "source": 1
+   },
+   {
+    "fact": "The BLS October 2026 CPI release reported the gasoline index up 1.0% month over month, after a 9.1% rise in September 2026.",
+    "source": 0
+   },
+   {
+    "fact": "The BLS October 2026 CPI release reported the energy index up 0.7% month over month, after a 5.2% rise in September 2026.",
+    "source": 0
+   },
+   {
+    "fact": "On Nov.\n10, 2026, AAA put the US national average gas price at $3.98, the first time below $4 a gallon in the reporting, per CNN.",
+    "source": 6
+   },
+   {
+    "fact": "As of the 2026-11-30 update, the Cleveland Fed nowcast put the November 2026 CPI month-over-month change at -0.00%, with core CPI at 0.21% and PCE at 0.14% (nowcast table, updated 11/30).",
+    "source": 7
+   },
+   {
+    "fact": "As of the 2026-11-30 update, the Cleveland Fed nowcast put November 2026 CPI year-over-year at 3.79% and core CPI year-over-year at 2.87%.",
+    "source": 7
+   },
+   {
+    "fact": "EIA's U.S.\nweekly regular gasoline series (page release date 2026-11-24) shows week-ending prices of $4.284 (10/19/26), $4.269 (10/26/26), $4.153 (11/02/26), $3.995 (11/09/26), $3.805 (11/16/26) and $3.642 (11/23/26) per gallon.",
+    "source": 8
+   },
+   {
+    "fact": "From the EIA weekly series, the four November 2026 week-ending prices average about $3.90 per gallon (computed: 3.899), against about $4.28 for the two October weeks shown (computed: 4.277), a drop of roughly 9%.\nBecause the first October weeks are missing from the page, this is a partial-month comparison, not a full October monthly average.",
+    "source": 8
+   },
+   {
+    "fact": "The EIA U.S.\nweekly series page is dated release 2026-11-24, with the next release scheduled for 2026-12-01.",
+    "source": 8
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against",
+   "gap"
+  ],
+  "quotes_checked_at": "2026-12-01T10:33:03.627405+00:00",
+  "research_cost_usd": 0.271,
+  "research_failed": null,
+  "research_seconds": 259.5,
+  "researched_at": "2026-12-01T10:30:47+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "2026-11-10",
+    "quotes": [
+     "The Consumer Price Index for All Urban Consumers (CPI-U) increased 0.4 percent on a seasonally adjusted basis in October",
+     "Seasonally adjusted data are computed using seasonal factors derived by the X-13ARIMA-SEATS seasonal adjustment method.",
+     "Seasonally adjusted data, including the U.S.\ncity average all items index levels, are subject to revision for up to 5",
+     "The index for energy increased 0.7 percent over the month following a 5.2-percent increase in September.",
+     "The gasoline index increased 1.0 percent over the month, after advancing 9.1 percent the previous month."
+    ],
+    "title": "Consumer Price Index News Release - 2026 M10 Results (CONSUMER PRICE INDEX - OCTOBER 2026)",
+    "url": "https://www.bls.gov/news.release/cpi.htm",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [
+     "November 2026 / Dec.\n10, 2026 / 08:30 AM"
+    ],
+    "title": "Schedule of Releases for the Consumer Price Index",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-11-10",
+    "quotes": [
+     "The Consumer Price Index for All Urban Consumers (CPI-U) increased 0.4 percent on a seasonally adjusted basis in October after rising 0.6 percent in September, the U.S.\nBureau of Labor Statistics reported today.",
+     "Every year, economists in the CPI calculate new seasonal factors for seasonally adjusted series and apply them to the last 5 years of data."
+    ],
+    "title": "BLS Consumer Price Index Summary, 2026 M10 Results (October 2026 release, USDL-26-1685)",
+    "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "BLS Public Data API, series CUSR0000SA0 (CPI-U all items, U.S.\ncity average, seasonally adjusted), queried 2026-12-01 in 10-year chunks, 1947 to 2026",
+    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+    "verified": null
+   },
+   {
+    "published": "2026-11-10",
+    "quotes": [
+     "The Consumer Price Index for All Urban Consumers (CPI-U) increased 0.4 percent on a seasonally adjusted basis in October",
+     "The index for energy increased 0.7 percent over the month following a 5.2-percent increase in September.",
+     "The index for all items less food and energy rose 0.3 percent in October, as it did in September and August."
+    ],
+    "title": "BLS CPI release for October 2026 (archived, embargo 8:30 a.m.\nET Nov 10, 2026)",
+    "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-10-28",
+    "quotes": [
+     "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent",
+     "Inflation remains elevated."
+    ],
+    "title": "Federal Reserve FOMC statement, October 28, 2026",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-11-10",
+    "quotes": [
+     "The average price of gas is now below $4 a gallon.",
+     "According to AAA, the national average is $3.98."
+    ],
+    "title": "Average price of gas falls below $4 a gallon across the US (CNN, carried by WCAX)",
+    "url": "https://www.wcax.com/2026/11/10/average-price-gas-falls-below-4-gallon-across-us/?outputType=amp",
+    "verified": true
+   },
+   {
+    "published": "2026-11-30",
+    "quotes": [
+     "November 2026 -0.00 0.21 0.14 0.27 11/30.",
+     "November 2026 3.79 2.87 3.78 3.38 11/30.",
+     "Updated each business day."
+    ],
+    "title": "Cleveland Fed Inflation Nowcasting",
+    "url": "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+    "verified": false
+   },
+   {
+    "published": "2026-11-24",
+    "quotes": [
+     "Release Date: 11/24/2026",
+     "Next Release Date: 12/1/2026"
+    ],
+    "title": "EIA U.S.\nGasoline and Diesel Retail Prices, weekly regular gasoline (U.S.)",
+    "url": "https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm",
+    "verified": true
+   }
+  ],
+  "unknowns": [
+   "The November 2026 gasoline and energy moves are only from a snippet on a syndicated NPR story (not opened); the seasonal-adjustment effect on energy is unknown.",
+   "The BLS schedule page was not opened in this pass; the Dec 10 date comes from a search-result summary and the brief, and the Fed meeting date of Dec 9 comes from a secondary source only.",
+   "Search snippets conflict on the fed funds range (a January 2026 report says 3.50%-3.75%); the October Fed statement fetched here says 3-3/4 to 4 percent.",
+   "Consensus forecasts for November CPI were not found in a primary source in this pass; a snippet said October's 0.4% beat a 0.3% expectation (ABC News, not opened).",
+   "The Cleveland Fed nowcast for November was not located; a snippet cited its October-era figures only (3.7% headline, 2.5% core year over year), which are not a November month-over-month estimate.",
+   "The $3.98 figure is a single-day snapshot on Nov.\n10; the November monthly average gasoline price versus October's average was not found, and the CPI uses monthly averages across sample prices, so the snapshot does not settle the November energy move."
+  ]
+ },
+ "polymarket-7004032": {
+  "against": "The strongest case for a print other than 3.6% runs through the base month.\nThe November 2025 index (324.122, 2.7% y/y, published 2025-12-18) was built after a gap: October 2025 was never collected, and collection only resumed on November 14, 2025.\nWhatever happened to November 2025 prices in that gap feeds straight into the November 2026 12-month comparison, so a base-month quirk can move the 12-month rate even if monthly price changes in 2026 look ordinary.\nThe published October 2026 gap means the sequence the market would normally extrapolate has a hole, so the November figure is the first clean 12-month comparison since the lapse.\nNothing I opened quantifies how that base affects the November print, and the November 2026 release itself is not out until 2026-12-10 (scheduled).",
+  "base_rate": "Not counted.\nI did not open the full BLS CPI-U 12-month series, so I cannot give a count of how often a monthly print repeated or moved by a given amount over a period.\nFrom the releases I opened, the only comparable prints are August 2026 at 3.4% and September 2026 at 3.7%, a one-month rise of 0.3 points.\nThe October 2026 12-month figure was not published, so the sequence has a gap that the November comparison does not use.",
+  "brief": "The question resolves on the BLS not-seasonally-adjusted 12-month all-items CPI change for November 2026, to one decimal, released Dec 10, 2026 at 8:30 AM ET (https://www.bls.gov/schedule/2026/12_sched_list.htm). The latest published 12-month figures are 3.4% for August and 3.7% for September 2026 (https://www.bls.gov/news.release/archives/cpi_10142026.htm); no October 2026 12-month figure exists because October 2025 data were not collected during the appropriations lapse (https://www.bls.gov/cpi/notices/2026/12m-changes-202610.htm). October 2026 CPI rose 0.4% seasonally adjusted with core at 0.3%, above forecasts (https://www.bls.gov/news.release/archives/cpi_11102026.htm). The Cleveland Fed nowcast updated 2026-11-30 puts November CPI at 3.79% year over year, with month-over-month about 0.00% and core year over year at 2.87% (https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting). A 3.6% print requires an unrounded value from 3.55% to below 3.65%, so the nowcast sits about 0.14 above the band. The November 2025 base index was 324.122, up 2.7% year over year, and it was constructed after the October 2025 gap with imputed one-month changes (https://www.bls.gov/news.release/archives/cpi_12182025.htm, https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm). Weekly gasoline prices fell from about $4.28 in October to about $3.90 in November (https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm), which lowers the November monthly change. No count of past prints was made, so no historical base rate exists beyond the 0.3-point September jump. A nowcast miss of about 0.15-0.2 points, due to gasoline or a base-month effect, would be enough to land on 3.6%; a higher core print or a smaller gasoline drop would move the figure toward 3.8% or above.",
+  "brief_written_at": "2026-12-01T12:40:41+00:00",
+  "different_now": "The November 2026 print is the first 12-month figure since the missing October 2026 one, so it compares against November 2025, a month collected during or just after the 2025 lapse in appropriations.\nI did not open any source that gives the November 2025 monthly change or how BLS computes the November 12-month rate, so the direction this pushes the 12-month rate is not settled by these pages.\nThe only monthly signal since September is the October upside surprise (headline 0.4% and core 0.3%, both above forecast), which is a factual input, not a forecast.\nScheduled before resolution: the Fed de",
+  "facts": [
+   {
+    "fact": "BLS did not publish a 12-month all-items CPI change for October 2026 because it did not collect October 2025 survey data during a lapse in appropriations.",
+    "source": 0
+   },
+   {
+    "fact": "The October 2026 CPI release was embargoed until 8:30 a.m.\nET on Tuesday, November 10, 2026.",
+    "source": 0
+   },
+   {
+    "fact": "The all items CPI rose 3.4 percent over the 12 months ending August 2026, the same as for the 12 months ending July 2026.",
+    "source": 2
+   },
+   {
+    "fact": "The BLS schedule lists the November 2026 CPI reference month for release on Dec.\n10, 2026 at 08:30 AM.",
+    "source": 3
+   },
+   {
+    "fact": "The BLS reported that all items CPI rose 3.7% over the 12 months ending September 2026, up from 3.4% for the 12 months ending August 2026.",
+    "source": 4
+   },
+   {
+    "fact": "The BLS October 2026 release (published 2026-11-10) did not publish a 12-month all items change for October 2026, because October 2025 data were not collected during the 2025 appropriations lapse.",
+    "source": 5
+   },
+   {
+    "fact": "The BLS schedule (last modified 2026-11-09) lists the November 2026 CPI release for Thursday, 2026-12-10 at 08:30 AM Eastern.",
+    "source": 6
+   },
+   {
+    "fact": "The October 2026 CPI, published 2026-11-10, rose 0.4% month on month, above forecast, and core rose 0.3% against a 0.2% forecast; the release carried no annual rate.",
+    "source": 7
+   },
+   {
+    "fact": "The FOMC meets 2026-12-08 to 12-09; the Fed calendar lists the minutes for 2026-12-30 at 2:00 p.m.",
+    "source": 8
+   },
+   {
+    "fact": "The Fed's December 2026 calendar page contains no inflation language; its own 'Last Update' line reads June 24, 2025, so the page does not show a recent update.",
+    "source": 8
+   },
+   {
+    "fact": "BLS states it cannot publish 12-month percent changes for October 2026 for indexes where October 2025 data are unavailable, so no October 2026 12-month all-items figure exists in the series.",
+    "source": 0
+   },
+   {
+    "fact": "The BLS notice dated 2026-11-10 says BLS did not collect October 2025 survey data because of a lapse in appropriations, and that for most CPI series BLS could not publish October 2025 indexes.",
+    "source": 1
+   },
+   {
+    "fact": "The BLS November 2025 release, dated 2025-12-18, reports all-items CPI-U up 2.7 percent over the last 12 months, to an index level of 324.122.",
+    "source": 9
+   },
+   {
+    "fact": "The BLS November 2025 release, dated 2025-12-18, states that BLS did not collect October 2025 survey data and that CPI data collection resumed on November 14, 2025.",
+    "source": 9
+   },
+   {
+    "fact": "The November 2026 CPI release is scheduled for Thursday, December 10, 2026, at 8:30 a.m.\nET.",
+    "source": 0
+   },
+   {
+    "fact": "As of the BLS FAQ last-modified date of 2026-09-16, BLS said it released the November 2025 indexes within 10 days of the originally planned release date and did not issue an October 2025 CPI news release.",
+    "source": 10
+   },
+   {
+    "fact": "The BLS FAQ says the November 2025 index level was derived from the October 2025 index level using 1-month estimates; for Commodities and Services Pricing Survey categories, the 1-month change compared November 2025 prices with imputed October 2025 prices.",
+    "source": 10
+   },
+   {
+    "fact": "The BLS FAQ says rent and owners' equivalent rent 1-month price change for November 2025 was estimated using the sixth root of the 6-month change from May 2025 to November 2025.",
+    "source": 10
+   },
+   {
+    "fact": "The BLS FAQ states that the missing-base rule (no 12-month change) applies to October 2026 for indexes lacking October 2025 data; it does not say the same for November 2026, whose November 2025 base is published.",
+    "source": 10
+   },
+   {
+    "fact": "On 2026-10-28 the FOMC held the federal funds target range at 3-3/4 to 4 percent, by a 10-2 vote with Lisa D.\nCook and Beth M.\nHammack dissenting in favor of a 1/4-point raise.\nThis corrects the earlier 3.5%-3.75% range, which came from a third-party site.",
+    "source": 11
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against",
+   "gap"
+  ],
+  "quotes_checked_at": "2026-12-01T10:33:03.627405+00:00",
+  "research_cost_usd": 0.2769,
+  "research_failed": null,
+  "research_seconds": 275.5,
+  "researched_at": "2026-12-01T10:30:47+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "2026-11-13",
+    "quotes": [
+     "BLS did not collect survey data for October 2025 because of a lapse in appropriations.",
+     "BLS cannot publish 12-month percent changes for October 2026 for indexes where October 2025 data are unavailable.",
+     "Transmission of material in this release is embargoed until 8:30 a.m.\n(ET) Tuesday, November 10, 2026",
+     "As a result, BLS cannot publish 12-month percent changes for October 2026 for indexes where October 2025 data are unavailable.",
+     "The Consumer Price Index news release for November 2026 is scheduled to be published on Thursday, December 10, 2026, at 8:30 a.m.\n(ET)."
+    ],
+    "title": "Consumer Price Index Summary - 2026 M10 Results (BLS)",
+    "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-11-10",
+    "quotes": [
+     "BLS did not collect survey data for October 2025 because of a lapse in appropriations.",
+     "BLS cannot publish 12-month percent changes for October 2026 for indexes where October 2025 data are unavailable.",
+     "For most CPI series, BLS could not publish October 2025 indexes."
+    ],
+    "title": "BLS notice: 12-month changes for October 2026",
+    "url": "https://www.bls.gov/cpi/notices/2026/12m-changes-202610.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-09-11",
+    "quotes": [
+     "The all items index rose 3.4 percent for the 12 months ending August as it did for the 12 months ending July."
+    ],
+    "title": "Consumer Price Index News Release, August 2026 results (BLS archive)",
+    "url": "https://www.bls.gov/news.release/archives/cpi_09112026.htm",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [
+     "November 2026 | Dec.\n10, 2026 | 08:30 AM"
+    ],
+    "title": "Schedule of Releases for the Consumer Price Index (BLS)",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-10-14",
+    "quotes": [
+     "The all items index rose 3.7 percent for the 12 months ending September, a larger increase than the 3.4-percent increase reported for the 12 months ending in August."
+    ],
+    "title": "BLS CPI news release, September 2026 data (archived release of October 14, 2026)",
+    "url": "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-11-10",
+    "quotes": [
+     "BLS cannot publish 12-month percent changes for October 2026 for indexes where October 2025 data are unavailable."
+    ],
+    "title": "BLS CPI news release, October 2026 data (archived release of November 10, 2026)",
+    "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-11-09",
+    "quotes": [
+     "All times on calendar are Eastern Time.",
+     "Thursday, December 10, 2026 08:30 AM Consumer Price Index for November 2026."
+    ],
+    "title": "BLS release schedule, December 2026 (CPI for November 2026)",
+    "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-11-10",
+    "quotes": [
+     "US consumer prices rose 0.4% in October, more than forecast in the last inflation report before the Federal Reserve meets in December.",
+     "Core prices, which leave out food and energy, rose 0.3% against a forecast of 0.2%.",
+     "The report has no annual inflation rate."
+    ],
+    "title": "US consumer prices rise 0.4% in October, above forecasts, as core inflation holds at 0.3%",
+    "url": "https://stockanalysis.com/news/us-cpi-rises-october-2026/",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [
+     "Two-day meeting, December 8 - 9"
+    ],
+    "title": "Federal Reserve Board calendar, December 2026",
+    "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+    "verified": true
+   },
+   {
+    "published": "2025-12-18",
+    "quotes": [
+     "The Consumer Price Index for All Urban Consumers (CPI-U) increased 2.7 percent over the last 12 months to an index level of 324.122 (1982-84=100).",
+     "BLS did not collect survey data for October 2025 due to a lapse in appropriations.",
+     "CPI data collection resumed on November 14, 2025."
+    ],
+    "title": "BLS CPI news release for November 2025",
+    "url": "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-09-16",
+    "quotes": [
+     "For categories sourced from the Commodities and Services Pricing Survey, 1-month price change was estimated by comparing November 2025 prices with imputed October 2025 prices.",
+     "These 1-month estimates were then used to derive the index level for November 2025 based off the October 2025 index level.",
+     "For most CPI series, BLS could not publish October 2025 indexes.\nAs a result, BLS will not publish 12-month percent changes for October 2026 for indexes where October 2025 data are not available."
+    ],
+    "title": "BLS: 2025 federal government shutdown impact on CPI, FAQ",
+    "url": "https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-10-28",
+    "quotes": [
+     "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
+    ],
+    "title": "Federal Reserve Board press release, FOMC statement, October 28, 2026",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+    "verified": true
+   }
+  ],
+  "unknowns": [
+   "No consensus forecast for the November 2026 CPI, and no news from the last 7 days on November inflation expectations, was found in the searches.",
+   "The November 2025 base (monthly change and any BLS imputation or data-gap notes) was not opened, so the base effect on the 12-month figure is unknown.",
+   "The Fed's current target range of 3.5%\u20133.75% came only from a third-party site (fedratecalc.com) and was not verified on federalreserve.gov.",
+   "The Fed calendar's 2:30 p.m.\npress-conference time and the Dec 30 minutes date come from the page via a subagent summary, not checked against the live page myself.",
+   "Morningstar's article on November inflation returned HTTP 403 and could not be opened, so nothing is quoted from it.",
+   "The BLS nr0 page text I could read via a subagent is ambiguous about which Table A value is the all-items 12-month figure for October 2026; I did not confirm the table values directly.\nBLS returned Access Denied to my direct curl request (bot protection), so every BLS quote here came through a fetch"
+  ]
+ },
+ "polymarket-7024549": {
+  "against": "The case for a November print below $2.30 rests on the wholesale trend and the flock side of the picture.\nA secondary summary of USDA data gives a national wholesale price of 43 cents per dozen for the week of 2026-10-09, down 3 cents (IndexBox, unverified in the USDA PDF).\nRetail CPI already fell from $2.577 in January 2026 to $2.141 in June before rising to $2.320 in October, so an October-to-November move down of more than about 0.9% would fall below the bracket.\nThe Cal-Maine cull (1.76 million birds, 2.7% of its flock, reported 2026-11-18 and 2026-11-19) is a single-site loss, and the November FRED value is a monthly average of retail prices that lag wholesale by weeks, so the shock may not reach the November print at all.",
+  "base_rate": "Outside view from the FRED monthly series (APU0000708111), a rough hand count: 43 consecutive month-over-month changes from Feb 2023 to Oct 2026 (the Oct 2025 gap excluded).\nFor the November 2026 value to land in the $2.300\u2013$2.399 bracket, the change from October's $2.320 must fall between about -0.9% and +3.4%.\nThat happened in 10 of 43 months (about 23%): 3 in 2023, 3 in 2024, 1 in 2025, 3 in 2026.\nOver the same 43 changes, the typical absolute move was several percent, and the series had large swings in 2022\u20132025 (up to \u00b119% in a month).\nCaveat: the count covers only the post-2023 regime, a",
+  "brief": "The question resolves to the bracket containing the FRED value for November 2026 of series APU0000708111 (Grade A large eggs, U.S. city average), with an exact boundary going to the higher bracket; the bracket here is $2.30 to $2.40. FRED's latest value is $2.320 for October 2026 and $2.272 for September (https://fred.stlouisfed.org/data/APU0000708111.txt, updated 2026-11-10). The 2026 path is $2.577 (Jan), 2.500, 2.348, 2.250, 2.191, 2.141 (Jun), 2.189 (Jul), 2.272 (Aug), 2.272 (Sep), 2.320 (Oct). The November value is scheduled for the Dec 10 BLS release at 8:30 AM ET (https://www.bls.gov/schedule/news_release/cpi.htm). Landing in the bracket needs a change from October of about -0.9% to +3.4%. A hand count of 43 monthly changes since Feb 2023 had 10 in that range (23%), but 2022-2025 moves were much larger than 2026's, whose changes have a standard deviation near 3.5%. On 2026-11-18 Cal-Maine reported avian influenza at a Florida site with about 1.76 million birds culled, 2.7% of its flock (https://aljazeera.com/economy/2026/11/18/largest-us-egg-producer-to-cull-1-8-million-birds-after-bird-flu-outbreak, https://www.fooddive.com/news/cal-maine-eggs-bird-flu-florida-production-pause/875172/). Retail prices lag wholesale by weeks, and a secondary summary of USDA data (not verified) showed wholesale large eggs at 43 cents per dozen in early October, which points to soft prices. If the release is delayed, the October value of $2.320 applies, which is inside the bracket. It is unclear whether the first print or a revised value is used. A November price above $2.40 or below $2.30 would put the result outside the bracket.",
+  "brief_written_at": "2026-12-01T12:40:41+00:00",
+  "different_now": "The Nov 18 Cal-Maine outbreak (about 1.76 million birds culled, 2.7% of its flock, one Florida site) is the main new supply shock in the window.\nIt pushes toward higher wholesale and then retail prices, but retail CPI egg prices lag wholesale by weeks, and the November FRED value is a monthly average, so only part of this shock may show up in the November print.\nThe scheduled event before resolution is the BLS November CPI release on Dec 10, 2026 at 08:30 AM, one day before the Dec 11 resolution date.",
+  "facts": [
+   {
+    "fact": "The FRED series APU0000708111 is the average price of Grade A large eggs per dozen, U.S.\ncity average, in U.S.\ndollars, not seasonally adjusted, monthly, sourced from the BLS Average Price Data release.",
+    "source": 0
+   },
+   {
+    "fact": "The latest FRED observation is Oct 2026 at $2.320 per dozen, and the prior month (Sep 2026) is $2.272.",
+    "source": 0
+   },
+   {
+    "fact": "FRED was last updated Nov 10, 2026 (7:35 AM CST) and lists the next release date as Dec 10, 2026.",
+    "source": 0
+   },
+   {
+    "fact": "The BLS CPI release schedule lists the November 2026 CPI release for Dec.\n10, 2026 at 08:30 AM.",
+    "source": 1
+   },
+   {
+    "fact": "The latest published value of APU0000708111 is $2.320 per dozen for October 2026 (observation date 2026-10-01).",
+    "source": 0
+   },
+   {
+    "fact": "The September 2026 value was $2.272 per dozen (observation 2026-09-01), so October rose about 2.1% month on month.",
+    "source": 0
+   },
+   {
+    "fact": "The November 2025 value was $2.860 per dozen; the October 2025 value is missing in the FRED data file ('.').",
+    "source": 2
+   },
+   {
+    "fact": "The FRED series page shows the next release as Dec 10, 2026, matching the question's stated schedule for the November 2026 figure.",
+    "source": 0
+   },
+   {
+    "fact": "Monthly values fell steadily through 2026: $2.577 (Jan), $2.500 (Feb), $2.348 (Mar), $2.250 (Apr), $2.191 (May), $2.141 (Jun), then rose to $2.189 (Jul), $2.272 (Aug), $2.272 (Sep), $2.320 (Oct).",
+    "source": 2
+   },
+   {
+    "fact": "On 2026-11-18 Cal-Maine Foods reported avian influenza at one of its Florida facilities, with 1.4 million laying hens and 360,000 young hens being culled, about 2.7% of its flock.",
+    "source": 4
+   },
+   {
+    "fact": "The BLS schedule lists the November 2026 CPI release (the month that carries the egg price) for Dec.\n10, 2026 at 08:30 AM.",
+    "source": 1
+   },
+   {
+    "fact": "The FRED series file (last updated 2026-11-10) gives Oct 2026 at $2.320 and Sep 2026 at $2.272 per dozen.\nI did not reopen it in this pass; the values come from the earlier read.",
+    "source": 2
+   },
+   {
+    "fact": "Cal-Maine paused production at one Florida facility and planned to cull about 1.76 million birds (about 1.4 million laying hens and 360,000 pullets) after confirming avian influenza, reported 2026-11-19.",
+    "source": 5
+   },
+   {
+    "fact": "Al Jazeera reported on 2026-11-18 that the Florida cull equals 2.7 percent of Cal-Maine's flock.",
+    "source": 4
+   },
+   {
+    "fact": "Food Dive, citing the Florida cull, gave the average retail price of a dozen eggs as $2.32 in October 2026, down from a record $6.23 in March 2025.",
+    "source": 5
+   },
+   {
+    "fact": "A secondary summary of the USDA report for the week of 2026-10-09 put the national wholesale price for graded loose white Large shell eggs at 43 cents per dozen, down 3 cents, which is unverified because the USDA PDF was not opened.",
+    "source": 7
+   },
+   {
+    "fact": "The USDA AMS report 3725 was not opened in this pass, so no November 2026 wholesale price was confirmed.",
+    "source": 6
+   },
+   {
+    "fact": "The FRED series APU0000708111 was last updated 2026-11-10 at 7:35 AM CST, and its latest observation is 2026-10-01 at $2.320 per dozen.",
+    "source": 2
+   },
+   {
+    "fact": "The FRED data file, as opened in this pass, has no 2026-11-01 row, so no November 2026 value is published as of this read.",
+    "source": 2
+   },
+   {
+    "fact": "The USDA AMS report 3725 PDF returned content that could not be read as text in this pass, so no national wholesale Large egg price could be confirmed from the primary USDA document.",
+    "source": 6
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against",
+   "gap"
+  ],
+  "quotes_checked_at": "2026-12-01T10:33:03.627405+00:00",
+  "research_cost_usd": 0.2064,
+  "research_failed": null,
+  "research_seconds": 212.2,
+  "researched_at": "2026-12-01T10:30:47+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "2026-11-10",
+    "quotes": [
+     "Average prices are best used to measure the price level in a particular month, not to measure price change over time.",
+     "All data are subject to revision.",
+     "Next Release Date: Dec 10, 2026",
+     "Updated: Nov 10, 2026 7:35 AM CST",
+     "Units: U.S.\nDollars, Not Seasonally Adjusted"
+    ],
+    "title": "Average Price: Eggs, Grade A, Large (Cost per Dozen) in U.S.\nCity Average (APU0000708111), FRED",
+    "url": "https://fred.stlouisfed.org/series/APU0000708111",
+    "verified": false
+   },
+   {
+    "published": "",
+    "quotes": [
+     "November 2026 | Dec.\n10, 2026 | 08:30 AM",
+     "November 2026 / Dec.\n10, 2026 / 08:30 AM"
+    ],
+    "title": "BLS Schedule of Release Dates for the Consumer Price Index",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-11-10",
+    "quotes": [
+     "Last Updated: 2026-11-10 7:35 AM CST",
+     "\"Last Updated\" line reads: \"2026-11-10 7:35 AM CST\"",
+     "2026-10-01: 2.320",
+     "2026-09-01: 2.272"
+    ],
+    "title": "APU0000708111 data file (FRED, St.\nLouis Fed)",
+    "url": "https://fred.stlouisfed.org/data/APU0000708111.txt",
+    "verified": false
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "Eggs priced at $4.25 in 2025\u2192$2.99 in 2026 (officialdata.org)",
+    "url": "https://www.officialdata.org/Eggs/price-inflation/2025",
+    "verified": null
+   },
+   {
+    "published": "2026-11-18",
+    "quotes": [
+     "Cal-Maine Foods, the largest egg producer in the United States, has said it would cull 1.8 million birds after avian influenza was detected at one of its facilities in Florida.",
+     "On Wednesday, the company said the 1.4 million laying hens and 360,000 young hens being culled account for 2.7 percent of its flock."
+    ],
+    "title": "Largest US egg producer to cull 1.8 million birds after bird flu outbreak",
+    "url": "https://aljazeera.com/economy/2026/11/18/largest-us-egg-producer-to-cull-1-8-million-birds-after-bird-flu-outbreak",
+    "verified": true
+   },
+   {
+    "published": "2026-11-19",
+    "quotes": [
+     "Egg giant Cal-Maine Foods said it paused production at one of its Florida facilities and will cull approximately 1.76 million birds after confirming an outbreak of avian influenza.",
+     "Since hitting a record high of $6.23 in March 2025, the average retail cost of a dozen eggs has fallen to $2.32 in October of this year."
+    ],
+    "title": "Cal-Maine eggs bird flu Florida production pause (Food Dive)",
+    "url": "https://www.fooddive.com/news/cal-maine-eggs-bird-flu-florida-production-pause/875172/",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "USDA AMS report 3725, National Shell Egg Market Report (Egg Markets Overview)",
+    "url": "https://www.ams.usda.gov/mnreports/ams_3725.pdf",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "USDA Report Shows Broad Decline in Wholesale Egg Prices (IndexBox summary of USDA data)",
+    "url": "https://www.indexbox.io/blog/usda-report-shows-broad-decline-in-wholesale-egg-prices/",
+    "verified": null
+   }
+  ],
+  "unknowns": [
+   "I did not confirm any November 2026 wholesale or retail egg price.\nThe USDA AMS Large-egg benchmark PDF (ams_3725.pdf) could not be read, so the search snippets saying wholesale prices were soft in October and early November are unverified.",
+   "The USDA ERS outlook dated Nov 17, 2026, which reportedly lowered wholesale egg price projections, was seen only in a search snippet and not opened.",
+   "The February 2026 national layer flock figure (378.6 million, up 5%) also came from a snippet only.",
+   "The FRED data file was not reopened in this pass, so the $2.320 October value and the 10:24 UTC read time come from the earlier read.",
+   "It is unclear whether the resolution uses the first print on Dec 10 or a later revised value; the question does not say.",
+   "The USDA AMS 3725 PDF could not be opened, so the October and November wholesale figures are unverified secondary summaries."
+  ]
+ },
+ "polymarket-7397530": {
+  "against": "The strongest case for a Yes outcome is a short-term bounce and reversal of a sharp fall.\nCrypto.news reports ETH fell about 27% in November to $1,632.76 on Nov.\n30, 2026, and its Nov.\n30 close was the low point it cites, so the price had already moved off that level by the 10:18 UTC print on Dec.\n1.\nThe Crypto Times page (2026-12-01, unopened because of a 403) describes an intraday range up to $1,704.93 and whale accumulation, which, if accurate, shows buyers stepping in near $1,620.\nA close above $1,800 at noon ET on Dec.\n4 needs roughly a 5% gain from the 10:18 UTC print, and a continued bounce from the Nov.\n30 low would be the path to it.\nEqually, the nine-session ETF outflow streak reported on Nov.\n30 is a streak that can end, and any reversal in flows would support a bounce.",
+  "base_rate": "Reference class: 3-day close-to-close moves in Binance ETHUSDT daily candles.\nCounts: 996 windows from 2024-03-07 to 2026-11-30 (closed candles only); 143 of them rose more than ln(1800/1709.60), about +5.3%.\nThe 3-day horizon matches 2026-12-01 to 2026-12-04.\nThis is a count from past data, not a forecast.",
+  "brief": "The question settles on the final Close of the Binance ETH/USDT 1-minute candle at 12:00 ET (17:00 UTC) on 2026-12-04, and must be strictly above $1,800. Binance ETHUSDT was 1709.60 at 10:18 UTC and 1708.34 at 10:20 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT), so the gap is about +5.3% (log 0.0528). The 2026-11-30 daily close was 1665.49, and daily closes from Nov 22 to Nov 30 ran 1724.33, 1710.65, 1680.11, 1692.65, 1689.85, 1662.48, 1647.40, 1656.21, 1665.49 (https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=10). Across 996 three-day close-to-close windows from 2024-03-07 to 2026-11-30, 143 (14.4%) rose more than 5.3%. The 30-day daily log-return standard deviation is 0.0338-0.0342, which makes the gap about 0.9 standard deviations of a three-day move; the 7-day figure is only 0.0107-0.0131, so recent realised volatility is lower. ETH fell about 27% in November to 1,632.76 on Nov 30, with nine straight sessions of spot ETF net outflows and about $1.36 billion withdrawn over 19 sessions (https://crypto.news/ethereum-price-november-2026-etf-outflows). An unverified Crypto Times piece from 2026-12-01 describes a whale-led bounce toward 1,700. The FOMC meets Dec 8-9, after the resolution time, so no scheduled macro event falls inside the window (https://www.federalreserve.gov/newsevents/2026-december.htm). The base rate of 14% is unconditional, the volatility-based figure is about 17-19%, and the lower recent volatility pulls it down while fat tails and the fresh rebound pull it up. A renewed ETF inflow streak or a sharp short squeeze would raise the chance; further outflows and a retest of the 1,620-1,650 lows would lower it.",
+  "brief_written_at": "2026-12-01T12:40:41+00:00",
+  "different_now": "The threshold of $1,800 is about 5.3% above the 10:18 UTC spot price (ln(1800/1709.60) \u2248 0.0528).\nWith a 30-day daily log-return standard deviation of 0.0338, that gap is about 0.9 standard deviations of a 3-day move (0.0338 \u00d7 \u221a3 \u2248 0.0585), an arithmetic distance, not a probability.\nSpot has fallen about 23% since the last dated print found (Fortune, Oct.\n30), and the November ETF snippets show outflows, which points down.\nNo scheduled FOMC decision falls inside the window: the Fed lists December 8-9, after the December 4 noon ET resolution.\nThe window runs from about 10:18 UTC Dec 1 to 17:00 ",
+  "facts": [
+   {
+    "fact": "The Binance ETH/USDT spot trading page opened without any visible price in the fetched text, so no current Binance ETH/USDT price could be read.",
+    "source": 0
+   },
+   {
+    "fact": "Fortune reported ETH at $2,232.62 at 8:15 a.m.\nET on October 30, 2026, the most recent dated price found; it is about a month old and not a live price.",
+    "source": 1
+   },
+   {
+    "fact": "Binance ETHUSDT spot price was 1709.60 USDT at about 10:18 UTC on 2026-12-01.",
+    "source": 3
+   },
+   {
+    "fact": "The Binance ETHUSDT daily candle for 2026-11-30 closed at 1665.49 USDT.",
+    "source": 4
+   },
+   {
+    "fact": "The Binance ETHUSDT daily candle for 2026-12-01 opened at 1665.50 USDT and was still forming when read.",
+    "source": 4
+   },
+   {
+    "fact": "Over the 30 daily log returns ending with the 2026-11-30 close, the standard deviation of ETHUSDT daily log returns was 0.0338.",
+    "source": 4
+   },
+   {
+    "fact": "Across 996 closed-day, 3-day close-to-close windows in Binance ETHUSDT daily candles from 2024-03-07 to 2026-11-30, 143 windows had a log return above ln(1800/1709.60), about +5.3%.",
+    "source": 4
+   },
+   {
+    "fact": "The Federal Reserve's December 2026 events page lists the FOMC meeting as December 8-9, with the press conference on the 9th and the minutes release dated December 30.",
+    "source": 5
+   },
+   {
+    "fact": "Fortune reported ETH at $2,232.62 at 8:15 a.m.\nET on 2026-10-30; the 1709.60 Binance price on 2026-12-01 is about 23% below that figure (search snippets, not a Binance print).",
+    "source": 1
+   },
+   {
+    "fact": "Search snippets report US spot ether ETFs had $398.9M of net outflows in the week ended Nov.\n13, 2026, taking November outflows to $764.1M through that week; the figures conflict with a Coinotag window of $222.7M for Nov.\n10-16.",
+    "source": 6
+   },
+   {
+    "fact": "Ethereum was down roughly 27% from the start of November 2026, at $1,632.76 on Nov.\n30, 2026.",
+    "source": 7
+   },
+   {
+    "fact": "U.S.\nspot Ether ETFs had recorded nine straight sessions of net withdrawals as of Nov.\n30, 2026.",
+    "source": 7
+   },
+   {
+    "fact": "About $1.36 billion of net withdrawals from U.S.\nspot Ether ETFs were recorded across the 19 November sessions through Nov.\n27, 2026, per Farside Investors as cited by crypto.news.",
+    "source": 7
+   },
+   {
+    "fact": "A Crypto Times article dated 2026-12-01 reported an ETH bounce toward $1,700 on whale accumulation, with an intraday range of about $1,618.54 to $1,704.93.\nThe page returned HTTP 403, so this is unverified.",
+    "source": 8
+   },
+   {
+    "fact": "Binance ETHUSDT spot was 1709.60 USDT at about 10:18 UTC on 2026-12-01.",
+    "source": 3
+   },
+   {
+    "fact": "Binance ETHUSDT ticker price was 1708.34 USDT at about 10:20 UTC on 2026-12-01, slightly above the 1709.60 print at 10:18 UTC in the earlier pass.",
+    "source": 3
+   },
+   {
+    "fact": "Binance ETHUSDT daily close on 2026-11-28 was 1647.40 USDT, which is lower than the 2026-11-30 close of 1665.49 USDT, so 11-30 was not the lowest daily close of late November.",
+    "source": 9
+   },
+   {
+    "fact": "Binance ETHUSDT daily closes for 2026-11-22 to 2026-11-30 were 1724.33, 1710.65, 1680.11, 1692.65, 1689.85, 1662.48, 1647.40, 1656.21 and 1665.49 USDT.",
+    "source": 9
+   },
+   {
+    "fact": "The 7-day standard deviation of ETHUSDT daily log returns (7 returns ending with the 2026-11-30 close) is 0.0107, computed from Binance daily closes.",
+    "source": 9
+   },
+   {
+    "fact": "The standard deviation of ETHUSDT daily log returns over the last 29 returns ending 2026-11-30 is 0.0342, computed from Binance daily closes; the earlier pass gave 0.0338 over 30 returns.",
+    "source": 9
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against",
+   "gap"
+  ],
+  "quotes_checked_at": "2026-12-01T10:33:03.627405+00:00",
+  "research_cost_usd": 0.2152,
+  "research_failed": null,
+  "research_seconds": 204.1,
+  "researched_at": "2026-12-01T10:30:47+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "",
+    "quotes": [],
+    "title": "Trade ETH/USDT Spot | Crypto, bStocks & tCommodities | Binance",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "verified": null
+   },
+   {
+    "published": "2026-10-30",
+    "quotes": [
+     "At 8:15 a.m.\nEastern Time on October 30, 2026, the price of Ethereum (1 ETH) is $2,232.62."
+    ],
+    "title": "Current price of Ethereum for Oct.\n30, 2026 | Fortune",
+    "url": "https://fortune.com/article/price-of-ethereum-10-30-2026/",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [
+     "Kline/candlestick bars for a symbol.",
+     "Latest price for a symbol or symbols."
+    ],
+    "title": "Binance Spot API docs: REST API (rest-api.md)",
+    "url": "https://raw.githubusercontent.com/binance/binance-spot-api-docs/master/rest-api.md",
+    "verified": true
+   },
+   {
+    "published": "2026-12-01",
+    "quotes": [
+     "{\"symbol\":\"ETHUSDT\",\"price\":\"1709.60000000\"}",
+     "{\"symbol\":\"ETHUSDT\",\"price\":\"1708.34000000\"}"
+    ],
+    "title": "Binance API: ETHUSDT symbol price ticker (read 2026-12-01)",
+    "url": "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "Binance API: ETHUSDT 1-day klines (1000 candles, read 2026-12-01)",
+    "url": "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=1000",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [
+     "Two-day meeting, December 8 - 9",
+     "Meeting of December 8-9"
+    ],
+    "title": "Federal Reserve: December 2026 events",
+    "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "Capwolf: Ether ETFs lose $398M as November outflows hit $764M",
+    "url": "https://capwolf.com/ether-etfs-lose-398m-as-november-outflows-hit-764m/",
+    "verified": null
+   },
+   {
+    "published": "2026-11-30",
+    "quotes": [
+     "Ethereum has fallen roughly 27% from the start of November to $1,632.76 on Nov.\n30, while U.S.\nspot Ether ETFs have recorded nine straight sessions of net withdrawals.",
+     "Data from Farside Investors put net withdrawals from U.S.\nspot Ether ETFs at about $1.36 billion across the 19 November sessions through Nov.\n27."
+    ],
+    "title": "Ethereum's November rebound fades as ETH sinks to $1,633",
+    "url": "https://crypto.news/ethereum-price-november-2026-etf-outflows",
+    "verified": true
+   },
+   {
+    "published": "2026-12-01",
+    "quotes": [],
+    "title": "Ethereum Price Rebounds Toward $1,700 as Whales Add 18,600 ETH Amid Extreme Fear",
+    "url": "https://www.cryptotimes.io/2026/12/01/ethereum-price-rebounds-toward-1700-as-whales-add-18600-eth-amid-extreme-fear/",
+    "verified": null
+   },
+   {
+    "published": "2026-12-01",
+    "quotes": [],
+    "title": "Binance API: ETHUSDT daily klines (last 10 days, parsed)",
+    "url": "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=10",
+    "verified": null
+   }
+  ],
+  "unknowns": [
+   "The Binance spot page did not render a price, so the 1709.60 figure comes from the API print at 10:18 UTC and may be stale by resolution.",
+   "No 7-day realised volatility was computed, so the 7-day comparison is missing.",
+   "The searches found no ETH news from the last 7 days; the newest dated price is Oct.\n30, and the ETF flow snippets stop around Nov.\n17.",
+   "The Fed's December meeting dates conflict: most sources give December 8-9, while one Fed calendar page shows December 7-8.\nEither way the meeting is after the resolution date.",
+   "The ETF flow totals conflict across sources (week of Nov.\n13 versus Nov.\n10-16), and the snippets were not read on the full pages.",
+   "The Crypto Times page returned HTTP 403, so its bounce, whale-buying and price-range claims are unverified and its quotes are empty."
+  ]
+ },
+ "polymarket-7397589": {
+  "against": "The strongest evidence for a No outcome is the bearish trend recorded through mid-November 2026.\nSearch snippets dated 2026-11-09 described SOL ETF outflows, falling futures open interest and funding, and downside risk to $77 with supports at $67.50 and $60.13.\nA CoinGape figure cited for 2026-11-16 put SOL at $71.26 with a low near $67.41, which is below the $73.34 last print noted in the earlier pass and well below $80.\nCrowd Fund Insider's 2026/11 article describes multi-month lows.\nNothing I found after 2026-11-16 shows a reversal, and I found no late-November 2026 reporting that would support a rebound above $80 before December 4.\nThese points are based on snippets and secondary aggregators, not on opened pages or Binance data.",
+  "base_rate": "Reference class: rolling 3-day windows in Binance SOL/USDT daily closes, 2024-03-07 to 2026-12-01 (997 windows, computed by me from the 1000-day klines).\nIn 8.7% (87 of 997) the close 3 days later was at least 9.1% higher, the move needed to go from 73.34 to 80.\nThis is unconditional on the current trend and volatility regime, and the window covers only about 2.7 years of one asset.\nThe question horizon is about 3.2 days (now to Dec 4 12:00 ET), so this approximates it.\nNot a count of past releases or votes; no other comparable class was counted.",
+  "brief": "The question resolves Yes if the Binance SOL/USDT 1-minute candle at noon ET (17:00 UTC) on 2026-12-04 closes strictly above $80. Binance SOLUSDT traded at 73.35 at about 10:29 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT), so a gain of about 9.1% is needed. Daily closes in November ran from 94.53 on Nov 1 down to 68.88 on Nov 20 and 72.57 on Nov 30, and no close from Nov 14 to Nov 30 reached 80 (https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=31). The standard deviation of daily log returns in November is 0.0335. Across 997 rolling three-day windows from 2024-03-07 to 2026-12-01, 87 (8.7%) rose at least 9.1%; this is unconditional on the current regime. U.S. spot SOL ETFs had a sixth straight weekly outflow of about $32.1M in the week ended Nov 13 and a single-day outflow of $6.94M on Nov 30 (https://panews.io/articles/01a22f52-ee75-71f4-a8ec-f50b5f23b40b, https://www.tradingpedia.com/2026/11/30/solana-falters-as-etf-outflows-bearish-signals-persist/). Snippets dated 2026-11-09 flagged downside risk to $77 with supports at $67.50 and $60.13. The next scheduled unlock is Dec 11, after resolution. The Binance price page's conflicting figures were not resolved, and the evidence after Nov 16 is thin. A broad crypto rally of more than 8% within three days would be needed, and an ETF inflow reversal would be the clearest sign.",
+  "brief_written_at": "2026-12-01T12:40:41+00:00",
+  "different_now": "Nothing in the scheduled-event record falls before the Dec 4 17:00 UTC resolution time that the sources I could read support.\nThe DefiLlama unlock (Dec 11) falls after resolution.\nETF flows were net negative in early-to-mid November 2026 (six straight weekly outflows through Nov 13, then a small inflow on Nov 16), which leans slightly against an upside move, but the data stops at Nov 16.\nThe price needs about +9.1% from 73.34 to clear $80.\nThe 0.0335 daily vol is the November 2026 figure supplied earlier, not a true 30-day window, so it is not a fresh measurement.\nI did not find any reporting ",
+  "facts": [
+   {
+    "fact": "Binance's Solana price page showed $73.62 USD with a 24-hour change of +2.5%, last updated 2026-12-01 03:03 UTC.",
+    "source": 0
+   },
+   {
+    "fact": "The Binance SOL/USDT trade page, opened on 2026-12-01, showed no live last price in the body; its title read 73.40, with no timestamp, and the page displayed 'Disconnected', so that figure may not be live.",
+    "source": 1
+   },
+   {
+    "fact": "The Binance price page's AI-generated 'Why Is Solana Up Today?' box cites $72.14 '38 minutes ago', which conflicts with its $73.62 headline price.",
+    "source": 0
+   },
+   {
+    "fact": "Binance SOLUSDT last price was 73.34 USDT at about 2026-12-01 10:27 UTC.",
+    "source": 2
+   },
+   {
+    "fact": "Binance SOLUSDT daily candle for 2026-11-30 (UTC) closed at 73.34 USDT, open 72.57.",
+    "source": 3
+   },
+   {
+    "fact": "Standard deviation of daily log returns of SOLUSDT daily closes, 2026-11-01 to 2026-11-30 (29 returns), is 0.0335.",
+    "source": 3
+   },
+   {
+    "fact": "Of 997 rolling 3-day windows in the Binance SOLUSDT daily series from 2024-03-07 to 2026-12-01, 8.7% (87) ended at least 9.1% above their starting close (the move needed from 73.34 to 80).",
+    "source": 3
+   },
+   {
+    "fact": "DefiLlama lists the next SOL unlock as December 11, 2026: a linear unlock of 393,000 SOL per week for Staking Rewards, about $31.82M at the Nov 12, 2026 price.",
+    "source": 4
+   },
+   {
+    "fact": "U.S.\nspot SOL ETFs posted a sixth straight weekly net outflow of about $32.1M in the week ended Nov 13, 2026, with combined net assets of $1.14B and year-to-date 2026 net flows still positive at $644.1M.",
+    "source": 5
+   },
+   {
+    "fact": "On Nov 16, 2026, U.S.\nspot Solana ETFs reported a net inflow of $11.7M (BSOL +$10.8M), but over the prior 7 days they had a net outflow of about $12.6M; the funds hold about 15.33M SOL.",
+    "source": 6
+   },
+   {
+    "fact": "On Nov 10, 2026, U.S.\nspot SOL ETFs had a single-day net outflow of about $10.6M, with Bitwise BSOL accounting for about $8.2M; cumulative net inflows were about $1.42B.",
+    "source": 7
+   },
+   {
+    "fact": "A Mitrade/FXStreet-syndicated SOL forecast dated 2026-11-09 said SOL futures open interest and funding rates were declining, which it read as waning retail appeal, and flagged downside risk to $77 with deeper supports at $67.50 and $60.13 (seen in search snippet only, page not opened).",
+    "source": 8
+   },
+   {
+    "fact": "A Crowd Fund Insider article filed under its 2026/11 URL path reports SOL reaching multi-month lows amid ETF outflows, China scrutiny and a crypto market selloff (search snippet only; exact day not confirmed).",
+    "source": 9
+   },
+   {
+    "fact": "A CoinGape report cited by a search summary put SOL at $71.26 on 2026-11-16, with a weekend low of $67.41 (snippet only, not opened, not verified against Binance).",
+    "source": 9
+   },
+   {
+    "fact": "One report summarized in search results put SOL about 33% below its late-September 2026 high near $124 after it broke a multi-month trendline (snippet only, date and source not confirmed).",
+    "source": 9
+   },
+   {
+    "fact": "Binance SOLUSDT ticker price was 73.35 USDT at about 2026-12-01 10:29 UTC; this is the newest exchange print in this pass and replaces the 73.34 figure from 10:27 UTC.",
+    "source": 2
+   },
+   {
+    "fact": "Binance SOLUSDT daily closes for 2026-11-01 to 2026-11-30 run from 94.53 on Nov 1 down to 68.88 on Nov 20 and back to 72.57 on Nov 30; the Nov 30 close is 72.57, not 73.34 as the earlier pass stated for that day.",
+    "source": 10
+   },
+   {
+    "fact": "Recomputed from Binance daily closes for the last 30 closed days (2026-11-01 to 2026-11-30), the standard deviation of daily log returns is 0.0335, which confirms the earlier figure.",
+    "source": 10
+   },
+   {
+    "fact": "Binance daily closes show SOLUSDT first closed below 75 on 2026-11-14 at 70.28, and the lowest close in the window was 68.88 on 2026-11-20; no close from Nov 14 to Nov 30 was at or above 80.",
+    "source": 10
+   },
+   {
+    "fact": "Spot Solana ETFs had a net outflow of $3.95 million in the week before the Nov 30, 2026 article, per SoSoValue; the article is updated November 30, 2026.",
+    "source": 11
+   },
+   {
+    "fact": "On November 30, 2026 (US Eastern Time), total spot SOL ETFs recorded a single-day net outflow of $6.9427 million, with BSOL the only fund with outflows that day, per SoSoValue as reported by PANews on December 1.",
+    "source": 12
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against",
+   "gap"
+  ],
+  "quotes_checked_at": "2026-12-01T10:33:03.627405+00:00",
+  "research_cost_usd": 0.2144,
+  "research_failed": null,
+  "research_seconds": 170.2,
+  "researched_at": "2026-12-01T10:30:47+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "2026-12-01",
+    "quotes": [
+     "The live Solana price today is $73.62 USD.",
+     "Page last updated: 12/1/26, 3:03 AM (UTC)"
+    ],
+    "title": "Solana Price, Binance (price page)",
+    "url": "https://www.binance.com/en/price/solana",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "Trade SOL/USDT Spot, Binance (resolution source page)",
+    "url": "https://www.binance.com/en/trade/SOL_USDT",
+    "verified": null
+   },
+   {
+    "published": "2026-12-01",
+    "quotes": [
+     "{\"symbol\":\"SOLUSDT\",\"price\":\"73.34000000\"}"
+    ],
+    "title": "Binance API: SOLUSDT ticker price",
+    "url": "https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [
+     "[1796083200000,\"72.57000000\",\"74.09000000\",\"71.96000000\",\"73.34000000\",\"982268.95800000\",1796169599999,\"71959394.82446000\",257039,\"524684.73000000\",\"38462046.96447000\",\"0\"]"
+    ],
+    "title": "Binance API: SOLUSDT daily klines (1000 days, 2024-03-07 to 2026-12-01)",
+    "url": "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=1000",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "DefiLlama Solana token unlocks (search snippet only; page not opened)",
+    "url": "https://defillama.com/unlocks/solana",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "Econotimes: Solana (SOL) ETFs post sixth weekly outflow of $32.1 million (search snippet only; page not opened)",
+    "url": "https://econotimes.com/Solana-SOL-ETFs-Post-Sixth-Weekly-Outflow-of-32-1-Million-1777816",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "CoinPerps: Solana ETF flows today (search snippet only; page not opened)",
+    "url": "https://www.coinperps.com/etf/solana",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "ChainCatcher article 2303610 (search snippet only; page not opened, and the snippet's attribution to SOL ETF data is unverified)",
+    "url": "https://www.chaincatcher.com/en/article/2303610",
+    "verified": null
+   },
+   {
+    "published": "2026-11-09",
+    "quotes": [],
+    "title": "Solana Price Forecast: Persistent ETF outflows extend downside risk in SOL (Mitrade)",
+    "url": "https://www.mitrade.com/insights/news/live-news/article-3-2240618-20261109",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "Solana (SOL) Price Reaches Multi-Month Lows as ETF Outflows, China Scrutiny, Crypto Market Selloff Increase Pressure (Crowdfund Insider)",
+    "url": "https://www.crowdfundinsider.com/2026/11/323271-solana-sol-price-reaches-multi-month-lows-as-etf-outflows-china-scrutiny-crypto-market-selloff-increase-pressure/",
+    "verified": null
+   },
+   {
+    "published": "2026-12-01",
+    "quotes": [],
+    "title": "Binance API: SOLUSDT daily klines, last 31 candles",
+    "url": "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=31",
+    "verified": null
+   },
+   {
+    "published": "2026-11-30",
+    "quotes": [
+     "Spot Solana ETFs saw $3.95 million in net outflows last week, signaling softening institutional interest.",
+     "Data from SoSoValue shows that spot Solana Exchange Traded Funds (ETFs) posted a net outflow of $3.95 million last week."
+    ],
+    "title": "Solana Falters as ETF Outflows, Bearish Signals Persist",
+    "url": "https://www.tradingpedia.com/2026/11/30/solana-falters-as-etf-outflows-bearish-signals-persist/",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [
+     "PANews, December 1: According to SoSoValue data, spot SOL ETFs recorded a single-day total net outflow of $6.9427 million yesterday (November 30, US Eastern Time).",
+     "Yesterday, only the Bitwise Solana Staking ETF (BSOL) saw net outflows, with a single-day net outflow of $6.9427 million."
+    ],
+    "title": "US spot SOL ETFs post single-day total net outflow of $6.9427 million",
+    "url": "https://panews.io/articles/01a22f52-ee75-71f4-a8ec-f50b5f23b40b",
+    "verified": true
+   }
+  ],
+  "unknowns": [
+   "I could not open any page in this pass, so every quote array is empty; the facts rely on search snippets, which are not verified against the full pages.",
+   "No news from the last 7 days (Nov 24 to Dec 1, 2026) was found.\nThe searches returned mostly 2025 or undated items, and the price snapshots in them conflict.",
+   "ETF flow data after Nov 16, 2026 was not found, so the current flow trend is unknown.",
+   "The Binance price page's conflicting figures ($73.62 headline, $72.14 in the AI box, 73.40 in the trade page title) were not resolved here; the 10:27 UTC API print of 73.34 is the figure used.",
+   "The 30-day and 20-day realised volatility, the 7-day volatility, and the count of 3-day moves of the needed size over the last 90 days were not computed in this pass.\nThe Dec 22-29 unlock snippet has no confirmed year, so it was excluded.",
+   "No page was opened in this pass, so every quote array is empty and all facts rest on search snippets."
+  ]
+ },
+ "polymarket-7425133": {
+  "against": "The outcome 'Yes' (ETH/USDT Binance close above $1,800 at noon ET on 2026-12-05) is the less likely one; the evidence that points toward it is: ETH has risen 2.669% in the 24 hours to about 10:25 UTC on 2026-12-01 (Binance 24hr ticker, last price 1707.31), and its Dec 1 daily candle already printed a high of 1716.40 after opening at 1665.50 (Binance klines).\nMomentum is up from the Nov 30 close of 1665.49.\nThe move needed is 5.4% from 1707.31, under one 30-day daily standard deviation scaled to four days (0.0342 daily, roughly 0.068 over four days), so a single strong session would be enough.\nNo Fed decision falls inside the window (the FOMC meets December 8-9, per the Fed calendar), so the usual scheduled macro catalyst is absent but also not a drag.\nWeaknesses: the 24-hour ticker is a rolling window, not a candle close, and the 1707.31 figure is a last trade rather than a settled close",
+  "base_rate": "Reference class: rolling 4-day close-to-close windows of Binance ETHUSDT daily candles (the question runs about 4 days from 2026-12-01 to 2026-12-05).\nCounts: 0 of 27 windows from 2026-11-01 to 2026-12-01 rose 5.5% or more (the move needed from 1706.60 to exceed 1800).\nThis covers a single 31-day span, so it is a very small sample and does not represent a long-run frequency.\nThe daily volatility used is the 30-day figure above; no longer-period count was run.",
+  "brief": "The question resolves Yes if the Binance ETH/USDT 1-minute candle at noon ET (17:00 UTC) on 2026-12-05 has a Close strictly above $1,800. Binance ETHUSDT traded at 1706.60-1707.31 at about 10:24-10:25 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT), with a 24-hour high of 1716.40 (https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT). The 2026-11-30 daily close was 1665.49 and the Nov 28 close of 1647.40 was the recent low (https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31). The needed gain is about 5.4%, which is about 0.8 of a four-day standard deviation using the 30-day daily figure of 0.0342; the 7-day figure of 0.0131 is much lower. Of 27 rolling four-day windows in November, none rose 5.5% or more, though that is a single 31-day span. Spot Ether ETFs had net outflows of about $365.2M over Nov 2-6 and nine straight sessions of outflows into Nov 30 (https://crypto.news/ethereum-price-november-2026-etf-outflows). No FOMC, CPI or ETH-specific event falls before the settlement time: the FOMC is Dec 8-9 and the November CPI is Dec 10 (https://www.federalreserve.gov/newsevents/2026-december.htm). The 24-hour ticker is a rolling window, not a settled candle. A continuation of the Dec 1 bounce with ETF inflows would raise the chance; a return toward 1,650 would remove it.",
+  "brief_written_at": "2026-12-01T12:40:41+00:00",
+  "different_now": "The threshold of $1,800 is about 5.5% above the $1,706.73 spot, roughly 1.6 times the 30-day daily standard deviation (0.0343) and about 0.8 of a 4-day standard deviation (about 0.069), so the required move is large but within the size of normal moves.\nRealised volatility has fallen sharply: the 7-day daily figure (0.0131) is well under the 30-day figure, which pushes toward smaller moves in the window.\nETH's 1-day move on Dec 1 so far is about +2.5% from the Nov 30 close of 1665.49.\nScheduled events before the Dec 5 17:00 UTC resolution: none found for ETH.\nThe FOMC decision (Dec 8-9) and its",
+  "facts": [
+   {
+    "fact": "Binance's Ethereum price page showed ETH at $1,706.91 USD, up 2.89% over 24 hours, last updated 2026-12-01 10:21 UTC.",
+    "source": 0
+   },
+   {
+    "fact": "The Binance ETH_USDT trade page opened without rendering price data (order book and trade panels showed 'Disconnected'); its browser title reads 1708.60, which was not confirmed as a displayed last price.",
+    "source": 1
+   },
+   {
+    "fact": "Fortune reported ETH at $2,320.82 at 8:45 a.m.\nET on 2026-10-29, about a month before the resolution-relevant date.",
+    "source": 2
+   },
+   {
+    "fact": "The Block's ETH page showed $1,706.71 USD with no timestamp, within about 0.02% of Binance's Dec 1 print.",
+    "source": 3
+   },
+   {
+    "fact": "Binance ETHUSDT last price was 1706.60 USDT at the time of the ticker call, which was about 2026-12-01 10:24 UTC.",
+    "source": 4
+   },
+   {
+    "fact": "Binance's daily candle opening 2026-12-01 00:00 UTC shows a close of 1706.60 so far (candle still open); the last completed daily close, 2026-11-30, was 1665.49.",
+    "source": 5
+   },
+   {
+    "fact": "From the 30 completed daily closes 2026-11-01 to 2026-11-30 on Binance, the sample standard deviation of the 29 daily log returns is 0.0342.",
+    "source": 5
+   },
+   {
+    "fact": "Of the 27 rolling 4-day windows in the 31 Binance daily candles from 2026-11-01 to 2026-12-01, none had a close rise of 5.5% or more (the rise needed from 1706.60 to exceed 1800).",
+    "source": 5
+   },
+   {
+    "fact": "Binance ETHUSDT ticker price was 1706.73 USDT at 2026-12-01 10:25:22 UTC.",
+    "source": 4
+   },
+   {
+    "fact": "Binance daily ETHUSDT candles show closes of 1680.11 (Nov 24), 1692.65 (Nov 25), 1689.85 (Nov 26), 1662.48 (Nov 27), 1647.40 (Nov 28), 1656.21 (Nov 29), 1665.49 (Nov 30); the Nov 28 close of 1647.40 is the lowest close of the last 8 days and the 1-day candle for Dec 1 is still open at 1706.72.",
+    "source": 5
+   },
+   {
+    "fact": "The Fed's December 2026 calendar lists an FOMC meeting of December 8-9, three days after the Dec 5 resolution time, so no FOMC decision falls inside the window.",
+    "source": 6
+   },
+   {
+    "fact": "Early-to-mid November 2026 US spot Ethereum ETFs had net outflows: about $365.2M over Nov 2-6 and $144.8M on Nov 11, with a six-day negative run from Nov 5 and $8.4M net outflow on Nov 16 (single-outlet, unverified against issuer data).",
+    "source": 7
+   },
+   {
+    "fact": "The 30-day sample standard deviation of Binance ETHUSDT daily log returns is 0.0343 (30 returns including today's open candle); the 7-day figure is 0.0131.",
+    "source": 5
+   },
+   {
+    "fact": "Binance's ETHUSDT 24-hour ticker, with its window ending about 2026-12-01 10:25 UTC, shows a last price of 1707.31 USDT, up 2.669% over 24 hours.",
+    "source": 8
+   },
+   {
+    "fact": "The same Binance 24-hour window has a high of 1716.40 USDT, so the 1800 threshold is about 4.9% above the 24-hour high.",
+    "source": 8
+   },
+   {
+    "fact": "Binance's Dec 1 daily ETHUSDT candle opened at 1665.50 and has already printed a high of 1716.40 (candle still open at the time of the call).",
+    "source": 5
+   },
+   {
+    "fact": "The last completed Binance daily ETHUSDT close before Dec 1 was 1665.49 on Nov 30, so the Dec 1 candle is already about 2.5% above the prior close.",
+    "source": 5
+   },
+   {
+    "fact": "The Federal Reserve's December 2026 calendar lists the FOMC meeting as December 8-9, after the December 5 noon ET settlement time.",
+    "source": 6
+   },
+   {
+    "fact": "Across the last 29 daily log returns of Binance ETHUSDT closes (30 completed closes), the sample standard deviation is 0.0342 (computed here from the klines), implying roughly 0.068 over four days, so the 5.4% move needed to reach 1800 from 1707.31 is about 0.8 four-day standard deviations.",
+    "source": 5
+   },
+   {
+    "fact": "The BLS CPI schedule lists the November 2026 CPI release for Dec.\n10, 2026 at 08:30 AM, after the Dec.\n5 17:00 UTC settlement time, so no CPI print falls inside the window.",
+    "source": 9
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against",
+   "gap"
+  ],
+  "quotes_checked_at": "2026-12-01T10:33:03.627405+00:00",
+  "research_cost_usd": 0.1526,
+  "research_failed": null,
+  "research_seconds": 169.6,
+  "researched_at": "2026-12-01T10:30:47+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "2026-12-01",
+    "quotes": [
+     "The live Ethereum price today is $1,706.91 USD.\nTrack the latest ETH to USD price, 24-hour price movement, market capitalization and trading volume in real time.",
+     "Page last updated: 12/1/26, 10:21 AM (UTC)"
+    ],
+    "title": "Ethereum Price (ETH) - Binance",
+    "url": "https://www.binance.com/en/price/ethereum",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "Trade ETH/USDT Spot | Binance",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "verified": null
+   },
+   {
+    "published": "2026-10-29",
+    "quotes": [
+     "At 8:45 a.m.\nEastern Time on October 29, 2026, the current price of Ethereum (1 ETH) is $2,320.82."
+    ],
+    "title": "Price of Ethereum 10/29/2026 - Fortune",
+    "url": "https://fortune.com/article/price-of-ethereum-10-29-2026/",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [
+     "The live Ethereum price today is $1,706.71 USD with a 24-hour trading volume of $13,433,110,221.00 USD."
+    ],
+    "title": "Ethereum (ETH) USD price - The Block",
+    "url": "https://www.theblock.co/price/248349/ethereum-eth-usd",
+    "verified": false
+   },
+   {
+    "published": "2026-12-01",
+    "quotes": [
+     "{\"symbol\":\"ETHUSDT\",\"price\":\"1706.60000000\"}",
+     "{\"symbol\":\"ETHUSDT\",\"price\":\"1706.73000000\"}"
+    ],
+    "title": "Binance API: ETHUSDT symbol price ticker",
+    "url": "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
+    "verified": null
+   },
+   {
+    "published": "2026-12-01",
+    "quotes": [
+     "[1796083200000,\"1665.50000000\",\"1716.40000000\",\"1654.53000000\",\"1706.60000000\"",
+     "[1796083200000,\"1665.50000000\",\"1716.40000000\",\"1654.53000000\"",
+     "[1795996800000,\"1656.20000000\",\"1691.27000000\",\"1618.21000000\",\"1665.49000000\""
+    ],
+    "title": "Binance API: ETHUSDT 1-day klines, last 31 candles",
+    "url": "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [
+     "Meeting of December 8-9"
+    ],
+    "title": "Federal Reserve: December 2026 calendar",
+    "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-11-16",
+    "quotes": [],
+    "title": "Coinotag: Ethereum spot ETFs $8.4M net outflow Nov 16",
+    "url": "https://en.coinotag.com/ethereum-spot-etfs-8-4m-net-outflow-nov-16",
+    "verified": null
+   },
+   {
+    "published": "2026-12-01",
+    "quotes": [
+     "\"lastPrice\":\"1707.31000000\"",
+     "\"priceChangePercent\":\"2.669\"",
+     "\"highPrice\":\"1716.40000000\""
+    ],
+    "title": "Binance API 24hr ticker, ETHUSDT",
+    "url": "https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [
+     "November 2026",
+     "Dec.\n10, 2026",
+     "08:30 AM"
+    ],
+    "title": "BLS release schedule: Consumer Price Index",
+    "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+    "verified": true
+   }
+  ],
+  "unknowns": [
+   "The 30-day and 7-day volatility figures include today's still-open Dec 1 candle, so they are approximate.",
+   "I found no ETH price news or ETF flow data dated after Nov 16 and could not open a dated Dec 1 news page; ETF flow figures come from one outlet (Coinotag), not issuer disclosures.",
+   "The Binance trade page did not render a price earlier, so the spot figure relies on the Binance API ticker.",
+   "No scheduled ETH-specific events (token unlocks, court dates, ETF deadlines) before Dec 5 were found; I did not check token unlock calendars.",
+   "The CPI release date for December 2026 was not found, so the timing of any US inflation print before Dec 5 is unknown.",
+   "The spot is a rolling 24-hour ticker read near 10:25 UTC, not a completed one-minute close; the Dec 5 settling candle is still four days away."
+  ]
+ },
+ "polymarket-7468931": {
+  "against": "The outcome that the evidence makes less likely is Yes.\nFor Yes, the price needs about a 5.4% rise from $1,706.91 to $1,800 at any 1-minute Binance ETH/USDT high within the window, which runs to 2026-12-07 04:59 UTC.\nPer Binance's 2026-12-01 10:21 UTC print, ETH is already up 2.89% over 24 hours, and Fortune's $1,655.57 print from 2026-11-30 implies a rise of about 3.1% in roughly 27 hours.\nBinance's 24h range of $1,616.73 to $1,713.22 spans about 6.0%, so a move of 5.4% is roughly the width of one recent day.\nThe price also fell about 25% in the month before the window ($2,218.29 one month earlier, per Fortune), so the trend has been volatile in both directions and a sharp reversal is not outside its recent range.\nBecause only a single 1-minute High counts, a brief wick above $1,800 would resolve Yes even if the price closed below it.",
+  "base_rate": "Not established.\nI could not retrieve a daily-close series for the last 30 days: the Coinranking history page I opened showed the wrong asset (about $0.7 per ETH) with no November 2026 rows, and the other pages gave only scattered or conflicting snapshots, so daily_vol_30d is null.\nI also did not count a reference class of comparable past cases from primary records, so no counts or period can be reported.",
+  "brief": "The question resolves Yes if any Binance ETH/USDT 1-minute candle has a High at or above $1,800 between 12:00 AM ET on 2026-11-30 (05:00 UTC) and 11:59 PM ET on 2026-12-06 (04:59 UTC Dec 7). Binance showed ETH at $1,706.91 at 10:21 UTC on 2026-12-01, with a 24h high of $1,713.22 and a 24h low of $1,616.73 (https://www.binance.com/en/price/ethereum). Hourly ETHUSDT candles from 2026-11-30 05:00 to 10:59 UTC have a maximum High of 1716.40 (https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&startTime=1796101200000&endTime=1796620000000&limit=200); later hourly data were not retrieved. The Nov 1 to Nov 30 daily closes run from 2275.31 to 1665.49, with a daily log-return standard deviation of 0.0342 (https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31). The needed move from about 1,707 is roughly +5.3%, with about 138 hours remaining. For a driftless process a touch is about twice as likely as a terminal close above the level, and a single wick counts, but 7-day volatility is lower than the 30-day figure. ETH fell about 25% in the month before the window, and spot ETF outflows persisted through Nov 30 (https://crypto.news/ethereum-price-november-2026-etf-outflows). No ETH-specific scheduled event was found, and the FOMC is Dec 8-9, after the window. No counted reference class of comparable weeks was computed. A continued bounce above 1,750 would make a touch of 1,800 much more likely, while a rollover toward 1,650 would make it unlikely.",
+  "brief_written_at": "2026-12-01T12:40:41+00:00",
+  "different_now": "The price is about 5.4% below $1,800 and the window is about one day old, so roughly 138.6 hours remain.\nThe only Binance-sourced range I have is the last-24-hour span of $1,616.73 to $1,713.22 on the ETH/USD page; no Binance ETH/USDT 1-minute candle data was retrieved, so the high reached between 05:00 UTC on 2026-11-30 and now is unknown.\nNo scheduled Ethereum event in the window was found, and recent ETF flow reporting could not be retrieved; the most recent flow items seen were from May\u2013June 2026.\nThe move needed is above the 24h high, which would reverse the recent downtrend seen from $2,",
+  "facts": [
+   {
+    "fact": "The Binance ETH/USDT trade page title, captured without a timestamp, shows the price 1709.18.",
+    "source": 0
+   },
+   {
+    "fact": "Binance's spot trading parameters article was last updated 2026-01-06 and states that every spot trading pair has its own trading parameters.",
+    "source": 1
+   },
+   {
+    "fact": "Fortune reported ETH at $2,232.62 at 8:15 a.m.\nET on 2026-10-30.",
+    "source": 2
+   },
+   {
+    "fact": "Ledger's undated page shows ETH at $1,706.96 with a 2.89% 24-hour change; no timestamp is shown, so its time cannot be confirmed.",
+    "source": 3
+   },
+   {
+    "fact": "Binance's ETH price page showed ETH/USD at $1,690.02 as of 2026-12-01 06:43 UTC, with a 24h high of $1,705.52, a 24h low of $1,616.73 and a 24h change of +1.09%.",
+    "source": 4
+   },
+   {
+    "fact": "SteamDB, citing CoinGecko, showed ETH at about $1,828 (down 39.6% over a year) at 04:14 UTC on 2026-11-17.\nThis is an intraday reading from a search snippet, not a page I opened.",
+    "source": 5
+   },
+   {
+    "fact": "Binance's ETH/USD price page was last updated 2026-12-01 10:21 UTC and showed ETH at $1,706.91, up 2.89% over 24 hours, with a 24h high of $1,713.22 and a 24h low of $1,616.73.",
+    "source": 4
+   },
+   {
+    "fact": "Fortune reported ETH at $1,655.57 at 7:45 a.m.\nET on 2026-11-30, a page published 8:15 a.m.\nET that day; this is about 12:45 UTC, inside the market window.",
+    "source": 6
+   },
+   {
+    "fact": "When fetched, the Binance ETH/USDT trade page showed the title price 1708.01 with no timestamp, and its live-price panel had not loaded (status 'Disconnected').",
+    "source": 0
+   },
+   {
+    "fact": "Against the Binance ETH/USD reading of $1,706.91, the $1,800 threshold is about 5.4% higher, and about 138.6 hours remain from 2026-12-01 10:21 UTC to the window end at 2026-12-07 04:59 UTC.",
+    "source": 4
+   },
+   {
+    "fact": "The Binance 24h low of $1,616.73 and high of $1,713.22 both fall inside the window (window began 2026-11-30 05:00 UTC), but they are index-style ETH/USD figures, not ETH/USDT 1-minute candle highs.",
+    "source": 4
+   },
+   {
+    "fact": "Searches returned no Ethereum protocol upgrade or token unlock dated inside 2026-11-30 to 2026-12-06; the Fusaka upgrade went live on 2025-12-03, and the Hegota upgrade is described only as due in the latter half of 2026 with no date in the results.",
+    "source": 0
+   },
+   {
+    "fact": "Binance's ETH price page showed ETH at $1,706.91 with a 24h change of +2.89%, last updated 2026-12-01 10:21 UTC, and a 24h high of $1,713.22 against a 24h low of $1,616.73.",
+    "source": 4
+   },
+   {
+    "fact": "Fortune reported ETH at $1,655.57 at 7:45 a.m.\nET on 2026-11-30, a $22.57 rise on the prior morning.",
+    "source": 6
+   },
+   {
+    "fact": "Between 7:45 a.m.\nET on 2026-11-30 (Fortune's print) and 10:21 UTC on 2026-12-01 (Binance's print), ETH rose from $1,655.57 to $1,706.91, about 3.1% in roughly 27 hours.",
+    "source": 6
+   },
+   {
+    "fact": "Fortune's page lists ETH one month earlier at $2,218.29, a -25.36% change, so the price fell by about a quarter in a month before the window opened.",
+    "source": 6
+   },
+   {
+    "fact": "SteamDB, citing CoinGecko, put ETH at $1,705 on 2026-12-01 and showed a one-year change of -39%.",
+    "source": 5
+   },
+   {
+    "fact": "Binance ETHUSDT 1h candles for 2026-11-30 05:00\u201310:59 UTC (6 candles) have a maximum High of 1716.40, in the candle opening 2026-11-30 08:00 UTC; an hourly High equals the maximum of its 1-minute Highs, so the highest 1-minute High in that span is 1716.40.",
+    "source": 8
+   },
+   {
+    "fact": "Binance's hourly ETHUSDT kline request for 2026-11-30 11:00 UTC through the present returned an empty array, so no hourly candle data for that period was obtained from this endpoint, conflicting with the daily endpoint's 2026-12-01 candle.",
+    "source": 9
+   },
+   {
+    "fact": "Binance ETHUSDT daily closes for 2026-11-01 through 2026-11-30 run from 2275.31 (Nov 1) to 1665.49 (Nov 30).\nThe 2026-12-01 daily candle was still open when fetched, showing a close of 1706.70.",
+    "source": 7
+   },
+   {
+    "fact": "Standard deviation of daily log returns from the 30 closed Binance ETHUSDT daily closes (Nov 1\u201330, 2026) is 0.0342 (sample SD over 29 log returns, my computation; the in-progress Dec 1 candle is excluded).",
+    "source": 7
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against",
+   "gap"
+  ],
+  "quotes_checked_at": "2026-12-01T10:33:03.627405+00:00",
+  "research_cost_usd": 0.2221,
+  "research_failed": null,
+  "research_seconds": 267.5,
+  "researched_at": "2026-12-01T10:30:47+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "",
+    "quotes": [
+     "1709.18 Trade ETH/USDT Spot | Crypto, bStocks & tCommodities | Binance"
+    ],
+    "title": "Trade ETH/USDT Spot | Binance",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [
+     "Every trading pair has its own trading parameters."
+    ],
+    "title": "Binance Spot Trading Limits and Parameters",
+    "url": "https://www.binance.com/en/support/articles/115000594711",
+    "verified": null
+   },
+   {
+    "published": "2026-10-30",
+    "quotes": [
+     "At 8:15 a.m.\nEastern Time on October 30, 2026, the price of Ethereum (1 ETH) is $2,232.62."
+    ],
+    "title": "Price of Ethereum 10/30/2026",
+    "url": "https://fortune.com/article/price-of-ethereum-10-30-2026/",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [
+     "The price of Ethereum (ETH) today is $1,706.96, which has a variation of 2.89% over the last 24 hours."
+    ],
+    "title": "Ethereum price today",
+    "url": "https://ledger.com/coin/price/ethereum",
+    "verified": false
+   },
+   {
+    "published": "2026-12-01",
+    "quotes": [
+     "The live Ethereum price today is $1,690.02 USD.",
+     "Page last updated: 12/1/26, 6:43 AM (UTC)",
+     "The live Ethereum price today is $1,706.91 USD.",
+     "Page last updated: 12/1/26, 10:21 AM (UTC)",
+     "The live Ethereum price today is $1,706.91 USD.\nTrack the latest ETH to USD price, 24-hour price movement, market capitalization and trading volume in real time."
+    ],
+    "title": "Ethereum Price, Binance",
+    "url": "https://www.binance.com/en/price/ethereum",
+    "verified": null
+   },
+   {
+    "published": "2026-11-17",
+    "quotes": [
+     "On December 1, 2026 ether cost $1,705 by CoinGecko, number 2 among all coins by market value, which stood at $208.54B.\nOver the year the price changed by -39%.",
+     "The all-time high of $4,946 came on August 24, 2025, so the coin stood -65.5% against it."
+    ],
+    "title": "Smart contract network: Ethereum Foundation (SteamDB)",
+    "url": "https://steamdb.com/en/crypto/ethereum",
+    "verified": false
+   },
+   {
+    "published": "2026-11-30",
+    "quotes": [
+     "At 7:45 a.m.\nEastern Time today, the price of Ethereum (1 ETH) is $1,655.57.",
+     "At 7:45 a.m.\nEastern Time today, the price of Ethereum (1 ETH) is $1,655.57.\nThat marks a $22.57 increase from yesterday morning\u2014and approximately a $1,337 fall compared with one year ago.",
+     "November 30, 2026, 8:15 AM ET"
+    ],
+    "title": "Current price of Ethereum for Nov.\n30, 2026, Fortune",
+    "url": "https://fortune.com/article/price-of-ethereum-11-30-2026",
+    "verified": false
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "Binance API: ETHUSDT daily klines (31 candles)",
+    "url": "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [
+     "[1796115600000,\"1703.00000000\",\"1716.40000000\",\"1699.43000000\",\"1703.50000000\",\"29126.34930000\""
+    ],
+    "title": "Binance API: ETHUSDT 1h klines from 2026-11-30 05:00 UTC",
+    "url": "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&startTime=1796101200000&endTime=1796620000000&limit=200",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [
+     "[]"
+    ],
+    "title": "Binance API: ETHUSDT 1h klines from 2026-11-30 11:00 UTC",
+    "url": "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&startTime=1796122800000&endTime=1796620000000&limit=200",
+    "verified": null
+   }
+  ],
+  "unknowns": [
+   "No Binance ETH/USDT 1-minute candle highs were retrieved for any part of the window, so whether a candle already touched $1,800 before the current reading is unknown.",
+   "The Binance ETH/USD page and the ETH/USDT trade page are not the same pair; the USDT trade page showed no live price when fetched, and its title price 1708.01 has no timestamp.",
+   "The Binance price and Fortune figures were relayed by a web-fetch subagent; the quotes were not re-verified on the page by me.",
+   "Daily closes for the last 30 days were not obtained, so daily_vol_30d is null and no realised-volatility multiple of the distance can be stated.",
+   "No 7-day realised volatility and no 90-day count of comparable moves were computed.",
+   "No Binance ETH/USDT 1-minute candle data was retrieved, so the highest candle since 2026-11-30 05:00 UTC is unknown and may already be above or below $1,713."
+  ]
+ },
+ "polymarket-7471223": {
+  "against": "The outcome 'DeepSeek is not the top lab for the Nov 30 to Dec 6 week' is made more plausible by the narrowing and drifting lead.\nSnippet snapshots put DeepSeek's request share at 31.8% (week of Nov 2) and 29.5% (week of Nov 23), a decline of about 2.3 points in three weeks.\nThe Sep 28 snapshot had Google within 0.3 points of DeepSeek (21.8% vs 21.5%), and the Aug 31 snapshot had OpenAI and Google about 4 points behind.\nA lead this size could be reversed by a single week's shift if the trend continued.\nNone of these figures is from an opened primary page, and none is dated to Nov 30 to Dec 6, so they show a trend, not the resolving value.",
+  "base_rate": "Reference class: OpenRouter author-level weekly market-share leader.\nI could not obtain a continuous weekly series, so no full count is possible.\nThe snapshots I found, all from search results of the rankings page and not from fetched copies, cover five weeks (Aug 31, Sep 28, Oct 12, Nov 2 and Nov 23, 2026).\nDeepSeek was first in all five, with shares of 21.8% to 31.8%.\nThe Sep 28 snapshot is the closest, with Google at 21.5%, 0.3 points behind DeepSeek.\nGoogle, OpenAI and Anthropic appear as the next-ranked labs in those snapshots, but I found no weekly leader history for 2026 before August, ",
+  "brief": "The question resolves on the OpenRouter rankings Market Share chart in Percentage view for the week of 2026-11-30 to 2026-12-06, skipping Stealth and Others (https://openrouter.ai/rankings). No fetched page showed the chart: the weekly page lists tokens, with DeepSeek V4.1 Flash 1017 first at 107.3T per week and no date label (https://openrouter.ai/rankings?view=week). Search snapshots of the author chart show DeepSeek first at 23.8% (week of Aug 31), 21.8% (Sep 28, with Google at 21.5% and OpenAI at 18.2%), 31.8% (Nov 2) and 29.5% (Nov 23). Another undated snippet gave DeepSeek 23.8% with all other authors at 9.8%. These snapshots are unverified snippets and show a drift down of about 2.3 points over three weeks in November. OpenRouter's newsletter dated 2026-09-22 says 69% of tokens came from Chinese labs in the prior week and that over 40% of US startups on the platform use DeepSeek in production (https://openrouter.ai/data/newsletter/the-token-state-of-play). The base rate is DeepSeek first in all five sampled weeks, though the sample is not a continuous series. Google, OpenAI and Anthropic are the next-ranked authors, but no late-November share for them was found. The measure basis (requests versus tokens) and the week boundaries are uncertain. A late-November surge from a US lab or a drop in DeepSeek's share below the runner-up would change the outcome.",
+  "brief_written_at": "2026-12-01T12:40:41+00:00",
+  "different_now": "The question resolves on the Market Share chart in Percentage view, which counts requests.\nThe rankings page I could open shows tokens, not request share, and it carries no week label, so the Nov 30 to Dec 6 figures could not be read.\nDeepSeek leads the tokens list at 107.3T per week on the undated page, and the newsletter shows DeepSeek's usage growing fast, but neither source gives a request-share figure for the target week.\nThe only scheduled dates are the resolution mechanics: the Dec 7 week's figures must appear before resolution (fallback 11:59 PM ET, Dec 11, 2026), and the question's re",
+  "facts": [
+   {
+    "fact": "The OpenRouter weekly rankings page describes its leaderboard as ranked by tokens processed through the OpenRouter API, and its fetched version shows no market-share percentage chart and no date or week label.",
+    "source": 0
+   },
+   {
+    "fact": "The OpenRouter market-share classification endpoint documents a trailing 7-day window only (window=7d), with as_of set to the UTC day before the window's upper bound, and excludes the unclassified 'other' bucket from the denominator.",
+    "source": 1
+   },
+   {
+    "fact": "The OpenRouter rankings page (fetched 2026-12-01) shows top models by weekly tokens, with DeepSeek V4.1 Flash 1017 first at 107.3T tokens/week, but it shows no author-level percentage share and no week label, so the fetched page does not state the market-share chart values.",
+    "source": 2
+   },
+   {
+    "fact": "A search snapshot of the OpenRouter author chart for the week of Nov 23, 2026 shows DeepSeek first at 29.5% of text requests, with no Google, OpenAI, Anthropic or xAI shares listed.",
+    "source": 2
+   },
+   {
+    "fact": "A search snapshot of the OpenRouter author chart for the week of Nov 2, 2026 shows DeepSeek first at 31.8% of text requests.",
+    "source": 2
+   },
+   {
+    "fact": "A search snapshot of the OpenRouter author chart for the week of Sep 28, 2026 shows DeepSeek first at 21.8%, Google second at 21.5%, OpenAI third at 18.2%, and Anthropic at 2.5%.",
+    "source": 2
+   },
+   {
+    "fact": "A search snapshot of the OpenRouter author chart for the week of Aug 31, 2026 shows DeepSeek first at 23.8% of requests.",
+    "source": 2
+   },
+   {
+    "fact": "OpenRouter's own newsletter dated 2026-09-22 says 69% of tokens on OpenRouter in the prior week came from Chinese labs.",
+    "source": 3
+   },
+   {
+    "fact": "OpenRouter data published 2026-02-24 shows models built in China at 61% of total token consumption.",
+    "source": 4
+   },
+   {
+    "fact": "The OpenRouter weekly rankings page, fetched 2026-12-01, ranks DeepSeek V4.1 Flash 1017 first in 'Top models (weekly tokens)' at 107.3T tokens/week, with no market-share percentage and no date label shown.",
+    "source": 0
+   },
+   {
+    "fact": "OpenRouter's newsletter dated 2026-09-22 says over 40% of US startups on OpenRouter use DeepSeek in production, against about 13% in January 2026.",
+    "source": 3
+   },
+   {
+    "fact": "OpenRouter's newsletter dated 2026-09-22 says DeepSeek, Moonshot AI and Z.ai had monthly spend rise tenfold or more from January to August 2026, but as a share of all spend the three are still in the high single digits.",
+    "source": 3
+   },
+   {
+    "fact": "Search snippets of the OpenRouter author chart show DeepSeek at 31.8% of requests for the week beginning Nov 2, 2026, and 29.5% of text requests for the week of Nov 23, 2026, a drop of about 2.3 points over three weeks (unverified snippets; the rankings page was not opened at these snapshots).",
+    "source": 2
+   },
+   {
+    "fact": "A search snapshot of the OpenRouter author chart for the week of Sep 28, 2026 shows DeepSeek at 21.8% and Google at 21.5%, a gap of 0.3 points (unverified snippet).",
+    "source": 2
+   },
+   {
+    "fact": "A search snapshot for the week of Aug 31, 2026 shows DeepSeek at 23.8%, OpenAI at 20.0% and Google at 19.8% of requests, so the two closest US labs were about 3.8 to 4.0 points behind (unverified snippet).",
+    "source": 2
+   },
+   {
+    "fact": "The OpenRouter market-share endpoint documents a trailing 7-day window and excludes the unclassified 'other' bucket from the denominator, so its figures may not match the displayed chart's basis (page read in an earlier pass; text not retained here).",
+    "source": 1
+   },
+   {
+    "fact": "The OpenRouter weekly rankings page ranks models by tokens, with DeepSeek V4.1 Flash first at 107.3T tokens per week, while the chart in the question counts requests, so the token list is not evidence on the resolution measure (page read in an earlier pass; text not retained here).",
+    "source": 0
+   },
+   {
+    "fact": "Dataconomy reported on 2026-02-25 that models built in China held about 61% of total token consumption on OpenRouter; this measures a country group, not a single lab, so it does not bear on the DeepSeek-versus-others ranking.",
+    "source": 4
+   },
+   {
+    "fact": "A WebSearch snippet, undated and unopened, gives DeepSeek 23.8% of text requests for the 'most recent complete week' with all other authors at 9.8%.\nIt conflicts with the 29.5% snippet for the week of Nov 23, and no date is attached, so it cannot be placed on the Nov 30 to Dec 6 week.",
+    "source": 0
+   },
+   {
+    "fact": "As of 2026-12-01, the searches returned no Market Share percentage for the Nov 30 to Dec 6, 2026 week and no Google, OpenAI or Anthropic share for late November 2026.",
+    "source": 0
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against",
+   "gap"
+  ],
+  "quotes_checked_at": "2026-12-01T10:33:03.627405+00:00",
+  "research_cost_usd": 0.2241,
+  "research_failed": null,
+  "research_seconds": 183.2,
+  "researched_at": "2026-12-01T10:30:47+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "",
+    "quotes": [
+     "LLM leaderboards by real-world usage, ranked by tokens processed through the OpenRouter API across text and media modalities.",
+     "1.\n[DeepSeek V4.1 Flash 1017] \u2026 \u2014 107.3T tokens/week."
+    ],
+    "title": "OpenRouter Rankings (weekly view)",
+    "url": "https://openrouter.ai/rankings?view=week",
+    "verified": false
+   },
+   {
+    "published": "",
+    "quotes": [
+     "The unclassified `other` bucket is excluded."
+    ],
+    "title": "OpenRouter API reference: task classification market share",
+    "url": "https://www.openrouter.ai/docs/api/api-reference/classifications/task-classification-market-share.md",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "LLM Rankings | OpenRouter",
+    "url": "https://openrouter.ai/rankings",
+    "verified": null
+   },
+   {
+    "published": "2026-09-22",
+    "quotes": [
+     "69% of tokens on OpenRouter last week were from Chinese labs (vs 72% being open-weight overall).",
+     "Just one example - over 40% of US startups on OpenRouter now use DeepSeek in production.\nA comparable figure back in January was around 13%.",
+     "3 key open-weight labs have seen their monthly spend increase tenfold or more from January to August 2026 (Moonshot AI, Z.ai, and DeepSeek).\nWhen viewed as a percentage of all spend the three labs are still only in the high single digits, but the growth rates are impressive."
+    ],
+    "title": "The Token State of Play (OpenRouter Inferred 01)",
+    "url": "https://openrouter.ai/data/newsletter/the-token-state-of-play",
+    "verified": true
+   },
+   {
+    "published": "2026-02-25",
+    "quotes": [
+     "OpenRouter data published on February 24, 2026, shows that models built in China account for 61% of total token consumption."
+    ],
+    "title": "Chinese AI models hit 61% market share on OpenRouter",
+    "url": "https://dataconomy.com/2026/02/25/chinese-ai-models-hit-61-market-share-on-openrouter/",
+    "verified": null
+   }
+  ],
+  "unknowns": [
+   "No primary source with the Nov 30 to Dec 6, 2026 Market Share percentages was opened; the Nov 2 (31.8%), Nov 9 (31.8%) and Oct 19 (26.5%) request-share figures came only from search snippets and are unverified.",
+   "The fetched rankings page shows tokens and no week label, so it cannot be tied to the Nov 30 week.",
+   "Whether the chart's request share and the tokens list rank the labs the same way for that week is unknown.",
+   "No Google, OpenAI or Anthropic share figure for late November 2026 was found in an opened primary page.",
+   "Whether the Dec 7 week figures will appear by Dec 11, 2026, and how the page will display them, is unknown.",
+   "No primary page with Market Share percentages was opened; all percentage figures come from search snippets and may be wrong or mislabeled."
+  ]
+ }
+}
