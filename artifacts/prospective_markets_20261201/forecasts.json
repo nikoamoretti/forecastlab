@@ -1,0 +1,321 @@
+{
+  "note": "Questions borrowed from a prediction market (Polymarket, Manifold or Kalshi) and resolved by it. The market price at selection is a benchmark, not part of our call; our forecasters did not look at it.",
+  "questions": [
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.15
+        },
+        {
+          "created_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "Binance ETHUSDT was about 1,708 at 10:20 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT), so a noon ET Dec 4 close above 1,800 needs about +5.3%. Historically 143 of 996 three-day windows rose more than that (14%), and the 30-day daily volatility of 3.4% gives roughly 17-19%, but 7-day volatility is only about 1.1-1.3% and ETF outflows continued through Nov 30 (https://crypto.news/ethereum-price-november-2026-etf-outflows). No scheduled catalyst falls before Dec 4.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=1000",
+            "https://crypto.news/ethereum-price-november-2026-etf-outflows",
+            "https://www.federalreserve.gov/newsevents/2026-december.htm"
+          ]
+        }
+      ],
+      "id": "polymarket-7397530",
+      "market_id": "7397530",
+      "outcome": null,
+      "question": "Will the price of Ethereum be above $1,800 on December 4?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-04",
+      "resolution_source": "https://polymarket.com/event/ethereum-above-on-december-4-2026",
+      "topic": "Crypto",
+      "volume": 10882.354912000003,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.25
+        },
+        {
+          "created_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "The Cleveland Fed nowcast updated 2026-11-30 puts November CPI year over year at 3.79% with month-over-month about 0.00% (https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting), which is about 0.14 above the top of the 3.55-3.65 rounding band for 3.6%. September was 3.7% (https://www.bls.gov/news.release/archives/cpi_10142026.htm) and October added 0.4% m/m, and gasoline fell sharply in November (https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm). The November 2025 base was built after the 2025 data gap (https://www.bls.gov/news.release/archives/cpi_12182025.htm), which adds uncertainty to the nowcast, so 3.6% is possible but not the central outcome.",
+          "sources": [
+            "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+            "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+            "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+            "https://www.bls.gov/news.release/archives/cpi_12182025.htm",
+            "https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm"
+          ]
+        }
+      ],
+      "id": "polymarket-7004032",
+      "market_id": "7004032",
+      "outcome": null,
+      "question": "Will annual inflation be 3.6% in November?",
+      "resolution_criteria": "This is a market about inflation over the 12-month period ending November 2026, before seasonal adjustment, as reported by the Bureau of Labor Statistics.\n\nThis market will resolve to the percentage change in the Consumer Price Index (CPI) over the 12-month period ending in November 2026 according to the monthly Bureau of Labor Statistics (BLS) report.\n\nThe resolution source for this market will be the BLS Consumer Price Index report released for November 2026 (https://www.bls.gov/bls/news-release/cpi.htm), currently scheduled to be released on December 10, 2026, at 8:30 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly BLS CPI news release, which reports inflation over 12-month periods to only one decimal point (e.g., 2.9%). Thus, this is the level of precision that will be used when resolving the market.\n\nIf the BLS does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next CPI report (https://www.bls.gov/schedule). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "resolution_date": "2026-12-10",
+      "resolution_source": "https://polymarket.com/event/november-inflation-us-annual",
+      "topic": "Economy",
+      "volume": 18227.527339,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.245
+        },
+        {
+          "created_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.35,
+          "rationale": "338Canada's projection updated 2026-11-29 shows BQ 41% and LPC 38% (both plus or minus 7) with 71% vs 29% win odds for the Bloc (https://338canada.com/24066e.htm); it is a general-election model, not a by-election poll. The Bloc won the seat in 2025 with 43.9%, while Liberal candidate Chantal Soucy is a former CAQ MNA with a name profile (https://www.noovo.info/nouvelles/politique/article/trois-elections-partielles-federales-vont-se-tenir-au-quebec-le-7-decembre/, 2026-11-01). Previous-party retention in federal by-elections is about 77% (10 of 13) in the digest's count, which favors the Bloc, but the gap is within the margin of error and no riding poll exists.",
+          "sources": [
+            "https://338canada.com/24066e.htm",
+            "https://www.noovo.info/nouvelles/politique/article/trois-elections-partielles-federales-vont-se-tenir-au-quebec-le-7-decembre/",
+            "https://www.elections.ca/home.aspx",
+            "https://en.wikipedia.org/wiki/List_of_federal_by-elections_in_Canada"
+          ]
+        }
+      ],
+      "id": "polymarket-6618898",
+      "market_id": "6618898",
+      "outcome": null,
+      "question": "Will Chantal Soucy win the 2026 Saint-Hyacinthe\u2014Bagot\u2014Acton by-election?",
+      "resolution_criteria": "A by-election for the Canadian federal electoral district of Saint-Hyacinthe\u2014Bagot\u2014Acton is currently scheduled to be held on December 7, 2026.\n\nThis market will resolve according to the candidate who wins the 2026 Saint-Hyacinthe\u2014Bagot\u2014Acton by-election.\n\nIf the election results are not known definitively by December 31, 2026, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be a consensus of credible reporting. In case of ambiguity, this market will resolve solely based on official election results as published by Elections Canada (https://www.elections.ca/).",
+      "resolution_date": "2026-12-07",
+      "resolution_source": "https://polymarket.com/event/saint-hyacinthebagotacton-by-election-winner-1793634152133",
+      "topic": "Politics",
+      "volume": 3043.627523,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.907
+        },
+        {
+          "created_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.88,
+          "rationale": "Search snapshots of the OpenRouter author chart show DeepSeek first in all five sampled weeks, with 31.8% for the week of Nov 2 and 29.5% for the week of Nov 23 (https://openrouter.ai/rankings), and the weekly tokens list has DeepSeek V4.1 Flash 1017 first at 107.3T (https://openrouter.ai/rankings?view=week). The lead has narrowed from 31.8% to 29.5% and Google came within 0.3 points on Sep 28, but the digest found no rival near 29% in late November. The snapshots are unverified snippets and the chart basis (requests vs tokens) is unclear, so some risk remains.",
+          "sources": [
+            "https://openrouter.ai/rankings",
+            "https://openrouter.ai/rankings?view=week",
+            "https://openrouter.ai/data/newsletter/the-token-state-of-play"
+          ]
+        }
+      ],
+      "id": "polymarket-7471223",
+      "market_id": "7471223",
+      "outcome": null,
+      "question": "Will DeepSeek have the highest OpenRouter market share the week of November 30?",
+      "resolution_criteria": "This market will resolve to the AI lab with the highest market share on OpenRouter for the week of November 30 to December 6, 2026.\n\nA lab's market share is the percentage displayed for that lab in the Market Share chart, set to Percentage, for the week of November 30 to December 6, 2026. The \"stealth\" and \"others\" groupings are not labs; if either occupies the relevant rank, it will be skipped and the next ranked lab will be used.\n\nThis market will resolve according to the figures displayed for the week of November 30 to December 6, 2026 once the figures for the week of December 7, 2026 are first displayed. If the figures for the week of December 7, 2026 have not been displayed by 11:59 PM ET on December 11, 2026, this market will resolve according to the figures displayed for the week of November 30 to December 6, 2026 at that time. If no data is available for the week of November 30 to December 6, 2026 at that time, this market will resolve to \"Other\".\n\nThe AI labs will be primarily ranked by the percentage displayed in the Market Share chart, set to Percentage. If two or more labs are tied on market share in percentage terms, the lab with the larger token count displayed in the Absolute view of the chart will be ranked higher. If a tie still remains, the lab whose listed name comes first alphabetically will be ranked higher. This market will resolve to the AI lab ranked 1st after applying this ranking.\n\nThe resolution source for this market is https://openrouter.ai/rankings.",
+      "resolution_date": "2026-12-08",
+      "resolution_source": "https://polymarket.com/event/top-ai-lab-by-openrouter-market-share-week-of-november-30",
+      "topic": "Tech",
+      "volume": 1696.284834,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.395
+        },
+        {
+          "created_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.3,
+          "rationale": "Binance showed ETH at $1,706.91 at 10:21 UTC on 2026-12-01 with a 24h high of $1,713.22 (https://www.binance.com/en/price/ethereum), and the highest hourly high since the window opened was 1,716.40 (Binance 1h klines), so $1,800 needs about +5.3% at any one-minute high before 04:59 UTC Dec 7. A driftless touch probability is about twice the terminal probability: roughly 0.35-0.5 at the 30-day volatility of 3.4%, but lower given 7-day volatility near 1.2% and continued ETF outflows (https://crypto.news/ethereum-price-november-2026-etf-outflows). This is kept above the Dec 4 and Dec 5 above-1,800 closes because a single wick counts.",
+          "sources": [
+            "https://www.binance.com/en/price/ethereum",
+            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1h&startTime=1796101200000&endTime=1796620000000&limit=200",
+            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
+            "https://crypto.news/ethereum-price-november-2026-etf-outflows"
+          ]
+        }
+      ],
+      "id": "polymarket-7468931",
+      "market_id": "7468931",
+      "outcome": null,
+      "question": "Will Ethereum reach $1,800 November 30-December 6?",
+      "resolution_criteria": "This market will immediately resolve to \"Yes\" if any Binance 1-minute candle for ETH/USDT during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"High\" price equal to or greater than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"High\" prices available at https://www.binance.com/en/trade/ETH_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance ETH/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "resolution_date": "2026-12-07",
+      "resolution_source": "https://polymarket.com/event/what-price-will-ethereum-hit-november-30-december-6-2026",
+      "topic": "Crypto",
+      "volume": 9142.598537,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.455
+        },
+        {
+          "created_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.42,
+          "rationale": "FRED shows October 2026 at $2.320 and September at $2.272 (https://fred.stlouisfed.org/data/APU0000708111.txt, updated 2026-11-10), so the 2.30-2.40 bracket needs November to move between about -0.9% and +3.4%. Monthly changes in 2026 have had a standard deviation near 3.5%, which implies roughly 40-45%, while the 43-month hand count gave only 23% in a more volatile regime. The Cal-Maine cull of 1.76 million birds (https://www.fooddive.com/news/cal-maine-eggs-bird-flu-florida-production-pause/875172/, 2026-11-19) pushes up but retail lags, and soft wholesale prices push down (unverified).",
+          "sources": [
+            "https://fred.stlouisfed.org/series/APU0000708111",
+            "https://fred.stlouisfed.org/data/APU0000708111.txt",
+            "https://www.fooddive.com/news/cal-maine-eggs-bird-flu-florida-production-pause/875172/",
+            "https://aljazeera.com/economy/2026/11/18/largest-us-egg-producer-to-cull-1-8-million-birds-after-bird-flu-outbreak",
+            "https://www.bls.gov/schedule/news_release/cpi.htm"
+          ]
+        }
+      ],
+      "id": "polymarket-7024549",
+      "market_id": "7024549",
+      "outcome": null,
+      "question": "Will a dozen eggs cost between $2.30 and $2.40 in November?",
+      "resolution_criteria": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies for November 2026, as published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The November 2026 release is presently scheduled for December 10, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value is exactly equal to the boundary between two brackets (e.g., $2.100), this market will resolve to the higher range bracket.",
+      "resolution_date": "2026-12-11",
+      "resolution_source": "https://polymarket.com/event/price-of-dozen-eggs-in-november-2026",
+      "topic": "Economy",
+      "volume": 10957.300661000001,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.165
+        },
+        {
+          "created_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.14,
+          "rationale": "Binance ETHUSDT was about 1,707 at 10:25 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT), so a noon ET Dec 5 close above 1,800 needs about +5.4%, around 0.8 of a four-day standard deviation at 3.4% daily volatility. Seven-day volatility is only 1.3% and ETF outflows persisted through Nov 30 (https://crypto.news/ethereum-price-november-2026-etf-outflows). No FOMC or CPI event falls before Dec 5, and the estimate is kept one point above the Dec 4 question because of the extra day.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
+            "https://api.binance.com/api/v3/ticker/24hr?symbol=ETHUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
+            "https://crypto.news/ethereum-price-november-2026-etf-outflows",
+            "https://www.federalreserve.gov/newsevents/2026-december.htm"
+          ]
+        }
+      ],
+      "id": "polymarket-7425133",
+      "market_id": "7425133",
+      "outcome": null,
+      "question": "Will the price of Ethereum be above $1,800 on December 5?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-05",
+      "resolution_source": "https://polymarket.com/event/ethereum-above-on-december-5-2026",
+      "topic": "Crypto",
+      "volume": 3645.1032319999995,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.22
+        },
+        {
+          "created_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.27,
+          "rationale": "The Cleveland Fed nowcast of 2026-11-30 puts November CPI month over month at -0.00% with core at 0.21% (https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting), right on the 0.0% rounding band (-0.05 to +0.05). Weekly gasoline fell from about $4.28 in October to about $3.90 in November (https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm), pulling headline down, but October was +0.4% with core 0.3% (https://www.bls.gov/news.release/archives/cpi_11102026.htm), and the nowcast core of 0.21 may be low. Only 6 of 77 Novembers printed 0.0% historically, so the nowcast is the main support.",
+          "sources": [
+            "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+            "https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm",
+            "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+            "https://www.wcax.com/2026/11/10/average-price-gas-falls-below-4-gallon-across-us/?outputType=amp"
+          ]
+        }
+      ],
+      "id": "polymarket-7001287",
+      "market_id": "7001287",
+      "outcome": null,
+      "question": "Will November 2026 CPI MoM be 0.0%?",
+      "resolution_criteria": "This is a market about the one-month percent change in the seasonally adjusted Consumer Price Index for All Urban Consumers (CPI-U) published by the Bureau of Labor Statistics (BLS).\n\nThis market will resolve to the one-month percent change in the seasonally adjusted Consumer Price Index for All Urban Consumers (CPI-U) in November 2026 according to the monthly BLS report.\n\nThe resolution source for this market will be the BLS Consumer Price Index report released for November 2026 (https://www.bls.gov/bls/news-release/cpi.htm), currently scheduled to be released on December 10, 2026, at 8:30 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly Consumer Price Index for All Urban Consumers (CPI-U) which BLS reports to one decimal point (e.g. 0.4%). Thus, this is the level of precision that will be used when resolving the market.\n\nIf the BLS does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next CPI report (https://www.bls.gov/schedule). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "resolution_date": "2026-12-11",
+      "resolution_source": "https://polymarket.com/event/november-inflation-us-monthly",
+      "topic": "Economy",
+      "volume": 6050.980098000001,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.09
+        },
+        {
+          "created_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.05,
+          "rationale": "Binance SOLUSDT was 73.35 at 10:29 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT), so a noon ET Dec 4 close above 80 needs about +9.1%. Only 8.7% of historical three-day windows rose that much, daily volatility is 3.35%, no close from Nov 14 to Nov 30 reached 80, and spot SOL ETFs still had net outflows on Nov 30 (https://panews.io/articles/01a22f52-ee75-71f4-a8ec-f50b5f23b40b). The next unlock falls on Dec 11, after resolution.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=31",
+            "https://panews.io/articles/01a22f52-ee75-71f4-a8ec-f50b5f23b40b",
+            "https://www.tradingpedia.com/2026/11/30/solana-falters-as-etf-outflows-bearish-signals-persist/"
+          ]
+        }
+      ],
+      "id": "polymarket-7397589",
+      "market_id": "7397589",
+      "outcome": null,
+      "question": "Will the price of Solana be above $80 on December 4?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for SOL/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the SOL/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/SOL_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance SOL/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-04",
+      "resolution_source": "https://polymarket.com/event/solana-above-on-december-4-2026",
+      "topic": "Crypto",
+      "volume": 2680.3944650000003,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.93
+        },
+        {
+          "created_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.91,
+          "rationale": "The OpenRouter weekly tokens list shows DeepSeek V4.1 Flash 1017 first at 107.3T (https://openrouter.ai/rankings), and for the week of Nov 9 it led at 55.4T tokens, more than three times the runner-up (https://officechai.com/ai/these-are-the-top-ai-models-on-openrouter-by-number-of-tokens-november-2026/, 2026-11-15). It also led the Oct 5-11 and Jul 27-Aug 2 weeks. The risks are that the page is undated, a non-DeepSeek model such as GPT 5.6 Luna could surge, and the author label could differ; the lead is large enough that none of these is likely.",
+          "sources": [
+            "https://openrouter.ai/rankings",
+            "https://openrouter.ai/rankings?view=week",
+            "https://officechai.com/ai/these-are-the-top-ai-models-on-openrouter-by-number-of-tokens-november-2026/",
+            "https://magica.com/news/chinese-models-openrouter-weekly-token-usage",
+            "https://technode.com/2026/08/05/deepseek-v4-flash-tops-openrouter-weekly-ranking-with-7-22-trillion-tokens/"
+          ]
+        }
+      ],
+      "id": "kalshi-KXTOPUSAGEAI-26NOV30-DEEP",
+      "market_id": "KXTOPUSAGEAI-26NOV30-DEEP",
+      "outcome": null,
+      "question": "Most popular AI this week: DeepSeek?",
+      "resolution_criteria": "If DeepSeek is the Highest usage model company model on OpenRouter Top Model by weekly usage on week of Nov 30, 2026, then the market resolves to Yes.\n\nThis event will resolve based on the updated values for the week of Nov 30, 2026. The \"Highest usage model company\" refers to the model author company of the single model with the greatest weekly token volume as displayed on the OpenRouter Top Models chart, not the company with the greatest aggregate token volume across all of its models.\n\nTied rankings shall be resolved using the publisher's official tie-breaking methodology; if none exists, all tied entities share the highest rank among them.\n\nIf multiple candidates are tied for a given rank, then their Contracts will resolve to $1/(the number of candidates tied), rounded down.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+      "resolution_date": "2026-12-07",
+      "resolution_source": "https://kalshi.com/events/KXTOPUSAGEAI-26NOV30",
+      "topic": "Tech",
+      "volume": 1257.58,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    }
+  ],
+  "schema": "market_questions_v1",
+  "selection": "polymarket_selection_v9+manifold_selection_v4+kalshi_selection_v1"
+}

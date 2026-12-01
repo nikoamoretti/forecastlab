@@ -1,0 +1,24 @@
+{
+  "cells": [
+    {
+      "computed_at": "2026-12-01T12:39:57+00:00",
+      "entry_id": "e13ca0db7b60dd57",
+      "probability": 0.55,
+      "rationale": "The official 10-year was 4.94 on 2026-11-27 and 4.93 on 2026-11-30 (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611), while CNBC had it near 4.965 on 2026-12-01 (https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html), about 2.5 bp above the strict threshold. Five-day windows rise about 50% of the time, but the November payrolls report lands on the target day itself (https://www.bls.gov/schedule/2026/12_sched_list.htm), so the spread is wide (roughly 12 bp) and a tie at 4.94 counts as NO. A small edge from the pre-open level above the threshold is partly offset by that noise and the earlier 25 bp drop.",
+      "release_event": "dgs10-2026-12-04",
+      "sources": [
+        "https://fred.stlouisfed.org/series/DGS10",
+        "https://www.federalreserve.gov/releases/h15/",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
+        "https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html",
+        "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+      ],
+      "status": "forecasted"
+    }
+  ],
+  "cohort_id": "prospective_daily_20261201",
+  "generated_at": "2026-12-01T12:39:57+00:00",
+  "manifest_hash": "d9e1f5290221f6e042663bb5cc7b30c5b40ed46833b722488edc3b8b2ccccb48",
+  "method": "claude_code_forecaster_v1",
+  "note": "Recorded before every entry's cutoff; scored as a separate method."
+}
