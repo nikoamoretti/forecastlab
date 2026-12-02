@@ -2,7 +2,7 @@ name: Metaculus bot
 
 # Forecasts open binary questions in the Metaculus FutureEval tournament (docs/metaculus-bot.md).
 # Skips with a green run until the METACULUS_TOKEN secret exists. Never pushes anything.
-# Each run is a "watch" run: it runs the bot at :08, :28 and :48 for up to 330 minutes, then starts the next run
+# Each run is a "watch" run: it runs the bot at :08, :28 and :48 for up to 320 minutes, then starts the next run
 # of this workflow, so the bot keeps going without any machine of ours. Kill switch: repository variable
 # METACULUS_LOOP=off (one bot run per trigger, no chaining).
 on:
@@ -43,7 +43,7 @@ concurrency:
 jobs:
   forecast:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 358
     env:
       METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.FORECASTLAB_MODEL_API_KEY }}
@@ -62,7 +62,9 @@ jobs:
       - name: Run bot (watch loop)
         id: loop
         run: |
-          # No -e on purpose: a failed bot run must not end the loop. Failures are recorded and shown at the end.
+          # GitHub runs this step with `bash -e`; turn that off so a failed bot run does not end the loop.
+          # Failures are recorded and shown at the end.
+          set +e
           OUT="$RUNNER_TEMP/metaculus-bot"
           WATCH=true
           if [ "$DRY_RUN" = "true" ] || [ "$TOURNAMENT" != "33121" ] || [ -z "$METACULUS_TOKEN" ] \
@@ -70,7 +72,7 @@ jobs:
             WATCH=false
           fi
           START=$(date +%s)
-          DEADLINE=$((START + 330 * 60))
+          DEADLINE=$((START + 320 * 60))
           CHAIN=$WATCH
           FAILED=false
           N=0

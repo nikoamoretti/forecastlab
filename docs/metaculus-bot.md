@@ -18,7 +18,7 @@ told to drop any market or forecasting-platform odds.
 log JSON is uploaded as an artifact (30 days, one `iter-NN` folder per bot run) and never committed.
 
 **Watch loop:** each run of the workflow is a watch run. It runs the bot, sleeps until the next :08, :28 or :48 UTC,
-runs it again, and so on for up to 330 minutes, then dispatches the next run of the same workflow on
+runs it again, and so on for up to 320 minutes, then dispatches the next run of the same workflow on
 `grok/forecastlab-mvp` (`actions: write`), so the bot keeps going without any machine of ours. The concurrency group
 keeps one run at a time; cron, the push trigger and the Mac timer just queue behind it (cron restarts the chain if it
 ever breaks). A failed bot run is logged and turns the run red but the loop continues; a 401/403 from Metaculus stops
