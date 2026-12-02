@@ -15,7 +15,17 @@ told to drop any market or forecasting-platform odds.
 
 **Schedule:** `.github/workflows/metaculus-bot.yml`, cron `8,28,48 * * * *` plus manual dispatch (inputs: `dry_run`,
 `tournament`, `max_questions`; use `bot-testing-area` to test). Read-only repo permissions; it never pushes. The run
-log JSON is uploaded as an artifact (30 days) and never committed.
+log JSON is uploaded as an artifact (30 days, one `iter-NN` folder per bot run) and never committed.
+
+**Watch loop:** each run of the workflow is a watch run. It runs the bot, sleeps until the next :08, :28 or :48 UTC,
+runs it again, and so on for up to 330 minutes, then dispatches the next run of the same workflow on
+`grok/forecastlab-mvp` (`actions: write`), so the bot keeps going without any machine of ours. The concurrency group
+keeps one run at a time; cron, the push trigger and the Mac timer just queue behind it (cron restarts the chain if it
+ever breaks). A failed bot run is logged and turns the run red but the loop continues; a 401/403 from Metaculus stops
+and does not chain. Dry runs, other tournaments, a missing token and dates after 2027-01-06 run once without
+chaining. **Kill switch:** set the repository variable `METACULUS_LOOP=off` (read when a run starts, so later runs do one bot
+run and do not chain) and cancel the running run to stop it now. The Mac timer is now
+only a backup.
 
 **Token:** add the repo secret `METACULUS_TOKEN` (the bot account's API token; sent as `Authorization: Token ...`).
 Without it every run prints `METACULUS_TOKEN not set; skipping` and stays green. Model and search keys use the same
