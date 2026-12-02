@@ -1,0 +1,234 @@
+{
+  "note": "Questions borrowed from a prediction market (Polymarket, Manifold or Kalshi) and resolved by it. The market price at selection is a benchmark, not part of our call; our forecasters did not look at it.",
+  "questions": [
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-02T12:38:39.969893+00:00",
+          "method": "market_price_v1",
+          "probability": 0.62
+        },
+        {
+          "created_at": "2026-12-02T12:55:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.72,
+          "rationale": "Trump is scheduled to give the keynote at the Reagan National Defense Forum on 2026-12-04, the first time a sitting president has done so (Breaking Defense, https://breakingdefense.com/2026/11/trump-to-keynote-reagan-national-defense-forum/, from a snippet only). Golden Dome is his own signature defense program, announced 2025-05-20, and Hegseth used it at this forum in 2025. No transcript-based count was possible, and a speech built around other topics, a schedule change or a paraphrase would give No.",
+          "sources": [
+            "https://breakingdefense.com/2026/11/trump-to-keynote-reagan-national-defense-forum/",
+            "https://reaganfoundation.org/about-us/press-releases/president-donald-j-trump-to-speak-at-the-2026-reagan-national-defense-forum",
+            "https://www.govinfo.gov/content/pkg/DCPD-202500622/html/DCPD-202500622.htm",
+            "https://dailysignal.com/2026/10/06/golden-dome-senate-hearing-missiles"
+          ]
+        }
+      ],
+      "id": "polymarket-7433090",
+      "market_id": "7433090",
+      "outcome": null,
+      "question": "Will Trump say \"Golden Dome\" during his Reagan National Defense Forum keynote?",
+      "resolution_criteria": "Donald Trump is scheduled to deliver a keynote address at the 2026 Reagan National Defense Forum at the Ronald Reagan Presidential Library in Simi Valley, California, on December 4, 2026, at 6:00 PM ET (see: https://reaganfoundation.org/about-us/press-releases/president-donald-j-trump-to-speak-at-the-2026-reagan-national-defense-forum).\n\nThis market will resolve to \"Yes\" if Donald Trump says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Trump's keynote address at the 2026 Reagan National Defense Forum on December 4, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
+      "resolution_date": "2026-12-05",
+      "resolution_source": "https://polymarket.com/event/what-will-trump-say-during-his-reagan-national-defense-forum-keynote",
+      "topic": "Politics",
+      "volume": 3253.617252,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-02T12:38:39.969893+00:00",
+          "method": "market_price_v1",
+          "probability": 0.795
+        },
+        {
+          "created_at": "2026-12-02T12:55:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.8,
+          "rationale": "Casey's beat consensus in every quarter with both figures visible: Q1 FY2027 EPS $7.37 vs $6.60 (https://finviz.com/news/161303/casy-q1-earnings-revenues-beat-estimates-inside-sales-up-142-yy) and Q2 FY2026 $5.53 vs $4.92 (https://www.nasdaq.com/articles/caseys-general-stores-casy-q2-earnings-beat-estimates). The $6.01 bar looks like consensus, and an AAII snippet dated 2026-10-19 showed $5.85 (https://www.aaii.com/investingideas/article/540341-what-you-need-to-know-about-caseys-general-stores-incs-q2-earnings). Risks are a miss, a tie at exactly $6.01 and a release-date mismatch (Dec 7 vs Dec 8, likely after the close); every source is snippet-only.",
+          "sources": [
+            "https://finviz.com/news/161303/casy-q1-earnings-revenues-beat-estimates-inside-sales-up-142-yy",
+            "https://www.nasdaq.com/articles/caseys-general-stores-casy-q2-earnings-beat-estimates",
+            "https://www.aaii.com/investingideas/article/540341-what-you-need-to-know-about-caseys-general-stores-incs-q2-earnings",
+            "https://www.trefis.com/stock/casy/articles/624401/the-dates-that-matter-most-for-caseys-stock/2026-11-11"
+          ]
+        }
+      ],
+      "id": "polymarket-7354031",
+      "market_id": "7354031",
+      "outcome": null,
+      "question": "Will Casey's (CASY) beat quarterly earnings?",
+      "resolution_criteria": "As of market creation, Casey's is estimated to release earnings on December 8, 2026. The Street consensus estimate for Casey's's GAAP EPS for the relevant quarter is $6.01 as of market creation. This market will resolve to \"Yes\" if Casey's reports GAAP EPS greater than $6.01 for the relevant quarter in its next quarterly earnings release. Otherwise, it will resolve to \"No.\" The resolution source will be the GAAP EPS listed in the company\u2019s official earnings documents.\n\nIf Casey's releases earnings without GAAP EPS, then the market will resolve according to the GAAP EPS figure reported by SeekingAlpha. If no such figure is published within 96h of market close (4:00:00pm ET) on the day earnings are announced, the market will resolve to \u201cNo\u201d.\n\nIf the company does not release earnings within 45 calendar days of the estimated earnings date, this market will resolve to \u201cNo.\u201d\n\nNote: Subsequent restatements, corrections, or revisions made to the initially announced GAAP EPS figure will not qualify for resolution, except in the case of obvious and immediate mistakes (e.g., fat finger errors, as with Lyft's (LYFT) earnings release in February 2024).\nNote: The strike prices used in these markets reflect the selected street consensus estimate for GAAP EPS as of market creation.\nNote: All figures will be rounded to the nearest cent using standard rounding.\nNote: For the purposes of this market, IFRS EPS will be treated as GAAP EPS.\nNote: GAAP EPS refers to diluted GAAP EPS, unless this is not published, in which case it refers to basic GAAP EPS.\nNote: All figures are expressed in USD, unless otherwise indicated.\nNote: For primarily internationally listed companies, this market refers specifically to the shares traded in the United States on U.S. stock exchanges such as the NYSE or Nasdaq. In cases where the company trades in the U.S. through an American Depositary Receipt (ADR) or American Depositary Share (ADS), this market will refer to the ADR/ADS.",
+      "resolution_date": "2026-12-08",
+      "resolution_source": "https://polymarket.com/event/casy-quarterly-earnings-gaap-eps-12-08-2026-6pt01",
+      "topic": "Economy",
+      "volume": 2953.6352069999994,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-02T12:38:39.969893+00:00",
+          "method": "market_price_v1",
+          "probability": 0.745
+        },
+        {
+          "created_at": "2026-12-02T12:55:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.5,
+          "rationale": "Vall\u00e9e (Liberal) was second in 2025 with 31.6%, 5,601 votes behind NDP incumbent Boulerice at 41.0% (https://globalnews.ca/news/11131005/canada-election-2025-results-rosemont-la-petite-patrie), and Boulerice's seat is now open. 338Canada's Fournier called it a tight NDP-Liberal contest on 2026-11-19 (https://www.cp24.com/news/canada/2026/11/19/avi-lewis-sees-montreal-byelections-as-a-crucial-part-of-rebuilding-the-ndp/), and the governing Liberals chose the 2026-12-07 date. No riding poll or reporting after 2026-11-19 was found, and the Bloc is also a contender, so I stay near even.",
+          "sources": [
+            "https://www.cp24.com/news/canada/2026/11/19/avi-lewis-sees-montreal-byelections-as-a-crucial-part-of-rebuilding-the-ndp/",
+            "https://www.cp24.com/news/canada/2026/11/02/prime-minister-mark-carney-calls-six-federal-byelections-for-december/",
+            "https://globalnews.ca/news/11131005/canada-election-2025-results-rosemont-la-petite-patrie",
+            "https://globalnews.ca/news/11817101/analysis-liberal-control-of-byelection-timing-a-factor-for-potential-ndp-seat-steal/"
+          ]
+        }
+      ],
+      "id": "polymarket-6618885",
+      "market_id": "6618885",
+      "outcome": null,
+      "question": "Will Jean-S\u00e9bastien Vall\u00e9e win the 2026 Rosemont\u2014La Petite-Patrie by-election?",
+      "resolution_criteria": "A by-election for the Canadian federal electoral district of Rosemont\u2014La Petite-Patrie is currently scheduled to be held on December 7, 2026.\n\nThis market will resolve according to the candidate who wins the 2026 Rosemont\u2014La Petite-Patrie by-election.\n\nIf the election results are not known definitively by December 31, 2026, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be a consensus of credible reporting. In case of ambiguity, this market will resolve solely based on official election results as published by Elections Canada (https://www.elections.ca/).",
+      "resolution_date": "2026-12-07",
+      "resolution_source": "https://polymarket.com/event/rosemontla-petite-patrie-by-election-winner-1793634151133",
+      "topic": "Politics",
+      "volume": 2880.5034530000003,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-02T12:38:39.969893+00:00",
+          "method": "market_price_v1",
+          "probability": 0.916
+        },
+        {
+          "created_at": "2026-12-02T12:55:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.27,
+          "rationale": "Search snippets put OpenAI second and Google third in the last three weeks: Nov 23 OpenAI 17.3% vs Google 15.6%, Nov 16 16.8% vs 16.1% (https://openrouter.ai/rankings; https://dealroom.co/news/177213-google-tops-anthropic-in-openrouter-spend-for-first-time-in-2026/), and Nov 9-15 19.0% vs 15.1% (https://www.versusapps.com/blog/openrouter-rankings-ai-lab-share-november-2026). OpenAI would be third only if Google overtakes it, since the gap is 0.7 to 3.9 points and noisy, or if another lab such as Z.ai jumps. All figures are unverified snippets; an Oct 19 snapshot did show OpenAI third.",
+          "sources": [
+            "https://openrouter.ai/rankings",
+            "https://dealroom.co/news/177213-google-tops-anthropic-in-openrouter-spend-for-first-time-in-2026/",
+            "https://www.versusapps.com/blog/openrouter-rankings-ai-lab-share-november-2026"
+          ]
+        }
+      ],
+      "id": "polymarket-7471229",
+      "market_id": "7471229",
+      "outcome": null,
+      "question": "Will OpenAI have the third highest OpenRouter market share the week of November 30?",
+      "resolution_criteria": "This market will resolve to the AI lab with the third highest market share on OpenRouter for the week of November 30 to December 6, 2026.\n\nA lab's market share is the percentage displayed for that lab in the Market Share chart, set to Percentage, for the week of November 30 to December 6, 2026. The \"stealth\" and \"others\" groupings are not labs; if either occupies the relevant rank, it will be skipped and the next ranked lab will be used.\n\nThis market will resolve according to the figures displayed for the week of November 30 to December 6, 2026 once the figures for the week of December 7, 2026 are first displayed. If the figures for the week of December 7, 2026 have not been displayed by 11:59 PM ET on December 11, 2026, this market will resolve according to the figures displayed for the week of November 30 to December 6, 2026 at that time. If no data is available for the week of November 30 to December 6, 2026 at that time, this market will resolve to \"Other\".\n\nThe AI labs will be primarily ranked by the percentage displayed in the Market Share chart, set to Percentage. If two or more labs are tied on market share in percentage terms, the lab with the larger token count displayed in the Absolute view of the chart will be ranked higher. If a tie still remains, the lab whose listed name comes first alphabetically will be ranked higher. This market will resolve to the AI lab ranked 3rd after applying this ranking.\n\nThe resolution source for this market is https://openrouter.ai/rankings.",
+      "resolution_date": "2026-12-08",
+      "resolution_source": "https://polymarket.com/event/3rd-ai-lab-by-openrouter-market-share-week-of-november-30",
+      "topic": "Tech",
+      "volume": 1466.6272720000002,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-02T12:38:39.969893+00:00",
+          "method": "market_price_v1",
+          "probability": 0.82
+        },
+        {
+          "created_at": "2026-12-02T12:55:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.88,
+          "rationale": "Only one day in the week needs at least 4 PortWatch transit calls. Secondary reports put the week ending 2026-11-22 near 3 a day on PortWatch (https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730), November near 7 a day on hormuz.now with 9 on Nov 30 (https://hormuz.now/traffic/2026-11), and October near 18 a day (https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-19-november-2026). With a mean of 3 or more and daily variation, at least one day of 7 reaching 4 is likely. Risks are a PortWatch count well below AIS trackers and publication lag.",
+          "sources": [
+            "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730",
+            "https://hormuz.now/traffic/2026-11",
+            "https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-19-november-2026",
+            "https://www.omanobserver.om/article/1196342/world/region/number-of-ships-transiting-strait-of-hormuz-falls-to-three-on-wednesday"
+          ]
+        }
+      ],
+      "id": "polymarket-7389676",
+      "market_id": "7389676",
+      "outcome": null,
+      "question": "Will 4+ ships transit the Strait of Hormuz on any day week of November 30?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if the number of transit calls through the Strait of Hormuz on any single date from November 30, 2026 to December 6, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nDaily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Strait of Hormuz at https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730.",
+      "resolution_date": "2026-12-07",
+      "resolution_source": "https://polymarket.com/event/peak-daily-ship-traffic-through-the-strait-of-hormuz-week-of-november-30",
+      "topic": "Economy",
+      "volume": 2667.818544,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-02T12:38:39.969893+00:00",
+          "method": "market_price_v1",
+          "probability": 0.15
+        },
+        {
+          "created_at": "2026-12-02T12:55:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.1,
+          "rationale": "Gemini 4 Carbon (High) has been #1 on the Arena text board since about 2026-11-09 at 1,526, about 5 points above Argon on 2026-11-18, and 7 points above rank 2 on 2026-11-22 (https://arena.ai/da/leaderboard/text; https://arena.ai/leaderboard/chat/text/models/gemini-4-carbon-high-pzpi). No frontier launch dated after October was found, so a change by 2026-12-07 would need a surprise release or a vote shift. A tracker snippet says #1 changed about monthly in 2026, and the lead is within the stated uncertainty. All figures are unverified snippets.",
+          "sources": [
+            "https://arena.ai/da/leaderboard/text",
+            "https://arena.ai/leaderboard/chat/text/models/gemini-4-carbon-high-pzpi",
+            "https://officechai.com/ai/gemini-4-carbon-tops-text-arena-places-2nd-on-agent-arena/",
+            "https://af.net/realtime/llm-leaderboard-tracker/"
+          ]
+        }
+      ],
+      "id": "polymarket-7328731",
+      "market_id": "7328731",
+      "outcome": null,
+      "question": "Will any other model be the best AI model on December 7, 2026?",
+      "resolution_criteria": "This market will resolve according to the model that has the highest arena rank based on the arena.ai Text Arena (Overall) when the table under the \"Leaderboard\" tab is checked on the specified date, 12:00 PM ET.\n\nResults from the \"Rank\" column under the \"Text Arena | Overall\" Leaderboard tab at https://arena.ai/leaderboard/text/overall-no-style-control with style control off (Adjustments: None) and filtered for \"Models\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nNo new model will be added to this market after market creation. Any model not explicitly listed in this market will be encompassed under the \"Other\" option.\n\nModels will be ordered primarily by their leaderboard rank at the market\u2019s check time. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie still remains, alphabetical order of model names as listed in this market group (full string, including suffixes such as \u201c-high\u201d and \u201c-max\u201d) will be used as a final tiebreaker (e.g., if two models remain tied, \u201cgemini-4-argon-high\u201d would be ranked ahead of \u201cgemini-4-carbon-high\u201d). This market will resolve to the model that comes first according to this order.\n\nThe resolution source for this market is the arena.ai Text Arena (Overall). If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
+      "resolution_date": "2026-12-08",
+      "resolution_source": "https://polymarket.com/event/best-ai-model-on-december-7",
+      "topic": "Tech",
+      "volume": 1042.916113,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-02T12:38:39.969893+00:00",
+          "method": "market_price_v1",
+          "probability": 0.885
+        },
+        {
+          "created_at": "2026-12-02T12:55:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.62,
+          "rationale": "175 over seven days needs about 25 PortWatch calls a day. PortWatch-based averages were 25.1 (week to 2026-08-09), 25.4 (to 09-06) and 24.7 (to 09-20) (https://statisticsoftheworld.com/news/2026-09-20), right at the line. Later non-PortWatch counts suggest recovery: Lloyd's List had October up from September (https://www.lloydslistintelligence.com/resources/blog/red-sea-brief---12-november-2026) and about 34 a day on Nov 1-4, while JMIC had about 22 a day on Nov 12-14 (https://www.shipuniverse.com/?p=27890). No PortWatch data after September was found, so I lean modestly to Yes.",
+          "sources": [
+            "https://portwatch.imf.org/pages/6b1814d64903461b98144a6cc25eb79c",
+            "https://statisticsoftheworld.com/news/2026-09-20",
+            "https://www.lloydslistintelligence.com/resources/blog/red-sea-brief---12-november-2026",
+            "https://www.shipuniverse.com/?p=27890",
+            "https://gulfnews.com/business/energy/bab-al-mandab-ship-traffic-shows-signs-of-recovery-report-1.500737875"
+          ]
+        }
+      ],
+      "id": "polymarket-7389651",
+      "market_id": "7389651",
+      "outcome": null,
+      "question": "Will 175+ ships transit the Bab el-Mandeb Strait week of November 30?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if the total number of transit calls through the Bab el-Mandeb Strait from November 30, 2026 to December 6, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe total is the sum of the daily figures for every date in the period. Daily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Bab el-Mandeb Strait at https://portwatch.imf.org/pages/6b1814d64903461b98144a6cc25eb79c.",
+      "resolution_date": "2026-12-07",
+      "resolution_source": "https://polymarket.com/event/ship-traffic-through-the-bab-el-mandeb-strait-week-of-november-30",
+      "topic": "Economy",
+      "volume": 2521.2138510000004,
+      "volume_floor": 2500
+    }
+  ],
+  "schema": "market_questions_v1",
+  "selection": "polymarket_selection_v9+manifold_selection_v4+kalshi_selection_v1",
+  "skipped": [
+    {
+      "id": "polymarket-7389645",
+      "reason": "research failed or timed out"
+    },
+    {
+      "id": "polymarket-7402660",
+      "reason": "research failed or timed out"
+    }
+  ]
+}
