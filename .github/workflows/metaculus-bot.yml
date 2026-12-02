@@ -2,7 +2,17 @@ name: Metaculus bot
 
 # Forecasts open binary questions in the Metaculus FutureEval tournament (docs/metaculus-bot.md).
 # Skips with a green run until the METACULUS_TOKEN secret exists. Never pushes anything.
+# Each run is a "watch" run: it runs the bot at :08, :28 and :48 for up to 330 minutes, then starts the next run
+# of this workflow, so the bot keeps going without any machine of ours. Kill switch: repository variable
+# METACULUS_LOOP=off (one bot run per trigger, no chaining).
 on:
+  # A push to the bot's own files starts the first watch run (see docs/metaculus-bot.md, Schedule).
+  push:
+    branches: [grok/forecastlab-mvp]
+    paths:
+      - ".github/workflows/metaculus-bot.yml"
+      - "scripts/metaculus_bot.py"
+      - "packages/forecasting/forecastlab/metaculus_bot.py"
   # Tournament questions open at about five past the hour and stay open for a little over two hours,
   # so three tries an hour catch each one even when GitHub delays a scheduled run.
   schedule:
@@ -24,6 +34,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 concurrency:
   group: metaculus-bot
@@ -32,7 +43,7 @@ concurrency:
 jobs:
   forecast:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 350
     env:
       METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.FORECASTLAB_MODEL_API_KEY }}
@@ -40,6 +51,7 @@ jobs:
       DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
       TOURNAMENT: ${{ inputs.tournament || '33121' }}
       MAX_QUESTIONS: ${{ inputs.max_questions || '5' }}
+      LOOP_SWITCH: ${{ vars.METACULUS_LOOP }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -47,11 +59,62 @@ jobs:
           python-version: "3.12"
       - name: Install Python from lockfile
         run: uv sync --frozen
-      - name: Run bot
+      - name: Run bot (watch loop)
+        id: loop
         run: |
-          ARGS=(--tournament "$TOURNAMENT" --max-questions "$MAX_QUESTIONS" --out-dir "$RUNNER_TEMP/metaculus-bot")
-          if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
-          uv run --frozen python scripts/metaculus_bot.py "${ARGS[@]}"
+          # No -e on purpose: a failed bot run must not end the loop. Failures are recorded and shown at the end.
+          OUT="$RUNNER_TEMP/metaculus-bot"
+          WATCH=true
+          if [ "$DRY_RUN" = "true" ] || [ "$TOURNAMENT" != "33121" ] || [ -z "$METACULUS_TOKEN" ] \
+             || [ "$LOOP_SWITCH" = "off" ] || [[ "$(date -u +%F)" > "2027-01-06" ]]; then
+            WATCH=false
+          fi
+          START=$(date +%s)
+          DEADLINE=$((START + 330 * 60))
+          CHAIN=$WATCH
+          FAILED=false
+          N=0
+          while true; do
+            N=$((N + 1))
+            ITER="$OUT/iter-$(printf '%02d' "$N")"
+            ARGS=(--tournament "$TOURNAMENT" --max-questions "$MAX_QUESTIONS" --out-dir "$ITER")
+            if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
+            echo "::group::Bot run $N at $(date -u +%FT%TZ)"
+            timeout 25m uv run --frozen python scripts/metaculus_bot.py "${ARGS[@]}"
+            RC=$?
+            echo "::endgroup::"
+            if [ "$RC" -ne 0 ]; then
+              FAILED=true
+              echo "::error::Bot run $N exited with $RC"
+              # The script exits 1 for a rejected token (401/403); its run log then says fatal.
+              if grep -qs '"fatal": true' "$ITER"/*.json; then
+                echo "::error::Metaculus rejected the token; stopping the loop without chaining"
+                CHAIN=false
+                break
+              fi
+            fi
+            if [ "$WATCH" != "true" ]; then break; fi
+            if [[ "$(date -u +%F)" > "2027-01-06" ]]; then CHAIN=false; break; fi
+            # Sleep until the next :08, :28 or :48 UTC (at least 30 seconds away).
+            NOW=$(date +%s)
+            HOUR=$((NOW - NOW % 3600))
+            NEXT=""
+            for T in $((HOUR + 480)) $((HOUR + 1680)) $((HOUR + 2880)) $((HOUR + 4080)); do
+              if [ "$T" -gt $((NOW + 30)) ]; then NEXT=$T; break; fi
+            done
+            if [ "$NEXT" -ge "$DEADLINE" ]; then break; fi
+            echo "Sleeping until $(date -u -d "@$NEXT" +%FT%TZ)"
+            sleep $((NEXT - $(date +%s)))
+          done
+          echo "chain=$CHAIN" >> "$GITHUB_OUTPUT"
+          echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Start next watch run
+        if: always() && steps.loop.outputs.chain == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run metaculus-bot.yml --ref grok/forecastlab-mvp
       - name: Upload run log
         if: always()
         uses: actions/upload-artifact@v4
@@ -60,3 +123,8 @@ jobs:
           path: ${{ runner.temp }}/metaculus-bot
           retention-days: 30
           if-no-files-found: ignore
+      - name: Mark run failed if a bot run failed
+        if: always() && steps.loop.outputs.failed == 'true'
+        run: |
+          echo "At least one bot run failed; see the log above."
+          exit 1
