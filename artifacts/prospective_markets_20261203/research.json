@@ -1,0 +1,1316 @@
+{
+  "cost_usd": {
+    "polymarket-7425121": 0.2547,
+    "polymarket-7433121": 0.3168,
+    "polymarket-7468960": 0.268,
+    "polymarket-7477739": 0.2519,
+    "polymarket-7477757": 0.2319
+  },
+  "failed": {},
+  "findings": {
+    "polymarket-7425121": {
+      "against": "Taking the less likely outcome to be a Binance 1-minute close below $50,000 at 12:00 ET on 2026-12-05, the strongest evidence is in unopened snippets only.\nThe Motley Fool piece dated 2026-11-23 asks whether Bitcoin could fall to $50,000 or lower before year-end, citing a downward spiral since the midterm elections.\nThe Cryptonomist piece dated 2026-11-26 cites Galaxy analysis pointing to $48,500 if Bitcoin closes below $58,525, and says markets had priced in a December Federal Reserve hike.\nIf the late-November level near $58,000 to $60,000 holds, a close below $50,000 needs a drop of roughly 15% or more within about two days, so this path is a tail.\nIt is still possible in a downtrend with rate-hike pricing.\nNone of this is confirmed by an opened page, and the Fed claim comes from a snippet only.",
+      "base_rate": "No count was completed, so this gives no base rate.\nThe reference class I would use is past BTC/USDT Binance daily closes: for each day, the share of 2-day windows in which the price fell at least as far as the gap between the starting price and $50,000, over the full Binance history.\nPrimary data could not be reached.\nBinance's price page, the Blockscholes report, Cointelegraph, Nasdaq and the GitHub archive page all failed to open (proxy refusals, and HTTP 400 for GitHub), and the Bash requests to api.binance.com and data-api.binance.vision were denied permission.\nThe Read of /root/.ccr/READ",
+      "different_now": "Nothing specific could be verified.\nThe search results for 'Bitcoin price December 2 2026' and 'Bitcoin ETF flows December 2026' returned mostly December 2025 material, which is a year old and was not used.\nThe only 2026 level mentioned is an unopened snippet placing BTC below $60,000 around 2026-11-28, which conflicts with a snippet describing a 2026 range of about $60,000 to $72,000.\nNothing in the opened sources shows a scheduled event before 17:00 UTC on 2026-12-05 (ETF flow data, central-bank decision, token unlock or court date).\nNo direction is supported by this pass.",
+      "facts": [
+        {
+          "fact": "The question names 12:00 ET on 2026-12-05 as the resolution time; ET is on standard time (UTC-5) in December, so this is 17:00 UTC on 2026-12-05.",
+          "source": 0
+        },
+        {
+          "fact": "Neither Binance page could be opened (the fetch proxy refused the connection), so the current BTC/USDT print and the kline field layout are unverified.",
+          "source": 1
+        },
+        {
+          "fact": "Undated search snippet: Bitcoin fell to $58,366 despite a rebound in tech stocks, as traders awaited a congressional appearance; the article is probably from about 2026-12-01 or 2026-12-02, but the page was not opened and its date is not shown.",
+          "source": 2
+        },
+        {
+          "fact": "Search snippet from Stealthex (page not opened): month-end 30-day realized volatility was 42.2% on 2026-01-31, 73.2% on 2026-02-28, 21.3% on 2026-05-31 and 42.5% on 2026-06-30.",
+          "source": 3
+        },
+        {
+          "fact": "Search snippet from CryptoQuant (page not opened, date not shown): 30-day realized volatility was 24.23, lower than on 97% of days since 2021-03-24.",
+          "source": 4
+        },
+        {
+          "fact": "The Binance BTC/USDT page, the settling source, could not be opened in this pass.\nThe fetch tool was unavailable, so no official BTC/USDT print for 2026-12-03 or any other date was obtained.",
+          "source": 0
+        },
+        {
+          "fact": "A Nasdaq article titled 'Bitcoin Price Slide Continues Despite Rising Open Interest' appeared in search results.\nIts publication date and quoted price could not be retrieved because the proxy refused the connection, so it is not usable as evidence of the 2026-12-03 price.",
+          "source": 6
+        },
+        {
+          "fact": "The Coinalyze URL names a Deribit BTC series labelled 'btc-2dec26'.\nIts live chart could not be opened because the proxy refused the connection, so no price or date was read from it.",
+          "source": 7
+        },
+        {
+          "fact": "Unopened search snippet, Cryptonomist dated 2026-11-26: Galaxy's historical analysis points to $48,500 if bitcoin closes below $58,525.\nPage not opened, so this is unverified.",
+          "source": 8
+        },
+        {
+          "fact": "Unopened search snippet, Cryptonomist dated 2026-11-26: markets had priced in a 25 basis point Federal Reserve increase in December 2026.\nPage not opened, so this is unverified and runs against the rate-cut assumption some readers would make.",
+          "source": 8
+        },
+        {
+          "fact": "Unopened search snippet, Motley Fool dated 2026-11-23: the piece asks whether Bitcoin could fall to $50,000 or lower before year-end and says the price had been on a downward spiral since the midterm elections earlier that month.\nPage not opened.",
+          "source": 9
+        },
+        {
+          "fact": "The Binance BTC/USDT page is the settling source, but it was not opened in this or the prior pass.\nIts 2026-12-03 print is unknown.",
+          "source": 0
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "primary"
+      ],
+      "passes_failed": {
+        "gap": "ValueError: only 0 usable facts"
+      },
+      "primary_sources": 0,
+      "resolution": {
+        "criteria": "Final Close price of the Binance 1-minute BTC/USDT candle for the 12:00 ET (noon) close on 2026-12-05 is used; if it is not less than $50,000 the market resolves No.",
+        "current_status": "Not verified.\nNeither Binance page opened, so no official BTC/USDT value for 2026-12-03 was obtained.\nUnopened search snippets only (not quotable): reports dated around 2026-11-28 said BTC fell below $60,000 and a recovery above $62,000 failed; another snippet described a 2026 trading range of about $60,000 to $72,000.\nThese conflict with each other and are unconfirmed.",
+        "edge_cases": [
+          "Candle labeling: a 1m candle is identified by its open time, so the candle whose close is 12:00 ET is the one opening at 11:59:00 ET; a reader using the 12:00 open candle would be one minute off.",
+          "Time zone: 12:00 ET on 2026-12-05 is 17:00 UTC; a UTC-based reading of 12:00 would be a different candle.",
+          "Threshold: the rule says 'less than $50,000', so a close of exactly $50,000.00 resolves No.",
+          "Ties: the rule's tie clause (higher bracket) is for multi-bracket markets and does not change a binary strict-less-than outcome."
+        ],
+        "settling_source": "Binance, BTC/USDT '1m' 'Candles' 'Close' price at https://www.binance.com/en/trade/BTC_USDT (per the question text)"
+      },
+      "uncertainties": [
+        "The current BTC/USDT price and its distance from $50,000 are unknown, because the Binance page and the Nasdaq and Coinalyze pages could not be opened.",
+        "The late-November 2026 level (about $58,000 to $60,000 in unopened snippets) is unconfirmed and conflicts with a 2026 range of about $60,000 to $72,000.",
+        "No 30-day or 7-day realised volatility from a page that could be opened was obtained.\nThe Stealthex and CryptoQuant figures remain unopened snippets.",
+        "No scheduled events in the window were confirmed from a primary source, including ETF flow data, central-bank meetings and token unlocks.",
+        "The Deribit expiry label in the Coinalyze URL does not establish a price or a date for the window.",
+        "No BTC/USDT price for 2026-12-02 or 2026-12-03 was obtained; the Binance page, the Motley Fool page and the Cryptonomist page all failed or were not opened, so the distance from $50,000 is unknown."
+      ],
+      "warnings": [
+        "only 0 primary source(s) with quotes (need 2): rely on the facts less than on official data",
+        "no source has a quote: the pages could not be opened, so the facts rest on search summaries; rely on them less"
+      ]
+    },
+    "polymarket-7433121": {
+      "against": "The strongest case for 'No' rests on wording and framing.\nAs of 2026-12-03 the only public Obama AI remarks I could find are from September 2026 (a private fundraiser and Colgate on Sept 18), and nothing from October to early December turned up.\nThe Foundation's 2026 theme, 'Powering Democracy with Trust', centers on trust and democracy, and the 2024 keynote's reported close was about bridging political differences (2024-12-05).\nCoverage of his AI remarks also uses the shorthand 'AI' in headlines (2026-09-21), and under this market's rule a spoken 'AI' alone would not match 'Artificial'.",
+      "base_rate": "Not computed.\nEvery fetch of obama.org, the TechCrunch article and the preview site was refused by the agent proxy, so I could not open any Democracy Forum transcript or past remarks.\nI therefore have no counts of how often Obama said 'artificial' in comparable keynotes, and no period to report.\nA count would need the 2022-2025 Democracy Forum transcripts from obama.org, or a transcript archive, once the proxy allows them.",
+      "different_now": "Obama has been unusually vocal on AI in the months before the event: he pressed Democrats to make AI central (Sept 13, 2026), and at Colgate on Sept 18, 2026 he argued for government regulation and told voters to look for candidates with a serious AI plan.\nThat recent, sustained focus is the main factor that would make the word 'Artificial' (as in 'artificial intelligence') more likely to come up in a December speech.\nAgainst it, the Foundation's announced forum title and theme, 'Powering Democracy with Trust', centers on trust and democracy rather than technology, so AI may come up only in pa",
+      "facts": [
+        {
+          "fact": "Per a search summary of the Foundation's announcement (page not opened), the 2026 Democracy Forum runs December 9 to 11, 2026 at the Obama Presidential Center in Chicago, is the Foundation's first forum on its own campus, and is titled 'Powering Democracy with Trust'.",
+          "source": 1
+        },
+        {
+          "fact": "Per a search summary of the Foundation's X post (not opened), the post says Barack Obama will share a message at the 2026 Democracy Forum on how people, institutions and technologies build, repair and scale trust in one another and in democracy.",
+          "source": 2
+        },
+        {
+          "fact": "Per a third-party event listing (not opened), Barack Obama is scheduled to give the closing keynote on Friday, December 11, 2026, the last day of the forum.",
+          "source": 3
+        },
+        {
+          "fact": "Per a search summary of the Foundation's announcement (not opened), virtual registration is free and worldwide, and registrants get a livestream of Obama's keynote.",
+          "source": 1
+        },
+        {
+          "fact": "Obama gave the keynote at the third annual Obama Foundation Democracy Forum in Chicago on December 5, 2024, per a search summary of the Foundation's release; the page itself was not opened.",
+          "source": 4
+        },
+        {
+          "fact": "A Blaze column says the 2026 Democracy Forum is scheduled for December 9-11 in Chicago under the title 'Powering Democracy with Trust'; this comes from a search snippet only and is unverified.",
+          "source": 5
+        },
+        {
+          "fact": "On 2026-09-13 TechCrunch reported Obama urging Democrats to have a clear plan for AI safeguards; this is from the headline only, and the article body was not opened.",
+          "source": 6
+        },
+        {
+          "fact": "No search result or opened page confirmed Obama as a listed 2026 Democracy Forum speaker or the December 11, 2026 keynote time; the official 2026 page could not be opened.",
+          "source": 0
+        },
+        {
+          "fact": "The official 2026 Democracy Forum page was not opened (the fetch proxy refused the connection), so the December 9-11, 2026 dates and the 'Powering Democracy with Trust' title rest only on a Blaze opinion column seen in a search snippet, which is unverified.",
+          "source": 5
+        },
+        {
+          "fact": "Obama spoke about AI at Colgate University on Friday, September 18, 2026, during Family Weekend, and called for a serious government regulatory framework, per syndicated coverage dated September 21, 2026.",
+          "source": 7
+        },
+        {
+          "fact": "On September 13, 2026, Obama was reported urging Democrats to move AI oversight to the center of their agenda, based on a Boston Globe headline and search summary; the article body was not opened.",
+          "source": 8
+        },
+        {
+          "fact": "Private Democratic fundraiser remarks by Obama on AI in September 2026 were reported in search summaries (interview with Hakeem Jeffries, partial transcript said to be released by his office); no source for those remarks was opened.",
+          "source": 8
+        },
+        {
+          "fact": "Searches for Obama AI remarks from October through early December 2026 returned nothing; the most recent dated coverage found is from September 2026.",
+          "source": 7
+        },
+        {
+          "fact": "The 2024 Democracy Forum keynote, on Dec 5, 2024, was Obama's first public remarks after the 2024 election; per the Foundation's release, he closed the third annual forum by calling on attendees to build bridges across differences, a theme of political division rather than technology (search summary; page not opened).",
+          "source": 9
+        },
+        {
+          "fact": "The 2026 forum is titled 'Powering Democracy with Trust', and the Foundation says Obama's message will cover how people, institutions and technologies build, repair and scale trust (search summaries of the Foundation's announcement and X post; the obama.org page was not readable in this pass).",
+          "source": 0
+        },
+        {
+          "fact": "On Sept 18, 2026 at Colgate University, Obama said that a candidate without a serious AI plan should probably not get voters' support; coverage dated 2026-09-21 uses the abbreviation 'AI' in its headline and summary (search snippet, not opened).",
+          "source": 10
+        },
+        {
+          "fact": "The September 2026 AI remarks reported in coverage were a private Democratic fundraiser (with Hakeem Jeffries) and a university appearance; the search summaries do not show a public AI speech after Sept 18, 2026, and searches for October through early December 2026 returned no AI remarks.",
+          "source": 10
+        },
+        {
+          "fact": "Search summary only: the Obama Foundation's 2024 Democracy Forum keynote was given on Thursday, December 5, 2024 in Chicago, with pluralism as its theme; the forum was the third annual one.",
+          "source": 9
+        },
+        {
+          "fact": "Search summary only: the Foundation's 2024 release says Obama closed by urging attendees to focus on 'we' instead of 'us and them'.\nThis is a theme of political division, not technology.",
+          "source": 9
+        },
+        {
+          "fact": "Search summary only: syndicated coverage dated 2026-09-21 reports that Obama, speaking at Colgate University on Friday, September 18, 2026, was discussing artificial intelligence and called for government regulation.\nThe word 'artificial' appears in the summary, but the article text was not opened.",
+          "source": 10
+        },
+        {
+          "fact": "Search summary only: as of 2026-12-03, searches for Obama AI remarks from October through early December 2026 returned no new coverage.\nThe newest dated coverage found is from September 2026.",
+          "source": 10
+        },
+        {
+          "fact": "Search summary only: no search result confirmed a 2026 Democracy Forum on December 11, 2026, a keynote by Obama, or a 2026 agenda.\nA June 16, 2026 Obama Foundation release about a Chicago Grand Opening Ceremony did not mention the forum.\nThe 2026 Democracy Forum page could not be opened.",
+          "source": 0
+        },
+        {
+          "fact": "Search summary only: the Foundation's 2024 keynote transcript is hosted on obama.org, but the full text could not be read in this pass, so no count of 'artificial' in past keynotes is available.",
+          "source": 4
+        },
+        {
+          "fact": "Search summary only, page not opened: the Obama Foundation announced that its 2026 Democracy Forum will run December 9 to 11, 2026 at the Obama Presidential Center in Chicago, titled 'Powering Democracy with Trust'.\nNo quote could be copied because the fetch was refused.",
+          "source": 1
+        },
+        {
+          "fact": "Search summary only, page not opened: the Foundation says the 2026 forum culminates in keynote remarks from President Obama, but no search result gave the keynote's exact date or time, so December 11 as the keynote day is unconfirmed.",
+          "source": 0
+        },
+        {
+          "fact": "Not settled: the official 2026 Democracy Forum page and the December-dates press release were refused by the fetch proxy (attempted 2026-12-03), so no primary text on the keynote date, time, speaker or content could be read or quoted.",
+          "source": 0
+        },
+        {
+          "fact": "The 2024 Democracy Forum keynote transcript is hosted on obama.org, but its text could not be opened, so no count of the word 'artificial' in past keynotes is available from primary sources.",
+          "source": 4
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap",
+        "primary"
+      ],
+      "primary_sources": 0,
+      "resolution": {
+        "criteria": "Resolves Yes if Barack Obama says 'Artificial' during his keynote address at the Obama Foundation's 2026 Democracy Forum on December 11, 2026; otherwise No.\nSpeech or comments outside that named event do not count.",
+        "current_status": "As of 2026-12-03 the event has not happened, so there is no transcript or video.\nI could not open any obama.org or other event page (the fetch proxy refused every connection), so the date and keynote slot rest on search summaries and a third-party listing, not on page text I read.\nNo official confirmation of the speech's content was found.",
+        "edge_cases": [
+          "Time zone: the event is in Chicago (Central Standard Time, UTC-6 in December); a livestream viewed elsewhere or a UTC-based deadline could fall on a different calendar date than December 11.",
+          "Scope: the rule covers only the keynote address.\nRemarks in a panel, moderated Q&A, introduction, or other Day 1 or Day 2 sessions do not count, and it is unclear whether the audience Q&A after the speech counts.",
+          "Term matching: whether 'artificially', 'artificiality', or 'Artificial Intelligence' (with 'Artificial' as the first word) counts as saying 'Artificial'.\nA spoken 'AI' abbreviation alone would not match.",
+          "Source medium: the rule says audio or video; a prepared transcript or written text of the speech is not the stated source, and a mis-transcription or caption error could make the word appear or disappear."
+        ],
+        "settling_source": "Audio/video of the December 11, 2026 keynote, as named in the question; the Obama Foundation's livestream of the event is the likely copy (https://www.obama.org/2026-democracy-forum/, not opened)."
+      },
+      "uncertainties": [
+        "No obama.org page or news article about the 2026 forum was opened; every fetch was refused by the proxy, so the keynote time, speaker confirmation and forum agenda are unverified.",
+        "No transcript or video of the December 11 keynote exists yet, and no official confirmation of its content was found.",
+        "The Sept 2026 AI remarks come from search summaries and syndicated copies; exact wording (for example, whether he said 'artificial intelligence' in full or only 'AI') was not confirmed from any opened text.",
+        "No base rate was computed: no past Democracy Forum transcripts were opened, so how often Obama says 'Artificial' at comparable keynotes is unknown.",
+        "Term-matching and time-zone edge cases remain open (for example 'artificially', and whether a UTC-based deadline falls on a different date than December 11 in Chicago).",
+        "Every obama.org fetch was refused by the proxy in this pass, so no quotes are copied and the 2024 and 2026 forum texts, including whether either contains 'artificial', are unverified."
+      ],
+      "warnings": [
+        "only 0 primary source(s) with quotes (need 2): rely on the facts less than on official data",
+        "no source has a quote: the pages could not be opened, so the facts rest on search summaries; rely on them less"
+      ]
+    },
+    "polymarket-7468960": {
+      "against": "The case for No rests on the window's history of rebounds rather than on a current price.\nSearch-result coverage (pages not opened) says SOL bounced from about $60 in June 2026 on oversold signals, and that a July 2026 analysis saw early recovery from support near $60.\nLate-November snippets also put SOL near $65.8 on Nov 20, 2026 with a double bottom near $64.87, so a 9% drop would be needed, and ETF inflows of about $4.38 million in the week of Nov 16-20 ended six weeks of net withdrawals.\nThese are snippet-level facts, not primary data, and none shows what Binance 1-minute lows did on Nov 30 to Dec 6.",
+      "base_rate": "Not computed.\nEvery attempt to open a SOL daily price history failed (Binance, CoinGecko, Investing.com and CoinMarketCap-type pages were refused by the fetch proxy), so I have no daily closes and cannot count how often SOL traded at least 20% below a reference level within a 7-day window in past periods.\nThe only comparable-period figures are the snippet-level November 2026 facts above, which are not a count.",
+      "different_now": "The only late-November data points are search snippets, not opened pages: SOL near $65.8 on Nov 20, 2026, and a double bottom near $64.87.\nThat puts the price roughly 9% above $60 at that time.\nThe window's Nov 30 to Dec 2 candles have already closed, but I could not read any Binance 1m candle data, so I cannot say whether they touched $60.\nAn unverified snippet says the 2026 low was $60.11 on June 6, which would mean a $60 touch has happened this year; if true it is a concrete reference, but it is unconfirmed.\nOversold readings are reported in a snippet, which is non-decisive.\nNo scheduled pr",
+      "facts": [
+        {
+          "fact": "A search summary (page not opened) said the Binance Solana price page showed SOL at about $85.91 with a note 'last updated 4/11/26'.\nThe date is ambiguous and the figure is stale relative to 2026-12-03.",
+          "source": 1
+        },
+        {
+          "fact": "A search summary (page not opened) said crypto.news reported a Binance daily-chart SOL low around $65 in late November 2026, and that TradingView's Binance SOL/USDT daily chart showed a low of $65.84.\nThis is unverified and would be the only data point near the $60 threshold.",
+          "source": 2
+        },
+        {
+          "fact": "Per a news snippet (page not opened), SOL was about $64.83 on 2026-11-21, down about 75% from its January 2025 peak of $293.31.",
+          "source": 3
+        },
+        {
+          "fact": "Per a news snippet (page not opened), SOL traded as low as about $64 during November 2026.",
+          "source": 3
+        },
+        {
+          "fact": "Per a news snippet (page not opened), SOL was down 43.09% year to date in 2026 as of late November 2026, on track for a record 10 losing months in the year.",
+          "source": 4
+        },
+        {
+          "fact": "Per a news headline (page not opened), SOL fell 6.3% to $89.90 on 2026-11-06 as long liquidations reached $34M.",
+          "source": 5
+        },
+        {
+          "fact": "Per an undated CoinGecko snapshot in search results (page not opened), SOL's 24h range was $65.88 to $69.98.",
+          "source": 7
+        },
+        {
+          "fact": "Per a search snippet (page not opened), US spot Solana ETFs took in about $4.38 million net in the week of Nov 16-20, 2026, ending six straight weeks of net withdrawals.",
+          "source": 8
+        },
+        {
+          "fact": "Per the same snippet (page not opened), SOL slid to $65.82 on Friday Nov 20, 2026, down about 13% over seven days.",
+          "source": 8
+        },
+        {
+          "fact": "Per the same snippet (page not opened), Solana ETFs held about $965 million in assets as of Nov 20, 2026.",
+          "source": 8
+        },
+        {
+          "fact": "Per a Bybit snippet (page not opened) dated Oct 16, 2026, SOL was about $106.71 with a 24h range of about $100.99 to $106.53.\nThis is about six weeks before the window and is only a context point.",
+          "source": 9
+        },
+        {
+          "fact": "Per an undated news snippet (page not opened), SOL double-bottomed near $64.87 and a break below that level would open a move toward $60.",
+          "source": 10
+        },
+        {
+          "fact": "Per an undated Coinbase-based snippet (page not opened), SOL was at $65.72, down 9% over 24 hours, and the 2026 low so far was $60.11 on June 6.\nIf accurate, $60 was already touched in 2026, which contradicts the brief's statement that SOL has not traded at $60 since 2024.",
+          "source": 10
+        },
+        {
+          "fact": "Binance's SOL price page snippet (page not opened in this pass) shows $85.91 with a 'last updated 4/11/26' note, so it is stale and cannot give the current price.",
+          "source": 1
+        },
+        {
+          "fact": "Search-result coverage (page not opened; the fetch proxy refused the page) reports that SOL fell to about $60 in June 2026 and then rebounded, with oversold signals cited as a reason for the bounce.",
+          "source": 11
+        },
+        {
+          "fact": "Search-result coverage (page not opened) dated July 2026 says SOL showed early signs of recovery after finding strong support around the $60 level.",
+          "source": 12
+        },
+        {
+          "fact": "Search-result coverage (page not opened) frames $60 as the key support zone, with $70 to $76 as the first recovery test; it is undated and may be a stale cache.",
+          "source": 13
+        },
+        {
+          "fact": "Search snippet (page not opened): SOL was about $71.63 on Monday 2026-11-30, up 1.26% over 24 hours, with an intraday range of about $69.04 to $72.86.\nIf accurate, the Nov 30 daily low was about $69, roughly 15% above $60.",
+          "source": 14
+        },
+        {
+          "fact": "Search snippet (page not opened): SOL's November 2026 low was about $64 to $65, with a $64.87 low on 2026-11-21 and a tested low of $65.84 on 2026-11-25.",
+          "source": 16
+        },
+        {
+          "fact": "Search snippet (page not opened): an aggregator reports a 2026 year-to-date low of $60.42, with no date given.\nThis conflicts with the earlier unverified $60.11 on 2026-06-06 and cannot be confirmed.",
+          "source": 16
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap",
+        "primary"
+      ],
+      "primary_sources": 0,
+      "resolution": {
+        "criteria": "Resolves Yes if any Binance 1 minute candle for SOL/USDT from 12:00 AM ET on the first date to 11:59 PM ET on the last date (Nov 30 to Dec 6, 2026) has a final 'Low' price equal to or lower than $60.\nOtherwise No.\nOnly Binance SOL/USDT counts; other exchanges, pairs or spot markets do not.",
+        "current_status": "No current value obtained.\nFetches of the Binance trade and price pages were refused by the fetch proxy, and Binance public API calls were blocked from Bash pending approval.\nSearch results gave only undated or stale SOL prices (about $74 to $90 in mid-2026) and one unverified report of a ~$65 low in late November 2026.\nAs of 2026-12-03 12:40 UTC, the window's Nov 30 to Dec 2 candles are already f",
+        "edge_cases": [
+          "Time zone: 12:00 AM ET Nov 30 is 05:00 UTC Nov 30; 11:59 PM ET Dec 6 is 04:59 UTC Dec 7.\nCandles from Dec 7 UTC before 04:59 fall inside the window, after the stated Dec 7 resolution date.",
+          "Already-elapsed days count: any 1m candle low from Nov 30 to Dec 2 at or below $60 resolves Yes even if price has since recovered.",
+          "Wick counts: the rule uses the candle 'Low', so an intracandle wick touching $60 or below counts, not the close.",
+          "Ties: 'equal to or lower' means a low of exactly $60.00 resolves Yes."
+        ],
+        "settling_source": "Binance SOL/USDT 1-minute candle 'Low' prices at https://www.binance.com/en/trade/SOL_USDT (chart set to 1m)"
+      },
+      "uncertainties": [
+        "No current SOL price was obtained.\nBinance, TradingView, CoinPerps and CoinGecko pages were refused by the fetch proxy, so the spot value and timestamp are null.",
+        "The 30-day realised daily volatility could not be computed because no daily closes were available, so daily_vol_30d is null.",
+        "Binance 1m candle lows for Nov 30 to Dec 2, 2026 are unknown.\nThese candles already count toward the window and could resolve the question on their own.",
+        "Search snippets conflict: Bybit gives about $77.80 on Jul 2, 2026 and about $80.64 on Jul 3, 2026; Kraken gives $106.08; Ledger gives $244.66; several pages are undated.\nMost are probably stale caches.",
+        "The reported 2026 low of $60.11 on June 6 is unverified and conflicts with the brief's claim that $60 has not traded since 2024.",
+        "No current SOL price was read: every Binance, CoinGecko, TradingView and Bybit price page tested was refused or stale, so spot is null and the distance from $60 on Dec 3 is unknown."
+      ],
+      "warnings": [
+        "only 0 primary source(s) with quotes (need 2): rely on the facts less than on official data",
+        "no source has a quote: the pages could not be opened, so the facts rest on search summaries; rely on them less"
+      ]
+    },
+    "polymarket-7477739": {
+      "against": "For the No outcome (Binance 1m ETH/USDT close at 12:00 ET on 2026-12-07 at or below $1,500.00): the most recent dated figures show a downtrend.\nFortune's 24 Nov 2026 snippet gives $1,703.26 and its 30 Nov 2026 snippet gives $1,633, so the price fell roughly 4% in six days, and if $1,633 still holds, a 7-day-later close only needs to fall about 8% to reach the threshold.\nCrypto.news on 29 Oct 2026 reported whale selling of about 160,000 ETH and a drop below $2,300.\nCryptobriefing reported about $320M of net Ether ETF outflows for the week ending 16 Oct 2026, with outflows consistent since late September 2026.\nThe Fed's 8-9 Dec meeting falls after the settlement time, so no decision lands inside the window, but the pre-meeting period does.\nAll of these are search-snippet figures, not opened pages, and none is dated 2-3 Dec 2026.",
+      "base_rate": "Not computed.\nNo primary series could be opened, so no reference class of comparable ETH threshold outcomes was counted.\nThe Binance daily klines endpoint would give the 30-day close series needed for the volatility figure and a historical count of closes above a threshold; it was blocked by the agent proxy in this session.\nNothing in this reply establishes a base rate.",
+      "different_now": "No verified ETH/USDT print exists for 2026-12-02 or 2026-12-03, and the Binance page could not be opened, so the current distance from $1,500 cannot be measured.\nThe latest dated snippets trend down: about $2,282 on 2 Nov, $2,055 on 11 Nov, $1,703 on 24 Nov and $1,633 on 30 Nov.\nIf the $1,633 snippet is current, $1,500 is about 8% below it.\nThe FOMC meeting (Dec 8-9, decision Dec 9 per third-party page) falls after the Dec 7 noon ET settlement, so no scheduled macro decision lands inside the window; the decision's pre-meeting period does.\nNo scheduled ETF flow, token unlock or court event befo",
+      "facts": [
+        {
+          "fact": "Fortune's search snippet (page not opened, so not verified) gives 1 ETH at $1,655.57 at 7:45 a.m.\nET on 2026-11-30, the most recent 2026 figure found.",
+          "source": 2
+        },
+        {
+          "fact": "A search snippet of Binance's Ethereum price page (page not opened) showed about $2,248.1 marked 'last updated 4/10/26', so it is stale and not a current print.",
+          "source": 1
+        },
+        {
+          "fact": "Fortune's 2026-10-29 article gave ETH at about $2,320.82 at 8:45 a.m.\nEastern, down $42.46 from the prior day.\nThis comes from a search snippet; the page was not opened, so it is not verified.",
+          "source": 4
+        },
+        {
+          "fact": "A Coinbase ETH/USD page showed about $1,736.08 with no date.\nIt cannot be confirmed as current, and it is far below the late-October figure, so it may be stale or may reflect a real move.",
+          "source": 5
+        },
+        {
+          "fact": "No live ETH/USDT price for 2026-12-03 could be read.\nThe Binance trade page and the Binance klines API both failed with 'proxy refused the connection' (WebFetch) and the Bash curl request needed approval, which was not granted.",
+          "source": 0
+        },
+        {
+          "fact": "Search snippet of the Federal Reserve's 2026 December calendar lists the FOMC meeting as a two-day meeting on December 8-9, 2026; the page was not opened, so this is unverified.",
+          "source": 6
+        },
+        {
+          "fact": "Search snippet of Fortune's 30 Nov 2026 Ethereum article gives 1 ETH at $1,633, up 1.38% from the prior day; this conflicts with the $1,655.57 snippet recorded in the rules pass, and the page was not opened.",
+          "source": 2
+        },
+        {
+          "fact": "Search snippet of Fortune's 24 Nov 2026 Ethereum article gives 1 ETH at $1,703.26; the page was not opened.",
+          "source": 7
+        },
+        {
+          "fact": "A third-party FOMC schedule page says the December 2026 decision is announced Wednesday, December 9, 2026 at 2:00 PM ET; the page was not opened and the Fed source was not confirmed.",
+          "source": 9
+        },
+        {
+          "fact": "Search snippet of Crypto.com's Ethereum news page, last updated 18 Nov 2026, cites Goldman Sachs reporting a $1.22B rise in Ether ETF shares for Q3; the page was not opened.",
+          "source": 8
+        },
+        {
+          "fact": "The Fed's calendar lists the December 2026 FOMC meeting as December 8-9, which is after the December 7 noon ET settlement (per search snippet; page could not be opened).",
+          "source": 10
+        },
+        {
+          "fact": "US spot Ether ETFs had about $320 million of net outflows in the week ending October 16, 2026, led by BlackRock's ETHA, and outflows had been consistent since late September 2026 (per search snippet; page could not be opened).",
+          "source": 12
+        },
+        {
+          "fact": "On October 29, 2026, crypto.news reported that whales had reduced holdings by about 160,000 ETH over the preceding days and that ETH had dropped below $2,300 (per search snippet; page could not be opened).",
+          "source": 11
+        },
+        {
+          "fact": "Fortune's 24 Nov 2026 snippet gives 1 ETH at $1,703.26 (per search snippet; page could not be opened).",
+          "source": 7
+        },
+        {
+          "fact": "Fortune's 30 Nov 2026 snippet gives 1 ETH at $1,633, up 1.38% from the prior day; the same-day snippet of $1,655.57 in the earlier pass conflicts with this (per search snippet; page could not be opened).",
+          "source": 2
+        },
+        {
+          "fact": "Per a search snippet of the Fed's December 2026 calendar, the FOMC meeting is a two-day meeting on December 8-9, 2026.\nThe page was not opened in this pass, so this is not verified here; an earlier pass recorded the same page as read.",
+          "source": 6
+        },
+        {
+          "fact": "Per a TokenPost search snippet (page not opened), ether traded at $1,648 on Binance spot at 6:25 p.m.\nET on Dec.\n2, 2026, down 0.88% from one hour earlier.\nThis is the most recent dated ETH/USDT-relevant figure found, but it is unverified.",
+          "source": 13
+        },
+        {
+          "fact": "Per a Binance en-IA price-page search snippet (page not opened), ETH was $1,661.4 as of Dec 2, 2026, 12:19 AM UTC.\nThis is about 17 hours older than the TokenPost snippet and is unverified.",
+          "source": 14
+        },
+        {
+          "fact": "Per a Binance main price-page search snippet (page not opened), ETH showed $1,681.69 with no timestamp, so its time cannot be fixed.",
+          "source": 14
+        },
+        {
+          "fact": "Per a Coinalyze search snippet (page not opened), no price could be read; the page was refused by the proxy on fetch, so no fact is taken from it.",
+          "source": 15
+        },
+        {
+          "fact": "The Binance ETH/USDT trade page could not be opened on 2026-12-03 (proxy refused the connection), so no Binance ETH/USDT price or timestamp was obtained from it.",
+          "source": 0
+        },
+        {
+          "fact": "The Binance ETHUSDT daily klines endpoint could not be opened on 2026-12-03 (proxy refused the connection), so no daily close series was obtained and the 30-day daily log-return volatility could not be computed.",
+          "source": 3
+        },
+        {
+          "fact": "The Federal Reserve December 2026 calendar page could not be opened, so the December 8-9, 2026 FOMC meeting dates remain unverified from the primary source.",
+          "source": 6
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap",
+        "primary"
+      ],
+      "primary_sources": 0,
+      "resolution": {
+        "criteria": "Yes if the Binance 1-minute ETH/USDT candle closing at 12:00 ET on 2026-12-07 has a final Close price higher than $1,500; otherwise No.\nBinance-only; precision follows the source's decimals.",
+        "current_status": "Not established.\nNeither Binance page could be opened (proxy refused the connection), so no verified Binance print exists for 2026-12-03.\nOnly undated or stale snippets were found: Fortune snippet $1,655.57 on 2026-11-30 07:45 ET; Binance price-page snippet $2,248.1 last updated 2026-04-10; a stockmarketwatch ETHUSDT snippet of $1,909.81 with no date.\nTreat the current price as unknown and check t",
+        "edge_cases": [
+          "Noon ET in December is EST (UTC-5), so 12:00 ET is 17:00 UTC; the US DST change happened on 2026-11-01, so no shift applies on 2026-12-07.",
+          "Binance labels candles by open time, so the 'candle closing at 12:00' is the candle opening at 11:59:00 ET; a reader using the 12:00:00 row would take the next candle, so the label matters.",
+          "'Higher than $1,500' is strict: a close exactly at $1,500.00 resolves No.",
+          "Precision follows the decimals shown on Binance (for example $1,500.01 counts as above, $1,500.00 does not)."
+        ],
+        "settling_source": "Binance, ETH/USDT 'Close' of the 1m candle at https://www.binance.com/en/trade/ETH_USDT (1m and Candles selected)"
+      },
+      "uncertainties": [
+        "No live or dated ETH/USDT price for 2-3 Dec 2026 could be read: the Binance trade page, Binance price page and klines API all failed with 'proxy refused the connection', so spot is null.",
+        "Every price figure here is from a search snippet, not an opened page; the Fortune 30 Nov figure conflicts with the $1,655.57 in the rules pass.",
+        "Undated snippets conflict widely: Ledger about $3,634, Binance.us about $1,941, TradingView about $2,505, stockmarketwatch about $1,910, Coinbase about $1,736.\nNone can be dated to December 2026.",
+        "30-day and 7-day realised daily volatility and the 90-day count of comparable moves could not be computed, because no daily close series was readable.",
+        "Whether the Fed's 8-9 Dec meeting dates are confirmed was not verified; the Fed page could not be opened.",
+        "No ETH/USDT print dated 2-3 Dec 2026 was read.\nBinance pages and the klines API were refused by the proxy, so the current distance to $1,500 is unmeasured."
+      ],
+      "warnings": [
+        "only 0 primary source(s) with quotes (need 2): rely on the facts less than on official data",
+        "no source has a quote: the pages could not be opened, so the facts rest on search summaries; rely on them less"
+      ]
+    },
+    "polymarket-7477757": {
+      "against": "The evidence points toward a Close at or below $52,000 on 2026-12-07 mainly through momentum and flows, not a verified print.\nSnippet-level reports from 2026-11-23 to 2026-11-26 describe the largest weekly ETF outflow since June 2026 and a record monthly outflow in November 2026, which analysts called structural, and one report says a Fed rate hike in December was expected.\nSnippet-level reports also put the November 2026 decline near 22 to 24 percent and a 2026 year low near $55,150 on 2026-11-21.\nAgainst the threshold, BTC was reported near $59,400 to $60,150 on 2026-12-02, so a fall of roughly 12 to 13 percent would be needed by 2026-12-07.\nNone of these figures is a Binance print, and the Fed meeting falls after the resolution date.",
+      "base_rate": "Not computed.\nThe reference class needs a daily BTC close series, and I could not get one: the Binance API call needed Bash approval, and the Binance, CoinGecko and CoinGlass pages were refused by the fetch proxy (\"proxy refused the connection\").\nSources disagree on recent closes, so no count of past outcomes is given.\nRetrying Binance klines with approved access would settle the count.",
+      "different_now": "The settling price (Binance BTC/USDT 1-minute close, 17:00 UTC on 2026-12-07) could not be read, so no current Binance spot or 30-day volatility is available.\nSnippet-level reports (not opened, not Binance) put BTC near $59,400 to $60,150 around 2026-12-02, so the $52,000 threshold is roughly 12-13% below that.\nA CoinGlass snippet, also unopened, lists a 2026 year low of $55,149.6 on 2026-11-21, which is above the threshold.\nNo scheduled FOMC decision falls inside the window; the snippet-level Fed calendar puts the December meeting on 8-9 December, two days after resolution.\nETF-flow data for ",
+      "facts": [
+        {
+          "fact": "Fortune's Dec 2, 2026 article reportedly gave BTC at $59,817.79 at 6:45 a.m.\nEastern, about $1,400 below the previous morning (search snippet only; page not opened).",
+          "source": 1
+        },
+        {
+          "fact": "Coinglass's 2026 historical-data page reportedly showed a latest close of $59,413.4 for Dec 2, 2026 (search snippet only; page not opened).",
+          "source": 2
+        },
+        {
+          "fact": "The Daily Coins reportedly put BTC at $59,448 on Dec 2, 2026, with the Fear & Greed Index at 12 (search snippet only; page not opened).",
+          "source": 3
+        },
+        {
+          "fact": "Admiral Markets reportedly put BTC at about $59,689 on Kraken at 11:32 UTC on Dec 2, 2026, not on Binance (search snippet only; page not opened).",
+          "source": 4
+        },
+        {
+          "fact": "Fortune reports one Bitcoin at $59,817.79 at 6:45 a.m.\nEastern Time on 2026-12-02 (from a search snippet; page not opened).",
+          "source": 1
+        },
+        {
+          "fact": "CoinGlass lists the latest daily close at $59,413.4 for early December 2026 (from a search snippet; page not opened).",
+          "source": 5
+        },
+        {
+          "fact": "CoinGlass lists a 2026 year low of $55,149.6 on 2026-11-21 and a 2026 year high of $97,860.6 on 2026-01-14 (from an earlier search snippet; page not opened).",
+          "source": 5
+        },
+        {
+          "fact": "CoinGlass describes November 2026 as BTC's worst month of 2026, at -23.9% (from an earlier search snippet; page not opened).",
+          "source": 5
+        },
+        {
+          "fact": "Daily Coins reports Bitcoin at $59,448 on 2026-12-02, +0.3% on the day, with a Fear & Greed reading of 12 (from a search snippet; page not opened).",
+          "source": 3
+        },
+        {
+          "fact": "The Binance BTC/USDT page could not be opened on 2026-12-03 (fetch refused), so no Binance print from the settling source has been read.",
+          "source": 0
+        },
+        {
+          "fact": "A search snippet of the Federal Reserve's December 2026 calendar lists the FOMC meeting as December 8-9, after the December 7 resolution date; the snippet says the page was last updated November 18, 2026.\nThe Fed page itself was not opened.",
+          "source": 7
+        },
+        {
+          "fact": "A search snippet of a Fortune article reports Bitcoin at $59,352.18 at 7:45 a.m.\nEastern on 2026-11-30.\nThe page was not opened, and the figure is three days old.",
+          "source": 8
+        },
+        {
+          "fact": "Search snippet only (page not opened): U.S.\nspot bitcoin ETFs had about $1.79 billion of net outflows in the week before 2026-11-23, the largest weekly withdrawal since the week ended 2026-06-26.",
+          "source": 9
+        },
+        {
+          "fact": "Search snippet only (page not opened): an analyst (Dan Khus, LVRG Research) described the ETF outflow streak as more structural than earlier outflows and linked it to investors expecting a Federal Reserve rate hike in December 2026.",
+          "source": 9
+        },
+        {
+          "fact": "Search snippet only (page not opened): the spot bitcoin ETFs were on track for their worst month on record in November 2026 as the bear market dragged on.",
+          "source": 10
+        },
+        {
+          "fact": "Search snippet only (page not opened): U.S.\nspot bitcoin ETFs recorded a $5.39 billion net outflow in November 2026, the largest since their January 2024 launch.",
+          "source": 11
+        },
+        {
+          "fact": "A search snippet of the Federal Reserve's December 2026 calendar lists the FOMC meeting as December 8-9, two days after the December 7 resolution date (snippet only; page not opened, so not verified against the primary page).",
+          "source": 7
+        },
+        {
+          "fact": "A third-party calendar snippet gives the December 2026 FOMC rate decision as Wednesday, December 9, 2026 at 2:00 p.m.\nET, with the press conference at 2:30 p.m.\nET (snippet only; page not opened).",
+          "source": 13
+        },
+        {
+          "fact": "A CoinGlass snippet lists BTC's latest close as $58,872.8 on 2026-11-30 and its November low close as $55,149.6 on 2026-11-21 (snippet only; page not opened).",
+          "source": 5
+        },
+        {
+          "fact": "A Coinranking snippet lists BTC daily closes of $78,336.95 (2026-11-01), $76,806.42 (11-02), $77,488.07 (11-03), $80,503.79 (11-04), $76,043.84 (11-05) and $75,874.38 (11-06) (snippet only; page not opened; no later days appeared, so no full 30-day series exists).",
+          "source": 12
+        },
+        {
+          "fact": "On 2026-12-03, the fetch proxy refused the connection when opening the Binance BTC/USDT trade page, so no Binance BTC/USDT print was read.",
+          "source": 0
+        },
+        {
+          "fact": "On 2026-12-03, the fetch proxy refused the connection when opening the Federal Reserve's December 2026 calendar page, so the December 2026 FOMC dates were not verified against the primary page.",
+          "source": 7
+        },
+        {
+          "fact": "On 2026-12-03, the fetch proxy refused the connection when opening the Federal Reserve's FOMC calendars page, so no 2026 meeting entries were read from the primary page.",
+          "source": 14
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap",
+        "primary"
+      ],
+      "primary_sources": 0,
+      "resolution": {
+        "criteria": "Resolves Yes if the Binance 1 minute BTC/USDT candle closing at 12:00 ET on 2026-12-07 has a final Close price higher than $52,000; otherwise No.\nBinance prices only, not other exchanges or pairs.",
+        "current_status": "Not verified as of 2026-12-03: the Binance page could not be opened, so no Binance print was read.\nSnippet-level reports (not Binance) put BTC near $59,400 to $60,150 on 2026-12-02, about 12-13% above the $52,000 threshold.",
+        "edge_cases": [
+          "12:00 ET in early December is EST (UTC-5), so the target is 17:00 UTC on 2026-12-07.",
+          "'Candle closing at 12:00' is ambiguous: the candle with close time 12:00:00 (opens 11:59) versus the candle opening at 12:00 (closes 12:01).\nThe source's own labeling decides which one is read.",
+          "'Higher than' is strict: a Close exactly equal to $52,000.00 resolves No.",
+          "Binance BTC/USDT prints to the source's own decimal precision (2 decimals assumed); a sub-cent difference matters only at an exact tie."
+        ],
+        "settling_source": "Binance, BTC/USDT 1m candle 'Close' at https://www.binance.com/en/trade/BTC_USDT (1m, Candles selected).\nNot opened: the proxy refused the connection."
+      },
+      "spot": {
+        "asset": "BTC (USD quote from Fortune; not a Binan",
+        "price": 59817.79,
+        "read_at": "2026-12-02T11:45 UTC",
+        "source_url": "https://fortune.com/article/price-of-bitcoin-12-02-2026/"
+      },
+      "uncertainties": [
+        "The Binance print for 2026-12-07 17:00 UTC, the settling number, is unknown because the Binance page was refused.",
+        "No daily close series for the last 30 or 90 days could be obtained, so realised daily volatility, the 7-day figure and the count of past moves of the needed size cannot be computed.",
+        "The price levels reported for 2026-12-02 (about $59,400 to $60,150) come from search snippets and unopened pages, and sources disagree slightly; none is a Binance print.",
+        "The CoinGlass 2026 year low of $55,149.6 on 2026-11-21 and the November 2026 decline of -23.9% come from an earlier snippet that was not opened.",
+        "The FOMC date of 8-9 December rests on a snippet of the Fed page, which was not opened; third-party calendars give a decision at 2:00 p.m.\nET on 9 December, which is also after the window.",
+        "No Binance BTC/USDT print was read: the Binance page was refused by the fetch proxy, and the Binance API call needed Bash approval that was not granted.\nThe settling 17:00 UTC 2026-12-07 price is unknown."
+      ],
+      "warnings": [
+        "only 0 primary source(s) with quotes (need 2): rely on the facts less than on official data",
+        "no source has a quote: the pages could not be opened, so the facts rest on search summaries; rely on them less"
+      ]
+    }
+  },
+  "mode": "live",
+  "model": "haiku",
+  "model_family": "claude",
+  "passes": 5,
+  "provider": "cursor",
+  "researched_at": "2026-12-03T12:48:18+00:00",
+  "researched_by": {
+    "polymarket-7425121": "claude-haiku",
+    "polymarket-7433121": "claude-haiku",
+    "polymarket-7468960": "claude-haiku",
+    "polymarket-7477739": "claude-haiku",
+    "polymarket-7477757": "claude-haiku"
+  },
+  "runs": 30,
+  "seconds": {
+    "polymarket-7425121": 246.2,
+    "polymarket-7433121": 256.9,
+    "polymarket-7468960": 252.3,
+    "polymarket-7477739": 249.6,
+    "polymarket-7477757": 246.3
+  },
+  "sources": {
+    "polymarket-7425121": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Binance BTC/USDT trading page",
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Binance Spot REST API: Market data (Kline/Candlestick Data)",
+        "url": "https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin misses tech rally, Anthropic reclaims $100 (Cointelegraph)",
+        "url": "https://cointelegraph.com/markets/bitcoin-misses-tech-rally-anthropic-reclaims-100",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin Volatility: Institutional Inflows vs.\nMacro Pressure (Stealthex)",
+        "url": "https://stealthex.io/blog/bitcoin-volatility/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin 30-Day Realized Volatility Falls to Its Lowest Level Since Early (CryptoQuant)",
+        "url": "https://cryptoquant.com/insights/quicktake/6a134bc2f2609c4353777ac8-Bitcoin-30-Day-Realized-Volatility-Falls-to-Its-Lowest-Level-Since-Early",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "binance-public-data (Binance official public data archive, kline files)",
+        "url": "https://github.com/binance/binance-public-data/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Nasdaq: Crypto Market Update: Bitcoin Price Slide Continues Despite Rising Open Interest",
+        "url": "https://www.nasdaq.com/articles/crypto-market-update-bitcoin-price-slide-continues-despite-rising-open-interest-0",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Coinalyze: Bitcoin USD Deribit btc-2dec26 price chart (live)",
+        "url": "https://coinalyze.net/bitcoin/usd/deribit/btc-2dec26/price-chart-live/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-26",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin price decline (Cryptonomist)",
+        "url": "https://en.cryptonomist.ch/2026/11/26/bitcoin-price-decline-2/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-23",
+        "quotes": [],
+        "text": "",
+        "title": "Is Bitcoin Heading for $50,000?\n(Motley Fool)",
+        "url": "https://www.fool.com/investing/2026/11/23/is-bitcoin-heading-for-50-000/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Federal Reserve, December 2026 FOMC meeting page (NOT OPENED: fetch proxy refused the connection; no quotes obtained)",
+        "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Federal Reserve, FOMC meeting calendars 2021-2027 (NOT OPENED: fetch proxy refused the connection; no quotes obtained)",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "verified": null
+      }
+    ],
+    "polymarket-7433121": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "2026 Democracy Forum (Obama Foundation), page named in the question; not opened",
+        "url": "https://www.obama.org/2026-democracy-forum/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Obama Foundation Announces December Dates for 2026 Democracy Forum at the Obama Presidential Center (search result only; page could not be opened)",
+        "url": "https://www.obama.org/press-releases/december-dates-for-2026-democracy-forum/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Obama Foundation post announcing the 2026 Democracy Forum (search result only; not opened)",
+        "url": "https://x.com/ObamaFoundation/status/2103173061176414519",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "2026 Democracy Forum: Day 3 in Chicago (third-party event listing; search result only; not opened)",
+        "url": "https://ma.to/event/democracy-forum-day-3-11-dec-2026",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2024-12-05",
+        "quotes": [],
+        "text": "",
+        "title": "President Obama remarks, 2024 Democracy Forum (official page)",
+        "url": "https://www.obama.org/democracy-forum-2024/president-obama-remarks/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "A firefighter, arsonists' plan to extinguish distrust (The Blaze opinion column)",
+        "url": "https://www.theblaze.com/columns/opinion/a-firefighter-arsonists-plan-to-extinguish-distrust",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-09-13",
+        "quotes": [],
+        "text": "",
+        "title": "Obama urges Democrats to have a clear plan for AI safeguards (TechCrunch)",
+        "url": "https://techcrunch.com/2026/09/13/obama-urges-democrats-to-have-a-clear-plan-for-ai-safeguards/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-09-21",
+        "quotes": [],
+        "text": "",
+        "title": "Obama says the government should 'act fast' and regulate AI (syndicated CNN/Gray News version)",
+        "url": "https://www.fox19.com/2026/09/21/obama-says-government-should-act-fast-regulate-ai/?outputType=amp",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-09-13",
+        "quotes": [],
+        "text": "",
+        "title": "Obama urges Democrats to move AI to center of agenda (Boston Globe)",
+        "url": "https://www.bostonglobe.com/2026/09/13/nation/obama-urges-democrats-to-move-ai-to-center-of-agenda/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Obama Foundation's Democracy Forum calls on leaders to focus on 'we' instead of 'us and them'",
+        "url": "https://www.obama.org/press-releases/obama-foundations-democracy-forum-calls-on-leaders-to-focus-on-we-instead-of-us-and-them/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-09-21",
+        "quotes": [],
+        "text": "",
+        "title": "Obama says the government should 'act fast' and regulate AI",
+        "url": "https://www.hawaiinewsnow.com/2026/09/21/obama-says-government-should-act-fast-regulate-ai/",
+        "verified": null
+      }
+    ],
+    "polymarket-7468960": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Binance SOL/USDT trade page (settling source)",
+        "url": "https://www.binance.com/en/trade/SOL_USDT",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-04-11",
+        "quotes": [],
+        "text": "",
+        "title": "Binance Solana (SOL) price page",
+        "url": "https://www.binance.com/en/price/solana",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "crypto.news: Solana price 66.78 rebound fades",
+        "url": "https://crypto.news/solana-price-66-78-rebound-fades/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Solana Price Falls 75% From Peak as ETFs Record $5.9M in Withdrawals (KuCoin news, not opened)",
+        "url": "https://www.kucoin.com/news/flash/solana-price-falls-75-from-peak-as-etfs-record-5-9m-in-withdrawals",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Solana (SOL) On Track For Record 10 Losing Months In 2026 (KuCoin news, not opened)",
+        "url": "https://www.kucoin.com/news/flash/solana-sol-on-track-for-record-10-losing-months-in-2026",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-06",
+        "quotes": [],
+        "text": "",
+        "title": "Solana Price Falls 6.3% to $89.90 as Long Liquidations Reach $34M (not opened)",
+        "url": "https://www.cryptotimes.io/2026/11/06/solana-price-falls-6-3-to-89-90-as-long-liquidations-reach-34m/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Solana Price (Binance price page, not opened: fetch refused)",
+        "url": "https://www.binance.com/price/solana",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Solana (SOL) on CoinGecko (not opened: fetch refused)",
+        "url": "https://coingecko.com/coins/solana",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Solana ETFs post $4.38 million weekly inflow as Bitcoin, Ether and XRP funds see outflows",
+        "url": "https://primexbt.com/news/solana-etfs-post-4-38-million-weekly-inflow-as-bitcoin-ether-and-xrp-funds-see-o/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-10-16",
+        "quotes": [],
+        "text": "",
+        "title": "Solana price (Bybit)",
+        "url": "https://www.bybit.com/en/coin-price/solana/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Solana Price Forecast: SOL-USD double bottom at $64.87",
+        "url": "https://www.tradingnews.com/news/solana-sol-usd-holds-7342-after-6487-double-bottom-78-35-usd-target-in-view",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "SOL Rebounds From $60 as Oversold Signals and Breakout Hopes Return (Analytics Insight)",
+        "url": "https://www.analyticsinsight.net/solana/sol-rebounds-from-60-as-oversold-signals-and-breakout-hopes-return",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-07-27",
+        "quotes": [],
+        "text": "",
+        "title": "Solana attempts reversal from major support but still awaits price confirmation (FXStreet)",
+        "url": "https://www.fxstreet.com/cryptocurrencies/news/solana-attempts-reversal-from-major-support-but-still-awaits-price-confirmation-video-202607271000",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Solana Price Analysis: Can SOL Reclaim $80 After Holding the $60 Support Level?\n(Analytics Insight)",
+        "url": "https://www.analyticsinsight.net/solana/solana-price-analysis-can-sol-reclaim-80-after-holding-the-60-support-level",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-30",
+        "quotes": [],
+        "text": "",
+        "title": "Solana Holds $71.63 as Funding Turns Positive and a $64.87 Double Bottom Puts $78.35 Upside in Focus",
+        "url": "https://www.tradingnews.com/news/solana-holds-71-63-as-funding-turns-positive-and-a-64-87-double-bottom-puts-78-35-usd-upside-in-focus",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Solana (SOL) Price Reaches Multi-Month Lows as ETF Outflows, China Scrutiny, Crypto Market Selloff Increase Pressure",
+        "url": "https://www.crowdfundinsider.com/2026/11/323271-solana-sol-price-reaches-multi-month-lows-as-etf-outflows-china-scrutiny-crypto-market-selloff-increase-pressure/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Solana price hits $64 low as 2026 losses approach 2022 levels",
+        "url": "https://thecurrencyanalytics.com/altcoins/solana-price-hits-64-low-as-2026-losses-approach-2022-levels-311260",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Kline/Candlestick Data (Binance developers, USD\u24c8-M futures REST API)",
+        "url": "https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Kline-Candlestick-Data",
+        "verified": null
+      }
+    ],
+    "polymarket-7477739": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Binance ETH/USDT spot trading page (settling source)",
+        "url": "https://www.binance.com/en/trade/ETH_USDT",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Binance Ethereum price page",
+        "url": "https://www.binance.com/en/price/ethereum",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-30",
+        "quotes": [],
+        "text": "",
+        "title": "Fortune: price of Ethereum 11-30-2026",
+        "url": "https://fortune.com/article/price-of-ethereum-11-30-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Binance public API, ETHUSDT daily klines (last 31 days)",
+        "url": "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-10-29",
+        "quotes": [],
+        "text": "",
+        "title": "Fortune: price of Ethereum 10-29-2026",
+        "url": "https://fortune.com/article/price-of-ethereum-10-29-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Coinbase: Ethereum price (USD)",
+        "url": "https://www.coinbase.com/price/ethereum/usd",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "December 2026 (Federal Reserve calendar)",
+        "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-24",
+        "quotes": [],
+        "text": "",
+        "title": "Price of Ethereum 11-24-2026 (Fortune)",
+        "url": "https://fortune.com/article/price-of-ethereum-11-24-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Ethereum latest news (Crypto.com)",
+        "url": "https://crypto.com/coins-ai/ethereum/latest-news",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "FOMC Meeting Schedule, December 2026 (fedratecalc)",
+        "url": "https://fedratecalc.com/fomc-meeting-schedule/december-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Federal Reserve: Meeting calendars, statements, and minutes (2021-2027)",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-10-29",
+        "quotes": [],
+        "text": "",
+        "title": "crypto.news: Ethereum price falls with ETF outflows (Oct 29, 2026)",
+        "url": "https://crypto.news/ethereum-price-falls-etf-outflows-october-29-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Cryptobriefing: Ether ETFs lose $320M in a week, outpacing Bitcoin fund outflows",
+        "url": "https://cryptobriefing.com/ether-etfs-lose-320m-outpacing-bitcoin/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Ether Falls Below $1,650 as Price Reaches $1,648 on Binance (TokenPost)",
+        "url": "https://tokenpost.com/news/investing/67287",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Ethereum to USD (ETH/USD) Today (Binance, en-IA)",
+        "url": "https://www.binance.com/en-IA/price/ethereum/USD",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "ETH/USD price chart live (Coinalyze)",
+        "url": "https://coinalyze.net/ethereum/usd/deribit/eth-2dec26/price-chart-live/",
+        "verified": null
+      }
+    ],
+    "polymarket-7477757": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Binance BTC/USDT trading page (settling source)",
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-02",
+        "quotes": [],
+        "text": "",
+        "title": "Current price of Bitcoin for December 2, 2026 (Fortune)",
+        "url": "https://fortune.com/article/price-of-bitcoin-12-02-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin Price in 2026 (Coinglass historical data)",
+        "url": "https://www.coinglass.com/currencies/BTC/historical-data/2026",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-02",
+        "quotes": [],
+        "text": "",
+        "title": "Crypto market today, 2 Dec 2026 (The Daily Coins)",
+        "url": "https://thedailycoins.io/2026/12/crypto-market-today-2026-12-02/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin Price Today 2 December 2026 (Admiral Markets)",
+        "url": "https://admiralmarkets.com/analytics/traders-blog/bitcoin-price-today-2-december-2026-etf-outflows",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin Price in 2026 (CoinGlass historical data)",
+        "url": "https://coinglass.com/currencies/BTC/historical-data/2026",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin price (Binance)",
+        "url": "https://www.binance.com/en/price/Bitcoin",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Federal Reserve calendar, December 2026",
+        "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-30",
+        "quotes": [],
+        "text": "",
+        "title": "Fortune: price of Bitcoin, Nov 30 2026",
+        "url": "https://fortune.com/article/price-of-bitcoin-11-30-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-23",
+        "quotes": [],
+        "text": "",
+        "title": "Spot bitcoin ETFs shed $1.8 billion in past week as outflows become 'structural': analysts (The Block)",
+        "url": "https://theblock.co/news/markets/2026-11-23-spot-bitcoin-etfs-shed-1-79-billion-in-past-week-444857",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-26",
+        "quotes": [],
+        "text": "",
+        "title": "Spot bitcoin ETFs on track for worst month on record as bear market drags on (The Block)",
+        "url": "https://theblock.co/news/markets/2026-11-26-spot-bitcoin-etfs-worst-month-november-446814",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin ETFs See Record $5.39 Billion Outflow in November 2026 (KuCoin flash)",
+        "url": "https://www.kucoin.com/news/flash/bitcoin-etfs-see-record-5-39-billion-outflow-in-november-2026",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Coinranking BTC historical data",
+        "url": "https://coinranking.com/coin/Qwsogvtv82FCd%2Bbitcoin-btc/historical-data",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "FOMC Meeting Schedule, December 2026 (fedratecalc)",
+        "url": "https://fedratecalc.com/fomc-meeting-schedule/december-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Federal Reserve, FOMC calendars page",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "verified": null
+      }
+    ]
+  }
+}
