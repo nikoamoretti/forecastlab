@@ -1,0 +1,163 @@
+{
+  "note": "Questions borrowed from a prediction market (Polymarket, Manifold or Kalshi) and resolved by it. The market price at selection is a benchmark, not part of our call; our forecasters did not look at it.",
+  "questions": [
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-03T12:39:44.994144+00:00",
+          "method": "market_price_v1",
+          "probability": 0.4945
+        },
+        {
+          "created_at": "2026-12-03T12:59:02+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.95,
+          "rationale": "BTC was reported near $59,400-$60,150 on 2026-12-02 (https://fortune.com/article/price-of-bitcoin-12-02-2026/, https://thedailycoins.io/2026/12/crypto-market-today-2026-12-02/), and the November 2026 low close was $55,149.6 on 2026-11-21 (https://coinglass.com/currencies/BTC/historical-data/2026). A Binance close at or below $52,000 at 17:00 UTC on 2026-12-07 needs a fall of about 12-13% in roughly five days, about 2 standard deviations or more at recent volatility, with a fat tail from the ETF outflows and rate-hike pricing. The Fed meeting (Dec 8-9) falls after the settlement, and figures are snippet-level, so I keep a few points of tail risk; this fits my earlier 97% for above $52,000 on Dec 5.",
+          "sources": [
+            "https://fortune.com/article/price-of-bitcoin-12-02-2026/",
+            "https://thedailycoins.io/2026/12/crypto-market-today-2026-12-02/",
+            "https://coinglass.com/currencies/BTC/historical-data/2026",
+            "https://theblock.co/news/markets/2026-11-26-spot-bitcoin-etfs-worst-month-november-446814"
+          ]
+        }
+      ],
+      "id": "polymarket-7477757",
+      "market_id": "7477757",
+      "outcome": null,
+      "question": "Will the price of Bitcoin be above $52,000 on December 7?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-07",
+      "resolution_source": "https://polymarket.com/event/bitcoin-above-on-december-7-2026",
+      "topic": "Crypto",
+      "volume": 57314.070605999994,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-03T12:39:44.994144+00:00",
+          "method": "market_price_v1",
+          "probability": 0.355
+        },
+        {
+          "created_at": "2026-12-03T12:59:02+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.6,
+          "rationale": "The Foundation's 2026 forum is titled 'Powering Democracy with Trust' and Obama's message is to cover how people, institutions and technologies build, repair and scale trust (https://www.obama.org/press-releases/december-dates-for-2026-democracy-forum/, search summary), with a closing keynote listed for 2026-12-11 (https://ma.to/event/democracy-forum-day-3-11-dec-2026, unverified). Obama has been vocal on AI, urging Democrats to put it at the center (2026-09-13, https://techcrunch.com/2026/09/13/obama-urges-democrats-to-have-a-clear-plan-for-ai-safeguards/) and calling for regulation at Colgate on 2026-09-18 (https://www.hawaiinewsnow.com/2026/09/21/obama-says-government-should-act-fast-regulate-ai/), and he normally says 'artificial intelligence' before 'AI'. Against this, the 2024 keynote was about political division, nothing from October to early December shows new AI remarks, and the keynote date and format are unconfirmed.",
+          "sources": [
+            "https://www.obama.org/press-releases/december-dates-for-2026-democracy-forum/",
+            "https://ma.to/event/democracy-forum-day-3-11-dec-2026",
+            "https://techcrunch.com/2026/09/13/obama-urges-democrats-to-have-a-clear-plan-for-ai-safeguards/",
+            "https://www.hawaiinewsnow.com/2026/09/21/obama-says-government-should-act-fast-regulate-ai/",
+            "https://www.obama.org/press-releases/obama-foundations-democracy-forum-calls-on-leaders-to-focus-on-we-instead-of-us-and-them/"
+          ]
+        }
+      ],
+      "id": "polymarket-7433121",
+      "market_id": "7433121",
+      "outcome": null,
+      "question": "Will Obama say \"Artificial\" during his Democracy Forum keynote?",
+      "resolution_criteria": "Barack Obama is scheduled to deliver the keynote address at the Obama Foundation's 2026 Democracy Forum at the Obama Presidential Center in Chicago on December 11, 2026 (see: https://www.obama.org/2026-democracy-forum/).\n\nThis market will resolve to \"Yes\" if Barack Obama says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Obama's keynote address at the Obama Foundation's 2026 Democracy Forum on December 11, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
+      "resolution_date": "2026-12-12",
+      "resolution_source": "https://polymarket.com/event/what-will-obama-say-during-his-democracy-forum-keynote",
+      "topic": "Politics",
+      "volume": 3192.464077,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-03T12:39:44.994144+00:00",
+          "method": "market_price_v1",
+          "probability": 0.6075
+        },
+        {
+          "created_at": "2026-12-03T12:59:02+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.05,
+          "rationale": "SOL was about $71.63 on 2026-11-30 with a day range of roughly $69-$72.86 (https://www.tradingnews.com/news/solana-holds-71-63-as-funding-turns-positive-and-a-64-87-double-bottom-puts-78-35-usd-upside-in-focus), and the November low was about $64-$65 on 2026-11-21 (https://thecurrencyanalytics.com/altcoins/solana-price-hits-64-low-as-2026-losses-approach-2022-levels-311260). BTC was flat from Nov 30 to Dec 2, so a Binance 1m low at or below $60 needs roughly a 15% drop from the last known level, which at SOL's volatility over the remaining days is a low single-digit to high single-digit chance. The pre-window Dec 1-2 candles are unread, and a possible earlier $60 touch in June shows the level is reachable, so I keep some tail; consistent with my earlier 5% for SOL above $80 on Dec 4.",
+          "sources": [
+            "https://www.tradingnews.com/news/solana-holds-71-63-as-funding-turns-positive-and-a-64-87-double-bottom-puts-78-35-usd-upside-in-focus",
+            "https://thecurrencyanalytics.com/altcoins/solana-price-hits-64-low-as-2026-losses-approach-2022-levels-311260",
+            "https://primexbt.com/news/solana-etfs-post-4-38-million-weekly-inflow-as-bitcoin-ether-and-xrp-funds-see-o/"
+          ]
+        }
+      ],
+      "id": "polymarket-7468960",
+      "market_id": "7468960",
+      "outcome": null,
+      "question": "Will Solana dip to $60 November 30-December 6?",
+      "resolution_criteria": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Solana (SOL/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the SOL/USDT \"Low\" prices available at https://www.binance.com/en/trade/SOL_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance SOL/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "resolution_date": "2026-12-07",
+      "resolution_source": "https://polymarket.com/event/what-price-will-solana-hit-november-30-december-6-2026",
+      "topic": "Crypto",
+      "volume": 25861.520480999996,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-03T12:39:44.994144+00:00",
+          "method": "market_price_v1",
+          "probability": 0.54
+        },
+        {
+          "created_at": "2026-12-03T12:59:02+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.85,
+          "rationale": "ETH traded at $1,648 on Binance spot at 6:25 p.m. ET on 2026-12-02 (https://tokenpost.com/news/investing/67287, snippet) after $1,633 on 2026-11-30 (https://fortune.com/article/price-of-ethereum-11-30-2026/) and $1,703 on 2026-11-24, so the trend is down but the price is about 9% above $1,500. With ETH daily volatility near 3.5%, a drop of 9% by 17:00 UTC on 2026-12-07 is about a 1.2 standard deviation move, roughly 12-14% with fat tails and bearish ETF-flow momentum. The Fed meeting (Dec 8-9) lands after settlement; all prices are unopened snippets, and this fits my earlier 14% for above $1,800 on Dec 5.",
+          "sources": [
+            "https://tokenpost.com/news/investing/67287",
+            "https://fortune.com/article/price-of-ethereum-11-30-2026/",
+            "https://fortune.com/article/price-of-ethereum-11-24-2026/",
+            "https://www.binance.com/en-IA/price/ethereum/USD"
+          ]
+        }
+      ],
+      "id": "polymarket-7477739",
+      "market_id": "7477739",
+      "outcome": null,
+      "question": "Will the price of Ethereum be above $1,500 on December 7?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-07",
+      "resolution_source": "https://polymarket.com/event/ethereum-above-on-december-7-2026",
+      "topic": "Crypto",
+      "volume": 17734.278628,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-03T12:39:44.994144+00:00",
+          "method": "market_price_v1",
+          "probability": 0.3535
+        },
+        {
+          "created_at": "2026-12-03T12:59:02+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.02,
+          "rationale": "BTC was near $59,400-$60,150 on 2026-12-02 (https://fortune.com/article/price-of-bitcoin-12-02-2026/, https://thedailycoins.io/2026/12/crypto-market-today-2026-12-02/), and the November low close was $55,149.6 (https://coinglass.com/currencies/BTC/historical-data/2026). A Binance close below $50,000 at 17:00 UTC on 2026-12-05 needs a fall of about 16% in roughly two and a half days, many standard deviations at BTC's recent volatility. Bearish pieces (https://www.fool.com/investing/2026/11/23/is-bitcoin-heading-for-50-000/, https://en.cryptonomist.ch/2026/11/26/bitcoin-price-decline-2/) talk about $50,000 or $48,500 only as year-end or breakdown targets; I use the 2% floor, coherent with my 97% for above $52,000 on Dec 5.",
+          "sources": [
+            "https://fortune.com/article/price-of-bitcoin-12-02-2026/",
+            "https://thedailycoins.io/2026/12/crypto-market-today-2026-12-02/",
+            "https://coinglass.com/currencies/BTC/historical-data/2026",
+            "https://www.fool.com/investing/2026/11/23/is-bitcoin-heading-for-50-000/",
+            "https://en.cryptonomist.ch/2026/11/26/bitcoin-price-decline-2/"
+          ]
+        }
+      ],
+      "id": "polymarket-7425121",
+      "market_id": "7425121",
+      "outcome": null,
+      "question": "Will the price of Bitcoin be less than $50,000 on December 5?",
+      "resolution_criteria": "This market will resolve according to the final \"Close\" price of the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.",
+      "resolution_date": "2026-12-05",
+      "resolution_source": "https://polymarket.com/event/bitcoin-price-on-december-5-2026",
+      "topic": "Crypto",
+      "volume": 14706.229186,
+      "volume_floor": 2500
+    }
+  ],
+  "schema": "market_questions_v1",
+  "selection": "polymarket_selection_v9+manifold_selection_v4+kalshi_selection_v1"
+}
