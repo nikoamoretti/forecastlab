@@ -1,62 +1,62 @@
 {
   "calibration": {
-    "as_of": "2026-12-02",
-    "intercept": 0.294779,
-    "results": 329,
-    "slope": 0.732978
+    "as_of": "2026-12-03",
+    "intercept": 0.296979,
+    "results": 330,
+    "slope": 0.735133
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.1986518828088414,
+      "brier": 0.19881615731593164,
       "coin_flip_brier": 0.25,
-      "forecasts": 401,
+      "forecasts": 406,
       "label": "Combined forecast",
-      "last_forecast_on": "2026-12-02",
+      "last_forecast_on": "2026-12-03",
       "method": "combined_median_v1",
-      "resolved": 334,
-      "right": 236,
+      "resolved": 336,
+      "right": 237,
       "toss_ups": 3,
-      "wrong": 95
+      "wrong": 96
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.19363890577507598,
+      "brier": 0.19383595166163142,
       "coin_flip_brier": 0.25,
-      "forecasts": 396,
+      "forecasts": 401,
       "label": "Claude alone",
-      "last_forecast_on": "2026-12-02",
+      "last_forecast_on": "2026-12-03",
       "method": "claude_code_forecaster_v1",
-      "resolved": 329,
-      "right": 226,
+      "resolved": 331,
+      "right": 227,
       "toss_ups": 8,
-      "wrong": 95
+      "wrong": 96
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
-      "brier": 0.09371578947368422,
+      "brier": 0.114235,
       "coin_flip_brier": 0.25,
       "forecasts": 27,
       "label": "Claude, second look",
       "last_forecast_on": "2026-12-02",
       "method": "claude_second_look_v1",
-      "resolved": 19,
+      "resolved": 20,
       "right": 16,
       "toss_ups": 1,
-      "wrong": 2
+      "wrong": 3
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.13703480124043038,
+      "brier": 0.13984358402750616,
       "coin_flip_brier": 0.25,
-      "forecasts": 119,
+      "forecasts": 124,
       "label": "Learned model",
-      "last_forecast_on": "2026-12-02",
+      "last_forecast_on": "2026-12-03",
       "method": "learned_model_v1",
-      "resolved": 79,
-      "right": 65,
+      "resolved": 81,
+      "right": 66,
       "toss_ups": 0,
-      "wrong": 14
+      "wrong": 15
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -216,29 +216,29 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.17110499749728456,
+      "brier": 0.170966202667856,
       "coin_flip_brier": 0.25,
-      "forecasts": 171,
+      "forecasts": 176,
       "label": "Claude, confidence-corrected",
-      "last_forecast_on": "2026-12-02",
+      "last_forecast_on": "2026-12-03",
       "method": "claude_calibrated_v1",
-      "resolved": 123,
-      "right": 97,
+      "resolved": 125,
+      "right": 98,
       "toss_ups": 0,
-      "wrong": 26
+      "wrong": 27
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.15534612090163935,
+      "brier": 0.15664369715447155,
       "coin_flip_brier": 0.25,
-      "forecasts": 292,
+      "forecasts": 297,
       "label": "Prediction market (benchmark)",
-      "last_forecast_on": "2026-12-02",
+      "last_forecast_on": "2026-12-03",
       "method": "market_price_v1",
-      "resolved": 244,
-      "right": 188,
+      "resolved": 246,
+      "right": 189,
       "toss_ups": 0,
-      "wrong": 56
+      "wrong": 57
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
@@ -267,18 +267,18 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-02",
+  "generated_on": "2026-12-03",
   "learned_model": {
-    "as_of": "2026-12-02",
-    "intercept": 0.146621,
-    "results": 301,
-    "slope": 1.001875,
+    "as_of": "2026-12-03",
+    "intercept": 0.150201,
+    "results": 302,
+    "slope": 1.004873,
     "weights": {
-      "Crypto": -0.080494,
-      "Economy": -0.11201,
-      "Politics": -0.404369,
-      "Tech": 0.406157,
-      "World": -0.279765
+      "Crypto": -0.073392,
+      "Economy": -0.110524,
+      "Politics": -0.403612,
+      "Tech": 0.408012,
+      "World": -0.279162
     }
   },
   "learning": {
@@ -385,6 +385,131 @@
     "reviews": 6
   },
   "questions": [
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.33
+      },
+      "detail": "This market will resolve based on the next earnings announcement of Salesforce currently scheduled to take place on December 2, 2026 at 5:00 PM ET.\n\nThis market will resolve to \"Yes\" if the listed term is mentioned by anyone during this event. Otherwise, the market will resolve to \"No\".\n\nThe resolution source will be audio of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
+      "forecasts": [
+        {
+          "made_at": "2026-11-24T13:11:48+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.33,
+          "rationale": "Salesforce reports Q3 FY27 on 2026-12-02 at 5:00 PM ET (https://investor.salesforce.com/news/news-details/2026/Salesforce-Announces-Date-of-Third-Quarter-Fiscal-2027-Earnings-Release-and-Webcast/default.aspx, 2026-11-10). The 2026-11-19 Copilotforce announcement reportedly includes a Data 360 and Microsoft Fabric (OneLake) zero-copy link, a fresh named reason to say Fabric, and any speaker including analysts counts (https://www.salesforce.com/ap/news/press-releases/2026/11/19/salesforce-and-microsoft-announce-copilotforce-bringing-salesforce-customer-context-and-sales-workflows-to-microsoft-copilot/). Against that, the integration is in preview or pilot, prepared remarks centre on Agentforce and Data 360, and no prior transcript could be checked for the word.",
+          "sources": [
+            "https://investor.salesforce.com/news/news-details/2026/Salesforce-Announces-Date-of-Third-Quarter-Fiscal-2027-Earnings-Release-and-Webcast/default.aspx",
+            "https://www.salesforce.com/ap/news/press-releases/2026/11/19/salesforce-and-microsoft-announce-copilotforce-bringing-salesforce-customer-context-and-sales-workflows-to-microsoft-copilot/",
+            "https://developer.salesforce.com/docs/data/data-cloud-int/guide/c360-a-microsoftfabriconelake-connector.html"
+          ]
+        },
+        {
+          "made_at": "2026-11-24T13:16:54.997034+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.29,
+          "rationale": "Call is confirmed for Dec 2 5pm ET; the Nov 19 Copilotforce announcement with a Data 360 and Microsoft Fabric link gives a fresh reason to say the word, and any speaker (including analysts) counts, but the integration is in preview and the digest could not check any prior transcript. Within 10 points of market."
+        },
+        {
+          "as_of": "2026-11-24",
+          "claude": 0.33,
+          "claude_weight": 0.442499,
+          "intercept": 0.102992,
+          "market": 0.214,
+          "method": "learned_model_v1",
+          "probability": 0.301465,
+          "results": 259,
+          "slope": 0.926713
+        },
+        {
+          "as_of": "2026-11-24",
+          "intercept": 0.244908,
+          "method": "claude_calibrated_v1",
+          "probability": 0.437846,
+          "raw": 0.33,
+          "results": 285,
+          "slope": 0.698708
+        },
+        {
+          "made_at": "2026-11-24T10:24:52.124692+00:00",
+          "method": "market_price_v1",
+          "probability": 0.214
+        }
+      ],
+      "id": "polymarket-7231495",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-03",
+      "scored": true,
+      "source": "prospective_markets_20261124",
+      "source_url": "https://polymarket.com/event/what-will-salesforce-say-during-their-next-earnings-call-20261202",
+      "status": "resolved",
+      "title": "Will Salesforce say \"Fabric\" during earnings call?",
+      "topic": "Tech",
+      "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.94
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.94,
+          "rationale": "Binance BTCUSDT was 59,520 to 59,526 on 2026-11-30, about 6% above 56,000, with roughly 55 hours to the Dec 2 noon ET print; all 31 daily closes since Oct 31 were above 56,000 (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31). That is about 1.7 standard deviations of 2-day volatility at 2.4% daily, and 7-day volatility is lower at 1.24%, but ETF outflows and the Nov 20 intraday low near 55,130 argue for fat tails. No FOMC, CPI or jobs print falls before the window ends (https://www.bls.gov/schedule/2026/12_sched_list.htm).",
+          "sources": [
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+            "https://cryptobriefing.com/bitcoin-falls-23-november-2026-bear-market/"
+          ]
+        },
+        {
+          "as_of": "2026-11-30",
+          "claude": 0.94,
+          "claude_weight": -0.163631,
+          "intercept": 0.123173,
+          "market": 0.89,
+          "method": "learned_model_v1",
+          "probability": 0.883253,
+          "results": 279,
+          "slope": 0.960689
+        },
+        {
+          "as_of": "2026-11-30",
+          "intercept": 0.269289,
+          "method": "claude_calibrated_v1",
+          "probability": 0.90596,
+          "raw": 0.94,
+          "results": 306,
+          "slope": 0.725407
+        },
+        {
+          "made_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.89
+        }
+      ],
+      "id": "polymarket-7350099",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-02",
+      "scored": true,
+      "source": "prospective_markets_20261130",
+      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-2-2026",
+      "status": "resolved",
+      "title": "Will the price of Bitcoin be above $56,000 on December 2?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
     {
       "actual": "Polymarket: No",
       "call": {
@@ -22533,66 +22658,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.94
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-30T12:41:56+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.94,
-          "rationale": "Binance BTCUSDT was 59,520 to 59,526 on 2026-11-30, about 6% above 56,000, with roughly 55 hours to the Dec 2 noon ET print; all 31 daily closes since Oct 31 were above 56,000 (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31). That is about 1.7 standard deviations of 2-day volatility at 2.4% daily, and 7-day volatility is lower at 1.24%, but ETF outflows and the Nov 20 intraday low near 55,130 argue for fat tails. No FOMC, CPI or jobs print falls before the window ends (https://www.bls.gov/schedule/2026/12_sched_list.htm).",
-          "sources": [
-            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
-            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
-            "https://www.bls.gov/schedule/2026/12_sched_list.htm",
-            "https://cryptobriefing.com/bitcoin-falls-23-november-2026-bear-market/"
-          ]
-        },
-        {
-          "as_of": "2026-11-30",
-          "claude": 0.94,
-          "claude_weight": -0.163631,
-          "intercept": 0.123173,
-          "market": 0.89,
-          "method": "learned_model_v1",
-          "probability": 0.883253,
-          "results": 279,
-          "slope": 0.960689
-        },
-        {
-          "as_of": "2026-11-30",
-          "intercept": 0.269289,
-          "method": "claude_calibrated_v1",
-          "probability": 0.90596,
-          "raw": 0.94,
-          "results": 306,
-          "slope": 0.725407
-        },
-        {
-          "made_at": "2026-11-30T10:12:28.762255+00:00",
-          "method": "market_price_v1",
-          "probability": 0.89
-        }
-      ],
-      "id": "polymarket-7350099",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-02",
-      "scored": true,
-      "source": "prospective_markets_20261130",
-      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-2-2026",
-      "status": "pending",
-      "title": "Will the price of Bitcoin be above $56,000 on December 2?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.74
       },
       "detail": "Will the first published U.S. initial jobless claims (FRED ICSA) for the week ending 2026-11-28 be above 189,000 claims?",
@@ -22635,71 +22700,6 @@
       "status": "pending",
       "title": "Will weekly U.S. jobless claims for the week ending Nov 28, 2026 come in above 189,000 claims?",
       "topic": "Jobs",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.33
-      },
-      "detail": "This market will resolve based on the next earnings announcement of Salesforce currently scheduled to take place on December 2, 2026 at 5:00 PM ET.\n\nThis market will resolve to \"Yes\" if the listed term is mentioned by anyone during this event. Otherwise, the market will resolve to \"No\".\n\nThe resolution source will be audio of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
-      "forecasts": [
-        {
-          "made_at": "2026-11-24T13:11:48+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.33,
-          "rationale": "Salesforce reports Q3 FY27 on 2026-12-02 at 5:00 PM ET (https://investor.salesforce.com/news/news-details/2026/Salesforce-Announces-Date-of-Third-Quarter-Fiscal-2027-Earnings-Release-and-Webcast/default.aspx, 2026-11-10). The 2026-11-19 Copilotforce announcement reportedly includes a Data 360 and Microsoft Fabric (OneLake) zero-copy link, a fresh named reason to say Fabric, and any speaker including analysts counts (https://www.salesforce.com/ap/news/press-releases/2026/11/19/salesforce-and-microsoft-announce-copilotforce-bringing-salesforce-customer-context-and-sales-workflows-to-microsoft-copilot/). Against that, the integration is in preview or pilot, prepared remarks centre on Agentforce and Data 360, and no prior transcript could be checked for the word.",
-          "sources": [
-            "https://investor.salesforce.com/news/news-details/2026/Salesforce-Announces-Date-of-Third-Quarter-Fiscal-2027-Earnings-Release-and-Webcast/default.aspx",
-            "https://www.salesforce.com/ap/news/press-releases/2026/11/19/salesforce-and-microsoft-announce-copilotforce-bringing-salesforce-customer-context-and-sales-workflows-to-microsoft-copilot/",
-            "https://developer.salesforce.com/docs/data/data-cloud-int/guide/c360-a-microsoftfabriconelake-connector.html"
-          ]
-        },
-        {
-          "made_at": "2026-11-24T13:16:54.997034+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.29,
-          "rationale": "Call is confirmed for Dec 2 5pm ET; the Nov 19 Copilotforce announcement with a Data 360 and Microsoft Fabric link gives a fresh reason to say the word, and any speaker (including analysts) counts, but the integration is in preview and the digest could not check any prior transcript. Within 10 points of market."
-        },
-        {
-          "as_of": "2026-11-24",
-          "claude": 0.33,
-          "claude_weight": 0.442499,
-          "intercept": 0.102992,
-          "market": 0.214,
-          "method": "learned_model_v1",
-          "probability": 0.301465,
-          "results": 259,
-          "slope": 0.926713
-        },
-        {
-          "as_of": "2026-11-24",
-          "intercept": 0.244908,
-          "method": "claude_calibrated_v1",
-          "probability": 0.437846,
-          "raw": 0.33,
-          "results": 285,
-          "slope": 0.698708
-        },
-        {
-          "made_at": "2026-11-24T10:24:52.124692+00:00",
-          "method": "market_price_v1",
-          "probability": 0.214
-        }
-      ],
-      "id": "polymarket-7231495",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-03",
-      "scored": true,
-      "source": "prospective_markets_20261124",
-      "source_url": "https://polymarket.com/event/what-will-salesforce-say-during-their-next-earnings-call-20261202",
-      "status": "pending",
-      "title": "Will Salesforce say \"Fabric\" during earnings call?",
-      "topic": "Tech",
       "verdict": null
     },
     {
@@ -23610,6 +23610,67 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
+        "probability": 0.02
+      },
+      "detail": "This market will resolve according to the final \"Close\" price of the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-03T12:59:02+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.02,
+          "rationale": "BTC was near $59,400-$60,150 on 2026-12-02 (https://fortune.com/article/price-of-bitcoin-12-02-2026/, https://thedailycoins.io/2026/12/crypto-market-today-2026-12-02/), and the November low close was $55,149.6 (https://coinglass.com/currencies/BTC/historical-data/2026). A Binance close below $50,000 at 17:00 UTC on 2026-12-05 needs a fall of about 16% in roughly two and a half days, many standard deviations at BTC's recent volatility. Bearish pieces (https://www.fool.com/investing/2026/11/23/is-bitcoin-heading-for-50-000/, https://en.cryptonomist.ch/2026/11/26/bitcoin-price-decline-2/) talk about $50,000 or $48,500 only as year-end or breakdown targets; I use the 2% floor, coherent with my 97% for above $52,000 on Dec 5.",
+          "sources": [
+            "https://fortune.com/article/price-of-bitcoin-12-02-2026/",
+            "https://thedailycoins.io/2026/12/crypto-market-today-2026-12-02/",
+            "https://coinglass.com/currencies/BTC/historical-data/2026",
+            "https://www.fool.com/investing/2026/11/23/is-bitcoin-heading-for-50-000/",
+            "https://en.cryptonomist.ch/2026/11/26/bitcoin-price-decline-2/"
+          ]
+        },
+        {
+          "as_of": "2026-12-03",
+          "claude": 0.02,
+          "claude_weight": -0.073392,
+          "intercept": 0.150201,
+          "market": 0.3535,
+          "method": "learned_model_v1",
+          "probability": 0.446429,
+          "results": 302,
+          "slope": 1.004873
+        },
+        {
+          "as_of": "2026-12-03",
+          "intercept": 0.296979,
+          "method": "claude_calibrated_v1",
+          "probability": 0.07149,
+          "raw": 0.02,
+          "results": 330,
+          "slope": 0.735133
+        },
+        {
+          "made_at": "2026-12-03T12:39:44.994144+00:00",
+          "method": "market_price_v1",
+          "probability": 0.3535
+        }
+      ],
+      "id": "polymarket-7425121",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-05",
+      "scored": true,
+      "source": "prospective_markets_20261203",
+      "source_url": "https://polymarket.com/event/bitcoin-price-on-december-5-2026",
+      "status": "pending",
+      "title": "Will the price of Bitcoin be less than $50,000 on December 5?",
+      "topic": "Crypto",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
         "probability": 0.55
       },
       "detail": "Will the first published U.S. 10-year Treasury constant-maturity yield (FRED DGS10) for 2026-12-04 be above 4.94 percent?",
@@ -24142,6 +24203,185 @@
       "status": "pending",
       "title": "Will 175+ ships transit the Bab el-Mandeb Strait week of November 30?",
       "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.95
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-03T12:59:02+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.95,
+          "rationale": "BTC was reported near $59,400-$60,150 on 2026-12-02 (https://fortune.com/article/price-of-bitcoin-12-02-2026/, https://thedailycoins.io/2026/12/crypto-market-today-2026-12-02/), and the November 2026 low close was $55,149.6 on 2026-11-21 (https://coinglass.com/currencies/BTC/historical-data/2026). A Binance close at or below $52,000 at 17:00 UTC on 2026-12-07 needs a fall of about 12-13% in roughly five days, about 2 standard deviations or more at recent volatility, with a fat tail from the ETF outflows and rate-hike pricing. The Fed meeting (Dec 8-9) falls after the settlement, and figures are snippet-level, so I keep a few points of tail risk; this fits my earlier 97% for above $52,000 on Dec 5.",
+          "sources": [
+            "https://fortune.com/article/price-of-bitcoin-12-02-2026/",
+            "https://thedailycoins.io/2026/12/crypto-market-today-2026-12-02/",
+            "https://coinglass.com/currencies/BTC/historical-data/2026",
+            "https://theblock.co/news/markets/2026-11-26-spot-bitcoin-etfs-worst-month-november-446814"
+          ]
+        },
+        {
+          "as_of": "2026-12-03",
+          "claude": 0.95,
+          "claude_weight": -0.073392,
+          "intercept": 0.150201,
+          "market": 0.4945,
+          "method": "learned_model_v1",
+          "probability": 0.47761,
+          "results": 302,
+          "slope": 1.004873
+        },
+        {
+          "as_of": "2026-12-03",
+          "intercept": 0.296979,
+          "method": "claude_calibrated_v1",
+          "probability": 0.921401,
+          "raw": 0.95,
+          "results": 330,
+          "slope": 0.735133
+        },
+        {
+          "made_at": "2026-12-03T12:39:44.994144+00:00",
+          "method": "market_price_v1",
+          "probability": 0.4945
+        }
+      ],
+      "id": "polymarket-7477757",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-07",
+      "scored": true,
+      "source": "prospective_markets_20261203",
+      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-7-2026",
+      "status": "pending",
+      "title": "Will the price of Bitcoin be above $52,000 on December 7?",
+      "topic": "Crypto",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.05
+      },
+      "detail": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Solana (SOL/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the SOL/USDT \"Low\" prices available at https://www.binance.com/en/trade/SOL_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance SOL/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-03T12:59:02+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.05,
+          "rationale": "SOL was about $71.63 on 2026-11-30 with a day range of roughly $69-$72.86 (https://www.tradingnews.com/news/solana-holds-71-63-as-funding-turns-positive-and-a-64-87-double-bottom-puts-78-35-usd-upside-in-focus), and the November low was about $64-$65 on 2026-11-21 (https://thecurrencyanalytics.com/altcoins/solana-price-hits-64-low-as-2026-losses-approach-2022-levels-311260). BTC was flat from Nov 30 to Dec 2, so a Binance 1m low at or below $60 needs roughly a 15% drop from the last known level, which at SOL's volatility over the remaining days is a low single-digit to high single-digit chance. The pre-window Dec 1-2 candles are unread, and a possible earlier $60 touch in June shows the level is reachable, so I keep some tail; consistent with my earlier 5% for SOL above $80 on Dec 4.",
+          "sources": [
+            "https://www.tradingnews.com/news/solana-holds-71-63-as-funding-turns-positive-and-a-64-87-double-bottom-puts-78-35-usd-upside-in-focus",
+            "https://thecurrencyanalytics.com/altcoins/solana-price-hits-64-low-as-2026-losses-approach-2022-levels-311260",
+            "https://primexbt.com/news/solana-etfs-post-4-38-million-weekly-inflow-as-bitcoin-ether-and-xrp-funds-see-o/"
+          ]
+        },
+        {
+          "as_of": "2026-12-03",
+          "claude": 0.05,
+          "claude_weight": -0.073392,
+          "intercept": 0.150201,
+          "market": 0.6075,
+          "method": "learned_model_v1",
+          "probability": 0.697897,
+          "results": 302,
+          "slope": 1.004873
+        },
+        {
+          "as_of": "2026-12-03",
+          "intercept": 0.296979,
+          "method": "claude_calibrated_v1",
+          "probability": 0.133823,
+          "raw": 0.05,
+          "results": 330,
+          "slope": 0.735133
+        },
+        {
+          "made_at": "2026-12-03T12:39:44.994144+00:00",
+          "method": "market_price_v1",
+          "probability": 0.6075
+        }
+      ],
+      "id": "polymarket-7468960",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-07",
+      "scored": true,
+      "source": "prospective_markets_20261203",
+      "source_url": "https://polymarket.com/event/what-price-will-solana-hit-november-30-december-6-2026",
+      "status": "pending",
+      "title": "Will Solana dip to $60 November 30-December 6?",
+      "topic": "Crypto",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.85
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-03T12:59:02+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.85,
+          "rationale": "ETH traded at $1,648 on Binance spot at 6:25 p.m. ET on 2026-12-02 (https://tokenpost.com/news/investing/67287, snippet) after $1,633 on 2026-11-30 (https://fortune.com/article/price-of-ethereum-11-30-2026/) and $1,703 on 2026-11-24, so the trend is down but the price is about 9% above $1,500. With ETH daily volatility near 3.5%, a drop of 9% by 17:00 UTC on 2026-12-07 is about a 1.2 standard deviation move, roughly 12-14% with fat tails and bearish ETF-flow momentum. The Fed meeting (Dec 8-9) lands after settlement; all prices are unopened snippets, and this fits my earlier 14% for above $1,800 on Dec 5.",
+          "sources": [
+            "https://tokenpost.com/news/investing/67287",
+            "https://fortune.com/article/price-of-ethereum-11-30-2026/",
+            "https://fortune.com/article/price-of-ethereum-11-24-2026/",
+            "https://www.binance.com/en-IA/price/ethereum/USD"
+          ]
+        },
+        {
+          "as_of": "2026-12-03",
+          "claude": 0.85,
+          "claude_weight": -0.073392,
+          "intercept": 0.150201,
+          "market": 0.54,
+          "method": "learned_model_v1",
+          "probability": 0.548791,
+          "results": 302,
+          "slope": 1.004873
+        },
+        {
+          "as_of": "2026-12-03",
+          "intercept": 0.296979,
+          "method": "claude_calibrated_v1",
+          "probability": 0.828089,
+          "raw": 0.85,
+          "results": 330,
+          "slope": 0.735133
+        },
+        {
+          "made_at": "2026-12-03T12:39:44.994144+00:00",
+          "method": "market_price_v1",
+          "probability": 0.54
+        }
+      ],
+      "id": "polymarket-7477739",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-07",
+      "scored": true,
+      "source": "prospective_markets_20261203",
+      "source_url": "https://polymarket.com/event/ethereum-above-on-december-7-2026",
+      "status": "pending",
+      "title": "Will the price of Ethereum be above $1,500 on December 7?",
+      "topic": "Crypto",
       "verdict": null
     },
     {
@@ -24896,6 +25136,67 @@
     {
       "actual": null,
       "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.6
+      },
+      "detail": "Barack Obama is scheduled to deliver the keynote address at the Obama Foundation's 2026 Democracy Forum at the Obama Presidential Center in Chicago on December 11, 2026 (see: https://www.obama.org/2026-democracy-forum/).\n\nThis market will resolve to \"Yes\" if Barack Obama says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Obama's keynote address at the Obama Foundation's 2026 Democracy Forum on December 11, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
+      "forecasts": [
+        {
+          "made_at": "2026-12-03T12:59:02+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.6,
+          "rationale": "The Foundation's 2026 forum is titled 'Powering Democracy with Trust' and Obama's message is to cover how people, institutions and technologies build, repair and scale trust (https://www.obama.org/press-releases/december-dates-for-2026-democracy-forum/, search summary), with a closing keynote listed for 2026-12-11 (https://ma.to/event/democracy-forum-day-3-11-dec-2026, unverified). Obama has been vocal on AI, urging Democrats to put it at the center (2026-09-13, https://techcrunch.com/2026/09/13/obama-urges-democrats-to-have-a-clear-plan-for-ai-safeguards/) and calling for regulation at Colgate on 2026-09-18 (https://www.hawaiinewsnow.com/2026/09/21/obama-says-government-should-act-fast-regulate-ai/), and he normally says 'artificial intelligence' before 'AI'. Against this, the 2024 keynote was about political division, nothing from October to early December shows new AI remarks, and the keynote date and format are unconfirmed.",
+          "sources": [
+            "https://www.obama.org/press-releases/december-dates-for-2026-democracy-forum/",
+            "https://ma.to/event/democracy-forum-day-3-11-dec-2026",
+            "https://techcrunch.com/2026/09/13/obama-urges-democrats-to-have-a-clear-plan-for-ai-safeguards/",
+            "https://www.hawaiinewsnow.com/2026/09/21/obama-says-government-should-act-fast-regulate-ai/",
+            "https://www.obama.org/press-releases/obama-foundations-democracy-forum-calls-on-leaders-to-focus-on-we-instead-of-us-and-them/"
+          ]
+        },
+        {
+          "as_of": "2026-12-03",
+          "claude": 0.6,
+          "claude_weight": -0.403612,
+          "intercept": 0.150201,
+          "market": 0.355,
+          "method": "learned_model_v1",
+          "probability": 0.298489,
+          "results": 302,
+          "slope": 1.004873
+        },
+        {
+          "as_of": "2026-12-03",
+          "intercept": 0.296979,
+          "method": "claude_calibrated_v1",
+          "probability": 0.644523,
+          "raw": 0.6,
+          "results": 330,
+          "slope": 0.735133
+        },
+        {
+          "made_at": "2026-12-03T12:39:44.994144+00:00",
+          "method": "market_price_v1",
+          "probability": 0.355
+        }
+      ],
+      "id": "polymarket-7433121",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-12",
+      "scored": true,
+      "source": "prospective_markets_20261203",
+      "source_url": "https://polymarket.com/event/what-will-obama-say-during-his-democracy-forum-keynote",
+      "status": "pending",
+      "title": "Will Obama say \"Artificial\" during his Democracy Forum keynote?",
+      "topic": "Politics",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
         "members": 3,
         "method": "combined_median_v1",
         "probability": 0.25
@@ -25164,7 +25465,7 @@
     }
   ],
   "summary": {
-    "brier": 0.1986518828088414,
+    "brier": 0.19881615731593164,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -25192,16 +25493,16 @@
           "rule": 0.11523577566666666
         },
         "counted": {
-          "dates": 9,
-          "difference": -0.0158804305,
+          "dates": 10,
+          "difference": -0.015124219523809532,
           "interval": [
-            -0.034686,
-            0.000788
+            -0.032496,
+            0.000742
           ],
-          "market": 0.1119791805,
+          "market": 0.13606569571428573,
           "meets_bar": false,
-          "questions": 20,
-          "rule": 0.09609875
+          "questions": 21,
+          "rule": 0.1209414761904762
         },
         "id": "tech_move_v1",
         "label": "Tech questions",
@@ -25222,16 +25523,16 @@
           "rule": 0.16316072166666665
         },
         "counted": {
-          "dates": 18,
-          "difference": -0.0023918924705882416,
+          "dates": 20,
+          "difference": -0.002434607586206894,
           "interval": [
-            -0.009879,
-            0.005389
+            -0.009871,
+            0.005308
           ],
-          "market": 0.15384035341176472,
+          "market": 0.15754397747126436,
           "meets_bar": false,
-          "questions": 85,
-          "rule": 0.15144846094117648
+          "questions": 87,
+          "rule": 0.15510936988505747
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -25249,16 +25550,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 8,
-          "difference": -0.017457032105263143,
+          "dates": 9,
+          "difference": -0.016584180500000018,
           "interval": [
-            -0.042829,
-            0.001343
+            -0.040384,
+            0.001686
           ],
-          "market": 0.11616755842105263,
+          "market": 0.1412489805,
           "meets_bar": false,
-          "questions": 19,
-          "rule": 0.09871052631578948
+          "questions": 20,
+          "rule": 0.12466479999999999
         },
         "id": "tech_second_look_v1",
         "label": "Second look on Tech",
@@ -25276,16 +25577,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 17,
-          "difference": -0.0028039999223797574,
+          "dates": 19,
+          "difference": -0.002715878171098779,
           "interval": [
-            -0.013479,
-            0.005111
+            -0.014038,
+            0.005126
           ],
-          "market": 0.14117221253164558,
+          "market": 0.14546297271604938,
           "meets_bar": false,
-          "questions": 79,
-          "rule": 0.13836821260926582
+          "questions": 81,
+          "rule": 0.1427470945449506
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -25293,7 +25594,7 @@
         "status": "testing"
       }
     ],
-    "pending": 60,
+    "pending": 63,
     "progress": {
       "changes": [
         {
@@ -25319,10 +25620,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.17370333333333335,
-          "market": 0.1477212611111111,
-          "ours": 0.16975629764043335,
-          "questions": 90
+          "claude": 0.17484565217391304,
+          "market": 0.151356625,
+          "ours": 0.17098442160477176,
+          "questions": 92
         },
         "before": {
           "claude": 0.20082227488151658,
@@ -25397,36 +25698,45 @@
           "wrong": 6
         },
         {
-          "claude": 0.15195,
-          "market": 0.09320987133333333,
-          "ours": 0.15195,
-          "questions": 30,
+          "claude": 0.16152903225806453,
+          "market": 0.11013200451612903,
+          "ours": 0.16152903225806453,
+          "questions": 31,
           "right": 24,
           "start": "2026-11-23",
-          "wrong": 6
+          "wrong": 7
+        },
+        {
+          "claude": 0.0036000000000000064,
+          "market": 0.012099999999999998,
+          "ours": 0.0036000000000000064,
+          "questions": 1,
+          "right": 1,
+          "start": "2026-11-30",
+          "wrong": 0
         }
       ]
     },
-    "resolved": 334,
-    "right": 236,
+    "resolved": 336,
+    "right": 237,
     "toss_ups": 3,
-    "total": 402,
+    "total": 407,
     "unscored": 6,
     "vs_market": {
-      "claude": 0.19271362126245847,
-      "claude_questions": 301,
-      "market": 0.1515128684717608,
-      "ours": 0.1931630956399967,
-      "questions": 301,
+      "claude": 0.19293498349834984,
+      "claude_questions": 303,
+      "market": 0.15259164821782178,
+      "ours": 0.19338149104831354,
+      "questions": 303,
       "since_anchored": {
-        "claude": 0.18143529411764706,
+        "claude": 0.1824655172413793,
         "date": "2026-11-10",
-        "market": 0.15384035341176472,
-        "ours": 0.17457216352941177,
-        "questions": 85
+        "market": 0.15754397747126436,
+        "ours": 0.17576015977011494,
+        "questions": 87
       }
     },
-    "wrong": 95
+    "wrong": 96
   },
   "version": "track_record_v2"
 }
