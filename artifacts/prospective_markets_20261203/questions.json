@@ -1,0 +1,46 @@
+{
+  "questions": [
+    {
+      "closes_at": "2026-12-07T17:00:00Z",
+      "id": "polymarket-7477757",
+      "market_url": "https://polymarket.com/event/bitcoin-above-on-december-7-2026",
+      "question": "Will the price of Bitcoin be above $52,000 on December 7?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "topic": "Crypto"
+    },
+    {
+      "closes_at": "2026-12-12T04:59:00Z",
+      "id": "polymarket-7433121",
+      "market_url": "https://polymarket.com/event/what-will-obama-say-during-his-democracy-forum-keynote",
+      "question": "Will Obama say \"Artificial\" during his Democracy Forum keynote?",
+      "resolution_criteria": "Barack Obama is scheduled to deliver the keynote address at the Obama Foundation's 2026 Democracy Forum at the Obama Presidential Center in Chicago on December 11, 2026 (see: https://www.obama.org/2026-democracy-forum/).\n\nThis market will resolve to \"Yes\" if Barack Obama says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Obama's keynote address at the Obama Foundation's 2026 Democracy Forum on December 11, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
+      "topic": "Politics"
+    },
+    {
+      "closes_at": "2026-12-07T05:00:00Z",
+      "id": "polymarket-7468960",
+      "market_url": "https://polymarket.com/event/what-price-will-solana-hit-november-30-december-6-2026",
+      "question": "Will Solana dip to $60 November 30-December 6?",
+      "resolution_criteria": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Solana (SOL/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the SOL/USDT \"Low\" prices available at https://www.binance.com/en/trade/SOL_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance SOL/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "topic": "Crypto"
+    },
+    {
+      "closes_at": "2026-12-07T17:00:00Z",
+      "id": "polymarket-7477739",
+      "market_url": "https://polymarket.com/event/ethereum-above-on-december-7-2026",
+      "question": "Will the price of Ethereum be above $1,500 on December 7?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "topic": "Crypto"
+    },
+    {
+      "closes_at": "2026-12-05T17:00:00Z",
+      "id": "polymarket-7425121",
+      "market_url": "https://polymarket.com/event/bitcoin-price-on-december-5-2026",
+      "question": "Will the price of Bitcoin be less than $50,000 on December 5?",
+      "resolution_criteria": "This market will resolve according to the final \"Close\" price of the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.",
+      "topic": "Crypto"
+    }
+  ],
+  "selected_at": "2026-12-03T12:39:44.994144+00:00",
+  "selection": "polymarket_selection_v9+manifold_selection_v4+kalshi_selection_v1"
+}
