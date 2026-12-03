@@ -1,17 +1,21 @@
 {
   "cells": [
     {
+      "brier": 0.1872226331360947,
       "entry_id": "08234779c801fccc",
+      "log_loss": 0.5668534552356532,
       "method": "statistical_baseline_v1",
-      "outcome": null,
+      "outcome": 0,
       "probability": 0.4326923076923077,
       "release_event": "claims-2026-12-03",
       "status": "forecasted"
     },
     {
+      "brier": 0.5476,
       "entry_id": "08234779c801fccc",
+      "log_loss": 1.3470736479666092,
       "method": "claude_code_forecaster_v1 (post-freeze supplement)",
-      "outcome": null,
+      "outcome": 0,
       "probability": 0.74,
       "release_event": "claims-2026-12-03",
       "status": "forecasted"
@@ -24,27 +28,32 @@
     "claude_code_forecaster_v1 (post-freeze supplement)": {
       "assigned": 1,
       "forecasted": 1,
-      "mean_brier": null,
-      "mean_log_loss": null,
-      "resolved_forecasts": 0,
-      "uninformed_50pct_brier": null
+      "mean_brier": 0.5476,
+      "mean_log_loss": 1.3470736479666092,
+      "resolved_forecasts": 1,
+      "uninformed_50pct_brier": 0.25
     },
     "statistical_baseline_v1": {
       "assigned": 1,
       "forecasted": 1,
-      "mean_brier": null,
-      "mean_log_loss": null,
-      "resolved_forecasts": 0,
-      "uninformed_50pct_brier": null
+      "mean_brier": 0.1872226331360947,
+      "mean_log_loss": 0.5668534552356532,
+      "resolved_forecasts": 1,
+      "uninformed_50pct_brier": 0.25
     }
   },
   "outcomes": {
     "08234779c801fccc": {
-      "reason": "fred_initial_release_not_yet_published",
-      "status": "pending"
+      "basis": "alfred_initial_vintage",
+      "outcome": 0,
+      "prior_vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=ICSA&cosd=2026-11-14&coed=2026-11-28&vintage_date=2026-12-02",
+      "status": "resolved",
+      "value": "181000",
+      "vintage_date": "2026-12-03",
+      "vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=ICSA&cosd=2026-11-14&coed=2026-11-28&vintage_date=2026-12-03"
     }
   },
-  "resolved_entries": 0,
+  "resolved_entries": 1,
   "scored_on": "2026-12-03",
   "scoring_version": "prospective_artifact_scoring_v1",
   "total_entries": 1
