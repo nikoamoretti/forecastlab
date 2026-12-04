@@ -375,6 +375,33 @@ test("single-model baseline skips graph construction and aggregation", async ({ 
   await expect(page.getByRole("heading", { name: "Forecast Graph report" })).toHaveCount(0);
 });
 
+test("a failed first report request does not leave the forecast page stuck on an error", async ({ page }) => {
+  test.setTimeout(90000);
+  await page.goto("/new");
+  await page.getByLabel("Forecast profile").selectOption("single_model_forecaster_v1");
+  await page.getByRole("button", { name: /Generate Forecast Contract/i }).click();
+  await expect(page.getByRole("heading", { name: /Review the contract/i })).toBeVisible({ timeout: 30000 });
+  await page.getByRole("button", { name: "Approve Forecast Contract" }).click();
+  await expect(page.getByRole("heading", { name: /Ready for a single-model forecast/i })).toBeVisible({
+    timeout: 30000
+  });
+
+  // Fail only the first report request of the forecast page, as a dropped connection would.
+  let failed = false;
+  await page.route("**/api/questions/*/report*", async (route) => {
+    if (!failed) {
+      failed = true;
+      await route.abort("connectionreset");
+      return;
+    }
+    await route.continue();
+  });
+  await page.getByRole("button", { name: /Launch mock run/i }).click();
+
+  await expect(page.getByText("Single-model estimate")).toBeVisible({ timeout: 60000 });
+  expect(failed).toBe(true);
+});
+
 test("node evidence labels a verified immutable historical source", async ({ page }) => {
   await page.route("**/api/nodes/immutable-evidence-node/evidence", async (route) => {
     await route.fulfill({

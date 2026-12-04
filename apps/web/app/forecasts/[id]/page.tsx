@@ -33,6 +33,8 @@ export default function ForecastPage() {
     const selectedRun = new URLSearchParams(window.location.search).get("run");
     const payload = await api<any>(`/api/questions/${id}/report${selectedRun ? `?run_id=${encodeURIComponent(selectedRun)}` : ""}`);
     setData(payload);
+    // A failed first request must not outlive the poll that succeeds afterwards.
+    setError(null);
   }, [id]);
 
   useEffect(() => {
