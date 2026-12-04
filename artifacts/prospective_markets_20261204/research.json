@@ -4,12 +4,9 @@
     "polymarket-7537868": 0.2393,
     "polymarket-7537893": 0.24,
     "polymarket-7561352": 0.258,
-    "polymarket-7561366": 0.0947
+    "polymarket-7561366": 0.24
   },
-  "downloaded_at": "2026-12-04T12:49:22.563334+00:00",
-  "failed": {
-    "polymarket-7561366": "ValueError: only 0 usable facts"
-  },
+  "failed": {},
   "findings": {
     "kalshi-KXCLAUDE-OPUS56-26DEC11": {
       "against": "The case for Yes rests on cadence.\nIf the Axios item (2026-05-28, not opened) is a standalone Opus release, Opus versions would have arrived on 2026-05-28 (4.8), 2026-07-24 (Opus 5) and 2026-09-22 (Opus 5.5), gaps of about 57 and 60 days.\nThe Opus 5 and 5.5 dates come from the earlier pass and were not re-checked here.\nA 60-day gap from 2026-09-22 would have fallen on 2026-11-21, and the window closes on day 80, 2026-12-11.\nNo Opus 5.6 was found by 2026-12-04, so the cadence is already overdue on this reading.\nAnthropic's 2026-11-09 release also says 'future models' will raise capabilities, and it shipped new version-5.2 models that month, so the version numbering is still advancing.",
@@ -487,6 +484,119 @@
         "only 0 primary source(s) with quotes (need 2): rely on the facts less than on official data",
         "no source has a quote: the pages could not be opened, so the facts rest on search summaries; rely on them less"
       ]
+    },
+    "polymarket-7561366": {
+      "against": "The No outcome needs BTC to close at or below $44,000 at noon ET on 2026-12-10, a fall of about 15% from the prior pass's ~51,898 read on 2026-12-04.\nThe strongest support for that path is trend and flows.\nThe Block reported on 2026-12-01 that November outflows of about $6.2 billion were a monthly record, and that BTC fell about 22% in November to about $60,400.\nOn 2026-11-23 it reported ETF outflows as 'structural' in its headline and a cycle low near $55,700.\nIf the late-November pattern of heavy ETF selling and falling prices continued into December, a further break lower is consistent with that record.\nThe same pages also cite risk-off sentiment and an equities downturn as drivers, which could extend.\nScheduled events inside the window (FOMC 2026-12-09 and CPI 2026-12-10, per the prior pass) add two-way event risk, not a direction.",
+      "base_rate": "Reference class: 6-day-ahead outcomes of Binance BTCUSDT daily closes, 993 overlapping windows from 2024-03-10 to 2026-12-03.\nA drop of at least 15.2% (the move that takes spot from about 51,898 to below 44,000 by Dec 10) happened in 6 windows, about 0.6%.\nCounting is mine from the API data; the window is short and the sample covers one market regime, so it is a rough outside-view figure only.",
+      "different_now": "Threshold $44,000 is about 15.2% below the 13:06 UTC spot of 51,897.63, about 2.3 six-day sigmas using the 30-day daily vol scaled by the square root of 6 (0.0728).\nAbout 148 hours remain until the 12:00 ET (17:00 UTC) resolution print on 2026-12-10.\nTwo scheduled US events fall inside the window: FOMC decision on 2026-12-09 at 2:00 p.m.\nET with the press conference at 2:30 p.m.\nET, and the November CPI on 2026-12-10 at 08:30 ET, three and a half hours before the resolution print.\nBoth are event-risk sources in both directions; no direction is implied.\nReference-class sample covers a single re",
+      "facts": [
+        {
+          "fact": "Search snippet for the Binance BTC_USDT spot trade page shows a price of 52219.95, with no timestamp; the page itself was not opened.",
+          "source": 0
+        },
+        {
+          "fact": "Search snippet for the Binance Spot API docs says kline data is served at GET /api/v3/klines, accepts symbol and interval (including 1m), optional startTime and endTime, and returns 500 candles by default with a maximum of 1000; the page was not opened, so this is unverified.",
+          "source": 1
+        },
+        {
+          "fact": "Search snippet for CoinDesk reports BTC at about $51,126.14 at 6:41 a.m.\nEST on 2026-12-04; the page was not opened, so this is unverified.",
+          "source": 2
+        },
+        {
+          "fact": "Binance BTCUSDT last traded price was 51897.63 USDT at about 13:06 UTC on 2026-12-04 (server time 1796389583259 ms).",
+          "source": 3
+        },
+        {
+          "fact": "Binance BTCUSDT daily candle for 2026-12-03 closed at 52853.16 USDT; the 2026-12-04 daily candle was open at 52853.16 and at the time of the read traded near 51902.65.",
+          "source": 4
+        },
+        {
+          "fact": "Binance BTCUSDT 1-day close history (1000 days, 2024-03-10 to 2026-12-03) gives a 30-day standard deviation of daily log returns of 0.02972.",
+          "source": 4
+        },
+        {
+          "fact": "Over 993 overlapping 6-day windows of Binance BTCUSDT daily closes (2024-03-10 to 2026-12-03), a fall of at least 15.2% from the start close to the close six days later happened in 6 windows (about 0.6%).",
+          "source": 4
+        },
+        {
+          "fact": "The US November 2026 CPI release is scheduled for Thursday, December 10, 2026 at 08:30 ET, and the BLS calendar was last modified November 9, 2026.",
+          "source": 6
+        },
+        {
+          "fact": "The December 2026 FOMC meeting is a two-day meeting on December 8-9, 2026, with the press conference listed at 2:30 p.m.",
+          "source": 7
+        },
+        {
+          "fact": "Binance BTCUSDT last price was 51897.63 USDT at about 13:06 UTC on 2026-12-04, from the prior pass's read of the ticker endpoint.",
+          "source": 3
+        },
+        {
+          "fact": "Binance BTCUSDT daily candle for 2026-12-03 closed at 52853.16 USDT, and the 30-day standard deviation of daily log returns from daily closes is 0.02972, from the prior pass's read of the klines endpoint.",
+          "source": 4
+        },
+        {
+          "fact": "US spot bitcoin ETFs had about $6.2 billion of net outflows in November 2026 (SoSoValue data), a record monthly outflow.",
+          "source": 8
+        },
+        {
+          "fact": "BTC fell roughly 22% in November 2026, from about $77,850 to about $60,400 per The Block's price page.",
+          "source": 8
+        },
+        {
+          "fact": "On 2026-11-23 spot bitcoin ETFs reported about $1.79 billion of weekly net outflows, the largest since the week ended June 26, 2026, with about $4.14 billion out so far that month.",
+          "source": 9
+        },
+        {
+          "fact": "BTC hit a cycle low near $55,700 on the weekend of 2026-11-21/22 amid risk-off sentiment and an AI-equities-led stock downturn.",
+          "source": 9
+        },
+        {
+          "fact": "At 13:08 UTC on 2026-12-04 the Binance BTCUSDT ticker price was 51926.87 USDT.",
+          "source": 3
+        },
+        {
+          "fact": "The Binance BTCUSDT daily candle for 2026-12-03 closed at 52853.16 USDT, and the 2026-12-04 daily candle opened at 52853.16 and was trading at 51939.16 in the same read.",
+          "source": 4
+        },
+        {
+          "fact": "The Federal Reserve's 2026 FOMC calendar lists the December meeting as 8-9, and the footnote marks it as a meeting associated with a Summary of Economic Projections, not as a press conference.",
+          "source": 10
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 6,
+      "resolution": {
+        "criteria": "Resolves Yes if the Binance 1-minute BTC/USDT candle closing at 12:00 ET on 2026-12-10 has a final Close price higher than $44,000; otherwise No.",
+        "current_status": "Not confirmed from an opened page.\nSearch snippets on 2026-12-04 conflict: about $52,000 (Binance trade page snippet, no timestamp), about $51,100 (CoinDesk snippet, 6:41 a.m.\nEST 2026-12-04), and about $51,900 (Yahoo Finance snippet, 06:48 UTC).\nSpot was not read from a source I opened, and daily closes were not available, so the 30-day volatility could not be computed.",
+        "edge_cases": [
+          "Noon ET on 2026-12-10 is 17:00 UTC (EST, UTC-5) if US Eastern is on standard time; confirm the exact UTC offset for that date.",
+          "The rule uses the 1-minute candle that opens at 12:00 ET (the candle closing at 12:00 ET is ambiguous: a candle labelled 12:00 may close at 12:01 ET); check which candle Binance's chart labels as the 12:00 close.",
+          "A close exactly equal to $44,000 is not 'higher than', so it resolves No.",
+          "Price precision follows the decimal places shown by the Binance source; a value such as 44,000.00 versus 44,000.01 is decided by the displayed Close."
+        ],
+        "settling_source": "Binance BTC/USDT spot, 1m candles, Close price: https://www.binance.com/en/trade/BTC_USDT (rules as stated in the question; the Binance page was not opened in this pass)"
+      },
+      "spot": {
+        "asset": "BTCUSDT (Binance spot)",
+        "daily_vol": 0.0286,
+        "price": 51926.87,
+        "read_at": "2026-12-04T13:08 UTC",
+        "source_url": "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT"
+      },
+      "uncertainties": [
+        "The Binance BTC_USDT trade page and CoinDesk were not opened in this pass; the search snippets for them (about 52,000, about 51,100, and a Dailycoin figure of 58,461 dated 2026-11-25) conflict with the 51,897.63 Binance API read and are unverified.",
+        "The Fed calendar page shows 'Last Update: June 24, 2025', which is older than the events it lists, so the December meeting dates may have changed; the snippet source describes Dec 8-9 as tentative until confirmed at the prior meeting.",
+        "No 7-day realised daily volatility was computed; the 90-day count of comparable 6-day moves was not done (the 993-window count from the prior pass covers 2024-03-10 to 2026-12-03 instead).",
+        "ETF flow data: the only weekly flow figures found are from snippets dated up to 2026-09-06 (The Block), so no flow figure from the last 48 hours was found and none is reported as current.",
+        "Binance 1-minute candle labelling for the 12:00 ET close was not checked on the exchange page; the 17:00 UTC mapping assumes EST (UTC-5) on 2026-12-10, and the offset was not confirmed.",
+        "No spot price was read from a page I opened in this pass, so the null spot field stands.\nThe prior pass's ~51,898 (Binance API) is not confirmed here."
+      ]
     }
   },
   "mode": "live",
@@ -494,20 +604,21 @@
   "model_family": "claude",
   "passes": 5,
   "provider": "cursor",
-  "researched_at": "2026-12-04T12:48:40+00:00",
+  "researched_at": "2026-12-04T13:08:53+00:00",
   "researched_by": {
     "kalshi-KXCLAUDE-OPUS56-26DEC11": "claude-haiku",
     "polymarket-7537868": "claude-haiku",
     "polymarket-7537893": "claude-haiku",
-    "polymarket-7561352": "claude-haiku"
+    "polymarket-7561352": "claude-haiku",
+    "polymarket-7561366": "claude-haiku"
   },
-  "runs": 25,
+  "runs": 5,
   "seconds": {
     "kalshi-KXCLAUDE-OPUS56-26DEC11": 248.5,
     "polymarket-7537868": 220.0,
     "polymarket-7537893": 212.5,
     "polymarket-7561352": 200.6,
-    "polymarket-7561366": 90.1
+    "polymarket-7561366": 194.8
   },
   "sources": {
     "kalshi-KXCLAUDE-OPUS56-26DEC11": [
@@ -996,6 +1107,130 @@
         "text": "Ethereum Price Bounce Rests on Short Squeezes as Funds Pull Cash, Analyst Warns\n0\n0\nThree Things to Know\n- Market writer RJ Fulton called ether's latest bounce fragile, saying short liquidations drove it while fund money kept leaving.\n- He set no price target, so the distance to the nearest chart floor and ceiling frames his warning.\n- A daily close below near-term support would back the call, while a push above resistance on fresh ETF demand would undo it.\nEther's small gain this week came from traders closing bearish bets, RJ Fulton said.\nHe warned that institutions are still pulling cash from crypto funds, leaving the rebound with thin support.\nThe timing matters.\nEther is already deep in a monthly slide, and oversold readings now clash with a downtrend led by sellers.\nTraders want to know whether real buyers will follow the squeeze or let the price slip toward lower floors.\nShort Covering Behind Ether's Small Gain\nEther rose about 0.45% on Nov 25, settling near $1,685.\nBitcoin added roughly 0.66% to trade near $60,139.\nSolana gained about 1.2% to around $70.47.\nFulton called the bounce fragile that day.\nHe said liquidations of leveraged short positions drove the move, and that fresh demand was missing.\nTraders closing bets against ether pushed the price up for a while.\nFulton gave no price target and no deadline.\nHe tied the risk of further declines to two conditions: institutions staying away from crypto funds and tech stock weakness spreading.\nU.S.\nspot Bitcoin ETFs lost nearly $5 billion in November, on pace for their worst month since launching in 2024.\nThe iShares Ethereum Trust rose about 0.9%.\nOctober core PCE rose 0.3% for a third straight month.\nThat raised the odds of a December Fed hike.\nA CFTC ruling now lets regulated derivatives venues count BTC and ETH toward financial resource requirements.\nFulton expects little near-term price help from it.\nA Daily Market Writer With No Scored Track Record Here\nFulton writes the daily crypto market roundup, tracking bitcoin, ether and solana through each session.\nThose notes carry no record of earlier calls or results, so there is no past accuracy to score here.\nHis warning names a direction and two conditions.\nIt sets no price.\nReaders can only test it against chart levels in the coming weeks.\nTwenty Eight Percent Gone in a Month Sets the Scale\nEther trades near $1,680 today, flat over the past 24 hours.\nWith no target from Fulton, the chart levels set the scale.\nSupport at $1,540 sits about 8% below.\nThe next floor, $1,200, is about 29% lower.\nThe nearest ceiling for any squeeze is $1,850, roughly 10% above.\nThe past month gives the pace.\nEther has lost about 28% in 30 days and about 5% this week.\nReaching that lower floor would take roughly another month like the last one.\nOversold Readings Fight a Seller-Led Trend\nEthereum (ETH) daily price with the nearest support (green) and resistance (red).\nSource: TradingView\nEther sits below both of its key moving averages.\nThe 50-day average, which tracks the past ten weeks of prices, stands near $2,080.\nThe 200-day average is higher, around $2,230.\nBoth lines now act as ceilings.\nTrend strength readings point the same way.\nThey show a real downtrend, and sellers lead it.\nThat picture fits Fulton's warning that buyers have not returned.\nThe momentum gauges tell a second story.\nRSI, a 0 to 100 measure of buying and selling pressure, reads about 29.\nAnything under 30 counts as oversold, meaning the selling has run hot.\nMACD has also crossed above its signal line, a sign that downside momentum is fading.\nShort squeezes tend to start in exactly this kind of setup.\nCrowded bearish bets meet a stretched market, and a small push forces covering.\nOn the daily chart, the first test for any bounce is the ceiling flagged in the section above.\nA break there opens the way to about $2,170, still under both averages.\nThe floors already marked would come back into play if the squeeze fades.\nWhat Would Prove Him Right, or Wrong\nA daily close below the nearest floor would back Fulton's warning.\nIt would count most if fund outflows keep running through Nov.\n30, since that would show institutions still stepping back as the month ends.\nFulton's call would fail on a close back above the first ceiling, especially if ether then pushes toward its 50-day average.\nETF inflows driving that move would matter more than liquidations.\nFresh money would show the real demand Fulton says is missing.\nDisclaimer: This article is provided for informational purposes only.\nIt is not offered or intended to be used as legal, tax, investment, financial, or other advice.\n0\n0\nSecurely connect the portfolio you\u2019re using to start.\nSee Ethereum price odds",
         "title": "Ethereum Price Bounce Rests on Short Squeezes as Funds Pull Cash, Analyst Warns (CoinStats)",
         "url": "https://coinstats.app/news/c3fa84997f4dd47b643898f2ae1fa519a74b9fcdd9b7869c03275c92c7ebb597_Ethereum-Price-Bounce-Rests-on-Short-Squeezes-as-Funds-Pull-Cash-Analyst-Warns/",
+        "verified": null
+      }
+    ],
+    "polymarket-7561366": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Trade BTC/USDT Spot (Binance)",
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Market Data endpoints (Binance Spot API docs)",
+        "url": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin price today, BTC to USD live price, marketcap and chart (CoinDesk)",
+        "url": "https://www.coindesk.com/price/1",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-04",
+        "quotes": [
+          "{\"symbol\":\"BTCUSDT\",\"price\":\"51897.63000000\"}",
+          "{\"symbol\":\"BTCUSDT\",\"price\":\"51926.87000000\"}"
+        ],
+        "text": "{\"symbol\":\"BTCUSDT\",\"price\":\"51897.63000000\"}\n{\"symbol\":\"BTCUSDT\",\"price\":\"51926.87000000\"}",
+        "title": "Binance API: BTCUSDT ticker price",
+        "url": "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-04",
+        "quotes": [
+          "[1796342400000,\"52853.16000000\",\"53637.54000000\",\"50100.00000000\",\"51902.65000000\",\"49416.59582000\"",
+          "[1796256000000,\"52853.16000000\",\"53637.54000000\",\"50100.00000000\",\"51939.16000000\"",
+          "[1796342400000,\"52853.16000000\",\"53637.54000000\",\"50100.00000000\",\"51939.16000000\""
+        ],
+        "text": "[1796342400000,\"52853.16000000\",\"53637.54000000\",\"50100.00000000\",\"51902.65000000\",\"49416.59582000\"\n[1796256000000,\"52853.16000000\",\"53637.54000000\",\"50100.00000000\",\"51939.16000000\"\n[1796342400000,\"52853.16000000\",\"53637.54000000\",\"50100.00000000\",\"51939.16000000\"",
+        "title": "Binance API: BTCUSDT 1-day klines",
+        "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "{\"serverTime\":1796389583259}"
+        ],
+        "text": "{\"serverTime\":1796389583259}",
+        "title": "Binance API: server time",
+        "url": "https://api.binance.com/api/v3/time",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-11-09",
+        "quotes": [
+          "Consumer Price Index for November 2026",
+          "NOTE: All times on calendar are Eastern Time."
+        ],
+        "text": "Consumer Price Index for November 2026\nNOTE: All times on calendar are Eastern Time.",
+        "title": "Schedule of Selected Releases for December 2026 (BLS)",
+        "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Two-day meeting, December 8 - 9"
+        ],
+        "text": "Two-day meeting, December 8 - 9",
+        "title": "Federal Reserve Board - Calendar: December 2026",
+        "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-01",
+        "quotes": [
+          "SoSoValue data shows that around $6.2 billion worth of funds have exited the bitcoin ETFs in the past month.",
+          "Bitcoin (BTC) fell roughly 22% in November, starting the month around $77,850 and ending near $60,400, according to The Block's bitcoin price page."
+        ],
+        "text": "SoSoValue data shows that around $6.2 billion worth of funds have exited the bitcoin ETFs in the past month.\nBitcoin (BTC) fell roughly 22% in November, starting the month around $77,850 and ending near $60,400, according to The Block's bitcoin price page.",
+        "title": "Spot bitcoin ETFs report worst month on record with $6.2 billion in November outflows",
+        "url": "https://theblock.co/news/markets/2026-12-01-spot-bitcoin-etfs-report-worst-month-on-record-november-447656",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-23",
+        "quotes": [
+          "Spot bitcoin exchange-traded funds in the U.S.\nreported around $1.79 billion in net outflows last week, the largest weekly withdrawal since the week ended June 26, 2026.",
+          "Bitcoin (BTC) fell to a cycle low near $55,700 over the weekend amid continued risk-off sentiment, macro headwinds, and an AI equities-led stock market downturn."
+        ],
+        "text": "Spot bitcoin exchange-traded funds in the U.S.\nreported around $1.79 billion in net outflows last week, the largest weekly withdrawal since the week ended June 26, 2026.\nBitcoin (BTC) fell to a cycle low near $55,700 over the weekend amid continued risk-off sentiment, macro headwinds, and an AI equities-led stock market downturn.",
+        "title": "Spot bitcoin ETFs shed $1.8 billion in past week as outflows become 'structural': analysts",
+        "url": "https://theblock.co/news/markets/2026-11-23-spot-bitcoin-etfs-shed-1-79-billion-in-past-week-444857",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "8-9\\*",
+          "\\* Meeting associated with a Summary of Economic Projections."
+        ],
+        "text": "8-9\\*\n\\* Meeting associated with a Summary of Economic Projections.",
+        "title": "Federal Reserve: Meeting calendars, statements, and minutes (2021-2027)",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
         "verified": null
       }
     ]

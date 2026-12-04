@@ -1,22 +1,273 @@
 {
   "cost_usd": {
-    "cbee7de52208fe40": 0.0768
+    "cbee7de52208fe40": 0.271
   },
-  "downloaded_at": "2026-12-04T12:48:58.067325+00:00",
-  "failed": {
-    "cbee7de52208fe40": "ValueError: only 0 usable facts"
+  "failed": {},
+  "findings": {
+    "cbee7de52208fe40": {
+      "against": "Evidence for NO (first print of 181,000 or less for the week ending 2026-12-05): the threshold equals the latest first print for 2026-11-28, and 'above' is strict, so a flat print resolves NO.\nThe prior first prints as reported in the rules pass (203,000 for 2026-11-14, 189,000 for 2026-11-21) show a three-week slide of 22,000 that a continued trend would carry further down.\nThe weakness is that the 181,000 figure is unverified: the DOL page was blocked, and a search summary says 189,000 already tied the 2026 low, which makes 181,000 an unusually low print that a primary source has not confirmed.\nThe December seasonal pattern also weighs against NO: a search summary reports the week ended Dec 6, 2025 jumped 44,000 to 236,000, so the first week of December has tended to print higher in the prior year.",
+      "base_rate": "Reference class: weekly seasonally adjusted ICSA values in the FRED series (current revised vintage, not first prints).\nCounts of weeks strictly above 181,000: 59/60 weeks from 2025-10-11 to 2026-11-28; 103/104 from 2024-12-01; 256/257 from 2022-01-01; 882/883 from 2010-01-01 (all through 2026-11-28).\nThe single non-exceedance in each window is the most recent week (181,000 for 2026-11-28), so earlier comparable weeks since 2010 were all above 181,000.\nLimitation: these are revised values, not first releases, and I did not pull historical vintages, so the first-print base rate is not measured ",
+      "different_now": "The last three first prints ran 203,000 (Nov 14), 189,000 (Nov 21) and, per FinanceCalendar's table, 181,000 (Nov 28), so the series has fallen to the threshold and first prints have moved 8,000 to 14,000 a week.\nThe threshold sits exactly on the latest first print, and 'above' is strict, so a flat print counts as NO.\nReversal is the usual pattern in revised data (FRED has the Nov 21 week at 191,000 against a first print of 189,000, a revision up), which would favor YES.\nA continued slide favors NO.\nThe first print for Dec 5 comes out Thursday Dec 10 at 8:30 ET, after the Dec 9 Fed decision re",
+      "facts": [
+        {
+          "fact": "FRED's latest ICSA observation is week ending 2026-11-28 at 181,000 (number, seasonally adjusted, weekly, ending Saturday), with the page updated Dec 3, 2026 9:07 AM CST.",
+          "source": 0
+        },
+        {
+          "fact": "FRED lists the next ICSA release date as Dec 10, 2026.",
+          "source": 0
+        },
+        {
+          "fact": "FRED's ICSA values for the prior weeks are 191,000 (week ending 2026-11-21), 202,000 (2026-11-14), 202,000 (2026-11-07) and 191,000 (2026-10-31).",
+          "source": 0
+        },
+        {
+          "fact": "The DOL claims data page (oui.doleta.gov/unemploy/claims.asp) shows an update dated September 11, 2026 and contains no weekly claim figures.",
+          "source": 1
+        },
+        {
+          "fact": "The advance first-published ICSA value for the week ending 2026-11-28 was 181,000 (seasonally adjusted), released 2026-12-03; it is the latest value in the FRED series and equals the 181,000 threshold, so it is not above it.",
+          "source": 2
+        },
+        {
+          "fact": "The week ending 2026-11-21 was revised from 189,000 to 191,000 in the 2026-12-03 release.",
+          "source": 2
+        },
+        {
+          "fact": "In the FRED ICSA series, 59 of the 60 weekly values from 2025-10-11 through 2026-11-28 are above 181,000; the one exception is 2026-11-28 at exactly 181,000.",
+          "source": 3
+        },
+        {
+          "fact": "In the FRED ICSA series, 256 of 257 weeks from 2022-01-01 through 2026-11-28 are above 181,000, and 882 of 883 weeks from 2010-01-01 through 2026-11-28 are above 181,000; in every window the only week not above is the latest week itself.",
+          "source": 3
+        },
+        {
+          "fact": "The FRED ICSA series is a seasonally adjusted, weekly series ending Saturday, covering data from 1967-01-07; the values are the revised series, not the first-published vintages.",
+          "source": 0
+        },
+        {
+          "fact": "The first print of seasonally adjusted initial claims for the week ended 2026-11-14 was 203,000, up 1,000 and above a Dow Jones consensus of 197,000 (published 2026-11-19).",
+          "source": 4
+        },
+        {
+          "fact": "The first print for the week ending 2026-11-21 was 189,000, below a Reuters-poll expectation of 200,000 (published 2026-11-25).\nWeek-to-week change between first prints: 203,000 to 189,000, a drop of 14,000.",
+          "source": 5
+        },
+        {
+          "fact": "As of the page's 2026-12-04 check, FinanceCalendar listed no consensus for the week ending 2026-12-05, and it lists the release as 2026-12-10.",
+          "source": 6
+        },
+        {
+          "fact": "FinanceCalendar's past-results table reportedly lists the week ending 2026-11-28 at 181,000 against a 193,000 consensus, published 2026-12-03.\nThe table row was read by a subagent and is not a verbatim quote, and the figure matches the question's threshold exactly.\nBetween first prints, 189,000 to 181,000 is a drop of 8,000.",
+          "source": 6
+        },
+        {
+          "fact": "The question's threshold of 181,000 equals the reported first print for the week ending 2026-11-28, so a repeat print at that level would not count as above.",
+          "source": 6
+        },
+        {
+          "fact": "The DOL ETA release page for Dec 4 2025 (the week ended Nov 29, 2025) returned HTTP 403 when fetched on 2026-12-04, so no primary DOL figure for that seasonal week could be read.",
+          "source": 7
+        },
+        {
+          "fact": "A search summary reports that the week ending 2026-11-21 first print of 189,000 tied the lowest 2026 level, first reached in the week ending 2026-07-18; if accurate, a 181,000 print for 2026-11-28 would be a new 2026 low.",
+          "source": 5
+        },
+        {
+          "fact": "A search summary reports that initial claims for the week ended Dec 6, 2025 rose by 44,000 to 236,000 against a 220,000 consensus, after 192,000 the prior week; this is an early-December seasonal-adjustment pattern that cuts against a further slide.",
+          "source": 9
+        },
+        {
+          "fact": "A Seeking Alpha headline in the search results reads 'Initial jobless claims jump past consensus in first week of December', indicating a recurring early-December upward surprise in the prior year; the article itself could not be opened.",
+          "source": 8
+        },
+        {
+          "fact": "The St.\nLouis Fed's ALFRED ICSA series page, updated Dec 3, 2026 9:07 AM CST, shows the week ending 2026-11-28 at 181,000 (seasonally adjusted, weekly, ending Saturday).\nIt shows no first-print or vintage date for that value, so it does not confirm the first print.",
+          "source": 10
+        },
+        {
+          "fact": "The ALFRED ICSA vintage selector lists vintage dates 2026-11-25 and 2026-12-03.\nThose are the two vintages that would hold the first prints for the week ending 2026-11-21 and the week ending 2026-11-28.",
+          "source": 11
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 5,
+      "resolution": {
+        "criteria": "The first published ICSA value for the week ending 2026-12-05 must be strictly above 181,000 claims; later revisions do not count.\nThe release is expected Dec 10, 2026.",
+        "current_status": "Latest FRED ICSA observation: 181,000 for the week ending 2026-11-28, page updated Dec 3, 2026.\nNext release date listed as Dec 10, 2026.\nThe DOL release page itself was not opened.",
+        "edge_cases": [
+          "Strictly 'above': a first print of exactly 181,000 does not satisfy the threshold.",
+          "The week ending 2026-12-05 is a Saturday; the question is about the first print released about Dec 10, not the 2026-11-28 value already shown.",
+          "Revisions: the Dec 10 release will revise the week ending 2026-11-28, but that revised value does not settle this question.",
+          "Time zones: FRED's update timestamp is in CST, while DOL releases are typically ET; a print published on Dec 10 in ET may show a different date in UTC or other zones."
+        ],
+        "settling_source": "St.\nLouis Fed FRED, series ICSA (Initial Claims), https://fred.stlouisfed.org/series/ICSA, with data from the U.S.\nEmployment and Training Administration"
+      },
+      "uncertainties": [
+        "I did not open the DOL release (dol.gov/ui/data.pdf or the ETA news release) for the 2026-11-28 week; the 181,000 first print rests on FinanceCalendar's table as reported by a subagent, not a DOL page or a verbatim quote.",
+        "The consensus for the week ending 2026-12-05 was not published as of Dec 4, so the market expectation is unknown.",
+        "The 2026-11-28 week falls right after Thanksgiving, so seasonal-adjustment noise could push the following week's first print up or down.",
+        "The FinanceCalendar page has an internal inconsistency: its prior-reading sentence cites 220,000 for Nov 15, 2025, which does not match its own table, so I did not rely on that sentence.",
+        "The DOL PDF at dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20251562.pdf could not be read as text, so I could not confirm its date or content.",
+        "The DOL primary release for the week ending 2026-11-28 was not read; the 181,000 first print rests on the FinanceCalendar table as reported in the rules pass, and the search summary's 2026 low of 189,000 conflicts with it."
+      ]
+    }
   },
-  "findings": {},
   "mode": "live",
   "model": "haiku",
   "model_family": "claude",
   "passes": 5,
   "provider": "cursor",
-  "researched_at": "2026-12-04T12:40:59+00:00",
-  "researched_by": {},
-  "runs": 2,
-  "seconds": {
-    "cbee7de52208fe40": 86.6
+  "researched_at": "2026-12-04T13:05:38+00:00",
+  "researched_by": {
+    "cbee7de52208fe40": "claude-haiku"
   },
-  "sources": {}
+  "runs": 5,
+  "seconds": {
+    "cbee7de52208fe40": 253.6
+  },
+  "sources": {
+    "cbee7de52208fe40": [
+      {
+        "primary": true,
+        "published": "2026-12-03",
+        "quotes": [
+          "An initial claim is a claim filed by an unemployed individual after a separation from an employer.\nThe claim requests a determination of basic eligibility for the Unemployment Insurance program.",
+          "Source: U.S.\nEmployment and Training Administration",
+          "Next Release Date: Dec 10, 2026",
+          "Graph and download economic data for Initial Claims (ICSA) from 1967-01-07 to 2026-11-28 about initial claims, headline figure, and USA."
+        ],
+        "text": "An initial claim is a claim filed by an unemployed individual after a separation from an employer.\nThe claim requests a determination of basic eligibility for the Unemployment Insurance program.\nSource: U.S.\nEmployment and Training Administration\nNext Release Date: Dec 10, 2026\nGraph and download economic data for Initial Claims (ICSA) from 1967-01-07 to 2026-11-28 about initial claims, headline figure, and USA.",
+        "title": "Initial Claims (ICSA) | FRED | St.\nLouis Fed",
+        "url": "https://fred.stlouisfed.org/series/ICSA",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-09-11",
+        "quotes": [
+          "The Unemployment Insurance weekly claims data are used in current economic analysis of unemployment trends in the nation, and in each state."
+        ],
+        "text": "The Unemployment Insurance weekly claims data are used in current economic analysis of unemployment trends in the nation, and in each state.",
+        "title": "Office of Unemployment Insurance, weekly claims data",
+        "url": "https://oui.doleta.gov/unemploy/claims.asp",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-03",
+        "quotes": [
+          "In the week ending November 28, the advance figure for seasonally adjusted initial claims was 181,000, a decrease of 10,000 from the previous week's revised level.",
+          "The previous week's level was revised up by 2,000 from 189,000 to 191,000.",
+          "TRANSMISSION OF MATERIALS IN THIS RELEASE IS EMBARGOED UNTIL 8:30 A.M.\n(Eastern) Thursday, December 3, 2026"
+        ],
+        "text": "In the week ending November 28, the advance figure for seasonally adjusted initial claims was 181,000, a decrease of 10,000 from the previous week's revised level.\nThe previous week's level was revised up by 2,000 from 189,000 to 191,000.\nTRANSMISSION OF MATERIALS IN THIS RELEASE IS EMBARGOED UNTIL 8:30 A.M.\n(Eastern) Thursday, December 3, 2026",
+        "title": "Unemployment Insurance Weekly Claims news release (week ending November 28, 2026)",
+        "url": "https://www.dol.gov/ui/data.pdf",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-04",
+        "quotes": [
+          "2026-11-28,181000",
+          "2026-11-21,191000",
+          "2026-07-18,189000"
+        ],
+        "text": "2026-11-28,181000\n2026-11-21,191000\n2026-07-18,189000",
+        "title": "FRED ICSA full weekly series (CSV, 3,126 weekly rows)",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-19",
+        "quotes": [
+          "Initial jobless claims rose by 1,000 to 203,000 in the week ended November 14, more than economists expected.",
+          "Economists polled by Dow Jones had expected 197,000."
+        ],
+        "text": "Initial jobless claims rose by 1,000 to 203,000 in the week ended November 14, more than economists expected.\nEconomists polled by Dow Jones had expected 197,000.",
+        "title": "Jobless claims rise for third week in November 2026 (StockAnalysis)",
+        "url": "https://stockanalysis.com/news/jobless-claims-rise-third-week-november-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-25",
+        "quotes": [
+          "Seasonally adjusted initial jobless claims fell from 202,000 to 189,000 in the week ending November 21, fewer than economists expected.",
+          "Economists in a Reuters poll were anticipating 200,000."
+        ],
+        "text": "Seasonally adjusted initial jobless claims fell from 202,000 to 189,000 in the week ending November 21, fewer than economists expected.\nEconomists in a Reuters poll were anticipating 200,000.",
+        "title": "Jobless claims November 25 2026 (StockAnalysis)",
+        "url": "https://stockanalysis.com/news/jobless-claims-november-25-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [
+          "A consensus forecast for the December 5, 2026 week has not yet been published."
+        ],
+        "text": "A consensus forecast for the December 5, 2026 week has not yet been published.",
+        "title": "US Initial Jobless Claims, December 10 2026 (FinanceCalendar)",
+        "url": "https://www.financecalendar.com/event/us-initial-jobless-claims-december-10-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2025-12-04",
+        "quotes": [],
+        "text": "",
+        "title": "DOL ETA weekly claims release, Dec 4 2025 (could not be opened: HTTP 403)",
+        "url": "https://www.dol.gov/newsroom/releases/eta/eta20251204",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Seeking Alpha: Initial jobless claims jump past consensus in first week of December (could not be opened: HTTP 403)",
+        "url": "https://seekingalpha.com/news/4530473-initial-jobless-claims-jump-past-consensus-in-first-week-of-december",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "PBS NewsHour: Weekly unemployment benefit applications rise to 236,000 (seen in search results, not opened in this pass)",
+        "url": "https://www.pbs.org/newshour/economy/weekly-unemployment-benefit-applications-rise-to-236000-as-labor-market-concerns-persist",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-03",
+        "quotes": [
+          "Updated: Dec 3, 2026 9:07 AM CST",
+          "2026-11-28: 181,000"
+        ],
+        "text": "Updated: Dec 3, 2026 9:07 AM CST\n2026-11-28: 181,000",
+        "title": "ALFRED: Initial Claims (ICSA) series page",
+        "url": "https://alfred.stlouisfed.org/series?seid=ICSA",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "ALFRED: Initial Claims (ICSA) vintage selector",
+        "url": "https://alfred.stlouisfed.org/series/downloaddata?seid=ICSA",
+        "verified": null
+      }
+    ]
+  }
 }
