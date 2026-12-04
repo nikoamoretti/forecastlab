@@ -1,0 +1,988 @@
+{
+  "cost_usd": {
+    "kalshi-KXCLAUDE-OPUS56-26DEC11": 0.235,
+    "polymarket-7537868": 0.2393,
+    "polymarket-7537893": 0.24,
+    "polymarket-7561352": 0.258,
+    "polymarket-7561366": 0.0947
+  },
+  "failed": {
+    "polymarket-7561366": "ValueError: only 0 usable facts"
+  },
+  "findings": {
+    "kalshi-KXCLAUDE-OPUS56-26DEC11": {
+      "against": "The case for Yes rests on cadence.\nIf the Axios item (2026-05-28, not opened) is a standalone Opus release, Opus versions would have arrived on 2026-05-28 (4.8), 2026-07-24 (Opus 5) and 2026-09-22 (Opus 5.5), gaps of about 57 and 60 days.\nThe Opus 5 and 5.5 dates come from the earlier pass and were not re-checked here.\nA 60-day gap from 2026-09-22 would have fallen on 2026-11-21, and the window closes on day 80, 2026-12-11.\nNo Opus 5.6 was found by 2026-12-04, so the cadence is already overdue on this reading.\nAnthropic's 2026-11-09 release also says 'future models' will raise capabilities, and it shipped new version-5.2 models that month, so the version numbering is still advancing.",
+      "base_rate": "Reference class: new Opus-tier Claude model versions released by Anthropic, counted from each company announcement date.\nSix releases from 2025-05-22 to 2026-09-22 (Opus 4, 4.1, 4.5, 4.6, 5, 5.5), giving five gaps between consecutive releases: 75, 111, 73, 169 and 60 days (median 75).\nUnconditionally, 3 of 5 gaps were 80 days or shorter (75, 73, 60).\nConditional on no release by day 73, which is the current position, only 3 gaps were longer than 73 days (75, 111, 169), and 1 of those 3 ended by day 80.\nThat is a very small sample of five intervals over about 16 months.\nEvery release was announ",
+      "different_now": "Day 73 of 80 has passed with no Opus 5.6 announcement, pre-announcement, or dated release schedule in any primary source opened (Anthropic news index dated 2026-12-04, models overview, Opus 5.5 announcement).\nNothing scheduled between now and 2026-12-11 was found, and the 2026-12-02 news item is not a model release.\nThis pushes toward No within the window, because the reference class has no pre-announcement pattern to follow.\nOne thing could push the other way: the overview table lists Opus 4.8, which the reference class omits.\nIf Opus 4.8 was a separate release, the cadence between Opus versi",
+      "facts": [
+        {
+          "fact": "Anthropic released Claude Opus 5.5 on September 22, 2026, as the first model in its Claude 5.5 family, with API model ID claude-opus-5-5.",
+          "source": 0
+        },
+        {
+          "fact": "As of the models overview page read on 2026-12-04, the latest Opus model listed is Claude Opus 5.5; the page lists no Opus 5.6 and no Opus version above 5.5.",
+          "source": 1
+        },
+        {
+          "fact": "The most recent dated entries on the Claude Platform release-notes page are December 3, 2026 (Terraform provider in beta) and December 1, 2026 (Claude Managed Agents in beta on Amazon Bedrock); neither concerns an Opus 5.6 release.",
+          "source": 2
+        },
+        {
+          "fact": "Anthropic introduced Claude Opus 4 on 2025-05-22, alongside Claude Sonnet 4.",
+          "source": 6
+        },
+        {
+          "fact": "Anthropic released Claude Opus 4.1 on 2025-08-05, 75 days after Opus 4.",
+          "source": 7
+        },
+        {
+          "fact": "Anthropic released Claude Opus 4.5 on 2025-11-24, 111 days after Opus 4.1.",
+          "source": 5
+        },
+        {
+          "fact": "Anthropic released Claude Opus 4.6 on 2026-02-05, 73 days after Opus 4.5.",
+          "source": 4
+        },
+        {
+          "fact": "Anthropic released Claude Opus 5 on 2026-07-24, 169 days after Opus 4.6.",
+          "source": 3
+        },
+        {
+          "fact": "Anthropic released Claude Opus 5.5 on 2026-09-22, 60 days after Opus 5.\nIts availability covers all platforms, including AWS, Google Cloud and Azure.",
+          "source": 0
+        },
+        {
+          "fact": "As of 2026-12-04, 73 days have passed since Opus 5.5.\nThe question window closes on 2026-12-11, which is day 80 after Opus 5.5.",
+          "source": 0
+        },
+        {
+          "fact": "As of the Anthropic news index dated December 4, 2026, the newest Opus model listed is Opus 5.5 (September 22, 2026 item); the most recent listed item is dated December 2, 2026 and is not a model release.",
+          "source": 8
+        },
+        {
+          "fact": "As of the models overview page read on 2026-12-04, Claude Opus 5.5 (API ID claude-opus-5-5) is the recommended starting Opus model, and the page does not mention Opus 5.6.",
+          "source": 1
+        },
+        {
+          "fact": "Anthropic introduced Claude Opus 5.5 on 2026-09-22 as the first model in its Claude 5.5 family.",
+          "source": 0
+        },
+        {
+          "fact": "The models overview page lists Opus 4.8 in its model table with no retirement note, so Opus 4.8 is a separate Opus model version that the brief's six-release reference class does not include.",
+          "source": 1
+        },
+        {
+          "fact": "The models overview page gives Opus 5.5 a retirement date of not sooner than September 22, 2027, which implies no scheduled replacement is announced before that date.",
+          "source": 1
+        },
+        {
+          "fact": "Anthropic announced Claude Fable 5.2 and Claude Mythos 5.2 on 2026-11-09, with Fable 5.2 available that day on all platforms, while its recommended Opus model remained Claude Opus 5.5.",
+          "source": 9
+        },
+        {
+          "fact": "The 2026-11-09 Anthropic announcement says capabilities will increase 'with future models' but gives no date or name for any further model.",
+          "source": 9
+        },
+        {
+          "fact": "A search-result title dated 2026-05-28 (page not opened) reads 'Anthropic releases new model, Opus 4.8', which would make Opus 4.8 a separate Opus version that the earlier six-release reference class omits.",
+          "source": 10
+        },
+        {
+          "fact": "Anthropic released Claude Opus 4.8 on 2026-05-28 as a standalone Opus model, stated as available everywhere that day at the same price as before.",
+          "source": 11
+        },
+        {
+          "fact": "As of the Anthropic Opus product page read on 2026-12-04, the newest Opus model presented as available is Claude Opus 5.5; the page names no Opus 5.6 or newer Opus, and mentions Fable 5.1 only as a comparison point.",
+          "source": 12
+        },
+        {
+          "fact": "Opus 4.8 (2026-05-28) to Opus 5 (2026-07-24) is about 57 days, so Opus 4.8 is a real Opus version and the reference class in the earlier pass was incomplete.\nUsing the gap from Opus 5.5 (2026-09-22), a 57-day cadence would have implied about 2026-11-18, which has passed with no Opus 5.6 found.",
+          "source": 11
+        },
+        {
+          "fact": "The TestingCatalog page on possible Opus 5.6 testers could not be opened (proxy refused the connection), so its claim of limited Opus 5.6 testing is unverified and rests on search-snippet text only.",
+          "source": 13
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 12,
+      "resolution": {
+        "criteria": "Resolves Yes if Anthropic releases Opus 5.6 before Dec 11, 2026.\nRelease must be to the public, outside a closed beta (a high-cost subscription tier is acceptable).\nA qualifying model is an Anthropic Claude model whose official name or model identifier includes 'Opus' and designates version 5.6 or higher, including later generations such as Opus 6.",
+        "current_status": "As of 2026-12-04: no Opus 5.6 has been announced or listed by Anthropic in the sources read.\nThe latest Opus is Claude Opus 5.5 (announced 2026-09-22).\nThe most recent release-notes entry read is dated 2026-12-03 and is not about Opus 5.6.\nSearch-result reports of Opus 5.6 testing were not opened as primary sources and are not relied on.",
+        "edge_cases": [
+          "Time zone and cutoff: 'before Dec 11, 2026' does not state a time zone; UTC is the natural reading, and it is unclear whether a release on Dec 11 itself counts.",
+          "Announcement versus availability: a blog announcement with a later rollout date, or a model visible only in some apps, may not count as a public release.",
+          "Closed or limited testing: a preview to a subset of users or a waitlist would not count as public release outside a closed beta.",
+          "Tier limits: a release restricted to a high-cost subscription tier still counts, but a release limited to enterprise or partner cloud customers may be contested."
+        ],
+        "settling_source": "Anthropic's official announcements (anthropic.com/news) and model documentation (platform.claude.com/docs/en/about-claude/models/overview); the question itself treats an Anthropic public release of an Opus model designated 5.6 or higher as the trigge"
+      },
+      "uncertainties": [
+        "Whether Opus 5.6 is in limited testing: the only evidence is unopened secondhand snippets from late November 2026 (CometAPI, TestingCatalog), not primary sources.",
+        "The Opus 4.8 release date: it appears in the overview table and in the Opus 5.5 announcement, but the Axios article on it (2026-05-28, from a search snippet) could not be opened, so its date and whether it is a standalone Opus release remain unverified.",
+        "Anthropic has released Opus versions without advance notice (Opus 5.5 appeared on 2026-09-22 with no prior dated schedule in the sources read), so the absence of an announcement is weak evidence against a release by 2026-12-11.",
+        "Whether a release on 2026-12-11 itself counts, and which time zone applies, is not settled by the question.",
+        "The quotes above were relayed from a fetch subagent's report, not checked word for word against the live pages in this session; the subagent noted that the Opus 5.5 announcement page was flagged as not pre-approved and it kept quotes short.",
+        "The Axios page and the TestingCatalog page on Opus 5.6 testing both refused to load, so their claims are unverified and their quotes are empty."
+      ]
+    },
+    "polymarket-7537868": {
+      "against": "The evidence for the No outcome (ETH settling at or below $1,500 on Binance at the 12:00 ET minute on 2026-12-09) is a downtrend and a contested support level.\nPer search result titles (pages not opened, undated), ETH was testing $1,500 support amid ETF selling and whale losses, and commentary frames $1,500 as make-or-break, with a sub-$1,000 crash named as the downside case.\nPer a search summary (undated, unattributed), a June 2026 report had ETH near $1,500 after weekly losses of 23% in a market-wide liquidation event, and analysts said a clean weekly break below $1,500 would leave far less support, with about $1,414 as the next level.\nNone of this is dated after 2026-12-03, and no primary price data from December 2026 was readable.\nPer FedRateCalc (not primary), the Fed decision is due at 2:00 p.m.\nET on 2026-12-09, after the 12:00 ET candle, so no scheduled event is inside the resolv",
+      "base_rate": "Not computed.\nNo Binance ETH/USDT daily closes could be read: the Binance page and the Binance API were not reachable in this pass (the fetch tool was refused by the proxy, and a direct API call needed approval that was not granted).\nNo comparable-event counts were gathered in this pass.",
+      "different_now": "The rule's resolution candle (12:00 ET on 2026-12-09) falls on the day of the scheduled Fed rate decision.\nFOMC statements are normally released at 2:00 p.m.\nET, after the noon candle closes, so the decision itself should not be inside the resolving minute (this release time is from general FOMC practice and was not confirmed on a fetched page).\nTrend in the snippets points down: ETH was reported near $2,233 on 2026-10-30 and about $1,526 to $1,606 on 2026-12-03, with about $190M of liquidations on 2026-12-03, 89% longs.\nThe reported 2026-12-03 spread across sources is about $80, so the level ",
+      "facts": [
+        {
+          "fact": "Per a search snippet (page not opened), Fortune reported ETH at about $1,526 at 6:45 a.m.\nET on 2026-12-03, down about $148.90 from the previous day.",
+          "source": 1
+        },
+        {
+          "fact": "Per a search snippet (page not opened), Cryptonomist put ETH near $1,575 on Binance's daily feed on 2026-12-03 and described the trend as bearish.",
+          "source": 2
+        },
+        {
+          "fact": "Per search snippets, other sources put ETH between roughly $1,568 and $1,606 on 2026-12-03 (Bitcoin.com, CoinGecko data cited by Crypto Times, CoinDesk), so the 2026-12-03 price spread across sources is about $80.",
+          "source": 0
+        },
+        {
+          "fact": "Per search snippets, ETH fell about 4% to 7% over 24 hours to 2026-12-03, with about $189.84M in liquidations on CoinGlass, 89% of them long positions.",
+          "source": 1
+        },
+        {
+          "fact": "Per a search-result snippet of Fortune's 12/01/2026 price page (not opened, so unverified), ETH was $1,710.10 at 7:15 a.m.\nET on 2026-12-01, up from $1,655.57 on 2026-11-30.",
+          "source": 3
+        },
+        {
+          "fact": "Per a search-result snippet of Fortune's 11/30/2026 price page (not opened, so unverified), ETH was $1,655.57 at 7:45 a.m.\non 2026-11-30.",
+          "source": 3
+        },
+        {
+          "fact": "The Binance ETH/USDT page could not be opened in this pass (the proxy refused the connection), so no Binance 2026-12-04 print or 2026-12-09 candle could be read.",
+          "source": 0
+        },
+        {
+          "fact": "Per a search snippet (page not opened in this pass), Fortune put ETH at $1,710.10 at 7:15 a.m.\nET on 2026-12-01, up from $1,655.57 on 2026-11-30.",
+          "source": 3
+        },
+        {
+          "fact": "Per a search snippet (page not opened in this pass), Cryptoticker said ETH was about $1,700 at 05:48 UTC on 2026-12-01 per CoinGecko, and that November 2026 opened at $2,252 and closed at $1,663.50.",
+          "source": 4
+        },
+        {
+          "fact": "Per a search snippet (page not opened in this pass), the Fed's December 2026 meeting ends on 2026-12-09 with the rate decision.\nThe Fed calendar could not be opened to confirm the exact release time.",
+          "source": 4
+        },
+        {
+          "fact": "Searches for a 2026-12-04 ETH price, Fortune daily page, or December 2026 ETF flow data returned no dated item from 2026-12-02 to 2026-12-04; the newest dated 2026 ETF flow item found was a mid-November 2026 report of about $11.59B cumulative net inflows since July 2024.",
+          "source": 5
+        },
+        {
+          "fact": "Per a search summary of the Fed's November 18, 2026 calendar update (page not opened), the December 2026 FOMC meeting is listed as December 8-9, with each date tentative until confirmed at the preceding meeting; an older June 17, 2026 snapshot listed December 7-8.",
+          "source": 6
+        },
+        {
+          "fact": "Per a search result title (page not opened), ETH was testing $1,500 support amid ETF selling and whale losses; the result carries no date.",
+          "source": 7
+        },
+        {
+          "fact": "Per a search result title (page not opened), $1,500 is framed as a make-or-break support level that could decide between a $2,000 rally and a sub-$1,000 crash; the result carries no date.",
+          "source": 8
+        },
+        {
+          "fact": "Per a search summary (page not opened), FedRateCalc lists the December 2026 rate decision for Wednesday, December 9, 2026 at 2:00 PM Eastern, with a press conference at 2:30 p.m.\nET.",
+          "source": 9
+        },
+        {
+          "fact": "Per a search summary of the Fed calendar page (page not opened), the December 2026 FOMC meeting is listed as December 8-9, 2026, with each date tentative until confirmed at the preceding meeting.\nThis is consistent with a decision on Wednesday, December 9, which is after the 12:00 ET resolving candle.",
+          "source": 5
+        },
+        {
+          "fact": "The fetch proxy refused the connection for https://www.binance.com/en/price/ethereum, so no ETH price or timestamp was read from this primary page on 2026-12-04.",
+          "source": 10
+        },
+        {
+          "fact": "The fetch proxy refused the connection for https://www.federalreserve.gov/newsevents/2026-december.htm, so the December 2026 FOMC meeting dates and statement release time remain unconfirmed from a primary page.",
+          "source": 6
+        },
+        {
+          "fact": "The fetch proxy refused the connection for https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm, so the 2026 FOMC calendar remains unconfirmed from a primary page.",
+          "source": 5
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap",
+        "primary"
+      ],
+      "primary_sources": 0,
+      "resolution": {
+        "criteria": "Yes if the Binance 1 minute ETH/USDT candle closing at 12:00 ET (noon) on 2026-12-09 has a final Close price higher than $1,500; otherwise No.",
+        "current_status": "Not confirmed: the Binance page could not be opened.\nSearch snippets for 2026-12-03 put ETH roughly between $1,526 and $1,606 across sources, with Cryptonomist citing about $1,575 on Binance's feed.\nNo live 2026-12-04 Binance print was obtained.",
+        "edge_cases": [
+          "Time zone: on 2026-12-09 US Eastern is on standard time (UTC-5), so noon ET is 17:00 UTC; the candle is the one starting at 12:00:00 ET and ending 12:00:59 ET.",
+          "Threshold: the rule says 'higher than' $1,500, so a Close of exactly $1,500.00 resolves No.",
+          "Candle choice: the rule uses the Close of the 12:00 minute candle, not the spot price at 12:00:00 or a 1-hour or daily close; intra-minute moves within that candle are irrelevant.",
+          "Precision: Binance prices are quoted to the source's decimal places, so a Close such as $1,500.01 counts as above."
+        ],
+        "settling_source": "Binance ETH/USDT 1m candles, 'Close' price, at https://www.binance.com/en/trade/ETH_USDT (the candle for 12:00 ET on 2026-12-09)"
+      },
+      "uncertainties": [
+        "No Binance ETH/USDT price, candle or daily close could be read in this pass, so the current level is only known from unopened search snippets.",
+        "No 2026-12-04 spot price was found; the latest figure is the 2026-12-03 snippet range of about $1,526 to $1,606 across sources, which is not a Binance print.",
+        "The 30-day realised daily volatility could not be computed because no Binance or other daily closes were readable.",
+        "Dates and figures from the Fortune and Cryptoticker snippets are unverified because those pages could not be opened in this pass.",
+        "The Fed calendar page could not be opened, so the December 2026 meeting dates and statement time are unconfirmed.",
+        "Every fetch in this pass was refused by the proxy (the Fed calendar, the Fed October 28, 2026 release, crypto.news and AnalyticsInsight), so no quote is verified and no page date is confirmed."
+      ],
+      "warnings": [
+        "only 0 primary source(s) with quotes (need 2): rely on the facts less than on official data",
+        "no source has a quote: the pages could not be opened, so the facts rest on search summaries; rely on them less"
+      ]
+    },
+    "polymarket-7537893": {
+      "against": "The strongest case for No is a fast drawdown into the December 9 FOMC window.\nPer search snippets only (none of the three pages opened, so the quotes are empty): US spot bitcoin ETFs logged about $6.2 billion of net outflows in November 2026, a record month (The Block, 2026-12-01).\nBitcoin reportedly fell about 22% that month, from about $77,850 to about $60,400 (Cointelegraph, 2026-12-01).\nCommentators cited a possible December rate hike as a macro headwind (Cointelegraph, 2026-12-01).\nA 50,000 print needs a fall of about 18% from the roughly $61,000 level reported on 2026-12-01, and the November 21 low of about $55,106 is above the threshold, so a sustained slide would have to go past the November low.\nMomentum and flows were negative at the end of the last month I could see.\nThe FOMC decision lands after the resolving candle, so it does not itself settle the question, but pre-meeting ",
+      "base_rate": "",
+      "different_now": "Noon ET on 2026-12-09 is 17:00 UTC, which falls before the 2:00 PM ET FOMC decision that same day, so the resolving candle should not include the decision (per snippet dates, unverified).\nThe threshold of $50,000 sits about 18% below the roughly $61,000 level reported on 2026-12-01 (unverified snippet), and about 9% below the $55,106 November 21 low cited in a late-November snippet.\nPushing toward Yes: the price was above $55,000 in late November and rebounded to about $61,000 on Dec 1 (both unverified snippets).\nPushing toward No: November had its worst monthly loss since June 2022 and US spo",
+      "facts": [
+        {
+          "fact": "Search snippet only, not opened: the Binance global Bitcoin price page showed about $83,228.49 with a last-updated date of January 30, 2026.\nThis is stale and is not a current quote.",
+          "source": 1
+        },
+        {
+          "fact": "Search snippet only, not opened: a late-November 2026 analysis said Bitcoin sat about 5% above $55,106, the intraday low from November 21, 2026.",
+          "source": 2
+        },
+        {
+          "fact": "Search snippet only, not opened: the same late-November 2026 coverage said the Federal Reserve decision falls on December 9, 2026, the question's resolution date.",
+          "source": 2
+        },
+        {
+          "fact": "The settling page (Binance BTC/USDT trade page) could not be opened: the fetch proxy refused the connection, so no current candle or price was read from it.",
+          "source": 0
+        },
+        {
+          "fact": "A search snippet dated 2026-12-01 reports BTC rebounding above $61,000 after November 2026's worst monthly loss since June 2022; the page was not opened, so this is unverified.",
+          "source": 4
+        },
+        {
+          "fact": "A search snippet dated 2026-12-01 reports US spot bitcoin ETFs recorded a record $6.2 billion in outflows in November 2026; the page was not opened, so this is unverified.",
+          "source": 5
+        },
+        {
+          "fact": "Search snippets list the December 2026 FOMC meeting as December 8-9, with the rate decision on Wednesday December 9 at 2:00 PM ET.\nNot checked against the Fed page, which failed to open.",
+          "source": 6
+        },
+        {
+          "fact": "Search snippet dated 2026-12-01: Bitcoin rebounded to about $60,000-61,000 after November 2026's worst monthly loss since June 2022.\nNot opened, so unverified.",
+          "source": 4
+        },
+        {
+          "fact": "The Binance BTCUSDT daily klines and ticker could not be read in this session (API fetch and shell access were refused), so no verified Binance close or spot price for 2026-12-02 to 2026-12-04 exists here.",
+          "source": 3
+        },
+        {
+          "fact": "Search snippet (page not opened, unverified): US spot bitcoin ETFs had about $6.2 billion of net outflows in November 2026, surpassing June 2026's $4.51 billion as the record monthly outflow.",
+          "source": 7
+        },
+        {
+          "fact": "Search snippet (page not opened, unverified): bitcoin fell roughly 22% in November 2026, from about $77,850 to about $60,400, and total net assets of US spot bitcoin ETFs fell nearly 30% to about $69 billion.",
+          "source": 8
+        },
+        {
+          "fact": "Search snippet (page not opened, unverified): analysts cited persistent inflation and growing expectations of a December Fed rate hike as a macro drag.",
+          "source": 8
+        },
+        {
+          "fact": "Search snippet (page not opened, unverified): the Fed's calendar lists the December 2026 FOMC meeting as December 8-9, and other listings put the rate decision at 2:00 p.m.\nET on December 9, which is after the noon ET (17:00 UTC) resolving candle.",
+          "source": 6
+        },
+        {
+          "fact": "Search snippet (Fed calendar listing, page not opened, unverified): the December 2026 FOMC meeting is listed as December 8-9, and the policy statement is released at 2 p.m.\nET on the second day of a scheduled meeting.",
+          "source": 6
+        },
+        {
+          "fact": "Search snippet (Fortune tracker, page not opened, unverified): bitcoin was about $61,216 at 7:15 a.m.\nET on December 1, 2026.",
+          "source": 9
+        },
+        {
+          "fact": "Search snippet (page not opened, unverified): a Cointelegraph-sourced report put bitcoin at $61,105 on Bitstamp on December 1, 2026, up 2.5% after an overnight fall near $57,800.",
+          "source": 4
+        },
+        {
+          "fact": "No BTC price dated 2026-12-02 to 2026-12-04 was found in search results; the newest dated price results are from 2026-12-01.",
+          "source": 4
+        },
+        {
+          "fact": "The Fed calendar lists the December 8-9, 2026 FOMC meeting with a Summary of Economic Projections.\nSearch snippet only; the page failed to open, so this is unverified.",
+          "source": 6
+        },
+        {
+          "fact": "The Fed says it announces its policy decision on the second day of each scheduled meeting, which points to Wednesday December 9, 2026 at 2:00 p.m.\nET.\nSearch snippet only; the page failed to open, so this is unverified.",
+          "source": 6
+        },
+        {
+          "fact": "Binance BTC/USDT trade-page search snippets show conflicting prices from different cached times, about 52,220 and about 61,136 USDT, with no timestamp.\nThey are not a verified current quote.\nThe Binance page failed to open.",
+          "source": 0
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap",
+        "primary"
+      ],
+      "primary_sources": 0,
+      "resolution": {
+        "criteria": "Yes if the Binance 1-minute candle for BTC/USDT closing at 12:00 ET (noon) on 2026-12-09 has a final Close price strictly higher than 50,000; otherwise No.",
+        "current_status": "No verified current value.\nThe settling page could not be opened (proxy refused the connection).\nSearch snippets only: a late-November 2026 report put BTC about 5% above the $55,106 Nov 21 low; a Binance snapshot dated Jan 30, 2026 is stale.\nNothing dated 2026-12-04 was verified.",
+        "edge_cases": [
+          "Time zone: in December ET is UTC-5 (EST), so noon ET is 17:00 UTC; a source using UTC or a different DST offset would point to a different candle.",
+          "Candle identity: a Binance 1m candle is labelled by its opening time, so the '12:00' candle covers 12:00:00 to 12:00:59 ET and closes at its last trade before 12:01; confirm which candle the 'closing at 12:00' wording refers to.",
+          "Final versus forming candle: the chart shows a live forming candle until its minute ends; only the final Close counts.",
+          "Ties: 'higher than' is strict, so a Close exactly equal to 50,000 resolves No."
+        ],
+        "settling_source": "Binance BTC/USDT 'Close' prices at https://www.binance.com/en/trade/BTC_USDT with '1m' and 'Candles' selected (rule as stated in the question text; the page itself could not be opened)"
+      },
+      "uncertainties": [
+        "No verified current BTC price: the Binance trade page, Binance klines API and ticker all failed to open, so spot is null.",
+        "No 30-day or 7-day realised daily volatility could be computed because no daily closes were read.",
+        "The 90-day count of moves of the needed size (about -18% over 8 days) was not computed.",
+        "The Fed page and The Block article both failed to open; the FOMC dates and the Dec 1 price come from search snippets only and are unverified.",
+        "No news from 2026-12-02 to 2026-12-04 was found or verified.",
+        "No BTC price dated 2026-12-02 to 2026-12-04 was read, and the Binance settling page, Binance API and all three cited pages failed to open (proxy refused the connection), so the spot price and the 30-day volatility are unknown."
+      ],
+      "warnings": [
+        "only 0 primary source(s) with quotes (need 2): rely on the facts less than on official data",
+        "no source has a quote: the pages could not be opened, so the facts rest on search summaries; rely on them less"
+      ]
+    },
+    "polymarket-7561352": {
+      "against": "I selected 'Yes' (ETH above $1,500 at the Dec 10 noon ET Binance close) as the outcome the downside catalysts make less likely.\nThe strongest support for it in the evidence is price structure rather than a primary print: an IG item dated 2026-06-16 says ether fell to about $1,500 during heavy selling and then recovered as dip buyers returned, and a CoinStats item dated about 2026-11-25 pegs support at $1,540 (both search snippets, unopened).\nScheduled events are two-sided: the Fed's calendar lists the Dec 8-9, 2026 meeting with projections, so a dovish outcome could support prices, but no source in this pass reports the expected decision.\nNo source found in this pass reports Dec 2026 ETF flows that reverse the reported outflows.\nEvery source in this pass is a snippet or an unopened page, so none supports a specific current price.",
+      "base_rate": "Not computed.\nNo daily price series was opened, so no reference-class count of past threshold crossings was made.\nSpot could not be read from a primary exchange page: the Binance API call was blocked by a permission prompt, and the latest figures found were aggregator snippets from Dec.\n3-4, 2026 that conflict (about $1,526 to $1,615).\nThe 30-day daily volatility was therefore not computed.",
+      "different_now": "Latest reported ETH levels (about $1,526 to $1,586 on Dec 3, from unopened news snippets) sit only a few percent above the $1,500 threshold, so the window is close to the strike.\nThe Fed meeting on Dec 8-9, with hike expectations reported, falls inside the window.\nReported sustained ETF outflows and leveraged liquidations push toward lower prices.\nThese are the main downside catalysts; I am not giving a lean.\nThe Binance print, the spot price and the 30-day volatility could not be read, so the distance from the threshold is only approximate.",
+      "facts": [
+        {
+          "fact": "Per a search snippet (page not opened), Fortune reported ETH at $1,710.10 as of 7:15 a.m.\nET on 2026-12-01, up $54.53 from the prior morning.\nThis is not a Binance print and is three days old as of 2026-12-04.",
+          "source": 2
+        },
+        {
+          "fact": "Per a search snippet (page not opened), Cryptoticker reported ETH closed November 2026 at $1,663.50, after opening November at $2,252, a monthly loss of about 26.1%.",
+          "source": 3
+        },
+        {
+          "fact": "The Binance ETH/USDT page and the Binance kline documentation could not be opened from this session (proxy refused the connection), so no Binance candle or live price was read directly.",
+          "source": 0
+        },
+        {
+          "fact": "Fortune's Dec.\n3, 2026 ETH price page (seen in search results, not opened) gives $1,526.07 at 6:45 a.m.\nET, a $148.90 decrease from the prior day.",
+          "source": 4
+        },
+        {
+          "fact": "CoinGlass daily data (seen in search results, not opened) lists the Dec.\n3, 2026 ETH candle as low $1,480.0, high $1,671.0, close $1,614.5.",
+          "source": 5
+        },
+        {
+          "fact": "Ether was reported at about $1,586.06 on Thursday, Dec 3, 2026, down 4.4% over 24 hours, after losing the $1,600 level (snippet, unverified news report).",
+          "source": 6
+        },
+        {
+          "fact": "Later Dec 3 reports put ether near $1,500 to $1,530 at the sell-off low, with one report citing $1,528.27 after an 8.8% decline (snippet, unverified news report).",
+          "source": 6
+        },
+        {
+          "fact": "The Fed decision is expected Dec 8-9, 2026, and one outlook says ether's next move depends on whether ETF outflows reverse and what the Fed signals on Dec 9 (snippet).",
+          "source": 6
+        },
+        {
+          "fact": "Growing conviction that the Fed will hike rates by at least 25 basis points next week is weighing on crypto, with a small chance of a 50 bp hike also priced in (snippet, Dec 4 report).",
+          "source": 7
+        },
+        {
+          "fact": "US spot ether ETFs lost money for a sixth consecutive week as of early December 2026 (snippet).",
+          "source": 6
+        },
+        {
+          "fact": "Exchanges reportedly liquidated $1.28B of BTC longs and $393M of ETH longs over 24 hours during the Dec 3 sell-off (snippet, unverified).",
+          "source": 6
+        },
+        {
+          "fact": "Fortune's Dec 3 ETH page (seen in an earlier pass) gave $1,526.07 at 6:45 a.m.\nET, but it was not reopened in this pass.",
+          "source": 4
+        },
+        {
+          "fact": "A Dec 4 jobs report is due; the Dec 8-9 Fed meeting falls before the Dec 10 noon ET resolution time (snippet).",
+          "source": 7
+        },
+        {
+          "fact": "The Fed's December 2026 events page describes a two-day FOMC meeting on December 8-9, 2026, with a press conference following (search snippet; page not opened).",
+          "source": 9
+        },
+        {
+          "fact": "The Fed's meeting calendar, as last updated November 18, 2026 (snippet; page not opened), shows the December 8-9 meeting marked with an asterisk for projections, and notes each date is tentative until confirmed at the preceding meeting.",
+          "source": 10
+        },
+        {
+          "fact": "In June 2026, ether fell to a low near $1,500 during heavy institutional selling and then recovered as dip buyers returned (search snippet; page not opened).",
+          "source": 11
+        },
+        {
+          "fact": "On or about 2026-11-25, analyst RJ Fulton pegged ether support at $1,540 and the nearest ceiling at $1,850, calling the bounce fragile (search snippet; page not opened; date inferred from snippet).",
+          "source": 12
+        },
+        {
+          "fact": "The Federal Reserve's meeting calendar lists an FOMC meeting on December 8-9, 2026, marked with an asterisk, and was last updated November 18, 2026 (search snippet; page not opened, the proxy refused the connection).",
+          "source": 10
+        },
+        {
+          "fact": "The Fed calendar says each meeting date is tentative until confirmed at the preceding meeting (search snippet; page not opened).",
+          "source": 10
+        },
+        {
+          "fact": "No Binance ETH/USDT price or 1m candle was read on 2026-12-04: the Binance trade page could not be opened (proxy refused the connection), and the Binance API calls were blocked pending approval.",
+          "source": 0
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "primary"
+      ],
+      "passes_failed": {
+        "gap": "ValueError: only 0 usable sources"
+      },
+      "primary_sources": 0,
+      "resolution": {
+        "criteria": "Resolves Yes if the Binance 1 minute ETH/USDT candle closing at 12:00 ET (noon) on 2026-12-10 has a final Close price higher than $1,500; otherwise No.\nPrice precision follows the source's decimal places.",
+        "current_status": "No official Binance value could be read as of 2026-12-04.\nThe latest figure found is a search snippet (unopened Fortune page) of $1,710.10 at 7:15 a.m.\nET on 2026-12-01, which is not a Binance print and is not a current quote.",
+        "edge_cases": [
+          "Noon ET in December is EST (UTC-5), so the target candle closes at 17:00 UTC on 2026-12-10.\nCheck the chart timezone setting, since Binance can display candles in local or UTC time.",
+          "A 1m candle is labelled by its open time.\nThe candle that closes at 12:00:00 ET opens at 11:59 ET, so a reader using the candle's open label could pick the wrong minute.",
+          "Use the final Close of the closed candle, not the live price that moves within the minute.\nA price exactly equal to $1,500 is not higher, so it resolves No.",
+          "The question says 'higher than' the threshold, so a Close of $1,500.00 is a tie and resolves No.\nPrecision follows the decimal places shown by Binance."
+        ],
+        "settling_source": "Binance ETH/USDT 1m candles, 'Close' prices, at https://www.binance.com/en/trade/ETH_USDT (1m and Candles selected)"
+      },
+      "uncertainties": [
+        "No Binance ETH/USDT price or 1m candle was read: the Binance API call needed approval and the Binance pages were not opened in this pass.",
+        "No spot price with a primary timestamp for Dec 4 was obtained; the newest figures are Dec 3 aggregator snippets that conflict ($1,526 to $1,586).",
+        "30-day daily log-return volatility was not computed because no daily close series could be opened (CoinGlass and Fortune refused by the proxy).",
+        "The Fed decision date (Dec 8-9) and the size of the expected hike come from snippets; no Fed primary release was opened.",
+        "ETF flow figures for Dec 1-4 are not from an official source (SoSoValue/CoinShares not opened).",
+        "No Binance ETH/USDT price or 1m candle was read; the Binance page and API were not available to this pass."
+      ],
+      "warnings": [
+        "only 0 primary source(s) with quotes (need 2): rely on the facts less than on official data",
+        "no source has a quote: the pages could not be opened, so the facts rest on search summaries; rely on them less"
+      ]
+    }
+  },
+  "mode": "live",
+  "model": "haiku",
+  "model_family": "claude",
+  "passes": 5,
+  "provider": "cursor",
+  "researched_at": "2026-12-04T12:48:40+00:00",
+  "researched_by": {
+    "kalshi-KXCLAUDE-OPUS56-26DEC11": "claude-haiku",
+    "polymarket-7537868": "claude-haiku",
+    "polymarket-7537893": "claude-haiku",
+    "polymarket-7561352": "claude-haiku"
+  },
+  "runs": 25,
+  "seconds": {
+    "kalshi-KXCLAUDE-OPUS56-26DEC11": 248.5,
+    "polymarket-7537868": 220.0,
+    "polymarket-7537893": 212.5,
+    "polymarket-7561352": 200.6,
+    "polymarket-7561366": 90.1
+  },
+  "sources": {
+    "kalshi-KXCLAUDE-OPUS56-26DEC11": [
+      {
+        "primary": true,
+        "published": "2026-09-22",
+        "quotes": [
+          "We\u2019re introducing Claude Opus 5.5, the first model in our new Claude 5.5 family.",
+          "On the Claude Platform, developers can get started with `claude-opus-5-5`.",
+          "September 22, 2026",
+          "Claude Opus 5.5 is now available on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Azure.",
+          "the first model in our new Claude 5.5 family."
+        ],
+        "text": "We\u2019re introducing Claude Opus 5.5, the first model in our new Claude 5.5 family.\nOn the Claude Platform, developers can get started with `claude-opus-5-5`.\nSeptember 22, 2026\nClaude Opus 5.5 is now available on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Azure.\nthe first model in our new Claude 5.5 family.",
+        "title": "Claude Opus 5.5 (Anthropic announcement)",
+        "url": "https://anthropic.com/news/claude-opus-5-5",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "If you\u2019re unsure which model to use, start with Claude Opus 5.5 for most workloads.",
+          "If you're unsure which model to use, start with Claude Opus 5.5 for most workloads.",
+          "Not sooner than September 22, 2027."
+        ],
+        "text": "If you\u2019re unsure which model to use, start with Claude Opus 5.5 for most workloads.\nIf you're unsure which model to use, start with Claude Opus 5.5 for most workloads.\nNot sooner than September 22, 2027.",
+        "title": "Models overview - Claude Platform Docs",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "We\u2019ve launched the Terraform provider in beta, so you can manage Claude Platform resources as code.",
+          "We\u2019ve launched Claude Managed Agents in beta on Amazon Bedrock."
+        ],
+        "text": "We\u2019ve launched the Terraform provider in beta, so you can manage Claude Platform resources as code.\nWe\u2019ve launched Claude Managed Agents in beta on Amazon Bedrock.",
+        "title": "Release notes - Claude Platform Docs",
+        "url": "https://platform.claude.com/docs/en/release-notes/overview",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-07-24",
+        "quotes": [
+          "Claude Opus 5 is available today."
+        ],
+        "text": "Claude Opus 5 is available today.",
+        "title": "Claude Opus 5",
+        "url": "https://www.anthropic.com/news/claude-opus-5",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-02-05",
+        "quotes": [
+          "Claude Opus 4.6 is available today on claude.ai, our API, and all major cloud platforms."
+        ],
+        "text": "Claude Opus 4.6 is available today on claude.ai, our API, and all major cloud platforms.",
+        "title": "Introducing Claude Opus 4.6",
+        "url": "https://anthropic.com/news/claude-opus-4-6",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2025-11-24",
+        "quotes": [
+          "Our newest model, Claude Opus 4.5, is available today."
+        ],
+        "text": "Our newest model, Claude Opus 4.5, is available today.",
+        "title": "Introducing Claude Opus 4.5",
+        "url": "https://www.anthropic.com/news/claude-opus-4-5",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2025-05-22",
+        "quotes": [
+          "Today, we're introducing the next generation of Claude models: Claude Opus 4 and Claude Sonnet 4, setting new standards for coding, advanced reasoning, and AI agents."
+        ],
+        "text": "Today, we're introducing the next generation of Claude models: Claude Opus 4 and Claude Sonnet 4, setting new standards for coding, advanced reasoning, and AI agents.",
+        "title": "Introducing Claude 4",
+        "url": "https://www.anthropic.com/news/claude-4",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2025-08-05",
+        "quotes": [
+          "Opus 4.1 is now available to paid Claude users and in Claude Code."
+        ],
+        "text": "Opus 4.1 is now available to paid Claude users and in Claude Code.",
+        "title": "Claude Opus 4.1",
+        "url": "https://www.anthropic.com/news/claude-opus-4-1",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-04",
+        "quotes": [
+          "Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads."
+        ],
+        "text": "Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.",
+        "title": "News - Anthropic",
+        "url": "https://www.anthropic.com/news",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-11-09",
+        "quotes": [
+          "we recommend that users start with Claude Opus 5.5, our strongest daily driver",
+          "As these settings expand and capabilities increase with future models, we expect this challenge to grow.",
+          "Claude Fable 5.2 is available today on all platforms."
+        ],
+        "text": "we recommend that users start with Claude Opus 5.5, our strongest daily driver\nAs these settings expand and capabilities increase with future models, we expect this challenge to grow.\nClaude Fable 5.2 is available today on all platforms.",
+        "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+        "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-05-28",
+        "quotes": [],
+        "text": "",
+        "title": "Anthropic releases new model, Opus 4.8",
+        "url": "https://axios.com/2026/05/28/anthropic-opus-release-mythos",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-05-28",
+        "quotes": [
+          "Claude Opus 4.8 is available everywhere today.",
+          "It\u2019s available today for the same price."
+        ],
+        "text": "Claude Opus 4.8 is available everywhere today.\nIt\u2019s available today for the same price.",
+        "title": "Introducing Claude Opus 4.8",
+        "url": "https://www.anthropic.com/news/claude-opus-4-8",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "We\u2019re introducing Claude Opus 5.5.",
+          "It performs at the level of Claude Fable 5.1 on most work and costs 40% less to run than Opus 5."
+        ],
+        "text": "We\u2019re introducing Claude Opus 5.5.\nIt performs at the level of Claude Fable 5.1 on most work and costs 40% less to run than Opus 5.",
+        "title": "Claude Opus (Anthropic product page)",
+        "url": "https://www.anthropic.com/claude/opus",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Testers share early results, possible Claude Opus 5.6 (TestingCatalog)",
+        "url": "https://testingcatalog.com/testers-share-early-results-possible-claude-opus-5-6",
+        "verified": null
+      }
+    ],
+    "polymarket-7537868": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Binance ETH/USDT trading page (resolution source)",
+        "url": "https://www.binance.com/en/trade/ETH_USDT",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-03",
+        "quotes": [],
+        "text": "",
+        "title": "Current price of Ethereum for Dec.\n3, 2026 (Fortune)",
+        "url": "https://fortune.com/article/price-of-ethereum-12-03-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-03",
+        "quotes": [],
+        "text": "",
+        "title": "Ethereum Price Analysis: Bearish Trend Tests Support (Cryptonomist)",
+        "url": "https://en.cryptonomist.ch/2026/12/03/ethereum-price-nears-support-rsi-falls-december-3-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-01",
+        "quotes": [],
+        "text": "",
+        "title": "Fortune: Price of Ethereum 12/01/2026",
+        "url": "https://fortune.com/article/price-of-ethereum-12-01-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Cryptoticker: Ethereum price, November 26% drop and ETF outflows",
+        "url": "https://cryptoticker.io/en/ethereum-price-november-26-percent-drop-etf-outflows/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-18",
+        "quotes": [],
+        "text": "",
+        "title": "Federal Reserve: FOMC calendars",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "December 2026 (Federal Reserve calendar page, not opened: proxy refused)",
+        "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Ethereum tests $1,500 support as ETF selling and whale losses mount, will it crash (search result title only, not opened: proxy refused)",
+        "url": "https://crypto.news/ethereum-tests-1500-support-as-etf-selling-and-whale-losses-mount-will-it-crash/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Ethereum (ETH) price prediction: $1,500 make-or-break support (search result title only, not opened)",
+        "url": "https://bravenewcoin.com/insights/ethereum-eth-price-prediction-1500-make-or-break-support-could-decide-between-2000-rally-and-sub-1000-crash",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "FOMC Meeting Schedule, December 2026 (search result summary only, not opened)",
+        "url": "https://fedratecalc.com/fomc-meeting-schedule/december-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Ethereum Price (Binance)",
+        "url": "https://www.binance.com/en/price/ethereum",
+        "verified": null
+      }
+    ],
+    "polymarket-7537893": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Binance BTC/USDT trade page (settling source)",
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-01-30",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin price | Binance",
+        "url": "https://www.binance.com/en/price/Bitcoin",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin price uptrend economist forecast December (search result, attribution uncertain)",
+        "url": "https://cointelegraph.com/news/bitcoin-price-uptrend-economist-forecast-december",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Binance API daily BTCUSDT klines (not opened: proxy refused the connection)",
+        "url": "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-01",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin flirts with $60,000 after worst month since June 2022 (search snippet only; page not opened)",
+        "url": "https://theblock.co/news/markets/2026-12-01-bitcoin-flirts-with-60000-after-worst-month-since-june-2022-448213",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-01",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin price rebound (search snippet only; page not opened)",
+        "url": "https://en.cryptonomist.ch/2026/12/01/bitcoin-price-rebound-2/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "December 2026 (Federal Reserve calendar)",
+        "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-01",
+        "quotes": [],
+        "text": "",
+        "title": "Spot bitcoin ETFs report worst month on record with $6.2 billion in November outflows (The Block)",
+        "url": "https://theblock.co/news/markets/2026-12-01-spot-bitcoin-etfs-report-worst-month-on-record-november-447656",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-01",
+        "quotes": [],
+        "text": "",
+        "title": "BTC ETF November worst month, $6.2 billion outflow (Cointelegraph)",
+        "url": "https://cointelegraph.com/markets/btc-etf-november-worst-month-6-2-billion-outflow",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-01",
+        "quotes": [],
+        "text": "",
+        "title": "Price of bitcoin 12-01-2026 (Fortune)",
+        "url": "https://fortune.com/article/price-of-bitcoin-12-01-2026/",
+        "verified": null
+      }
+    ],
+    "polymarket-7561352": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Binance ETH/USDT trading page (resolution source)",
+        "url": "https://www.binance.com/en/trade/ETH_USDT",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Binance Spot API docs: market data endpoints (kline fields and time convention)",
+        "url": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-01",
+        "quotes": [],
+        "text": "",
+        "title": "Fortune: Price of Ethereum, 12/01/2026 (search snippet only)",
+        "url": "https://fortune.com/article/price-of-ethereum-12-01-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Cryptoticker: Ethereum price, November monthly drop (search snippet only)",
+        "url": "https://cryptoticker.io/en/ethereum-price-november-26-percent-drop-etf-outflows/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-03",
+        "quotes": [],
+        "text": "",
+        "title": "Current price of Ethereum for Dec.\n3, 2026",
+        "url": "https://fortune.com/article/price-of-ethereum-12-03-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Ethereum Price in 2026",
+        "url": "https://www.coinglass.com/currencies/ETH/historical-data/2026",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-03",
+        "quotes": [],
+        "text": "",
+        "title": "Ethereum Price Slips Below $1,600: Is $1,500 Next for ETH?\n(search snippet, page not opened)",
+        "url": "https://www.cryptotimes.io/2026/12/03/ethereum-price-slips-below-1600-is-1500-next-for-eth/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-04",
+        "quotes": [],
+        "text": "",
+        "title": "Bitcoin sits just $100 shy of breaking below the $50,000 mark as sell-off continues (search snippet, page not opened)",
+        "url": "https://fxstreet.com/cryptocurrencies/news/bitcoin-sits-just-100-shy-of-breaking-below-the-50-000-mark-as-sell-off-continues-202612041027",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Ether near $1,800 after Fed minutes, ETFs bleed $39.8M (search snippet, page not opened)",
+        "url": "https://cryptoticker.io/en/ether-recovers-1800-fed-minutes-etf-outflows/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "December 2026 (Federal Reserve events calendar)",
+        "url": "https://www.federalreserve.gov/newsevents/2026-december.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-18",
+        "quotes": [],
+        "text": "",
+        "title": "Meeting calendars, statements, and minutes (2021-2027)",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-06-16",
+        "quotes": [],
+        "text": "",
+        "title": "Ether stabilises above one-year low as ETF outflows ease (IG)",
+        "url": "https://www.ig.com/uk/news-and-trade-ideas/ether-stabilises-above-one-year-low-as-etf-outflows-ease-and-bot-260616",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-25",
+        "quotes": [],
+        "text": "",
+        "title": "Ethereum Price Bounce Rests on Short Squeezes as Funds Pull Cash, Analyst Warns (CoinStats)",
+        "url": "https://coinstats.app/news/c3fa84997f4dd47b643898f2ae1fa519a74b9fcdd9b7869c03275c92c7ebb597_Ethereum-Price-Bounce-Rests-on-Short-Squeezes-as-Funds-Pull-Cash-Analyst-Warns/",
+        "verified": null
+      }
+    ]
+  }
+}
