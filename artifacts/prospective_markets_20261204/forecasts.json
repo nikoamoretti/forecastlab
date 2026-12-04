@@ -1,0 +1,138 @@
+{
+  "note": "Questions borrowed from a prediction market (Polymarket, Manifold or Kalshi) and resolved by it. The market price at selection is a benchmark, not part of our call; our forecasters did not look at it.",
+  "questions": [
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-04T12:38:51.698778+00:00",
+          "method": "market_price_v1",
+          "probability": 0.6455
+        },
+        {
+          "created_at": "2026-12-04T12:50:55+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.5,
+          "rationale": "BTC rebounded to about 61,000 on 2026-12-01 (https://theblock.co/news/markets/2026-12-01-bitcoin-flirts-with-60000-after-worst-month-since-june-2022-448213), but a 2026-12-04 headline says it sat just $100 shy of breaking below 50,000 as the sell-off continued (https://fxstreet.com/cryptocurrencies/news/bitcoin-sits-just-100-shy-of-breaking-below-the-50-000-mark-as-sell-off-continues-202612041027). With spot essentially at the strike, a rate-hike scare, record ETF outflows and 5 days to run, this is close to a coin flip; the noon ET candle precedes the 2 PM Fed decision. My earlier low-risk calls on 50,000/52,000 levels pre-date this drop and are superseded. All snippets are unopened and unverified.",
+          "sources": [
+            "https://fxstreet.com/cryptocurrencies/news/bitcoin-sits-just-100-shy-of-breaking-below-the-50-000-mark-as-sell-off-continues-202612041027",
+            "https://theblock.co/news/markets/2026-12-01-bitcoin-flirts-with-60000-after-worst-month-since-june-2022-448213",
+            "https://www.federalreserve.gov/newsevents/2026-december.htm"
+          ]
+        }
+      ],
+      "id": "polymarket-7537893",
+      "market_id": "7537893",
+      "outcome": null,
+      "question": "Will the price of Bitcoin be above $50,000 on December 9?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-09",
+      "resolution_source": "https://polymarket.com/event/bitcoin-above-on-december-9-2026",
+      "topic": "Crypto",
+      "volume": 23872.078667,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-04T12:38:51.698778+00:00",
+          "method": "market_price_v1",
+          "probability": 0.73
+        },
+        {
+          "created_at": "2026-12-04T12:50:55+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.41,
+          "rationale": "ETH fell from about 1,710 on 2026-12-01 (https://fortune.com/article/price-of-ethereum-12-01-2026/) to about 1,526 on 2026-12-03 (https://fortune.com/article/price-of-ethereum-12-03-2026/), with reports of a sell-off low near 1,500-1,530 and 89% long liquidations. A 2026-12-04 report has BTC about at 50,000 as the sell-off continues, which suggests ETH is now at or below the 1,500 strike. A bounce is plausible after heavy liquidations, but hike expectations and ETF outflows point down; roughly 41% for a close above 1,500 on Dec 9. This replaces my earlier 85% on the Dec 7 version, made before the Dec 4 BTC drop.",
+          "sources": [
+            "https://fortune.com/article/price-of-ethereum-12-03-2026/",
+            "https://fortune.com/article/price-of-ethereum-12-01-2026/",
+            "https://www.cryptotimes.io/2026/12/03/ethereum-price-slips-below-1600-is-1500-next-for-eth/",
+            "https://fxstreet.com/cryptocurrencies/news/bitcoin-sits-just-100-shy-of-breaking-below-the-50-000-mark-as-sell-off-continues-202612041027"
+          ]
+        }
+      ],
+      "id": "polymarket-7537868",
+      "market_id": "7537868",
+      "outcome": null,
+      "question": "Will the price of Ethereum be above $1,500 on December 9?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-09",
+      "resolution_source": "https://polymarket.com/event/ethereum-above-on-december-9-2026",
+      "topic": "Crypto",
+      "volume": 4950.94222,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-04T12:38:51.698778+00:00",
+          "method": "market_price_v1",
+          "probability": 0.695
+        },
+        {
+          "created_at": "2026-12-04T12:50:55+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.4,
+          "rationale": "Same setup as the Dec 9 ETH question with one more day of drift: ETH about 1,526-1,586 on 2026-12-03 after a drop from 1,710 on 2026-12-01 (https://www.cryptotimes.io/2026/12/03/ethereum-price-slips-below-1600-is-1500-next-for-eth/), and BTC reported at about 50,000 on 2026-12-04 (https://fxstreet.com/cryptocurrencies/news/bitcoin-sits-just-100-shy-of-breaking-below-the-50-000-mark-as-sell-off-continues-202612041027). The Dec 8-9 FOMC with a hike priced in falls inside the window. Spot is likely at or just under 1,500, so slightly under even odds, kept just below the Dec 9 forecast.",
+          "sources": [
+            "https://www.cryptotimes.io/2026/12/03/ethereum-price-slips-below-1600-is-1500-next-for-eth/",
+            "https://fortune.com/article/price-of-ethereum-12-03-2026/",
+            "https://fxstreet.com/cryptocurrencies/news/bitcoin-sits-just-100-shy-of-breaking-below-the-50-000-mark-as-sell-off-continues-202612041027",
+            "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+          ]
+        }
+      ],
+      "id": "polymarket-7561352",
+      "market_id": "7561352",
+      "outcome": null,
+      "question": "Will the price of Ethereum be above $1,500 on December 10?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-10",
+      "resolution_source": "https://polymarket.com/event/ethereum-above-on-december-10-2026",
+      "topic": "Crypto",
+      "volume": 2745.048181,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-04T12:38:51.698778+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.2
+        },
+        {
+          "created_at": "2026-12-04T12:50:55+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.12,
+          "rationale": "As of 2026-12-04 the Anthropic news index, models overview and Opus product page list Opus 5.5 (2026-09-22) as the newest Opus, with no Opus 5.6 announced (https://www.anthropic.com/news, https://platform.claude.com/docs/en/about-claude/models/overview). Recent Opus gaps were 57-60 days and this one is already 73 days, so a release is overdue, but a Fable/Mythos 5.2 launch on 2026-11-09 shows Anthropic shipping other lines (https://www.anthropic.com/claude-fable-and-mythos-5-2). Unverified testing rumors and only a 7-day window leave a modest chance.",
+          "sources": [
+            "https://www.anthropic.com/news",
+            "https://platform.claude.com/docs/en/about-claude/models/overview",
+            "https://anthropic.com/news/claude-opus-5-5",
+            "https://www.anthropic.com/news/claude-opus-4-8",
+            "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+          ]
+        }
+      ],
+      "id": "kalshi-KXCLAUDE-OPUS56-26DEC11",
+      "market_id": "KXCLAUDE-OPUS56-26DEC11",
+      "outcome": null,
+      "question": "Will Anthropic release Opus 5.6 before Dec 11, 2026?",
+      "resolution_criteria": "If Anthropic releases Opus 5.6 before Dec 11, 2026, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable. A qualifying model is an Anthropic Claude model whose official name or model identifier includes \u201cOpus\u201d and designates version 5.6 or higher, including later generations such as Opus 6.",
+      "resolution_date": "2026-12-11",
+      "resolution_source": "https://kalshi.com/events/KXCLAUDE-OPUS56",
+      "topic": "Tech",
+      "volume": 1531.11,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    }
+  ],
+  "schema": "market_questions_v1",
+  "selection": "polymarket_selection_v9+manifold_selection_v4+kalshi_selection_v1",
+  "skipped": [
+    {
+      "id": "polymarket-7561366",
+      "reason": "research failed or timed out"
+    }
+  ]
+}
