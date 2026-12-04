@@ -8,29 +8,29 @@
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20099394402968723,
+      "brier": 0.2012535312015892,
       "coin_flip_brier": 0.25,
       "forecasts": 410,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-04",
       "method": "combined_median_v1",
-      "resolved": 342,
-      "right": 240,
+      "resolved": 348,
+      "right": 244,
       "toss_ups": 3,
-      "wrong": 99
+      "wrong": 101
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.19613471810089023,
+      "brier": 0.19640379008746356,
       "coin_flip_brier": 0.25,
       "forecasts": 405,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-04",
       "method": "claude_code_forecaster_v1",
-      "resolved": 337,
-      "right": 230,
+      "resolved": 343,
+      "right": 234,
       "toss_ups": 8,
-      "wrong": 99
+      "wrong": 101
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
@@ -47,14 +47,14 @@
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.1549854654474186,
+      "brier": 0.1518803076696889,
       "coin_flip_brier": 0.25,
       "forecasts": 128,
       "label": "Learned model",
       "last_forecast_on": "2026-12-04",
       "method": "learned_model_v1",
-      "resolved": 86,
-      "right": 67,
+      "resolved": 90,
+      "right": 71,
       "toss_ups": 0,
       "wrong": 19
     },
@@ -177,79 +177,79 @@
     },
     {
       "about": "One AI model with web search.",
-      "brier": 0.28118,
+      "brier": 0.3106,
       "coin_flip_brier": 0.25,
       "forecasts": 21,
       "label": "Single AI model",
       "last_forecast_on": "2026-10-03",
       "method": "single_model_forecaster_v1",
-      "resolved": 15,
-      "right": 7,
+      "resolved": 17,
+      "right": 8,
       "toss_ups": 0,
-      "wrong": 8
+      "wrong": 9
     },
     {
       "about": "Three separate AI analyses, combined.",
-      "brier": 0.35574733384468743,
+      "brier": 0.34179071653307513,
       "coin_flip_brier": 0.25,
       "forecasts": 15,
       "label": "Three-track AI",
       "last_forecast_on": "2026-10-03",
       "method": "three_track_strict_forecaster_v1",
-      "resolved": 10,
-      "right": 3,
+      "resolved": 11,
+      "right": 4,
       "toss_ups": 1,
       "wrong": 6
     },
     {
       "about": "A fixed rule based on past data, with no AI. The bar to beat.",
-      "brier": 0.24862098446734396,
+      "brier": 0.2438389359458392,
       "coin_flip_brier": 0.25,
       "forecasts": 36,
       "label": "Statistical baseline",
       "last_forecast_on": "2026-12-04",
       "method": "statistical_baseline_v1",
-      "resolved": 30,
-      "right": 14,
+      "resolved": 32,
+      "right": 15,
       "toss_ups": 0,
-      "wrong": 16
+      "wrong": 17
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.17851740567567176,
+      "brier": 0.17979568840534815,
       "coin_flip_brier": 0.25,
       "forecasts": 180,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-04",
       "method": "claude_calibrated_v1",
-      "resolved": 131,
-      "right": 101,
+      "resolved": 135,
+      "right": 104,
       "toss_ups": 0,
-      "wrong": 30
+      "wrong": 31
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16256035657370518,
+      "brier": 0.16149173031496064,
       "coin_flip_brier": 0.25,
       "forecasts": 300,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-04",
       "method": "market_price_v1",
-      "resolved": 251,
-      "right": 191,
+      "resolved": 254,
+      "right": 194,
       "toss_ups": 0,
       "wrong": 60
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
-      "brier": 0.13735526625,
+      "brier": 0.13692144333333334,
       "coin_flip_brier": 0.25,
       "forecasts": 64,
       "label": "Manifold (benchmark)",
       "last_forecast_on": "2026-11-30",
       "method": "manifold_price_v1",
-      "resolved": 56,
-      "right": 43,
+      "resolved": 57,
+      "right": 44,
       "toss_ups": 0,
       "wrong": 13
     },
@@ -386,6 +386,120 @@
   },
   "questions": [
     {
+      "actual": "4.0%",
+      "call": {
+        "members": 4,
+        "method": "combined_median_v1",
+        "probability": 0.36
+      },
+      "detail": "Will the first published U.S. unemployment rate (FRED UNRATE) for 2026-11 be above 4.2 percent?",
+      "forecasts": [
+        {
+          "made_at": "2026-10-03T19:26:53Z",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.32,
+          "rationale": "Sep 2026 unemployment printed 4.2%, but unrounded it was 4.175%, just above the rounding boundary; it was 4.1% in Jul-Aug. The labor force jumped 485k. Payrolls are weak (+29k, with -60k revisions) but layoffs and claims are very low. Monthly first-print change sd is ~0.13pp. Two months of dispersion (sd ~0.17) and a mild upward drift from Fed tightening and the oil shock give P(\u22654.25) of about one-third. Confidence: low-medium.",
+          "sources": [
+            {
+              "published": "2026-10-02",
+              "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+            },
+            {
+              "published": "2026-10",
+              "url": "https://www.stlouisfed.org/on-the-economy/2026/oct/flash-report-unemployment-rises-slightly-job-growth-slows-september"
+            },
+            {
+              "published": "2026-10-02",
+              "url": "https://www.cnbc.com/2026/10/02/jobs-report-september-2026.html"
+            },
+            {
+              "published": "2026-10-02",
+              "url": "https://fred.stlouisfed.org/series/UNRATE"
+            }
+          ]
+        },
+        {
+          "method": "single_model_forecaster_v1",
+          "probability": 0.4
+        },
+        {
+          "method": "three_track_strict_forecaster_v1",
+          "probability": 0.4496938329763394
+        },
+        {
+          "made_at": "2026-10-03T11:22:47.694320+00:00",
+          "method": "statistical_baseline_v1",
+          "probability": 0.25877192982456143
+        }
+      ],
+      "id": "37353987-3756-45e0-80f7-ed447514f71a",
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-04",
+      "scored": true,
+      "series": "unemployment",
+      "series_label": "U.S. unemployment rate",
+      "source": "prospective_macro_batch_20261002",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+      "status": "resolved",
+      "title": "Will the U.S. unemployment rate for November 2026 come in above 4.2%?",
+      "topic": "Jobs",
+      "verdict": "right"
+    },
+    {
+      "actual": "-6,000 jobs",
+      "call": {
+        "members": 3,
+        "method": "combined_median_v1",
+        "probability": 0.55
+      },
+      "detail": "Will the first published U.S. nonfarm payroll monthly change (FRED PAYEMS) for 2026-11 be above 29,000 jobs?",
+      "forecasts": [
+        {
+          "made_at": "2026-10-03T19:26:53Z",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.55,
+          "rationale": "Recent payroll changes (current vintage): Jun +31k, Jul -10k, Aug +133k, Sep +29k first print (consensus was 84k); the 3-month average is ~51k and the 12-month average ~45k. Low immigration keeps breakeven low. The Fed hiked in September and oil is >$90, while layoffs remain low. First-print sd is ~75k. Same distribution as October with slightly more downside drift from tighter policy. Confidence: low.",
+          "sources": [
+            {
+              "published": "2026-10-02",
+              "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+            },
+            {
+              "published": "2026-10-02",
+              "url": "https://www.cnbc.com/2026/10/02/jobs-report-september-2026.html"
+            },
+            {
+              "published": "2026-10-02",
+              "url": "https://fred.stlouisfed.org/series/PAYEMS"
+            }
+          ]
+        },
+        {
+          "method": "single_model_forecaster_v1",
+          "probability": 0.95
+        },
+        {
+          "made_at": "2026-10-03T11:22:47.694320+00:00",
+          "method": "statistical_baseline_v1",
+          "probability": 0.5265486725663717
+        }
+      ],
+      "id": "e119fe30-495d-4ef4-ad72-11c080f90a53",
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-04",
+      "scored": true,
+      "series": "payrolls",
+      "series_label": "U.S. job growth",
+      "source": "prospective_macro_batch_20261002",
+      "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+      "status": "resolved",
+      "title": "Will the U.S. economy add more than 29,000 jobs in November 2026?",
+      "topic": "Jobs",
+      "verdict": "wrong"
+    },
+    {
       "actual": "Polymarket: No",
       "call": {
         "members": 1,
@@ -443,6 +557,186 @@
       "title": "Will the Reserve Bank of India increase the policy repo rate by 25 bps at the December meeting?",
       "topic": "Economy",
       "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.27
+      },
+      "detail": "This market will resolve according to the seasonally adjusted unemployment rate (15 years and over, total) reported by Statistics Canada in the Labour Force Survey for November 2026.\n\nThe resolution source for this market is the Labour Force Survey, published by Statistics Canada every month at https://www150.statcan.gc.ca/n1/dai-quo/cal1-eng.htm.\n\nThe next data release is scheduled for December 4, 2026. This market will resolve as soon as the relevant data is issued. Any revisions to the data after the first release will not count toward this market's resolution.\n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports unemployment to one decimal point. Thus, this is the level of precision that will be used when resolving the market.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-25T12:40:46+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.27,
+          "rationale": "October's rate was 6.7%, up from 6.5% (https://www.cp24.com/news/canada/2026/11/06/unemployment-rate-rose-to-67-in-october-statcan-says/, 2026-11-06), so a YES needs an unchanged reading; about 22-23% of monthly pairs are unchanged in the OECD series (https://fred.stlouisfed.org/data/LRHUTTTTCAM156S). I add a little because 6.7% is near the middle of the 6.4-6.9 range seen this year and a 0.2 jump often partly reverses, which puts mass on 6.5-6.7 and not just above.",
+          "sources": [
+            "https://www.cp24.com/news/canada/2026/11/06/unemployment-rate-rose-to-67-in-october-statcan-says/",
+            "https://fred.stlouisfed.org/data/LRHUTTTTCAM156S",
+            "https://www.financecalendar.com/event/canada-labour-force-survey-december-2026/"
+          ]
+        },
+        {
+          "as_of": "2026-11-25",
+          "claude": 0.27,
+          "claude_weight": -0.286235,
+          "intercept": 0.123285,
+          "market": 0.22,
+          "method": "learned_model_v1",
+          "probability": 0.24248,
+          "results": 264,
+          "slope": 0.936135
+        },
+        {
+          "as_of": "2026-11-25",
+          "intercept": 0.25918,
+          "method": "claude_calibrated_v1",
+          "probability": 0.389408,
+          "raw": 0.27,
+          "results": 290,
+          "slope": 0.712815
+        },
+        {
+          "made_at": "2026-11-25T10:49:21.262111+00:00",
+          "method": "market_price_v1",
+          "probability": 0.22
+        }
+      ],
+      "id": "polymarket-6992447",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-04",
+      "scored": true,
+      "source": "prospective_markets_20261125",
+      "source_url": "https://polymarket.com/event/november-2026-unemployment-rate-canada",
+      "status": "resolved",
+      "title": "Will Canada\u2019s November 2026 unemployment rate be 6.7%?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.37
+      },
+      "detail": "This market will resolve according to the seasonally adjusted unemployment rate (total unemployed, as a percent of the civilian labor force, official unemployment rate denoted as U-3) reported by the Bureau of Labor Statistics in the Employment Situation Report for November 2026.\n\nThe resolution source for this market is the Monthly Employment Situation Report, published by the BLS every month at https://www.bls.gov/bls/news-release/empsit.htm, specifically the U-3 measure in Table A-15 for the month in question.\n\nThe relevant data release is scheduled for December 4, 2026, at 8:30 AM ET. This market will resolve as soon as the relevant data is issued. Any revisions to the data after the first release will not count toward this market's resolution.\n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports unemployment to one decimal point. Thus, this is the level of precision that will be used when resolving the market.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-25T12:40:46+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.37,
+          "rationale": "BLS put October U-3 at 4.1%, below a 4.2% consensus, and said the rate has stayed between 4.1 and 4.3% since March (https://www.bls.gov/news.release/empsit.nr0.htm, 2026-11-06). About 32% of monthly moves in 2024-2026 left the rate unchanged (https://data.bls.gov/timeseries/LNS14000000), but 4.1% is the bottom of the recent band, so the 4.2% outcome is about as likely as unchanged. Claims near 203,000 (https://stockanalysis.com/news/jobless-claims-rise-third-week-november-2026/, 2026-11-19) point to stability, and the 0.1 point sampling noise keeps this near 37%.",
+          "sources": [
+            "https://www.bls.gov/news.release/empsit.nr0.htm",
+            "https://data.bls.gov/timeseries/LNS14000000",
+            "https://www.bls.gov/schedule/news_release/empsit.htm",
+            "https://stockanalysis.com/news/jobless-claims-rise-third-week-november-2026/",
+            "https://www.stlouisfed.org/on-the-economy/2026/mar/understanding-statistical-significance-monthly-unemployment-data"
+          ]
+        },
+        {
+          "as_of": "2026-11-25",
+          "claude": 0.37,
+          "claude_weight": -0.286235,
+          "intercept": 0.123285,
+          "market": 0.375,
+          "method": "learned_model_v1",
+          "probability": 0.413675,
+          "results": 264,
+          "slope": 0.936135
+        },
+        {
+          "as_of": "2026-11-25",
+          "intercept": 0.25918,
+          "method": "claude_calibrated_v1",
+          "probability": 0.469988,
+          "raw": 0.37,
+          "results": 290,
+          "slope": 0.712815
+        },
+        {
+          "made_at": "2026-11-25T10:49:21.262111+00:00",
+          "method": "market_price_v1",
+          "probability": 0.375
+        }
+      ],
+      "id": "polymarket-6937481",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-04",
+      "scored": true,
+      "source": "prospective_markets_20261125",
+      "source_url": "https://polymarket.com/event/november-unemployment-rate-2026",
+      "status": "resolved",
+      "title": "Will the November 2026 unemployment rate be 4.1%?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.12
+      },
+      "detail": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+      "forecasts": [
+        {
+          "made_at": "2026-11-25T12:40:46+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.12,
+          "rationale": "Only 3 of 46 months since 2023 fell in the 75k-100k bracket on revised data (https://fred.stlouisfed.org/data/PAYEMS.txt), about 6.5%. October printed +165,000 with August revised to +186,000 and September to +60,000 (https://www.bls.gov/news.release/empsit.nr0.htm, 2026-11-06), while the 12-month average is only 48,000, so November is spread widely around roughly 50-130k. A 25k-wide bracket in the middle of that spread gets about 12%; no November consensus was found.",
+          "sources": [
+            "https://www.bls.gov/news.release/empsit.nr0.htm",
+            "https://fred.stlouisfed.org/data/PAYEMS.txt",
+            "https://www.foxbusiness.com/economy/us-jobs-report-october-2026.amp",
+            "https://www.bls.gov/schedule/news_release/empsit.htm"
+          ]
+        },
+        {
+          "as_of": "2026-11-25",
+          "claude": 0.12,
+          "claude_weight": -0.286235,
+          "intercept": 0.123285,
+          "market": 0.165,
+          "method": "learned_model_v1",
+          "probability": 0.216112,
+          "results": 264,
+          "slope": 0.936135
+        },
+        {
+          "as_of": "2026-11-25",
+          "intercept": 0.25918,
+          "method": "claude_calibrated_v1",
+          "probability": 0.238476,
+          "raw": 0.12,
+          "results": 290,
+          "slope": 0.712815
+        },
+        {
+          "made_at": "2026-11-25T10:49:21.262111+00:00",
+          "method": "market_price_v1",
+          "probability": 0.165
+        }
+      ],
+      "id": "polymarket-6937533",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-04",
+      "scored": true,
+      "source": "prospective_markets_20261125",
+      "source_url": "https://polymarket.com/event/how-many-jobs-added-in-november-2026",
+      "status": "resolved",
+      "title": "Will the US add between 75k and 100k jobs in November?",
+      "topic": "Economy",
+      "verdict": "right"
     },
     {
       "actual": "Polymarket: No",
@@ -510,6 +804,67 @@
       "title": "Will Jensen Huang say \"H200\" during his Senate hearing?",
       "topic": "Tech",
       "verdict": "right"
+    },
+    {
+      "actual": "Manifold: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.2
+      },
+      "detail": "This market resolves YES if, between Nov 5 and Dec 3, 2026 (Pacific time), which is 14 days before through 14 days after the Nov 19 release:\n\n1. At least 3 distinct \u201cTier-1\u201d English-language news outlets publish original reporting that explicitly attributes an unusually high number of employee vacation days, PTO requests, or sick-day call-outs to the release of GTA VI.\n\nTier-1 outlets list (any 3 count):\n\nAssociated Press, Reuters, Bloomberg, CNBC, BBC, The Guardian, NY Times, Wall Street Journal, Washington Post, Financial Times.\n\n2. The articles must cite either\n\nquantitative data (e.g., internal HR metrics, survey results, absence percentages) or\n\non-the-record statements from large employers (\u226510 000 employees) or national statistics offices indicating an above-baseline spike.\n\n3. Mere op-eds, speculative pieces, or viral social-media posts do not count unless incorporated into such an article by one of the outlets above.\n\nIf these conditions are not met by the end of the window, the market resolves NO.\n\nJudgement & evidence\n\nMarket creator will post links or archived copies of qualifying articles in the comments before resolving.\n\nIf qualifying evidence emerges after close-date but by Dec 3, 2026, it still counts (traders just can\u2019t bet on it).\n\nUpdate 2026-11-21 (PST) (AI summary of creator comment): - Qualifying Tier-1 articles published between November 5 and December 3, 2026 (Pacific time) will count toward resolution.\n\nThe market will resolve on December 3, 2026 (YES if 3 or more qualify, otherwise NO).",
+      "forecasts": [
+        {
+          "made_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.2,
+          "rationale": "GTA VI launched on 2026-11-19 (https://www.take2games.com/ir), and quantitative HR data exist: BrightHR reported a 56% rise in sickness absence and Employment Hero 24% more leave booked (https://www.irishnews.com/news/uk/leave-requests-and-absences-soar-as-gamers-get-their-hands-on-gta-vi-data-UQR6KIFYNVKBXAMV2TIKRW4N3I/, 2026-11-19; https://www.hcamag.com/au/news/general/the-gta-vi-leave-spike-is-real-but-the-gta-flu-was-oversold/597988). But the market needs original reporting from at least 3 listed Tier-1 outlets, and the research found none; the coverage came from wire, trade and non-listed outlets. Three qualifying articles by Dec 3 is a high bar, so No is favoured.",
+          "sources": [
+            "https://www.take2games.com/ir",
+            "https://www.irishnews.com/news/uk/leave-requests-and-absences-soar-as-gamers-get-their-hands-on-gta-vi-data-UQR6KIFYNVKBXAMV2TIKRW4N3I/",
+            "https://www.hcamag.com/au/news/general/the-gta-vi-leave-spike-is-real-but-the-gta-flu-was-oversold/597988",
+            "https://remote.com/gta",
+            "https://www.bamboohr.com/resources/data-at-work/data-stories/gta-pto"
+          ]
+        },
+        {
+          "as_of": "2026-11-30",
+          "claude": 0.2,
+          "claude_weight": -0.147422,
+          "intercept": 0.123173,
+          "market": 0.6644,
+          "method": "learned_model_v1",
+          "probability": 0.747315,
+          "results": 279,
+          "slope": 0.960689
+        },
+        {
+          "as_of": "2026-11-30",
+          "intercept": 0.269289,
+          "method": "claude_calibrated_v1",
+          "probability": 0.323805,
+          "raw": 0.2,
+          "results": 306,
+          "slope": 0.725407
+        },
+        {
+          "made_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "manifold_price_v1",
+          "probability": 0.6644
+        }
+      ],
+      "id": "manifold-Np0QUuA96q",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-04",
+      "scored": true,
+      "source": "prospective_markets_20261130",
+      "source_url": "https://manifold.markets/super61/will-large-amounts-of-gta-virelated",
+      "status": "resolved",
+      "title": "Will large amounts of GTA VI-related time-off requests be reported within two weeks of release?",
+      "topic": "Economy",
+      "verdict": "wrong"
     },
     {
       "actual": "181,000 claims",
@@ -22892,361 +23247,6 @@
     {
       "actual": null,
       "call": {
-        "members": 4,
-        "method": "combined_median_v1",
-        "probability": 0.36
-      },
-      "detail": "Will the first published U.S. unemployment rate (FRED UNRATE) for 2026-11 be above 4.2 percent?",
-      "forecasts": [
-        {
-          "made_at": "2026-10-03T19:26:53Z",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.32,
-          "rationale": "Sep 2026 unemployment printed 4.2%, but unrounded it was 4.175%, just above the rounding boundary; it was 4.1% in Jul-Aug. The labor force jumped 485k. Payrolls are weak (+29k, with -60k revisions) but layoffs and claims are very low. Monthly first-print change sd is ~0.13pp. Two months of dispersion (sd ~0.17) and a mild upward drift from Fed tightening and the oil shock give P(\u22654.25) of about one-third. Confidence: low-medium.",
-          "sources": [
-            {
-              "published": "2026-10-02",
-              "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
-            },
-            {
-              "published": "2026-10",
-              "url": "https://www.stlouisfed.org/on-the-economy/2026/oct/flash-report-unemployment-rises-slightly-job-growth-slows-september"
-            },
-            {
-              "published": "2026-10-02",
-              "url": "https://www.cnbc.com/2026/10/02/jobs-report-september-2026.html"
-            },
-            {
-              "published": "2026-10-02",
-              "url": "https://fred.stlouisfed.org/series/UNRATE"
-            }
-          ]
-        },
-        {
-          "method": "single_model_forecaster_v1",
-          "probability": 0.4
-        },
-        {
-          "method": "three_track_strict_forecaster_v1",
-          "probability": 0.4496938329763394
-        },
-        {
-          "made_at": "2026-10-03T11:22:47.694320+00:00",
-          "method": "statistical_baseline_v1",
-          "probability": 0.25877192982456143
-        }
-      ],
-      "id": "37353987-3756-45e0-80f7-ed447514f71a",
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-04",
-      "scored": true,
-      "series": "unemployment",
-      "series_label": "U.S. unemployment rate",
-      "source": "prospective_macro_batch_20261002",
-      "source_url": "https://fred.stlouisfed.org/series/UNRATE",
-      "status": "pending",
-      "title": "Will the U.S. unemployment rate for November 2026 come in above 4.2%?",
-      "topic": "Jobs",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 3,
-        "method": "combined_median_v1",
-        "probability": 0.55
-      },
-      "detail": "Will the first published U.S. nonfarm payroll monthly change (FRED PAYEMS) for 2026-11 be above 29,000 jobs?",
-      "forecasts": [
-        {
-          "made_at": "2026-10-03T19:26:53Z",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.55,
-          "rationale": "Recent payroll changes (current vintage): Jun +31k, Jul -10k, Aug +133k, Sep +29k first print (consensus was 84k); the 3-month average is ~51k and the 12-month average ~45k. Low immigration keeps breakeven low. The Fed hiked in September and oil is >$90, while layoffs remain low. First-print sd is ~75k. Same distribution as October with slightly more downside drift from tighter policy. Confidence: low.",
-          "sources": [
-            {
-              "published": "2026-10-02",
-              "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
-            },
-            {
-              "published": "2026-10-02",
-              "url": "https://www.cnbc.com/2026/10/02/jobs-report-september-2026.html"
-            },
-            {
-              "published": "2026-10-02",
-              "url": "https://fred.stlouisfed.org/series/PAYEMS"
-            }
-          ]
-        },
-        {
-          "method": "single_model_forecaster_v1",
-          "probability": 0.95
-        },
-        {
-          "made_at": "2026-10-03T11:22:47.694320+00:00",
-          "method": "statistical_baseline_v1",
-          "probability": 0.5265486725663717
-        }
-      ],
-      "id": "e119fe30-495d-4ef4-ad72-11c080f90a53",
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-04",
-      "scored": true,
-      "series": "payrolls",
-      "series_label": "U.S. job growth",
-      "source": "prospective_macro_batch_20261002",
-      "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
-      "status": "pending",
-      "title": "Will the U.S. economy add more than 29,000 jobs in November 2026?",
-      "topic": "Jobs",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.27
-      },
-      "detail": "This market will resolve according to the seasonally adjusted unemployment rate (15 years and over, total) reported by Statistics Canada in the Labour Force Survey for November 2026.\n\nThe resolution source for this market is the Labour Force Survey, published by Statistics Canada every month at https://www150.statcan.gc.ca/n1/dai-quo/cal1-eng.htm.\n\nThe next data release is scheduled for December 4, 2026. This market will resolve as soon as the relevant data is issued. Any revisions to the data after the first release will not count toward this market's resolution.\n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports unemployment to one decimal point. Thus, this is the level of precision that will be used when resolving the market.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-25T12:40:46+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.27,
-          "rationale": "October's rate was 6.7%, up from 6.5% (https://www.cp24.com/news/canada/2026/11/06/unemployment-rate-rose-to-67-in-october-statcan-says/, 2026-11-06), so a YES needs an unchanged reading; about 22-23% of monthly pairs are unchanged in the OECD series (https://fred.stlouisfed.org/data/LRHUTTTTCAM156S). I add a little because 6.7% is near the middle of the 6.4-6.9 range seen this year and a 0.2 jump often partly reverses, which puts mass on 6.5-6.7 and not just above.",
-          "sources": [
-            "https://www.cp24.com/news/canada/2026/11/06/unemployment-rate-rose-to-67-in-october-statcan-says/",
-            "https://fred.stlouisfed.org/data/LRHUTTTTCAM156S",
-            "https://www.financecalendar.com/event/canada-labour-force-survey-december-2026/"
-          ]
-        },
-        {
-          "as_of": "2026-11-25",
-          "claude": 0.27,
-          "claude_weight": -0.286235,
-          "intercept": 0.123285,
-          "market": 0.22,
-          "method": "learned_model_v1",
-          "probability": 0.24248,
-          "results": 264,
-          "slope": 0.936135
-        },
-        {
-          "as_of": "2026-11-25",
-          "intercept": 0.25918,
-          "method": "claude_calibrated_v1",
-          "probability": 0.389408,
-          "raw": 0.27,
-          "results": 290,
-          "slope": 0.712815
-        },
-        {
-          "made_at": "2026-11-25T10:49:21.262111+00:00",
-          "method": "market_price_v1",
-          "probability": 0.22
-        }
-      ],
-      "id": "polymarket-6992447",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-04",
-      "scored": true,
-      "source": "prospective_markets_20261125",
-      "source_url": "https://polymarket.com/event/november-2026-unemployment-rate-canada",
-      "status": "pending",
-      "title": "Will Canada\u2019s November 2026 unemployment rate be 6.7%?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.37
-      },
-      "detail": "This market will resolve according to the seasonally adjusted unemployment rate (total unemployed, as a percent of the civilian labor force, official unemployment rate denoted as U-3) reported by the Bureau of Labor Statistics in the Employment Situation Report for November 2026.\n\nThe resolution source for this market is the Monthly Employment Situation Report, published by the BLS every month at https://www.bls.gov/bls/news-release/empsit.htm, specifically the U-3 measure in Table A-15 for the month in question.\n\nThe relevant data release is scheduled for December 4, 2026, at 8:30 AM ET. This market will resolve as soon as the relevant data is issued. Any revisions to the data after the first release will not count toward this market's resolution.\n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports unemployment to one decimal point. Thus, this is the level of precision that will be used when resolving the market.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-25T12:40:46+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.37,
-          "rationale": "BLS put October U-3 at 4.1%, below a 4.2% consensus, and said the rate has stayed between 4.1 and 4.3% since March (https://www.bls.gov/news.release/empsit.nr0.htm, 2026-11-06). About 32% of monthly moves in 2024-2026 left the rate unchanged (https://data.bls.gov/timeseries/LNS14000000), but 4.1% is the bottom of the recent band, so the 4.2% outcome is about as likely as unchanged. Claims near 203,000 (https://stockanalysis.com/news/jobless-claims-rise-third-week-november-2026/, 2026-11-19) point to stability, and the 0.1 point sampling noise keeps this near 37%.",
-          "sources": [
-            "https://www.bls.gov/news.release/empsit.nr0.htm",
-            "https://data.bls.gov/timeseries/LNS14000000",
-            "https://www.bls.gov/schedule/news_release/empsit.htm",
-            "https://stockanalysis.com/news/jobless-claims-rise-third-week-november-2026/",
-            "https://www.stlouisfed.org/on-the-economy/2026/mar/understanding-statistical-significance-monthly-unemployment-data"
-          ]
-        },
-        {
-          "as_of": "2026-11-25",
-          "claude": 0.37,
-          "claude_weight": -0.286235,
-          "intercept": 0.123285,
-          "market": 0.375,
-          "method": "learned_model_v1",
-          "probability": 0.413675,
-          "results": 264,
-          "slope": 0.936135
-        },
-        {
-          "as_of": "2026-11-25",
-          "intercept": 0.25918,
-          "method": "claude_calibrated_v1",
-          "probability": 0.469988,
-          "raw": 0.37,
-          "results": 290,
-          "slope": 0.712815
-        },
-        {
-          "made_at": "2026-11-25T10:49:21.262111+00:00",
-          "method": "market_price_v1",
-          "probability": 0.375
-        }
-      ],
-      "id": "polymarket-6937481",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-04",
-      "scored": true,
-      "source": "prospective_markets_20261125",
-      "source_url": "https://polymarket.com/event/november-unemployment-rate-2026",
-      "status": "pending",
-      "title": "Will the November 2026 unemployment rate be 4.1%?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.12
-      },
-      "detail": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for November 2026, scheduled to be released on December 4, 2026, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
-      "forecasts": [
-        {
-          "made_at": "2026-11-25T12:40:46+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.12,
-          "rationale": "Only 3 of 46 months since 2023 fell in the 75k-100k bracket on revised data (https://fred.stlouisfed.org/data/PAYEMS.txt), about 6.5%. October printed +165,000 with August revised to +186,000 and September to +60,000 (https://www.bls.gov/news.release/empsit.nr0.htm, 2026-11-06), while the 12-month average is only 48,000, so November is spread widely around roughly 50-130k. A 25k-wide bracket in the middle of that spread gets about 12%; no November consensus was found.",
-          "sources": [
-            "https://www.bls.gov/news.release/empsit.nr0.htm",
-            "https://fred.stlouisfed.org/data/PAYEMS.txt",
-            "https://www.foxbusiness.com/economy/us-jobs-report-october-2026.amp",
-            "https://www.bls.gov/schedule/news_release/empsit.htm"
-          ]
-        },
-        {
-          "as_of": "2026-11-25",
-          "claude": 0.12,
-          "claude_weight": -0.286235,
-          "intercept": 0.123285,
-          "market": 0.165,
-          "method": "learned_model_v1",
-          "probability": 0.216112,
-          "results": 264,
-          "slope": 0.936135
-        },
-        {
-          "as_of": "2026-11-25",
-          "intercept": 0.25918,
-          "method": "claude_calibrated_v1",
-          "probability": 0.238476,
-          "raw": 0.12,
-          "results": 290,
-          "slope": 0.712815
-        },
-        {
-          "made_at": "2026-11-25T10:49:21.262111+00:00",
-          "method": "market_price_v1",
-          "probability": 0.165
-        }
-      ],
-      "id": "polymarket-6937533",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-04",
-      "scored": true,
-      "source": "prospective_markets_20261125",
-      "source_url": "https://polymarket.com/event/how-many-jobs-added-in-november-2026",
-      "status": "pending",
-      "title": "Will the US add between 75k and 100k jobs in November?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.2
-      },
-      "detail": "This market resolves YES if, between Nov 5 and Dec 3, 2026 (Pacific time), which is 14 days before through 14 days after the Nov 19 release:\n\n1. At least 3 distinct \u201cTier-1\u201d English-language news outlets publish original reporting that explicitly attributes an unusually high number of employee vacation days, PTO requests, or sick-day call-outs to the release of GTA VI.\n\nTier-1 outlets list (any 3 count):\n\nAssociated Press, Reuters, Bloomberg, CNBC, BBC, The Guardian, NY Times, Wall Street Journal, Washington Post, Financial Times.\n\n2. The articles must cite either\n\nquantitative data (e.g., internal HR metrics, survey results, absence percentages) or\n\non-the-record statements from large employers (\u226510 000 employees) or national statistics offices indicating an above-baseline spike.\n\n3. Mere op-eds, speculative pieces, or viral social-media posts do not count unless incorporated into such an article by one of the outlets above.\n\nIf these conditions are not met by the end of the window, the market resolves NO.\n\nJudgement & evidence\n\nMarket creator will post links or archived copies of qualifying articles in the comments before resolving.\n\nIf qualifying evidence emerges after close-date but by Dec 3, 2026, it still counts (traders just can\u2019t bet on it).\n\nUpdate 2026-11-21 (PST) (AI summary of creator comment): - Qualifying Tier-1 articles published between November 5 and December 3, 2026 (Pacific time) will count toward resolution.\n\nThe market will resolve on December 3, 2026 (YES if 3 or more qualify, otherwise NO).",
-      "forecasts": [
-        {
-          "made_at": "2026-11-30T12:41:56+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.2,
-          "rationale": "GTA VI launched on 2026-11-19 (https://www.take2games.com/ir), and quantitative HR data exist: BrightHR reported a 56% rise in sickness absence and Employment Hero 24% more leave booked (https://www.irishnews.com/news/uk/leave-requests-and-absences-soar-as-gamers-get-their-hands-on-gta-vi-data-UQR6KIFYNVKBXAMV2TIKRW4N3I/, 2026-11-19; https://www.hcamag.com/au/news/general/the-gta-vi-leave-spike-is-real-but-the-gta-flu-was-oversold/597988). But the market needs original reporting from at least 3 listed Tier-1 outlets, and the research found none; the coverage came from wire, trade and non-listed outlets. Three qualifying articles by Dec 3 is a high bar, so No is favoured.",
-          "sources": [
-            "https://www.take2games.com/ir",
-            "https://www.irishnews.com/news/uk/leave-requests-and-absences-soar-as-gamers-get-their-hands-on-gta-vi-data-UQR6KIFYNVKBXAMV2TIKRW4N3I/",
-            "https://www.hcamag.com/au/news/general/the-gta-vi-leave-spike-is-real-but-the-gta-flu-was-oversold/597988",
-            "https://remote.com/gta",
-            "https://www.bamboohr.com/resources/data-at-work/data-stories/gta-pto"
-          ]
-        },
-        {
-          "as_of": "2026-11-30",
-          "claude": 0.2,
-          "claude_weight": -0.147422,
-          "intercept": 0.123173,
-          "market": 0.6644,
-          "method": "learned_model_v1",
-          "probability": 0.747315,
-          "results": 279,
-          "slope": 0.960689
-        },
-        {
-          "as_of": "2026-11-30",
-          "intercept": 0.269289,
-          "method": "claude_calibrated_v1",
-          "probability": 0.323805,
-          "raw": 0.2,
-          "results": 306,
-          "slope": 0.725407
-        },
-        {
-          "made_at": "2026-11-30T10:12:28.762255+00:00",
-          "method": "manifold_price_v1",
-          "probability": 0.6644
-        }
-      ],
-      "id": "manifold-Np0QUuA96q",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-04",
-      "scored": true,
-      "source": "prospective_markets_20261130",
-      "source_url": "https://manifold.markets/super61/will-large-amounts-of-gta-virelated",
-      "status": "pending",
-      "title": "Will large amounts of GTA VI-related time-off requests be reported within two weeks of release?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
         "members": 1,
         "method": "claude_call_v1",
         "probability": 0.13
@@ -25736,7 +25736,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20099394402968723,
+    "brier": 0.2012535312015892,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -25795,15 +25795,15 @@
         },
         "counted": {
           "dates": 21,
-          "difference": -0.0012547376086956552,
+          "difference": -0.00031631104166668367,
           "interval": [
-            -0.008839,
-            0.007124
+            -0.007905,
+            0.007977
           ],
-          "market": 0.1736372395652174,
+          "market": 0.16982816041666668,
           "meets_bar": false,
-          "questions": 92,
-          "rule": 0.17238250195652174
+          "questions": 96,
+          "rule": 0.169511849375
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -25849,15 +25849,15 @@
         },
         "counted": {
           "dates": 20,
-          "difference": -0.00167363261096512,
+          "difference": -0.0014703566972111282,
           "interval": [
-            -0.012056,
-            0.005471
+            -0.01122,
+            0.005406
           ],
-          "market": 0.16338140453488373,
+          "market": 0.15977420166666667,
           "meets_bar": false,
-          "questions": 86,
-          "rule": 0.1617077719239186
+          "questions": 90,
+          "rule": 0.15830384496945554
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -25865,7 +25865,7 @@
         "status": "testing"
       }
     ],
-    "pending": 62,
+    "pending": 56,
     "progress": {
       "changes": [
         {
@@ -25891,10 +25891,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.18016391752577318,
-          "market": 0.1669392731958763,
-          "ours": 0.17650171946019588,
-          "questions": 97
+          "claude": 0.18158514851485147,
+          "market": 0.16358402831683166,
+          "ours": 0.17806798799642573,
+          "questions": 101
         },
         "before": {
           "claude": 0.20082227488151658,
@@ -25969,45 +25969,45 @@
           "wrong": 6
         },
         {
-          "claude": 0.1699970588235294,
-          "market": 0.1294982982352941,
-          "ours": 0.1699970588235294,
-          "questions": 34,
-          "right": 26,
+          "claude": 0.16227297297297297,
+          "market": 0.12484303081081081,
+          "ours": 0.16227297297297297,
+          "questions": 37,
+          "right": 29,
           "start": "2026-11-23",
           "wrong": 8
         },
         {
-          "claude": 0.20706666666666665,
-          "market": 0.4305166666666667,
-          "ours": 0.20706666666666665,
-          "questions": 3,
+          "claude": 0.3153,
+          "market": 0.35104434,
+          "ours": 0.3153,
+          "questions": 4,
           "right": 2,
           "start": "2026-11-30",
-          "wrong": 1
+          "wrong": 2
         }
       ]
     },
-    "resolved": 342,
-    "right": 240,
+    "resolved": 348,
+    "right": 244,
     "toss_ups": 3,
     "total": 412,
     "unscored": 6,
     "vs_market": {
-      "claude": 0.19431623376623378,
-      "claude_questions": 308,
-      "market": 0.15747912146103896,
-      "ours": 0.19475549281700974,
-      "questions": 308,
+      "claude": 0.19459487179487178,
+      "claude_questions": 312,
+      "market": 0.1565142524679487,
+      "ours": 0.19502849931935576,
+      "questions": 312,
       "since_anchored": {
-        "claude": 0.18765869565217394,
+        "claude": 0.18884166666666669,
         "date": "2026-11-10",
-        "market": 0.1736372395652174,
-        "ours": 0.1813177597826087,
-        "questions": 92
+        "market": 0.16982816041666668,
+        "ours": 0.18276493645833333,
+        "questions": 96
       }
     },
-    "wrong": 99
+    "wrong": 101
   },
   "version": "track_record_v2"
 }

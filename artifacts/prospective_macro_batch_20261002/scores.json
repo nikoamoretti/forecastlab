@@ -81,23 +81,27 @@
     {
       "entry_id": "37353987-3756-45e0-80f7-ed447514f71a",
       "method": "root_event_ensemble_v1",
-      "outcome": null,
+      "outcome": 0,
       "probability": null,
       "release_event": "employment-2026-12-04",
       "status": "insufficient_evidence"
     },
     {
+      "brier": 0.16000000000000003,
       "entry_id": "37353987-3756-45e0-80f7-ed447514f71a",
+      "log_loss": 0.5108256237659907,
       "method": "single_model_forecaster_v1",
-      "outcome": null,
+      "outcome": 0,
       "probability": 0.4,
       "release_event": "employment-2026-12-04",
       "status": "forecasted"
     },
     {
+      "brier": 0.20222454341695184,
       "entry_id": "37353987-3756-45e0-80f7-ed447514f71a",
+      "log_loss": 0.5972804883216483,
       "method": "three_track_strict_forecaster_v1",
-      "outcome": null,
+      "outcome": 0,
       "probability": 0.4496938329763394,
       "release_event": "employment-2026-12-04",
       "status": "forecasted"
@@ -247,15 +251,17 @@
     {
       "entry_id": "e119fe30-495d-4ef4-ad72-11c080f90a53",
       "method": "root_event_ensemble_v1",
-      "outcome": null,
+      "outcome": 0,
       "probability": null,
       "release_event": "employment-2026-12-04",
       "status": "insufficient_evidence"
     },
     {
+      "brier": 0.9025,
       "entry_id": "e119fe30-495d-4ef4-ad72-11c080f90a53",
+      "log_loss": 2.99573227355399,
       "method": "single_model_forecaster_v1",
-      "outcome": null,
+      "outcome": 0,
       "probability": 0.95,
       "release_event": "employment-2026-12-04",
       "status": "forecasted"
@@ -263,7 +269,7 @@
     {
       "entry_id": "e119fe30-495d-4ef4-ad72-11c080f90a53",
       "method": "three_track_strict_forecaster_v1",
-      "outcome": null,
+      "outcome": 0,
       "probability": null,
       "release_event": "employment-2026-12-04",
       "status": "execution_failed"
@@ -299,9 +305,11 @@
       "status": "forecasted"
     },
     {
+      "brier": 0.06696291166512774,
       "entry_id": "37353987-3756-45e0-80f7-ed447514f71a",
+      "log_loss": 0.29944691403136736,
       "method": "statistical_baseline_v1 (post-freeze supplement)",
-      "outcome": null,
+      "outcome": 0,
       "probability": 0.25877192982456143,
       "release_event": "employment-2026-12-04",
       "status": "forecasted"
@@ -357,9 +365,11 @@
       "status": "forecasted"
     },
     {
+      "brier": 0.27725350458140813,
       "entry_id": "e119fe30-495d-4ef4-ad72-11c080f90a53",
+      "log_loss": 0.7477061648103798,
       "method": "statistical_baseline_v1 (post-freeze supplement)",
-      "outcome": null,
+      "outcome": 0,
       "probability": 0.5265486725663717,
       "release_event": "employment-2026-12-04",
       "status": "forecasted"
@@ -425,9 +435,11 @@
       "status": "forecasted"
     },
     {
+      "brier": 0.1024,
       "entry_id": "37353987-3756-45e0-80f7-ed447514f71a",
+      "log_loss": 0.3856624808119848,
       "method": "claude_code_forecaster_v1 (post-freeze supplement)",
-      "outcome": null,
+      "outcome": 0,
       "probability": 0.32,
       "release_event": "employment-2026-12-04",
       "status": "forecasted"
@@ -453,9 +465,11 @@
       "status": "forecasted"
     },
     {
+      "brier": 0.30250000000000005,
       "entry_id": "e119fe30-495d-4ef4-ad72-11c080f90a53",
+      "log_loss": 0.7985076962177717,
       "method": "claude_code_forecaster_v1 (post-freeze supplement)",
-      "outcome": null,
+      "outcome": 0,
       "probability": 0.55,
       "release_event": "employment-2026-12-04",
       "status": "forecasted"
@@ -468,9 +482,9 @@
     "claude_code_forecaster_v1 (post-freeze supplement)": {
       "assigned": 10,
       "forecasted": 10,
-      "mean_brier": 0.1528375,
-      "mean_log_loss": 0.45064904175853115,
-      "resolved_forecasts": 8,
+      "mean_brier": 0.16276,
+      "mean_log_loss": 0.47893625110980065,
+      "resolved_forecasts": 10,
       "uninformed_50pct_brier": 0.25
     },
     "root_event_ensemble_v1": {
@@ -484,25 +498,25 @@
     "single_model_forecaster_v1": {
       "assigned": 10,
       "forecasted": 9,
-      "mean_brier": 0.2149142857142857,
-      "mean_log_loss": 0.6187723066528182,
-      "resolved_forecasts": 7,
+      "mean_brier": 0.2852111111111111,
+      "mean_log_loss": 0.8708848937655231,
+      "resolved_forecasts": 9,
       "uninformed_50pct_brier": 0.25
     },
     "statistical_baseline_v1 (post-freeze supplement)": {
       "assigned": 10,
       "forecasted": 10,
-      "mean_brier": 0.23635162293705309,
-      "mean_log_loss": 0.6514150577414901,
-      "resolved_forecasts": 8,
+      "mean_brier": 0.22350293997429604,
+      "mean_log_loss": 0.6258473540773668,
+      "resolved_forecasts": 10,
       "uninformed_50pct_brier": 0.25
     },
     "three_track_strict_forecaster_v1": {
       "assigned": 10,
       "forecasted": 4,
-      "mean_brier": 0.4857891419459583,
-      "mean_log_loss": 1.4096156213734945,
-      "resolved_forecasts": 3,
+      "mean_brier": 0.41489799231370666,
+      "mean_log_loss": 1.206531838110533,
+      "resolved_forecasts": 4,
       "uninformed_50pct_brier": 0.25
     }
   },
@@ -535,8 +549,12 @@
       "vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCNS&cosd=2025-09-01&coed=2026-09-01&vintage_date=2026-10-14"
     },
     "37353987-3756-45e0-80f7-ed447514f71a": {
-      "reason": "observation_absent_from_release_vintage",
-      "status": "pending",
+      "basis": "alfred_release_day_vintage:level",
+      "outcome": 0,
+      "prior_vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=UNRATE&cosd=2026-10-01&coed=2026-11-01&vintage_date=2026-12-03",
+      "status": "resolved",
+      "value": "4.0",
+      "vintage_date": "2026-12-04",
       "vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=UNRATE&cosd=2026-10-01&coed=2026-11-01&vintage_date=2026-12-04"
     },
     "666cd77b-244d-433f-81d4-6bf09a22519c": {
@@ -585,12 +603,16 @@
       "vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCNS&cosd=2025-09-01&coed=2026-09-01&vintage_date=2026-10-14"
     },
     "e119fe30-495d-4ef4-ad72-11c080f90a53": {
-      "reason": "observation_absent_from_release_vintage",
-      "status": "pending",
+      "basis": "alfred_release_day_vintage:change_thousands",
+      "outcome": 0,
+      "prior_vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2026-10-01&coed=2026-11-01&vintage_date=2026-12-03",
+      "status": "resolved",
+      "value": "-6000",
+      "vintage_date": "2026-12-04",
       "vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2026-10-01&coed=2026-11-01&vintage_date=2026-12-04"
     }
   },
-  "resolved_entries": 8,
+  "resolved_entries": 10,
   "scored_on": "2026-12-04",
   "scoring_version": "prospective_artifact_scoring_v1",
   "total_entries": 10
