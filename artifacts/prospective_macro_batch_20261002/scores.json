@@ -535,8 +535,9 @@
       "vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCNS&cosd=2025-09-01&coed=2026-09-01&vintage_date=2026-10-14"
     },
     "37353987-3756-45e0-80f7-ed447514f71a": {
-      "reason": "release_in_future",
-      "status": "pending"
+      "reason": "observation_absent_from_release_vintage",
+      "status": "pending",
+      "vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=UNRATE&cosd=2026-10-01&coed=2026-11-01&vintage_date=2026-12-04"
     },
     "666cd77b-244d-433f-81d4-6bf09a22519c": {
       "basis": "alfred_release_day_vintage:level",
@@ -584,12 +585,13 @@
       "vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=CPIAUCNS&cosd=2025-09-01&coed=2026-09-01&vintage_date=2026-10-14"
     },
     "e119fe30-495d-4ef4-ad72-11c080f90a53": {
-      "reason": "release_in_future",
-      "status": "pending"
+      "reason": "observation_absent_from_release_vintage",
+      "status": "pending",
+      "vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PAYEMS&cosd=2026-10-01&coed=2026-11-01&vintage_date=2026-12-04"
     }
   },
   "resolved_entries": 8,
-  "scored_on": "2026-12-03",
+  "scored_on": "2026-12-04",
   "scoring_version": "prospective_artifact_scoring_v1",
   "total_entries": 10
 }

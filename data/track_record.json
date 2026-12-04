@@ -1,62 +1,62 @@
 {
   "calibration": {
-    "as_of": "2026-12-03",
-    "intercept": 0.296979,
-    "results": 330,
-    "slope": 0.735133
+    "as_of": "2026-12-04",
+    "intercept": 0.269918,
+    "results": 335,
+    "slope": 0.722518
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.19985112420816922,
+      "brier": 0.20099394402968723,
       "coin_flip_brier": 0.25,
-      "forecasts": 406,
+      "forecasts": 410,
       "label": "Combined forecast",
-      "last_forecast_on": "2026-12-03",
+      "last_forecast_on": "2026-12-04",
       "method": "combined_median_v1",
-      "resolved": 337,
-      "right": 237,
+      "resolved": 342,
+      "right": 240,
       "toss_ups": 3,
-      "wrong": 97
+      "wrong": 99
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.1949015060240964,
+      "brier": 0.19613471810089023,
       "coin_flip_brier": 0.25,
-      "forecasts": 401,
+      "forecasts": 405,
       "label": "Claude alone",
-      "last_forecast_on": "2026-12-03",
+      "last_forecast_on": "2026-12-04",
       "method": "claude_code_forecaster_v1",
-      "resolved": 332,
-      "right": 227,
+      "resolved": 337,
+      "right": 230,
       "toss_ups": 8,
-      "wrong": 97
+      "wrong": 99
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
-      "brier": 0.114235,
+      "brier": 0.13927142857142857,
       "coin_flip_brier": 0.25,
-      "forecasts": 27,
+      "forecasts": 28,
       "label": "Claude, second look",
-      "last_forecast_on": "2026-12-02",
+      "last_forecast_on": "2026-12-04",
       "method": "claude_second_look_v1",
-      "resolved": 20,
+      "resolved": 21,
       "right": 16,
       "toss_ups": 1,
-      "wrong": 3
+      "wrong": 4
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.13984358402750616,
+      "brier": 0.1549854654474186,
       "coin_flip_brier": 0.25,
-      "forecasts": 124,
+      "forecasts": 128,
       "label": "Learned model",
-      "last_forecast_on": "2026-12-03",
+      "last_forecast_on": "2026-12-04",
       "method": "learned_model_v1",
-      "resolved": 81,
-      "right": 66,
+      "resolved": 86,
+      "right": 67,
       "toss_ups": 0,
-      "wrong": 15
+      "wrong": 19
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -205,9 +205,9 @@
       "about": "A fixed rule based on past data, with no AI. The bar to beat.",
       "brier": 0.24862098446734396,
       "coin_flip_brier": 0.25,
-      "forecasts": 35,
+      "forecasts": 36,
       "label": "Statistical baseline",
-      "last_forecast_on": "2026-12-01",
+      "last_forecast_on": "2026-12-04",
       "method": "statistical_baseline_v1",
       "resolved": 30,
       "right": 14,
@@ -216,29 +216,29 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.17387484130357936,
+      "brier": 0.17851740567567176,
       "coin_flip_brier": 0.25,
-      "forecasts": 176,
+      "forecasts": 180,
       "label": "Claude, confidence-corrected",
-      "last_forecast_on": "2026-12-03",
+      "last_forecast_on": "2026-12-04",
       "method": "claude_calibrated_v1",
-      "resolved": 126,
-      "right": 98,
+      "resolved": 131,
+      "right": 101,
       "toss_ups": 0,
-      "wrong": 28
+      "wrong": 30
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.15664369715447155,
+      "brier": 0.16256035657370518,
       "coin_flip_brier": 0.25,
-      "forecasts": 297,
+      "forecasts": 300,
       "label": "Prediction market (benchmark)",
-      "last_forecast_on": "2026-12-03",
+      "last_forecast_on": "2026-12-04",
       "method": "market_price_v1",
-      "resolved": 246,
-      "right": 189,
+      "resolved": 251,
+      "right": 191,
       "toss_ups": 0,
-      "wrong": 57
+      "wrong": 60
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
@@ -257,9 +257,9 @@
       "about": "Kalshi's price when we forecast: the midpoint of its best bid and ask. Used for questions that come from Kalshi. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
       "brier": 0.009025,
       "coin_flip_brier": 0.25,
-      "forecasts": 2,
+      "forecasts": 3,
       "label": "Kalshi (benchmark)",
-      "last_forecast_on": "2026-12-01",
+      "last_forecast_on": "2026-12-04",
       "method": "kalshi_price_v1",
       "resolved": 1,
       "right": 1,
@@ -267,18 +267,18 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-03",
+  "generated_on": "2026-12-04",
   "learned_model": {
-    "as_of": "2026-12-03",
-    "intercept": 0.150201,
-    "results": 302,
-    "slope": 1.004873,
+    "as_of": "2026-12-04",
+    "intercept": 0.131889,
+    "results": 306,
+    "slope": 0.994347,
     "weights": {
-      "Crypto": -0.073392,
-      "Economy": -0.110524,
-      "Politics": -0.403612,
-      "Tech": 0.408012,
-      "World": -0.279162
+      "Crypto": -0.107837,
+      "Economy": -0.11753,
+      "Politics": -0.33385,
+      "Tech": 0.413771,
+      "World": -0.281743
     }
   },
   "learning": {
@@ -385,6 +385,132 @@
     "reviews": 6
   },
   "questions": [
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.85
+      },
+      "detail": "This market will resolve according to the change in basis points in the policy repo rate resulting from the December 2026 meeting of the Reserve Bank of India Monetary Policy Committee, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Reserve Bank of India Monetary Policy Committee, including the statement or release from its December 2026 meeting, with the decision to be announced on December 4, 2026, as listed on the official Reserve Bank of India calendar (https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62422). This market may resolve as soon as the statement or release of the Reserve Bank of India Monetary Policy Committee resulting from its December 2026 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-24T13:11:48+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.85,
+          "rationale": "A Reuters poll run 2026-11-13 to 11-20 found 56 of 61 economists expecting a hike to 5.75% at the Dec 2-4 meeting (https://1027wbow.com/2026/11/20/indias-rbi-expected-to-raise-rates-in-december-deliver-final-hike-in-february-reuters-poll/). October CPI was 6.09%, above the 6% tolerance ceiling, after a 25 bp hike to 5.50% in October with a calibrated tightening stance (https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf). Risks are a pause or a 50 bp move, which would not count as 25 bp; the baseline rests on snippets only.",
+          "sources": [
+            "https://1027wbow.com/2026/11/20/indias-rbi-expected-to-raise-rates-in-december-deliver-final-hike-in-february-reuters-poll/",
+            "https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+            "https://smefutures.com/rbi-mpc-december-2026-25-bps-repo-rate-hike/"
+          ]
+        },
+        {
+          "as_of": "2026-11-24",
+          "claude": 0.85,
+          "claude_weight": -0.288074,
+          "intercept": 0.102992,
+          "market": 0.86,
+          "method": "learned_model_v1",
+          "probability": 0.859179,
+          "results": 259,
+          "slope": 0.926713
+        },
+        {
+          "as_of": "2026-11-24",
+          "intercept": 0.244908,
+          "method": "claude_calibrated_v1",
+          "probability": 0.811056,
+          "raw": 0.85,
+          "results": 285,
+          "slope": 0.698708
+        },
+        {
+          "made_at": "2026-11-24T10:24:52.124692+00:00",
+          "method": "market_price_v1",
+          "probability": 0.86
+        }
+      ],
+      "id": "polymarket-5197570",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-04",
+      "scored": true,
+      "source": "prospective_markets_20261124",
+      "source_url": "https://polymarket.com/event/reserve-bank-of-india-decision-in-december-2026",
+      "status": "resolved",
+      "title": "Will the Reserve Bank of India increase the policy repo rate by 25 bps at the December meeting?",
+      "topic": "Economy",
+      "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.2
+      },
+      "detail": "Jensen Huang is scheduled to testify before the Senate Committee on Banking, Housing, and Urban Affairs at the hearing \"Protecting America's AI Advantage: Oversight of U.S. Export Controls\" on December 3, 2026, at 10:00 AM ET (see: https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls).\n\nThis market will resolve to \"Yes\" if Jensen Huang says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Jensen Huang's testimony at the Senate Banking Committee hearing on December 3, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
+      "forecasts": [
+        {
+          "made_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.2,
+          "rationale": "Chairman Scott asked Huang to appear on Dec 3 (https://fortune.com/2026/11/13/senate-banking-committee-nvidia-jensen-huang-howard-lutnick/, 2026-11-13). The 2026-11-18 report says Huang, by then a former CEO after his 2026-11-12 resignation (https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm), agreed to appear but gave no date (https://thenextweb.com/news/jensen-huang-senate-banking-committee-lutnick-tim-scott), and the hearing page could not be opened. He declined a June invitation, so the Dec 3 appearance is unconfirmed. If he does testify on export controls, saying 'H200' is likely, but the hearing itself is the main uncertainty.",
+          "sources": [
+            "https://fortune.com/2026/11/13/senate-banking-committee-nvidia-jensen-huang-howard-lutnick/",
+            "https://thenextweb.com/news/jensen-huang-senate-banking-committee-lutnick-tim-scott",
+            "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm",
+            "https://thenextweb.com/news/jensen-huang-wont-testify-before-the-senate-on-nvidias-china-chip-sales-he-offered-a-tour-of-headquarters-instead",
+            "https://www.aljazeera.com/news/2026/11/13/nvidias-huang-lutnick-summoned-to-testify-to-us-senate"
+          ]
+        },
+        {
+          "made_at": "2026-11-30T12:44:41.854250+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.8,
+          "rationale": "The question itself states the hearing is scheduled for Dec 3 with a named hearing page, and the 11-18 report says Huang agreed to appear; the first forecast likely underweighted this. Residual risk is a postponement or no-show, plus a small chance he never says 'H200' in a hearing centered on export controls. Ends 11.5 points under the market because the digest could not verify the hearing page and notes Huang's June refusal."
+        },
+        {
+          "as_of": "2026-11-30",
+          "claude": 0.2,
+          "claude_weight": 0.525456,
+          "intercept": 0.123173,
+          "market": 0.915,
+          "method": "learned_model_v1",
+          "probability": 0.605627,
+          "results": 279,
+          "slope": 0.960689
+        },
+        {
+          "as_of": "2026-11-30",
+          "intercept": 0.269289,
+          "method": "claude_calibrated_v1",
+          "probability": 0.323805,
+          "raw": 0.2,
+          "results": 306,
+          "slope": 0.725407
+        },
+        {
+          "made_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.915
+        }
+      ],
+      "id": "polymarket-7433133",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-04",
+      "scored": true,
+      "source": "prospective_markets_20261130",
+      "source_url": "https://polymarket.com/event/what-will-jensen-huang-say-during-his-senate-hearing",
+      "status": "resolved",
+      "title": "Will Jensen Huang say \"H200\" during his Senate hearing?",
+      "topic": "Tech",
+      "verdict": "right"
+    },
     {
       "actual": "181,000 claims",
       "call": {
@@ -497,6 +623,67 @@
       "status": "resolved",
       "title": "Will Salesforce say \"Fabric\" during earnings call?",
       "topic": "Tech",
+      "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.76
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.76,
+          "rationale": "Binance BTCUSDT was about 59,640 on 2026-11-30, 2.75% above 58,000, with about 78 hours to the Dec 3 noon ET print (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT). That is roughly 0.66 of a 3-day standard deviation on 30-day volatility, or about 1 on the lower 7-day volatility, and daily closes from Nov 24-29 stayed between 59,373 and 60,577 (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=40). Persistent ETF outflows (https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337) and the month's downtrend keep this well below certainty, and it stays below my higher figure for the lower 56,000 threshold on Dec 2.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=40",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=100",
+            "https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337",
+            "https://www.forklog.com/en/bitcoin-etfs-break-outflow-streak-amid-market-decline/"
+          ]
+        },
+        {
+          "as_of": "2026-11-30",
+          "claude": 0.76,
+          "claude_weight": -0.163631,
+          "intercept": 0.123173,
+          "market": 0.665,
+          "method": "learned_model_v1",
+          "probability": 0.669396,
+          "results": 279,
+          "slope": 0.960689
+        },
+        {
+          "as_of": "2026-11-30",
+          "intercept": 0.269289,
+          "method": "claude_calibrated_v1",
+          "probability": 0.75128,
+          "raw": 0.76,
+          "results": 306,
+          "slope": 0.725407
+        },
+        {
+          "made_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.665
+        }
+      ],
+      "id": "polymarket-7372252",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-03",
+      "scored": true,
+      "source": "prospective_markets_20261130",
+      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-3-2026",
+      "status": "resolved",
+      "title": "Will the price of Bitcoin be above $58,000 on December 3?",
+      "topic": "Crypto",
       "verdict": "wrong"
     },
     {
@@ -675,6 +862,65 @@
       "status": "resolved",
       "title": "Will WTI Crude Oil (WTI) hit (LOW) $80 in November?",
       "topic": "Economy",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.2
+      },
+      "detail": "This market will resolve to \"Yes\" if the listed individual speaks with Donald Trump between market creation and November 30, 2026, 11:59 PM ET. Otherwise, it will resolve to \"No\".\n\nSpeaking is defined as any verbal interaction between the listed individual and Donald Trump, occurring either in person or through verbal communication by phone or video call.\n\nThe resolution source will be credible media reporting. However, in the absence of definitive or in the case of contradictory media reporting, statements by either of the specified individuals or their official representatives will also be considered.\n\nStatements by the specified individuals or their official representatives will only be considered conclusive if the claims explicitly, or in context unambiguously, indicate that a qualifying talk occurred within the specified timeframe and took place via verbal communication, and provided that such claims are not contradicted by the other specified individual, their representatives, or credible media reporting by the end of the third calendar date (ET) following the statement in question.\n\nThis market will resolve at the earlier of i) a qualifying verbal interaction being confirmed under the above rules or ii) 11:59 PM ET on the third calendar day following this market's above-specified timeframe.\n\nIf the date and time of a qualifying talk cannot be confirmed by a consensus of credible reporting by 11:59 PM ET on the third calendar day following this market's above-specified timeframe, it will resolve to \"No\" regardless of whether it was later confirmed to have taken place.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.2,
+          "rationale": "The last Trump-Zelenskyy call found is 2026-06-14 (https://www.pravda.com.ua/eng/news/2026/06/14/8039262/), and November contact has run through envoys Witkoff and Kushner only (https://www.pravda.com.ua/eng/news/2026/11/12/8062612/, 2026-11-12). Direct contacts run at roughly one every three months, and the G-20 at Doral on 14-15 December falls after the window. A call after Trump's China summit with Putin is plausible, but the Washington Post and Bloomberg items on a pre-Christmas round are unopened snippets.",
+          "sources": [
+            "https://www.pravda.com.ua/eng/news/2026/06/14/8039262/",
+            "https://www.pravda.com.ua/eng/news/2026/11/12/8062612/",
+            "https://en.wikipedia.org/wiki/2026_G20_Miami_summit"
+          ]
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.2,
+          "claude_weight": -0.353743,
+          "intercept": 0.10498,
+          "market": 0.435,
+          "method": "learned_model_v1",
+          "probability": 0.564042,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.32445,
+          "raw": 0.2,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.435
+        }
+      ],
+      "id": "polymarket-6440135",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/who-will-trump-speak-to-by-november-30-2026",
+      "status": "resolved",
+      "title": "Will Trump speak to Volodymyr Zelenskyy by November 30?",
+      "topic": "Politics",
       "verdict": "right"
     },
     {
@@ -1406,6 +1652,65 @@
       "status": "resolved",
       "title": "Will Epic Games' valuation hit (HIGH) $8.2B by November 30?",
       "topic": "Economy",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.1
+      },
+      "detail": "This market will resolve to \u201cYes\u201d if King Khalid International Airport (RUH) is targeted by a qualifying military action between market creation and the specified date, 11:59 PM Riyadh Time. Otherwise this market will resolve to \u201cNo.\u201d\n\nKing Khalid International Airport refers to the international airport serving Riyadh, Saudi Arabia (IATA: RUH; ICAO: OERK), including its runways, taxiways, aprons, terminals, and other facilities within the airport grounds.\n\nA qualifying military action refers to an air strike or a surface-to-surface missile strike that impacts King Khalid International Airport. An air strike includes bombs, air-to-surface missiles, and air-launched drones. A surface-to-surface missile strike includes one-way attack drones and surface-to-surface missiles such as cruise or ballistic missiles.\n\nThe following actions do not constitute a qualifying military action: \nMunitions destroyed or intercepted before impact;\nSurface-to-air missile strikes;\nSmall-arms fire;\nGround incursions;\nCyber operations;\nNaval gunfire and artillery fire;\nHowitzers, artillery pieces, mortars, and rocket artillery (e.g. MLRS systems);\nMinor surface-to-surface strikes, including short range loitering munitions, FPV drones, and ATGM strikes;\nAny threat, authorization, or announcement of force that has not been executed.\n\nAny munition that is intercepted or destroyed before impact does not constitute a qualifying military action. Debris, fragments, or any wreckage from intercepted munitions that land on King Khalid International Airport do not constitute a military action regardless of any damage incurred.\n\nA military action will be considered to impact King Khalid International Airport if it directly impacts any part of the airport grounds, including its runways, taxiways, aprons, terminals, or other airport facilities.\n\nThe occurrence and timing of a qualifying military action will be primarily determined based on a consensus of information available from the resolution sources. Where multiple sources conflict regarding the occurrence or timing of a relevant military action, this market will remain open until the earlier of:  i) the confirmation of the occurrence and timing of the action based on a consensus of information available from the resolution sources or ii) 3 full calendar days (Riyadh Time) from the date of the first credibly reported evidence of the action. If this period would extend past the end date, this market will remain open to allow for 3 full calendar days to pass. If, at the end of the third calendar day, conflicting reports remain as to the occurrence or timing of the action, this market will resolve based on the totality of information available from the resolution sources at that time. No single statement, denial, or presentation of evidence will govern where it is contradicted by the totality of information.\n\nThe resolution sources for this market will be official information from the government of Saudi Arabia and a consensus of credible reporting.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-23T12:43:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.1,
+          "rationale": "Houthi missiles hit Riyadh's King Khalid airport on 2026-10-10 and 10-11 (https://www.aljazeera.com/news/2026/10/11/saudi-arabia-says-1-dead-11-injured-in-latest-attack-on-riyadh-airport), but November attacks were intercepted on 11-15, 11-18 and 11-21 (https://www.aljazeera.com/news/2026/11/21/saudi-led-coalition-intercepts-three-houthi-missiles-headed-for-riyadh), and the 2026-11-19 hit was on the PIF tower, not the airport (https://www.aljazeera.com/news/2026/11/19/saudi-led-coalition-intercepts-houthi-missiles-targeting-riyadh-and-south). Launches at Riyadh are frequent and the Houthis claimed an airport target on 2026-11-18, but interceptions and debris do not count and no airport impact has been reported in about six weeks.",
+          "sources": [
+            "https://www.aljazeera.com/news/2026/10/11/saudi-arabia-says-1-dead-11-injured-in-latest-attack-on-riyadh-airport",
+            "https://www.aljazeera.com/news/2026/11/21/saudi-led-coalition-intercepts-three-houthi-missiles-headed-for-riyadh",
+            "https://www.aljazeera.com/news/2026/11/19/saudi-led-coalition-intercepts-houthi-missiles-targeting-riyadh-and-south"
+          ]
+        },
+        {
+          "as_of": "2026-11-23",
+          "claude": 0.1,
+          "claude_weight": -0.353743,
+          "intercept": 0.10498,
+          "market": 0.245,
+          "method": "learned_model_v1",
+          "probability": 0.36085,
+          "results": 252,
+          "slope": 0.938092
+        },
+        {
+          "as_of": "2026-11-23",
+          "intercept": 0.251147,
+          "method": "claude_calibrated_v1",
+          "probability": 0.212601,
+          "raw": 0.1,
+          "results": 278,
+          "slope": 0.710198
+        },
+        {
+          "made_at": "2026-11-23T10:18:04.855574+00:00",
+          "method": "market_price_v1",
+          "probability": 0.245
+        }
+      ],
+      "id": "polymarket-5636955",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-01",
+      "scored": true,
+      "source": "prospective_markets_20261123",
+      "source_url": "https://polymarket.com/event/military-action-against-king-khalid-international-airport-ruh-byptptpt",
+      "status": "resolved",
+      "title": "Military action against King Khalid International Airport (RUH) by November 30?",
+      "topic": "Politics",
       "verdict": "right"
     },
     {
@@ -22470,65 +22775,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.2
-      },
-      "detail": "This market will resolve to \"Yes\" if the listed individual speaks with Donald Trump between market creation and November 30, 2026, 11:59 PM ET. Otherwise, it will resolve to \"No\".\n\nSpeaking is defined as any verbal interaction between the listed individual and Donald Trump, occurring either in person or through verbal communication by phone or video call.\n\nThe resolution source will be credible media reporting. However, in the absence of definitive or in the case of contradictory media reporting, statements by either of the specified individuals or their official representatives will also be considered.\n\nStatements by the specified individuals or their official representatives will only be considered conclusive if the claims explicitly, or in context unambiguously, indicate that a qualifying talk occurred within the specified timeframe and took place via verbal communication, and provided that such claims are not contradicted by the other specified individual, their representatives, or credible media reporting by the end of the third calendar date (ET) following the statement in question.\n\nThis market will resolve at the earlier of i) a qualifying verbal interaction being confirmed under the above rules or ii) 11:59 PM ET on the third calendar day following this market's above-specified timeframe.\n\nIf the date and time of a qualifying talk cannot be confirmed by a consensus of credible reporting by 11:59 PM ET on the third calendar day following this market's above-specified timeframe, it will resolve to \"No\" regardless of whether it was later confirmed to have taken place.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.2,
-          "rationale": "The last Trump-Zelenskyy call found is 2026-06-14 (https://www.pravda.com.ua/eng/news/2026/06/14/8039262/), and November contact has run through envoys Witkoff and Kushner only (https://www.pravda.com.ua/eng/news/2026/11/12/8062612/, 2026-11-12). Direct contacts run at roughly one every three months, and the G-20 at Doral on 14-15 December falls after the window. A call after Trump's China summit with Putin is plausible, but the Washington Post and Bloomberg items on a pre-Christmas round are unopened snippets.",
-          "sources": [
-            "https://www.pravda.com.ua/eng/news/2026/06/14/8039262/",
-            "https://www.pravda.com.ua/eng/news/2026/11/12/8062612/",
-            "https://en.wikipedia.org/wiki/2026_G20_Miami_summit"
-          ]
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.2,
-          "claude_weight": -0.353743,
-          "intercept": 0.10498,
-          "market": 0.435,
-          "method": "learned_model_v1",
-          "probability": 0.564042,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.32445,
-          "raw": 0.2,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.435
-        }
-      ],
-      "id": "polymarket-6440135",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/who-will-trump-speak-to-by-november-30-2026",
-      "status": "pending",
-      "title": "Will Trump speak to Volodymyr Zelenskyy by November 30?",
-      "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.3
       },
       "detail": "This market will resolve to \"Yes\" if Pakistan takes a qualifying military action against Afghanistan between this market\u2019s creation and the specified date, 11:59 PM Afghanistan Time (AFT). Otherwise this market will resolve to \"No.\"\n\nA qualifying military action refers to an air strike or a surface-to-surface missile strike, initiated by Pakistan, that directly impacts Afghanistan. An air strike includes bombs, air-to-surface missiles, and air-launched drones. A surface-to-surface missile strike includes one-way attack drones and surface-to-surface missiles such as cruise or ballistic missiles.\n\nThe qualifying military action must be carried out by the armed forces of Pakistan. Actions carried out by private military contractors, mercenaries, or proxy forces will not qualify. Where a qualifying action is carried out in the course of a coalition or multinational operation, it will qualify only if the armed forces of Pakistan directly conducted the strike.\n\nThe following actions do not constitute a qualifying military action:\nMunitions destroyed or intercepted before impact;\nSurface-to-air missile strikes;\nSmall-arms fire;\nGround incursions;\nCyber operations;\nNaval gunfire and artillery fire;\nHowitzers, artillery pieces, mortars, and rocket artillery (e.g. MLRS systems);\nMinor surface-to-surface strikes, including short range loitering munitions, FPV drones, and ATGM strikes;\nAny threat, authorization, or announcement of force that has not been executed.\n\nAny munition that is intercepted or destroyed before impact does not constitute a qualifying military action. Debris, fragments, or any wreckage from intercepted munitions that land on Afghanistan do not constitute a military action regardless of any damage incurred.\n\n\"Afghanistan\" refers to the terrestrial territory of Afghanistan, including its internal waters. Afghanistan\u2019s airspace is not encompassed. Where territorial borders are disputed, all territory claimed by and under the de facto control of Afghanistan as of market creation will qualify.\n\nThe occurrence, attribution, and timing of a qualifying military action will be primarily determined based on a consensus of information available from the resolution sources. Where multiple sources conflict regarding the occurrence, attribution, or timing of a relevant military action, this market will remain open until the earlier of: i) the confirmation of the occurrence, attribution, and timing of the action based on a consensus of information available from the resolution sources or ii) 3 full calendar days (AFT) from the date of the first credibly reported evidence of the action. If this period would extend past the end date, this market will remain open to allow for 3 full calendar days to pass. At the end of the third calendar day, if conflicting reports remain, the incident will be adjudicated based on the totality of information available from the resolution sources at that time. No single statement, denial, or presentation of evidence will govern where it is contradicted by the totality of information.\n\nThe resolution sources for this market will be official information from the governments and militaries of Pakistan and Afghanistan and a consensus of credible reporting.",
@@ -22646,126 +22892,6 @@
     {
       "actual": null,
       "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.1
-      },
-      "detail": "This market will resolve to \u201cYes\u201d if King Khalid International Airport (RUH) is targeted by a qualifying military action between market creation and the specified date, 11:59 PM Riyadh Time. Otherwise this market will resolve to \u201cNo.\u201d\n\nKing Khalid International Airport refers to the international airport serving Riyadh, Saudi Arabia (IATA: RUH; ICAO: OERK), including its runways, taxiways, aprons, terminals, and other facilities within the airport grounds.\n\nA qualifying military action refers to an air strike or a surface-to-surface missile strike that impacts King Khalid International Airport. An air strike includes bombs, air-to-surface missiles, and air-launched drones. A surface-to-surface missile strike includes one-way attack drones and surface-to-surface missiles such as cruise or ballistic missiles.\n\nThe following actions do not constitute a qualifying military action: \nMunitions destroyed or intercepted before impact;\nSurface-to-air missile strikes;\nSmall-arms fire;\nGround incursions;\nCyber operations;\nNaval gunfire and artillery fire;\nHowitzers, artillery pieces, mortars, and rocket artillery (e.g. MLRS systems);\nMinor surface-to-surface strikes, including short range loitering munitions, FPV drones, and ATGM strikes;\nAny threat, authorization, or announcement of force that has not been executed.\n\nAny munition that is intercepted or destroyed before impact does not constitute a qualifying military action. Debris, fragments, or any wreckage from intercepted munitions that land on King Khalid International Airport do not constitute a military action regardless of any damage incurred.\n\nA military action will be considered to impact King Khalid International Airport if it directly impacts any part of the airport grounds, including its runways, taxiways, aprons, terminals, or other airport facilities.\n\nThe occurrence and timing of a qualifying military action will be primarily determined based on a consensus of information available from the resolution sources. Where multiple sources conflict regarding the occurrence or timing of a relevant military action, this market will remain open until the earlier of:  i) the confirmation of the occurrence and timing of the action based on a consensus of information available from the resolution sources or ii) 3 full calendar days (Riyadh Time) from the date of the first credibly reported evidence of the action. If this period would extend past the end date, this market will remain open to allow for 3 full calendar days to pass. If, at the end of the third calendar day, conflicting reports remain as to the occurrence or timing of the action, this market will resolve based on the totality of information available from the resolution sources at that time. No single statement, denial, or presentation of evidence will govern where it is contradicted by the totality of information.\n\nThe resolution sources for this market will be official information from the government of Saudi Arabia and a consensus of credible reporting.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-23T12:43:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.1,
-          "rationale": "Houthi missiles hit Riyadh's King Khalid airport on 2026-10-10 and 10-11 (https://www.aljazeera.com/news/2026/10/11/saudi-arabia-says-1-dead-11-injured-in-latest-attack-on-riyadh-airport), but November attacks were intercepted on 11-15, 11-18 and 11-21 (https://www.aljazeera.com/news/2026/11/21/saudi-led-coalition-intercepts-three-houthi-missiles-headed-for-riyadh), and the 2026-11-19 hit was on the PIF tower, not the airport (https://www.aljazeera.com/news/2026/11/19/saudi-led-coalition-intercepts-houthi-missiles-targeting-riyadh-and-south). Launches at Riyadh are frequent and the Houthis claimed an airport target on 2026-11-18, but interceptions and debris do not count and no airport impact has been reported in about six weeks.",
-          "sources": [
-            "https://www.aljazeera.com/news/2026/10/11/saudi-arabia-says-1-dead-11-injured-in-latest-attack-on-riyadh-airport",
-            "https://www.aljazeera.com/news/2026/11/21/saudi-led-coalition-intercepts-three-houthi-missiles-headed-for-riyadh",
-            "https://www.aljazeera.com/news/2026/11/19/saudi-led-coalition-intercepts-houthi-missiles-targeting-riyadh-and-south"
-          ]
-        },
-        {
-          "as_of": "2026-11-23",
-          "claude": 0.1,
-          "claude_weight": -0.353743,
-          "intercept": 0.10498,
-          "market": 0.245,
-          "method": "learned_model_v1",
-          "probability": 0.36085,
-          "results": 252,
-          "slope": 0.938092
-        },
-        {
-          "as_of": "2026-11-23",
-          "intercept": 0.251147,
-          "method": "claude_calibrated_v1",
-          "probability": 0.212601,
-          "raw": 0.1,
-          "results": 278,
-          "slope": 0.710198
-        },
-        {
-          "made_at": "2026-11-23T10:18:04.855574+00:00",
-          "method": "market_price_v1",
-          "probability": 0.245
-        }
-      ],
-      "id": "polymarket-5636955",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-01",
-      "scored": true,
-      "source": "prospective_markets_20261123",
-      "source_url": "https://polymarket.com/event/military-action-against-king-khalid-international-airport-ruh-byptptpt",
-      "status": "pending",
-      "title": "Military action against King Khalid International Airport (RUH) by November 30?",
-      "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.76
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-30T12:41:56+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.76,
-          "rationale": "Binance BTCUSDT was about 59,640 on 2026-11-30, 2.75% above 58,000, with about 78 hours to the Dec 3 noon ET print (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT). That is roughly 0.66 of a 3-day standard deviation on 30-day volatility, or about 1 on the lower 7-day volatility, and daily closes from Nov 24-29 stayed between 59,373 and 60,577 (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=40). Persistent ETF outflows (https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337) and the month's downtrend keep this well below certainty, and it stays below my higher figure for the lower 56,000 threshold on Dec 2.",
-          "sources": [
-            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
-            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=40",
-            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=100",
-            "https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337",
-            "https://www.forklog.com/en/bitcoin-etfs-break-outflow-streak-amid-market-decline/"
-          ]
-        },
-        {
-          "as_of": "2026-11-30",
-          "claude": 0.76,
-          "claude_weight": -0.163631,
-          "intercept": 0.123173,
-          "market": 0.665,
-          "method": "learned_model_v1",
-          "probability": 0.669396,
-          "results": 279,
-          "slope": 0.960689
-        },
-        {
-          "as_of": "2026-11-30",
-          "intercept": 0.269289,
-          "method": "claude_calibrated_v1",
-          "probability": 0.75128,
-          "raw": 0.76,
-          "results": 306,
-          "slope": 0.725407
-        },
-        {
-          "made_at": "2026-11-30T10:12:28.762255+00:00",
-          "method": "market_price_v1",
-          "probability": 0.665
-        }
-      ],
-      "id": "polymarket-7372252",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-03",
-      "scored": true,
-      "source": "prospective_markets_20261130",
-      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-3-2026",
-      "status": "pending",
-      "title": "Will the price of Bitcoin be above $58,000 on December 3?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
         "members": 4,
         "method": "combined_median_v1",
         "probability": 0.36
@@ -22875,65 +23001,6 @@
       "status": "pending",
       "title": "Will the U.S. economy add more than 29,000 jobs in November 2026?",
       "topic": "Jobs",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.85
-      },
-      "detail": "This market will resolve according to the change in basis points in the policy repo rate resulting from the December 2026 meeting of the Reserve Bank of India Monetary Policy Committee, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Reserve Bank of India Monetary Policy Committee, including the statement or release from its December 2026 meeting, with the decision to be announced on December 4, 2026, as listed on the official Reserve Bank of India calendar (https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62422). This market may resolve as soon as the statement or release of the Reserve Bank of India Monetary Policy Committee resulting from its December 2026 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-24T13:11:48+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.85,
-          "rationale": "A Reuters poll run 2026-11-13 to 11-20 found 56 of 61 economists expecting a hike to 5.75% at the Dec 2-4 meeting (https://1027wbow.com/2026/11/20/indias-rbi-expected-to-raise-rates-in-december-deliver-final-hike-in-february-reuters-poll/). October CPI was 6.09%, above the 6% tolerance ceiling, after a 25 bp hike to 5.50% in October with a calibrated tightening stance (https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf). Risks are a pause or a 50 bp move, which would not count as 25 bp; the baseline rests on snippets only.",
-          "sources": [
-            "https://1027wbow.com/2026/11/20/indias-rbi-expected-to-raise-rates-in-december-deliver-final-hike-in-february-reuters-poll/",
-            "https://www.mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
-            "https://smefutures.com/rbi-mpc-december-2026-25-bps-repo-rate-hike/"
-          ]
-        },
-        {
-          "as_of": "2026-11-24",
-          "claude": 0.85,
-          "claude_weight": -0.288074,
-          "intercept": 0.102992,
-          "market": 0.86,
-          "method": "learned_model_v1",
-          "probability": 0.859179,
-          "results": 259,
-          "slope": 0.926713
-        },
-        {
-          "as_of": "2026-11-24",
-          "intercept": 0.244908,
-          "method": "claude_calibrated_v1",
-          "probability": 0.811056,
-          "raw": 0.85,
-          "results": 285,
-          "slope": 0.698708
-        },
-        {
-          "made_at": "2026-11-24T10:24:52.124692+00:00",
-          "method": "market_price_v1",
-          "probability": 0.86
-        }
-      ],
-      "id": "polymarket-5197570",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-04",
-      "scored": true,
-      "source": "prospective_markets_20261124",
-      "source_url": "https://polymarket.com/event/reserve-bank-of-india-decision-in-december-2026",
-      "status": "pending",
-      "title": "Will the Reserve Bank of India increase the policy repo rate by 25 bps at the December meeting?",
-      "topic": "Economy",
       "verdict": null
     },
     {
@@ -23114,73 +23181,6 @@
       "status": "pending",
       "title": "Will the US add between 75k and 100k jobs in November?",
       "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.2
-      },
-      "detail": "Jensen Huang is scheduled to testify before the Senate Committee on Banking, Housing, and Urban Affairs at the hearing \"Protecting America's AI Advantage: Oversight of U.S. Export Controls\" on December 3, 2026, at 10:00 AM ET (see: https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls).\n\nThis market will resolve to \"Yes\" if Jensen Huang says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Jensen Huang's testimony at the Senate Banking Committee hearing on December 3, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
-      "forecasts": [
-        {
-          "made_at": "2026-11-30T12:41:56+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.2,
-          "rationale": "Chairman Scott asked Huang to appear on Dec 3 (https://fortune.com/2026/11/13/senate-banking-committee-nvidia-jensen-huang-howard-lutnick/, 2026-11-13). The 2026-11-18 report says Huang, by then a former CEO after his 2026-11-12 resignation (https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm), agreed to appear but gave no date (https://thenextweb.com/news/jensen-huang-senate-banking-committee-lutnick-tim-scott), and the hearing page could not be opened. He declined a June invitation, so the Dec 3 appearance is unconfirmed. If he does testify on export controls, saying 'H200' is likely, but the hearing itself is the main uncertainty.",
-          "sources": [
-            "https://fortune.com/2026/11/13/senate-banking-committee-nvidia-jensen-huang-howard-lutnick/",
-            "https://thenextweb.com/news/jensen-huang-senate-banking-committee-lutnick-tim-scott",
-            "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm",
-            "https://thenextweb.com/news/jensen-huang-wont-testify-before-the-senate-on-nvidias-china-chip-sales-he-offered-a-tour-of-headquarters-instead",
-            "https://www.aljazeera.com/news/2026/11/13/nvidias-huang-lutnick-summoned-to-testify-to-us-senate"
-          ]
-        },
-        {
-          "made_at": "2026-11-30T12:44:41.854250+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.8,
-          "rationale": "The question itself states the hearing is scheduled for Dec 3 with a named hearing page, and the 11-18 report says Huang agreed to appear; the first forecast likely underweighted this. Residual risk is a postponement or no-show, plus a small chance he never says 'H200' in a hearing centered on export controls. Ends 11.5 points under the market because the digest could not verify the hearing page and notes Huang's June refusal."
-        },
-        {
-          "as_of": "2026-11-30",
-          "claude": 0.2,
-          "claude_weight": 0.525456,
-          "intercept": 0.123173,
-          "market": 0.915,
-          "method": "learned_model_v1",
-          "probability": 0.605627,
-          "results": 279,
-          "slope": 0.960689
-        },
-        {
-          "as_of": "2026-11-30",
-          "intercept": 0.269289,
-          "method": "claude_calibrated_v1",
-          "probability": 0.323805,
-          "raw": 0.2,
-          "results": 306,
-          "slope": 0.725407
-        },
-        {
-          "made_at": "2026-11-30T10:12:28.762255+00:00",
-          "method": "market_price_v1",
-          "probability": 0.915
-        }
-      ],
-      "id": "polymarket-7433133",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-04",
-      "scored": true,
-      "source": "prospective_markets_20261130",
-      "source_url": "https://polymarket.com/event/what-will-jensen-huang-say-during-his-senate-hearing",
-      "status": "pending",
-      "title": "Will Jensen Huang say \"H200\" during his Senate hearing?",
-      "topic": "Tech",
       "verdict": null
     },
     {
@@ -24895,6 +24895,150 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
+        "probability": 0.5
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-04T12:50:55+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.5,
+          "rationale": "BTC rebounded to about 61,000 on 2026-12-01 (https://theblock.co/news/markets/2026-12-01-bitcoin-flirts-with-60000-after-worst-month-since-june-2022-448213), but a 2026-12-04 headline says it sat just $100 shy of breaking below 50,000 as the sell-off continued (https://fxstreet.com/cryptocurrencies/news/bitcoin-sits-just-100-shy-of-breaking-below-the-50-000-mark-as-sell-off-continues-202612041027). With spot essentially at the strike, a rate-hike scare, record ETF outflows and 5 days to run, this is close to a coin flip; the noon ET candle precedes the 2 PM Fed decision. My earlier low-risk calls on 50,000/52,000 levels pre-date this drop and are superseded. All snippets are unopened and unverified.",
+          "sources": [
+            "https://fxstreet.com/cryptocurrencies/news/bitcoin-sits-just-100-shy-of-breaking-below-the-50-000-mark-as-sell-off-continues-202612041027",
+            "https://theblock.co/news/markets/2026-12-01-bitcoin-flirts-with-60000-after-worst-month-since-june-2022-448213",
+            "https://www.federalreserve.gov/newsevents/2026-december.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-04",
+          "claude": 0.5,
+          "claude_weight": -0.107837,
+          "intercept": 0.131889,
+          "market": 0.6455,
+          "method": "learned_model_v1",
+          "probability": 0.688356,
+          "results": 306,
+          "slope": 0.994347
+        },
+        {
+          "as_of": "2026-12-04",
+          "intercept": 0.269918,
+          "method": "claude_calibrated_v1",
+          "probability": 0.567073,
+          "raw": 0.5,
+          "results": 335,
+          "slope": 0.722518
+        },
+        {
+          "made_at": "2026-12-04T12:38:51.698778+00:00",
+          "method": "market_price_v1",
+          "probability": 0.6455
+        }
+      ],
+      "id": "polymarket-7537893",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-09",
+      "scored": true,
+      "source": "prospective_markets_20261204",
+      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-9-2026",
+      "status": "pending",
+      "title": "Will the price of Bitcoin be above $50,000 on December 9?",
+      "topic": "Crypto",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.41
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-04T12:50:55+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.41,
+          "rationale": "ETH fell from about 1,710 on 2026-12-01 (https://fortune.com/article/price-of-ethereum-12-01-2026/) to about 1,526 on 2026-12-03 (https://fortune.com/article/price-of-ethereum-12-03-2026/), with reports of a sell-off low near 1,500-1,530 and 89% long liquidations. A 2026-12-04 report has BTC about at 50,000 as the sell-off continues, which suggests ETH is now at or below the 1,500 strike. A bounce is plausible after heavy liquidations, but hike expectations and ETF outflows point down; roughly 41% for a close above 1,500 on Dec 9. This replaces my earlier 85% on the Dec 7 version, made before the Dec 4 BTC drop.",
+          "sources": [
+            "https://fortune.com/article/price-of-ethereum-12-03-2026/",
+            "https://fortune.com/article/price-of-ethereum-12-01-2026/",
+            "https://www.cryptotimes.io/2026/12/03/ethereum-price-slips-below-1600-is-1500-next-for-eth/",
+            "https://fxstreet.com/cryptocurrencies/news/bitcoin-sits-just-100-shy-of-breaking-below-the-50-000-mark-as-sell-off-continues-202612041027"
+          ]
+        },
+        {
+          "as_of": "2026-12-04",
+          "claude": 0.41,
+          "claude_weight": -0.107837,
+          "intercept": 0.131889,
+          "market": 0.73,
+          "method": "learned_model_v1",
+          "probability": 0.780296,
+          "results": 306,
+          "slope": 0.994347
+        },
+        {
+          "as_of": "2026-12-04",
+          "intercept": 0.269918,
+          "method": "claude_calibrated_v1",
+          "probability": 0.501737,
+          "raw": 0.41,
+          "results": 335,
+          "slope": 0.722518
+        },
+        {
+          "made_at": "2026-12-04T12:38:51.698778+00:00",
+          "method": "market_price_v1",
+          "probability": 0.73
+        }
+      ],
+      "id": "polymarket-7537868",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-09",
+      "scored": true,
+      "source": "prospective_markets_20261204",
+      "source_url": "https://polymarket.com/event/ethereum-above-on-december-9-2026",
+      "status": "pending",
+      "title": "Will the price of Ethereum be above $1,500 on December 9?",
+      "topic": "Crypto",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": null,
+      "detail": "Will the first published U.S. initial jobless claims (FRED ICSA) for the week ending 2026-12-05 be above 181,000 claims?",
+      "forecasts": [
+        {
+          "method": "statistical_baseline_v1",
+          "probability": 0.4326923076923077
+        }
+      ],
+      "id": "cbee7de52208fe40",
+      "note": "Claude made no forecast on this question, so we have no call on it and it counts in no score.",
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-10",
+      "scored": true,
+      "series": "jobless_claims",
+      "series_label": "Weekly U.S. jobless claims",
+      "source": "prospective_daily_20261204",
+      "source_url": "https://fred.stlouisfed.org/series/ICSA",
+      "status": "pending",
+      "title": "Will weekly U.S. jobless claims for the week ending Dec 5, 2026 come in above 181,000 claims?",
+      "topic": "Jobs",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
         "probability": 0.05
       },
       "detail": "This market will resolve according to the change in basis points in the SNB policy rate resulting from the December 2026 meeting of the Swiss National Bank, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Swiss National Bank, including the statement or release from its December 2026 monetary policy assessment, scheduled for December 10, 2026, as listed on the official Swiss National Bank calendar (https://www.snb.ch/en/services-events/digital-services/event-schedule). This market may resolve as soon as the statement or release of the Swiss National Bank resulting from its December 2026 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
@@ -25017,6 +25161,66 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
+        "probability": 0.4
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-04T12:50:55+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.4,
+          "rationale": "Same setup as the Dec 9 ETH question with one more day of drift: ETH about 1,526-1,586 on 2026-12-03 after a drop from 1,710 on 2026-12-01 (https://www.cryptotimes.io/2026/12/03/ethereum-price-slips-below-1600-is-1500-next-for-eth/), and BTC reported at about 50,000 on 2026-12-04 (https://fxstreet.com/cryptocurrencies/news/bitcoin-sits-just-100-shy-of-breaking-below-the-50-000-mark-as-sell-off-continues-202612041027). The Dec 8-9 FOMC with a hike priced in falls inside the window. Spot is likely at or just under 1,500, so slightly under even odds, kept just below the Dec 9 forecast.",
+          "sources": [
+            "https://www.cryptotimes.io/2026/12/03/ethereum-price-slips-below-1600-is-1500-next-for-eth/",
+            "https://fortune.com/article/price-of-ethereum-12-03-2026/",
+            "https://fxstreet.com/cryptocurrencies/news/bitcoin-sits-just-100-shy-of-breaking-below-the-50-000-mark-as-sell-off-continues-202612041027",
+            "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-04",
+          "claude": 0.4,
+          "claude_weight": -0.107837,
+          "intercept": 0.131889,
+          "market": 0.695,
+          "method": "learned_model_v1",
+          "probability": 0.747132,
+          "results": 306,
+          "slope": 0.994347
+        },
+        {
+          "as_of": "2026-12-04",
+          "intercept": 0.269918,
+          "method": "claude_calibrated_v1",
+          "probability": 0.494241,
+          "raw": 0.4,
+          "results": 335,
+          "slope": 0.722518
+        },
+        {
+          "made_at": "2026-12-04T12:38:51.698778+00:00",
+          "method": "market_price_v1",
+          "probability": 0.695
+        }
+      ],
+      "id": "polymarket-7561352",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-10",
+      "scored": true,
+      "source": "prospective_markets_20261204",
+      "source_url": "https://polymarket.com/event/ethereum-above-on-december-10-2026",
+      "status": "pending",
+      "title": "Will the price of Ethereum be above $1,500 on December 10?",
+      "topic": "Crypto",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
         "probability": 0.42
       },
       "detail": "This market will resolve to the bracket within which the price for \"Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average\" lies for November 2026, as published by the St. Louis Fed (https://fred.stlouisfed.org/series/APU0000708111).\n\nThe St. Louis Fed bases its numbers for egg prices on the BLS's CPI release. The November 2026 release is presently scheduled for December 10, 2026. Resolution of this market will take place upon the update of the St. Louis Fed's chart. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe resolution source for this market measures prices to the third decimal place. Thus, this is the level of precision that will be used when resolving the market.\n\nIf the reported value is exactly equal to the boundary between two brackets (e.g., $2.100), this market will resolve to the higher range bracket.",
@@ -25131,6 +25335,73 @@
       "status": "pending",
       "title": "Will November 2026 CPI MoM be 0.0%?",
       "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.12
+      },
+      "detail": "If Anthropic releases Opus 5.6 before Dec 11, 2026, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable. A qualifying model is an Anthropic Claude model whose official name or model identifier includes \u201cOpus\u201d and designates version 5.6 or higher, including later generations such as Opus 6.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-04T12:50:55+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.12,
+          "rationale": "As of 2026-12-04 the Anthropic news index, models overview and Opus product page list Opus 5.5 (2026-09-22) as the newest Opus, with no Opus 5.6 announced (https://www.anthropic.com/news, https://platform.claude.com/docs/en/about-claude/models/overview). Recent Opus gaps were 57-60 days and this one is already 73 days, so a release is overdue, but a Fable/Mythos 5.2 launch on 2026-11-09 shows Anthropic shipping other lines (https://www.anthropic.com/claude-fable-and-mythos-5-2). Unverified testing rumors and only a 7-day window leave a modest chance.",
+          "sources": [
+            "https://www.anthropic.com/news",
+            "https://platform.claude.com/docs/en/about-claude/models/overview",
+            "https://anthropic.com/news/claude-opus-5-5",
+            "https://www.anthropic.com/news/claude-opus-4-8",
+            "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+          ]
+        },
+        {
+          "made_at": "2026-12-04T12:52:13.897330+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.14,
+          "rationale": "Day 73 since Opus 5.5 with no announcement in primary sources; cadence is overdue and testing rumors are unverified, but a 7-day window and no pre-announcement keep it low. Within 10 points of market."
+        },
+        {
+          "as_of": "2026-12-04",
+          "claude": 0.12,
+          "claude_weight": 0.413771,
+          "intercept": 0.131889,
+          "market": 0.2,
+          "method": "learned_model_v1",
+          "probability": 0.182818,
+          "results": 306,
+          "slope": 0.994347
+        },
+        {
+          "as_of": "2026-12-04",
+          "intercept": 0.269918,
+          "method": "claude_calibrated_v1",
+          "probability": 0.236918,
+          "raw": 0.12,
+          "results": 335,
+          "slope": 0.722518
+        },
+        {
+          "made_at": "2026-12-04T12:38:51.698778+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.2
+        }
+      ],
+      "id": "kalshi-KXCLAUDE-OPUS56-26DEC11",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-11",
+      "scored": true,
+      "source": "prospective_markets_20261204",
+      "source_url": "https://kalshi.com/events/KXCLAUDE-OPUS56",
+      "status": "pending",
+      "title": "Will Anthropic release Opus 5.6 before Dec 11, 2026?",
+      "topic": "Tech",
       "verdict": null
     },
     {
@@ -25465,7 +25736,7 @@
     }
   ],
   "summary": {
-    "brier": 0.19985112420816922,
+    "brier": 0.20099394402968723,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -25493,16 +25764,16 @@
           "rule": 0.11523577566666666
         },
         "counted": {
-          "dates": 10,
-          "difference": -0.015124219523809532,
+          "dates": 11,
+          "difference": -0.014436755000000023,
           "interval": [
-            -0.032496,
-            0.000742
+            -0.031186,
+            0.00113
           ],
-          "market": 0.13606569571428573,
+          "market": 0.1679365731818182,
           "meets_bar": false,
-          "questions": 21,
-          "rule": 0.1209414761904762
+          "questions": 22,
+          "rule": 0.15349981818181818
         },
         "id": "tech_move_v1",
         "label": "Tech questions",
@@ -25523,16 +25794,16 @@
           "rule": 0.16316072166666665
         },
         "counted": {
-          "dates": 20,
-          "difference": -0.002434607586206894,
+          "dates": 21,
+          "difference": -0.0012547376086956552,
           "interval": [
-            -0.009871,
-            0.005308
+            -0.008839,
+            0.007124
           ],
-          "market": 0.15754397747126436,
+          "market": 0.1736372395652174,
           "meets_bar": false,
-          "questions": 87,
-          "rule": 0.15510936988505747
+          "questions": 92,
+          "rule": 0.17238250195652174
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -25550,16 +25821,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 9,
-          "difference": -0.016584180500000018,
+          "dates": 10,
+          "difference": -0.01579445761904763,
           "interval": [
-            -0.040384,
-            0.001686
+            -0.040089,
+            0.001366
           ],
-          "market": 0.1412489805,
+          "market": 0.17439069571428573,
           "meets_bar": false,
-          "questions": 20,
-          "rule": 0.12466479999999999
+          "questions": 21,
+          "rule": 0.1585962380952381
         },
         "id": "tech_second_look_v1",
         "label": "Second look on Tech",
@@ -25577,16 +25848,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 19,
-          "difference": -0.002715878171098779,
+          "dates": 20,
+          "difference": -0.00167363261096512,
           "interval": [
-            -0.014038,
-            0.005126
+            -0.012056,
+            0.005471
           ],
-          "market": 0.14546297271604938,
+          "market": 0.16338140453488373,
           "meets_bar": false,
-          "questions": 81,
-          "rule": 0.1427470945449506
+          "questions": 86,
+          "rule": 0.1617077719239186
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -25620,10 +25891,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.17484565217391304,
-          "market": 0.151356625,
-          "ours": 0.17098442160477176,
-          "questions": 92
+          "claude": 0.18016391752577318,
+          "market": 0.1669392731958763,
+          "ours": 0.17650171946019588,
+          "questions": 97
         },
         "before": {
           "claude": 0.20082227488151658,
@@ -25698,45 +25969,45 @@
           "wrong": 6
         },
         {
-          "claude": 0.16152903225806453,
-          "market": 0.11013200451612903,
-          "ours": 0.16152903225806453,
-          "questions": 31,
-          "right": 24,
+          "claude": 0.1699970588235294,
+          "market": 0.1294982982352941,
+          "ours": 0.1699970588235294,
+          "questions": 34,
+          "right": 26,
           "start": "2026-11-23",
-          "wrong": 7
+          "wrong": 8
         },
         {
-          "claude": 0.0036000000000000064,
-          "market": 0.012099999999999998,
-          "ours": 0.0036000000000000064,
-          "questions": 1,
-          "right": 1,
+          "claude": 0.20706666666666665,
+          "market": 0.4305166666666667,
+          "ours": 0.20706666666666665,
+          "questions": 3,
+          "right": 2,
           "start": "2026-11-30",
-          "wrong": 0
+          "wrong": 1
         }
       ]
     },
-    "resolved": 337,
-    "right": 237,
+    "resolved": 342,
+    "right": 240,
     "toss_ups": 3,
-    "total": 407,
+    "total": 412,
     "unscored": 6,
     "vs_market": {
-      "claude": 0.19293498349834984,
-      "claude_questions": 303,
-      "market": 0.15259164821782178,
-      "ours": 0.19338149104831354,
-      "questions": 303,
+      "claude": 0.19431623376623378,
+      "claude_questions": 308,
+      "market": 0.15747912146103896,
+      "ours": 0.19475549281700974,
+      "questions": 308,
       "since_anchored": {
-        "claude": 0.1824655172413793,
+        "claude": 0.18765869565217394,
         "date": "2026-11-10",
-        "market": 0.15754397747126436,
-        "ours": 0.17576015977011494,
-        "questions": 87
+        "market": 0.1736372395652174,
+        "ours": 0.1813177597826087,
+        "questions": 92
       }
     },
-    "wrong": 97
+    "wrong": 99
   },
   "version": "track_record_v2"
 }
