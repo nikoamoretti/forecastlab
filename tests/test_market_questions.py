@@ -299,14 +299,34 @@ def test_manifold_results(market: dict, expected: dict) -> None:
     assert manifold_resolution("f1", lambda _url: market) == expected
 
 
-def test_manifold_questions_join_the_daily_set_with_their_own_benchmark(tmp_path: Path) -> None:
+def test_manifold_is_not_read_while_its_daily_limit_is_zero(tmp_path: Path) -> None:
+    artifacts = tmp_path / "artifacts"
+    artifacts.mkdir()
+    assert script.MANIFOLD_DAILY_LIMIT == 0  # manifold_selection_v5
+
+    def no_manifold(url: str):
+        assert "manifold" not in url, url
+        return kalshi_fetch(url)
+
+    directory = script.prepare(NOW, artifacts, no_manifold)
+    assert directory is not None
+    selected = json.loads((directory / "questions.json").read_text())
+    assert selected["selection"] == "polymarket_selection_v9+manifold_selection_v5+kalshi_selection_v1"
+    ids = [q["id"] for q in selected["questions"]]
+    assert "polymarket-m1" in ids and any(i.startswith("kalshi-") for i in ids)
+    assert not [i for i in ids if i.startswith("manifold-")]
+    assert "skipped_sources" not in selected
+
+
+def test_manifold_questions_join_the_daily_set_with_their_own_benchmark(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(script, "MANIFOLD_DAILY_LIMIT", 10)  # the path as it ran until manifold_selection_v5
     artifacts = tmp_path / "artifacts"
     artifacts.mkdir()
     directory = script.prepare(NOW, artifacts, manifold_fetch)
     assert directory is not None
     selected = json.loads((directory / "questions.json").read_text())
     by_id = {q["id"]: q for q in selected["questions"]}
-    assert selected["selection"] == "polymarket_selection_v9+manifold_selection_v4+kalshi_selection_v1"
+    assert selected["selection"] == "polymarket_selection_v9+manifold_selection_v5+kalshi_selection_v1"
     assert {"polymarket-m1", "manifold-f1", "manifold-f7"} <= set(by_id)
     assert by_id["manifold-f1"]["resolution_criteria"] == "Rules for f1."
     assert "market_price" not in json.dumps(selected)
@@ -451,14 +471,16 @@ def test_kalshi_results(market: dict, expected: dict) -> None:
     assert kalshi_resolution("KX-1", lambda _url: {"market": market}) == expected
 
 
-def test_kalshi_questions_join_the_daily_set_after_manifold_with_their_own_benchmark(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_kalshi_questions_join_the_daily_set_after_manifold_with_their_own_benchmark(tmp_path: Path, capsys: pytest.CaptureFixture[str],
+                                                                                      monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(script, "MANIFOLD_DAILY_LIMIT", 10)  # the path as it ran until manifold_selection_v5
     artifacts = tmp_path / "artifacts"
     artifacts.mkdir()
     directory = script.prepare(NOW, artifacts, kalshi_fetch)
     assert directory is not None
     selected = json.loads((directory / "questions.json").read_text())
     ids = [q["id"] for q in selected["questions"]]
-    assert selected["selection"] == "polymarket_selection_v9+manifold_selection_v4+kalshi_selection_v1"
+    assert selected["selection"] == "polymarket_selection_v9+manifold_selection_v5+kalshi_selection_v1"
     assert ids[-3:] == ["kalshi-KXGPT-ASTRA61", "kalshi-KXLLM1-26OCT15-CLAUDE", "kalshi-KX-HY-26OCT15-A"]  # most traded first
     assert "manifold-f1" in ids[:-3]
     assert "market_price" not in json.dumps(selected)
@@ -484,7 +506,8 @@ def test_kalshi_questions_join_the_daily_set_after_manifold_with_their_own_bench
     assert after["manifold-f1"]["outcome_note"] == "Manifold: Yes"  # the Manifold branch is unchanged
 
 
-def test_prepare_still_writes_the_other_sources_when_kalshi_fails(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_prepare_still_writes_the_other_sources_when_kalshi_fails(tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(script, "MANIFOLD_DAILY_LIMIT", 10)  # written when Manifold was still read (before v5)
     def broken(url: str):
         if "kalshi.com" in url:
             raise RuntimeError("unreachable")
@@ -499,7 +522,8 @@ def test_prepare_still_writes_the_other_sources_when_kalshi_fails(tmp_path: Path
     assert "kalshi questions skipped today (RuntimeError)" in capsys.readouterr().out
 
 
-def test_prepare_still_writes_the_other_sources_when_polymarket_refuses(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_prepare_still_writes_the_other_sources_when_polymarket_refuses(tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(script, "MANIFOLD_DAILY_LIMIT", 10)  # written when Manifold was still read (before v5)
     # 2026-11-13: Polymarket refused the selection request and, being the one unguarded source, lost the whole day.
     def broken(url: str):
         if "/events?" in url:
@@ -521,7 +545,8 @@ def test_prepare_still_writes_the_other_sources_when_polymarket_refuses(tmp_path
     assert "::warning title=Market source skipped::polymarket: HTTPError" in err and "::warning" not in out
 
 
-def test_prepare_names_every_source_when_none_can_be_read(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_prepare_names_every_source_when_none_can_be_read(tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(script, "MANIFOLD_DAILY_LIMIT", 10)  # written when Manifold was still read (before v5)
     def down(url: str):
         raise TimeoutError("timed out")
 
@@ -534,7 +559,8 @@ def test_prepare_names_every_source_when_none_can_be_read(tmp_path: Path, capsys
     assert list(artifacts.iterdir()) == []
 
 
-def test_a_day_with_every_source_answering_lists_no_skipped_source(tmp_path: Path) -> None:
+def test_a_day_with_every_source_answering_lists_no_skipped_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(script, "MANIFOLD_DAILY_LIMIT", 10)  # written when Manifold was still read (before v5)
     artifacts = tmp_path / "artifacts"
     artifacts.mkdir()
     skipped: dict[str, str] = {}

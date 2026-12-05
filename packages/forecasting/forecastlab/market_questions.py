@@ -67,6 +67,13 @@ markets ("Will I ...") whose creator decides the answer about themselves. Its pr
 separate benchmark (``MANIFOLD_METHOD``). A Manifold question resolves when the market
 resolves YES or NO; MKT or CANCEL counts as cancelled.
 
+v5 on 2026-12-05 sets ``MANIFOLD_DAILY_LIMIT`` to 0: no new Manifold questions. Manifold was the source where Claude
+did worst against the price: on the 57 decided Manifold questions Claude scored a Brier of 0.201 against Manifold's
+0.137 (a gap of 0.064, twice the 0.032 on the 254 decided Polymarket questions) and called the side 34 times out of
+57 against the price's 44. Its markets are thin play-money markets that their creator settles, often on judgment
+("large amounts of time-off requests reported"), which once-a-day research cannot pin down. Questions already
+selected still resolve and count; ``pool`` still reports Manifold's funnel.
+
 Kalshi (``KALSHI_SELECTION_VERSION``, added 2026-11-10) adds up to ``KALSHI_DAILY_LIMIT`` Tech questions a day from its
 Science and Technology series (weekly "Best AI" leaderboards, release-date markets), under the same window, price band
 and one-per-event rule. It leaves out binary markets that are a threshold on a live number (``strike_type`` other than
@@ -136,14 +143,15 @@ ASSET_PATTERNS = {name: re.compile(pattern, re.IGNORECASE) for name, pattern in 
 # Fallback: a ticker written as "(NVDA)" or "$NVDA".
 TICKER = re.compile(r"\(([A-Z]{1,5})\)|\$([A-Z]{1,5})\b")
 
-MANIFOLD_SELECTION_VERSION = "manifold_selection_v4"
+MANIFOLD_SELECTION_VERSION = "manifold_selection_v5"
 MANIFOLD_METHOD = "manifold_price_v1"
 MANIFOLD = "https://api.manifold.markets/v0"
 MANIFOLD_TOPICS = {"economics-default": "Economy", "politics-default": "Politics", "technology-default": "Tech",
                    "world-default": "World"}
 MANIFOLD_MIN_BETTORS = 15
 MANIFOLD_MIN_VOLUME = 1_000
-MANIFOLD_DAILY_LIMIT = 10
+# 0 since manifold_selection_v5 (2026-12-05): no new Manifold questions; see the module docstring.
+MANIFOLD_DAILY_LIMIT = 0
 # Markets about the creator themselves ("Will I get the job?"), which the creator resolves.
 PERSONAL = re.compile(r"\b(I|I'm|I'll|me|my)\b")
 
