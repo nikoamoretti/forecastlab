@@ -138,6 +138,8 @@ def prepare(now: datetime | None = None, artifacts: Path = ROOT / "artifacts", f
                               select(manifold_candidates(now, fetch), seen, MANIFOLD_DAILY_LIMIT, pending + chosen)]),
         ("kalshi", lambda: select(kalshi_candidates(now, fetch), seen, KALSHI_DAILY_LIMIT, pending + chosen)),
     )
+    if MANIFOLD_DAILY_LIMIT <= 0:  # manifold_selection_v5: Manifold is not read at all
+        sources = tuple(s for s in sources if s[0] != "manifold")
     for source, pick in sources:
         try:
             chosen += pick()  # in place, so the later sources see what the earlier ones chose
