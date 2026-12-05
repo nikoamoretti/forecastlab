@@ -94,6 +94,21 @@ decided questions both priced, Claude alone scored 0.206 against the market's 0.
 here: the call is Claude's forecast as stated. Calls frozen for 2026-11-10 to 2026-11-22 keep
 ``market_anchored_call_v1``.
 
+From SECOND_LOOK_CALL_FROM (2026-12-07) our call on a question where Claude's blind forecast and the market's price are
+SECOND_LOOK_GAP (20 points) or more apart is Claude's second look (``claude_second_look_call_v1``): the forecast Claude
+made after seeing the research, its first forecast and the price. Evidence, on the decided questions first forecast
+2026-11-10 to 2026-12-04: the 20 with a gap of 20+ points explain 122% of Claude's extra error against the market (Claude
+0.346 against the market's 0.235 Brier), while on the other 76 Claude scored 0.147 against 0.153. On the 7 Tech
+questions with a gap of 20+ points and a live second look the second look scored 0.199, Claude's first forecast 0.225
+and the market 0.279; a retro second look made on 2026-12-05 from saved research (no web) on the 13 other such questions
+scored 0.312 against 0.412 for the first forecast and 0.211 for the market, moving toward the price on 12 of 13. The
+second look is still Claude's own forecast: the market is one input it must argue with, and no rule copies or averages
+the price. The call applies only when the question has a price, a Claude forecast and a second look; otherwise it is
+``claude_call_v1`` as before, and a promoted call rule still decides first. Calls already frozen never change.
+``summary.second_look_check`` tracks the rule (questions, dates, and the mean Brier of the call, of Claude's first forecast
+and of the market on those questions). If after 20 decided such questions the second look scores worse than Claude's first
+forecast, the rule ends with a new dated constant.
+
 In this period a question Claude did not forecast has no call (for example, a daily figure whose research failed, so
 only the statistical baseline answered). Until then such a question fell back to the weighted call, and one of them
 (forecast day 2026-11-17) was decided on 2026-11-23 with the baseline's 51% as our call. A question with no call stays
@@ -155,6 +170,11 @@ CALL_BOUNDS = (0.02, 0.98)
 # 2026-11-21: a call that only repeats the market's price is useless). A promoted call rule still decides the call on
 # the questions it matches.
 OWN_CALL_FROM = date(2026, 11, 23)
+# From this day, on a question where Claude's forecast and the market's price are SECOND_LOOK_GAP or more apart, our call
+# is Claude's second look (made after seeing the price); see the module docstring.
+SECOND_LOOK_GAP = 0.20
+SECOND_LOOK_CALL_FROM = date(2026, 12, 7)
+SECOND_LOOK_CALL = "claude_second_look_call_v1"
 # Shown on a question first forecast from OWN_CALL_FROM that Claude did not forecast: it gets no call.
 NO_FORECAST_NOTE = ("Claude made no forecast on this question, so we have no call on it "
                     "and it counts in no score.")
@@ -224,6 +244,7 @@ CHANGES = (
     {"date": DEEPER_RESEARCH_FROM, "label": "Deeper research"},
     {"date": ANCHORED_FROM, "label": "Call anchored to market"},
     {"date": OWN_CALL_FROM, "label": "Call is Claude’s own forecast"},
+    {"date": SECOND_LOOK_CALL_FROM, "label": "Second look on big disagreements"},
 )
 # "Before / after" splits forecasts made on or after this day against earlier ones.
 PROGRESS_SPLIT = CORRECTED_CALL_FROM
@@ -452,19 +473,32 @@ def _anchored_call(forecasts: list[dict[str, Any]], weights: dict[str, float],
     return call | {"held": "weak research"} if held else call
 
 
+def big_gap(claude: float, price: float) -> bool:
+    """True when Claude's forecast and the market's price are SECOND_LOOK_GAP or more apart (rounded: 0.7 - 0.5 counts)."""
+    return round(abs(claude - price), 6) >= SECOND_LOOK_GAP
+
+
 def _own_call(forecasts: list[dict[str, Any]], weights: dict[str, float],
-              research: dict[str, Any] | None = None, question_id: str = "", topic: str = "") -> dict[str, Any] | None:
+              research: dict[str, Any] | None = None, question_id: str = "", topic: str = "",
+              *, day: date | None = None) -> dict[str, Any] | None:
     """Claude's own forecast as our call (from OWN_CALL_FROM); a promoted call rule that matches still decides the call.
 
     Such a rule has beaten the market on new results, so it is applied from the market's price as ``_anchored_call``
     does. With no promoted rule for the question, or no market price, the call is Claude's forecast as stated. A
-    question Claude did not forecast has no call: another forecaster's number is never passed off as ours.
+    question Claude did not forecast has no call: another forecaster's number is never passed off as ours. From
+    SECOND_LOOK_CALL_FROM, when the forecast and the price are far apart and Claude took a second look, that is the call.
     """
-    if _probability_of(forecasts, CLAUDE) is None:
+    claude = _probability_of(forecasts, CLAUDE)
+    if claude is None:
         return None
     if (_market_price(forecasts) is not None
             and any(r["status"] == "promoted" and _applicable(r, topic, forecasts) for r in CALL_RULES)):
         return _anchored_call(forecasts, weights, research, question_id, topic)
+    price = _market_price(forecasts)
+    look = _probability_of(forecasts, SECOND_LOOK)
+    if (day is not None and day >= SECOND_LOOK_CALL_FROM and price is not None and look is not None
+            and big_gap(claude, price)):
+        return {"method": SECOND_LOOK_CALL, "probability": look, "members": 1, "claude": claude, "market": price}
     return _claude_call(forecasts, weights)
 
 
@@ -836,10 +870,29 @@ def _edge_tests(resolved: list[dict[str, Any]], artifacts: Path, research_files:
     return tests
 
 
+def _second_look_check(resolved: list[dict[str, Any]]) -> dict[str, Any]:
+    """How the second-look call is doing on the decided questions it made the call for: the call, Claude's first
+    forecast and the market's price, by mean Brier score."""
+    calls: list[float] = []
+    firsts: list[float] = []
+    markets: list[float] = []
+    dates: set[str] = set()
+    for q in resolved:
+        if q["call"]["method"] != SECOND_LOOK_CALL:
+            continue
+        calls.append(_brier(q["call"]["probability"], q["outcome"]))
+        firsts.append(_brier(q["call"]["claude"], q["outcome"]))
+        markets.append(_brier(q["call"]["market"], q["outcome"]))
+        dates.add(q["resolves_on"])
+    return {"questions": len(calls), "dates": len(dates), "call": _mean(calls), "claude": _mean(firsts),
+            "market": _mean(markets)}
+
+
 def _call_policy() -> dict[str, Any]:
     """How far the anchored call could move, the day Claude's own forecast became the call again, which rules are promoted
     and the bar a rule must clear, so the web copy follows the data."""
     return {"default_move": DEFAULT_MOVE, "own_from": OWN_CALL_FROM.isoformat(),
+            "second_look_from": SECOND_LOOK_CALL_FROM.isoformat(), "second_look_gap": SECOND_LOOK_GAP,
             "promoted": [r["label"] for r in CALL_RULES if r["status"] == "promoted"],
             "bar": {"questions": PROMOTION_QUESTIONS, "dates": PROMOTION_DATES,
                     "interval": round(PROMOTION_INTERVAL[1] - PROMOTION_INTERVAL[0], 2)}}
@@ -935,8 +988,11 @@ def build_track_record(artifacts: Path, *, today: date | None = None, freeze: bo
             call = _call(question["forecasts"])
         else:
             calls = frozen[question["source"]]
-            pick = ((lambda forecasts, weights, q=question, rule=_own_call if day >= OWN_CALL_FROM else _anchored_call: rule(
-                        forecasts, weights, _research(artifacts, q["source"], research_files), q["id"], q["topic"]))
+            pick = ((lambda forecasts, weights, q=question, d=day,
+                     rule=_own_call if day >= OWN_CALL_FROM else _anchored_call: (
+                        rule(forecasts, weights, _research(artifacts, q["source"], research_files), q["id"], q["topic"], day=d)
+                        if rule is _own_call
+                        else rule(forecasts, weights, _research(artifacts, q["source"], research_files), q["id"], q["topic"])))
                     if day >= ANCHORED_FROM
                     else _corrected_call if day >= CORRECTED_CALL_FROM
                     else _claude_call if day >= CLAUDE_CALL_FROM else _weighted_call)
@@ -975,7 +1031,8 @@ def build_track_record(artifacts: Path, *, today: date | None = None, freeze: bo
     resolved = [q for q in questions if q["status"] == "resolved" and q["call"] and q["scored"]]
     summary = _tally([(q["call"]["probability"], q["outcome"]) for q in resolved])
     summary |= {"vs_market": _versus_market(resolved), "progress": _progress(resolved),
-                "call_policy": _call_policy(), "edge_tests": _edge_tests(resolved, artifacts, research_files)}
+                "call_policy": _call_policy(), "second_look_check": _second_look_check(resolved),
+                "edge_tests": _edge_tests(resolved, artifacts, research_files)}
     summary |= {"pending": sum(q["status"] == "pending" for q in questions),
                 "cancelled": sum(q["status"] == "cancelled" for q in questions),
                 "unscored": sum(not q["scored"] for q in questions), "total": len(questions)}

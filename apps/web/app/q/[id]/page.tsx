@@ -69,6 +69,8 @@ export default function QuestionPage() {
           ? anchoredCallText(q.call, pct(q.call.market!), data.summary.edge_tests)
           : q.call.method === "claude_call_v1"
           ? "Claude’s own forecast"
+          : q.call.method === "claude_second_look_call_v1"
+          ? "Claude’s second look, made after seeing the market’s price because Claude and the market were 20 points or more apart"
           : q.call.method === "claude_corrected_call_v1"
           ? "Claude’s forecast, corrected for how its past calls turned out"
           : q.call.members

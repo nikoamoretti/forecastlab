@@ -469,8 +469,9 @@ def test_the_record_scores_the_call_claude_alone_and_the_market_on_the_same_ques
                                         "claude": versus["claude"], "market": versus["market"]}
     week = record["summary"]["progress"]["weeks"][0]
     assert week["claude"] == pytest.approx(versus["claude"]) and week["ours"] == pytest.approx(versus["ours"])
-    assert record["summary"]["progress"]["changes"][-2:] == [
-        {"date": "2026-11-10", "label": "Call anchored to market"}, {"date": "2026-11-23", "label": "Call is Claude’s own forecast"}]
+    assert record["summary"]["progress"]["changes"][-3:] == [
+        {"date": "2026-11-10", "label": "Call anchored to market"}, {"date": "2026-11-23", "label": "Call is Claude’s own forecast"},
+        {"date": "2026-12-07", "label": "Second look on big disagreements"}]
     claude = next(f for f in record["forecasters"] if f["method"] == CLAUDE)
     assert claude["label"] == "Claude alone" and claude["resolved"] == 3
 
@@ -509,7 +510,7 @@ def test_progress_groups_by_forecast_week_and_splits_before_and_after_nov_6(tmp_
     assert (second["start"], second["questions"]) == ("2026-11-09", 1)
     assert second["ours"] == pytest.approx(0.25) and second["market"] == pytest.approx(0.01)
     assert (second["right"], second["wrong"]) == (0, 0)  # an exact 50% is a toss-up
-    assert [c["date"] for c in progress["changes"]] == ["2026-10-24", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-23"]
+    assert [c["date"] for c in progress["changes"]] == ["2026-10-24", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-23", "2026-12-07"]
     split = progress["since_last_change"]
     assert split["date"] == "2026-11-06"
     assert split["before"]["questions"] == 1 and split["before"]["ours"] == pytest.approx(0.04)
@@ -554,7 +555,8 @@ def test_a_testing_rule_changes_no_call_and_a_default_move_is_what_moves_it(tmp_
     for qid in ("tech", "other"):
         assert call[qid] == {"method": "market_anchored_call_v1", "probability": 0.6, "members": 1, "claude": 0.9,
                              "market": 0.5, "max_move": 0.1}
-    assert record["summary"]["call_policy"] == {"default_move": 0.1, "own_from": "2026-11-23", "promoted": [],
+    assert record["summary"]["call_policy"] == {"default_move": 0.1, "own_from": "2026-11-23",
+                                                "second_look_from": "2026-12-07", "second_look_gap": 0.2, "promoted": [],
                                                 "bar": {"questions": 40, "dates": 10, "interval": 0.9}}
     ours = next(f for f in record["forecasters"] if f["method"] == "combined_median_v1")
     assert "moved at most 10 points toward Claude's forecast" in ours["about"]
@@ -1136,3 +1138,80 @@ def test_learning_block_is_none_without_review_files(tmp_path: Path) -> None:
     artifacts = tmp_path / "artifacts"
     artifacts.mkdir()
     assert build_track_record(artifacts, today=date(2026, 11, 20))["learning"] is None
+
+
+# --- From 2026-12-07 our call on a big disagreement is Claude's second look ---------------------------------------------
+
+
+def _big(root: Path, day: str, items: list[tuple]) -> dict[str, dict]:
+    """Calls on a market directory: (id, Claude, price, second look or None, outcome) per Politics question."""
+    _looks(root, day, [(qid, "Politics", claude, price, second, outcome, "2026-12-20") for qid, claude, price, second, outcome in items])
+    return {q["id"]: q["call"] for q in build_track_record(root, today=date(2026, 12, 21), freeze=True)["questions"]}
+
+
+def test_big_gap_rounds_so_that_exactly_twenty_points_counts() -> None:
+    assert 0.7 - 0.5 < 0.2  # the float trap: 0.19999999999999996
+    assert track_record.big_gap(0.7, 0.5) and track_record.big_gap(0.5, 0.7) and track_record.big_gap(0.9, 0.5)
+    assert not track_record.big_gap(0.69, 0.5) and not track_record.big_gap(0.5, 0.5)
+    assert (track_record.SECOND_LOOK_GAP, track_record.SECOND_LOOK_CALL_FROM) == (0.2, date(2026, 12, 7))
+
+
+def test_from_dec_7_a_big_gap_with_a_second_look_makes_the_second_look_our_call(tmp_path: Path) -> None:
+    call = _big(tmp_path, "20261207", [
+        ("float", 0.7, 0.5, 0.55, 1), ("far", 0.9, 0.4, 0.6, 0), ("small", 0.69, 0.5, 0.55, 1),
+        ("nolook", 0.9, 0.4, None, 1)])
+    assert call["float"] == {"method": "claude_second_look_call_v1", "probability": 0.55, "members": 1, "claude": 0.7, "market": 0.5}
+    assert call["far"] == {"method": "claude_second_look_call_v1", "probability": 0.6, "members": 1, "claude": 0.9, "market": 0.4}
+    # A gap under 20 points, or a big gap with no second look, keeps Claude's own forecast.
+    assert call["small"] == {"method": "claude_call_v1", "probability": 0.69, "members": 1}
+    assert call["nolook"] == {"method": "claude_call_v1", "probability": 0.9, "members": 1}
+    # Frozen like every call.
+    assert json.loads((tmp_path / "prospective_markets_20261207" / "calls.json").read_text()) == call
+
+
+def test_a_question_first_forecast_before_dec_7_keeps_claudes_call_even_with_a_big_gap_and_a_second_look(tmp_path: Path) -> None:
+    call = _big(tmp_path, "20261204", [("far", 0.9, 0.4, 0.6, 0)])
+    assert call["far"] == {"method": "claude_call_v1", "probability": 0.9, "members": 1}
+    # Frozen calls never change: a second look added later to a question already called stays out of its call.
+    later = tmp_path / "later"
+    later.mkdir()
+    first = _big(later, "20261207", [("far", 0.9, 0.4, None, 0)])
+    assert first["far"]["method"] == "claude_call_v1"
+    path = later / "prospective_markets_20261207" / "forecasts.json"
+    data = json.loads(path.read_text())
+    data["questions"][0]["forecasts"].append({"method": SECOND_LOOK, "probability": 0.6})
+    path.write_text(json.dumps(data))
+    again = {q["id"]: q["call"] for q in build_track_record(later, today=date(2026, 12, 22), freeze=True)["questions"]}
+    assert again == first
+
+
+def test_a_promoted_rule_still_wins_over_the_second_look_call(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(track_record, "CALL_RULES", _rules(tech_move_v1="promoted"))
+    directory = tmp_path / "prospective_markets_20261207"
+    _markets(directory, [
+        {"id": qid, "topic": topic, "date": "2026-12-20", "outcome": 1, "forecasts": [
+            {"method": CLAUDE, "probability": 0.9}, {"method": "market_price_v1", "probability": 0.5},
+            {"method": SECOND_LOOK, "probability": 0.6}]} for qid, topic in (("tech", "Tech"), ("other", "Politics"))])
+    _research(directory, good=["tech", "other"])
+    call = {q["id"]: q["call"] for q in build_track_record(tmp_path, today=date(2026, 12, 21), freeze=True)["questions"]}
+    assert call["tech"]["method"] == "market_anchored_call_v1" and call["tech"]["rule"] == "tech_move_v1"
+    assert call["other"]["method"] == "claude_second_look_call_v1"
+
+
+def test_second_look_check_scores_the_call_claude_and_the_market_on_decided_second_look_calls(tmp_path: Path) -> None:
+    root = tmp_path
+    _looks(root, "20261207", [
+        ("a", "Politics", 0.9, 0.5, 0.6, 0, "2026-12-15"), ("b", "Politics", 0.1, 0.5, 0.4, 0, "2026-12-16"),
+        ("c", "Politics", 0.9, 0.5, 0.6, None, "2026-12-30"),  # not decided yet
+        ("d", "Politics", 0.6, 0.5, 0.55, 1, "2026-12-15")])    # small gap: not a second look call
+    record = build_track_record(root, today=date(2026, 12, 21), freeze=True)
+    check = record["summary"]["second_look_check"]
+    assert check["questions"] == 2 and check["dates"] == 2
+    assert check["call"] == pytest.approx((0.36 + 0.16) / 2)
+    assert check["claude"] == pytest.approx((0.81 + 0.01) / 2)
+    assert check["market"] == pytest.approx(0.25)
+    assert record["summary"]["call_policy"]["second_look_from"] == "2026-12-07"
+    assert {"date": date(2026, 12, 7), "label": "Second look on big disagreements"} in track_record.CHANGES
+    empty = build_track_record(tmp_path / "none", today=date(2026, 12, 21)) if (tmp_path / "none").exists() else None
+    assert empty is None
+    assert track_record._second_look_check([]) == {"questions": 0, "dates": 0, "call": None, "claude": None, "market": None}

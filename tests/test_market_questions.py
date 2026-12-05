@@ -809,17 +809,18 @@ SL_NOW = datetime(2026, 11, 11, 12, tzinfo=UTC)
 def _look_dir(tmp_path: Path) -> Path:
     """A recorded market directory: ids -> what makes each (in)eligible for a second look."""
     claude = {"method": "claude_code_forecaster_v1", "probability": 0.7, "rationale": "Because.", "created_at": "2026-11-11T09:00:00+00:00"}
-    price = {"method": "market_price_v1", "probability": 0.41, "created_at": "2026-11-11T08:00:00+00:00"}
-    manifold = {"method": "manifold_price_v1", "probability": 0.33, "created_at": "2026-11-11T08:00:00+00:00"}
+    price = {"method": "market_price_v1", "probability": 0.55, "created_at": "2026-11-11T08:00:00+00:00"}
+    manifold = {"method": "manifold_price_v1", "probability": 0.6, "created_at": "2026-11-11T08:00:00+00:00"}
+    far = {"method": "market_price_v1", "probability": 0.5, "created_at": "2026-11-11T08:00:00+00:00"}  # 0.7 vs 0.5: a gap of 20 points
     rows = {"tech": ("Tech", [price, claude]), "manifold": ("Tech", [manifold, claude]), "politics": ("Politics", [price, claude]),
             "no-price": ("Tech", [claude]), "no-claude": ("Tech", [price]), "failed": ("Tech", [price, claude]),
             "no-findings": ("Tech", [price, claude]), "done": ("Tech", [price, claude, {"method": SECOND_LOOK, "probability": 0.5}]),
-            "decided": ("Tech", [price, claude])}
+            "decided": ("Tech", [price, claude]), "gap": ("Sports", [far, claude]), "gap-decided": ("Sports", [far, claude])}
     directory = tmp_path / "artifacts_copy" / "prospective_markets_20261111"
     directory.mkdir(parents=True)
     (directory / "forecasts.json").write_text(json.dumps({"schema": "market_questions_v1", "questions": [
         {"id": qid, "question": f"Will {qid} happen?", "topic": topic, "resolution_criteria": f"Rules for {qid}.",
-         "resolution_date": "2026-11-20", "outcome": 1 if qid == "decided" else None, "forecasts": forecasts}
+         "resolution_date": "2026-11-20", "outcome": 1 if qid in ("decided", "gap-decided") else None, "forecasts": forecasts}
         for qid, (topic, forecasts) in rows.items()]}, indent=2, sort_keys=True) + "\n")
     (directory / "questions.json").write_text(json.dumps({"questions": [
         {"id": qid, "closes_at": "2026-11-20T00:00:00Z"} for qid in rows]}))
@@ -837,21 +838,44 @@ def _ids(packet: Path) -> list[str]:
 def test_second_look_export_lists_only_eligible_questions_with_their_digest_and_prices(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     directory = _look_dir(tmp_path)
     out = tmp_path / "scratch" / "packet.json"
-    assert script.second_look_export(directory, out, today="2026-11-11") == 2
-    assert _ids(out) == ["tech", "manifold"]  # Tech only by default; both entries, findings, not failed, no second look, open
-    assert "exported 2 questions" in capsys.readouterr().out
-    tech, manifold = json.loads(out.read_text())
+    assert script.second_look_export(directory, out, today="2026-11-11") == 3
+    # Tech by default, plus a gap of 20+ points on any topic ("gap": 0.7 against 0.5); findings, not failed, no second look, open.
+    assert _ids(out) == ["tech", "manifold", "gap"]
+    assert "exported 3 questions for a second look (1 for a gap of 20+ points)" in capsys.readouterr().out
+    tech, manifold, _gap = json.loads(out.read_text())
     assert set(tech) == {"id", "question", "resolution_criteria", "topic", "resolves_on", "digest", "first_forecast", "market_price"}
     assert (tech["question"], tech["resolution_criteria"], tech["topic"], tech["resolves_on"]) == (
         "Will tech happen?", "Rules for tech.", "Tech", "2026-11-20")
     assert tech["first_forecast"] == {"probability": 0.7, "rationale": "Because."}
-    assert tech["market_price"] == 0.41 and manifold["market_price"] == 0.33  # Polymarket's, else Manifold's
+    assert tech["market_price"] == 0.55 and manifold["market_price"] == 0.6  # Polymarket's, else Manifold's
     assert "- A dated fact. [1]" in tech["digest"] and "Base rate: 1 in 5." in tech["digest"]
     assert "own record" not in tech["digest"].lower() and "Your record so far" not in tech["digest"]
     assert "earlier forecasts" not in tech["digest"]
     # Other topics only when asked for.
-    assert script.second_look_export(directory, out, {"Politics"}, today="2026-11-11") == 1 and _ids(out) == ["politics"]
-    assert script.second_look_export(directory, out, {"Sports"}, today="2026-11-11") == 0 and json.loads(out.read_text()) == []
+    assert script.second_look_export(directory, out, {"Politics"}, today="2026-11-11") == 2 and _ids(out) == ["politics", "gap"]
+    assert script.second_look_export(directory, out, {"Nothing"}, today="2026-11-11") == 1 and _ids(out) == ["gap"]  # only the big gap
+    assert "gap-decided" not in _ids(out)  # a big gap does not make a decided question eligible
+
+
+def test_second_look_gap_is_20_points_or_more_whatever_the_topic(tmp_path: Path) -> None:
+    directory = _look_dir(tmp_path)
+    data = json.loads((directory / "forecasts.json").read_text())
+    for q in data["questions"]:
+        if q["id"] == "politics":  # 0.7 against 0.51 is 19 points: not a big gap
+            q["forecasts"][0] = q["forecasts"][0] | {"probability": 0.51}
+    (directory / "forecasts.json").write_text(json.dumps(data))
+    out = tmp_path / "scratch" / "packet.json"
+    script.second_look_export(directory, out, {"Nothing"}, today="2026-11-11")
+    assert _ids(out) == ["gap"]
+
+
+def test_second_look_record_accepts_a_big_gap_question_of_another_topic(tmp_path: Path) -> None:
+    directory = _look_dir(tmp_path)
+    path = script.second_look_record(directory, _answers(tmp_path, gap={"probability": 0.6, "note": "Price."}), now=SL_NOW)
+    gap = next(q for q in json.loads(path.read_text())["questions"] if q["id"] == "gap")
+    assert gap["forecasts"][-1]["method"] == SECOND_LOOK and gap["forecasts"][-1]["probability"] == 0.6
+    with pytest.raises(SystemExit, match="not eligible"):
+        script.second_look_record(directory, _answers(tmp_path, politics={"probability": 0.6}), now=SL_NOW)
 
 
 def test_second_look_export_default_topics_follow_the_rules_in_the_registry(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -880,7 +904,7 @@ def test_second_look_cli_usage(tmp_path: Path, capsys: pytest.CaptureFixture[str
     directory = _look_dir(tmp_path)
     out = tmp_path / "packet.json"
     assert script.main(["second-look", "export", str(directory), "--out", str(out), "--topics", "Tech,Politics"]) == 0
-    assert _ids(out) == ["tech", "manifold", "politics"] and "exported 3 questions" in capsys.readouterr().out
+    assert _ids(out) == ["tech", "manifold", "politics", "gap"] and "exported 4 questions" in capsys.readouterr().out
     assert script.main(["second-look", "export", str(directory)]) == 2  # --out is required
     answers = tmp_path / "answers.json"
     answers.write_text(json.dumps({"tech": {"probability": 0.5, "note": "Fine."}}))
