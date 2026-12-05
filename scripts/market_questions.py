@@ -38,7 +38,8 @@ The reason and its source stay in ``forecasts.json`` under ``resolution_hold``; 
 ``second-look export`` writes a packet for the "second look": a second Claude forecast made after seeing the research
 digest, Claude's first (blind) forecast with its rationale, and the market's price. One item per eligible question: it has
 both a Claude forecast and a market price in ``forecasts.json``, a topic in ``--topics`` (default: the topics of the
-second-look rules in CALL_RULES), findings in ``research.json`` (and is not listed under ``failed``), is still open, and
+second-look rules in CALL_RULES) or a gap of 20 points or more between the two (``big_gap``: from 2026-12-07 our call on
+such a question is the second look), findings in ``research.json`` (and is not listed under ``failed``), is still open, and
 holds no second look yet. The packet contains market prices, so it is refused inside ``artifacts/`` and never committed.
 ``second-look record`` reads ``{"<id>": {"probability", "note"}}`` and appends a ``claude_second_look_v1`` entry to each
 question's ``forecasts`` (one per question, never overwritten; nothing else in the file changes). The second look is
@@ -81,7 +82,7 @@ from forecastlab.market_questions import (  # noqa: E402
     select,
 )
 from forecastlab.timeutil import as_utc, utcnow  # noqa: E402
-from forecastlab_api.track_record import BENCHMARKS, CALL_RULES, SECOND_LOOK  # noqa: E402
+from forecastlab_api.track_record import BENCHMARKS, CALL_RULES, SECOND_LOOK, big_gap  # noqa: E402
 
 CLAUDE_METHOD = "claude_code_forecaster_v1"
 
@@ -292,8 +293,9 @@ def _second_look_pool(directory: Path, topics: set[str] | None) -> tuple[dict[st
             done.add(question["id"])
             continue
         claude = next((f for f in question["forecasts"] if f["method"] == CLAUDE_METHOD and f.get("probability") is not None), None)
-        if (claude is None or _price_entry(question) is None or question.get("outcome") is not None or question.get("cancelled")
-                or (wanted is not None and question["topic"] not in wanted)
+        price = _price_entry(question)
+        if (claude is None or price is None or question.get("outcome") is not None or question.get("cancelled")
+                or (wanted is not None and question["topic"] not in wanted and not big_gap(claude["probability"], price["probability"]))
                 or not research.get("findings", {}).get(question["id"]) or question["id"] in research.get("failed", {})):
             continue
         eligible[question["id"]] = question
@@ -311,10 +313,12 @@ def second_look_export(directory: Path, out: Path, topics: set[str] | None = Non
     eligible, _, research = _second_look_pool(directory, topics)
     day = today or f"{utcnow():%Y-%m-%d}"
     packet = []
+    gaps = 0
     for qid, question in eligible.items():
         claude = next(f for f in question["forecasts"] if f["method"] == CLAUDE_METHOD)
         price = _price_entry(question)
         assert price is not None
+        gaps += big_gap(claude["probability"], price["probability"])
         task = {"id": qid, "question": question["question"], "criteria": question["resolution_criteria"],
                 "resolves_on": question["resolution_date"], "topic": question["topic"]}
         packet.append({
@@ -324,7 +328,7 @@ def second_look_export(directory: Path, out: Path, topics: set[str] | None = Non
             "market_price": price["probability"]})
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(packet, indent=2, sort_keys=True) + "\n")
-    print(f"{directory.name}: exported {len(packet)} questions for a second look")
+    print(f"{directory.name}: exported {len(packet)} questions for a second look ({gaps} for a gap of 20+ points)")
     return len(packet)
 
 

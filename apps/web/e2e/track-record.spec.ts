@@ -432,6 +432,32 @@ test("from the day our call is Claude's own forecast again, the copy and the que
   await expect(page.getByText("50.0% chance of yes · the market’s 50.0%; no tested edge applies to this question")).toBeVisible();
 });
 
+test("from the second look day, a big disagreement's call is Claude's second look and the copy and question page say so", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-08T12:00:00Z"));
+  const claude = { method: "claude_code_forecaster_v1", probability: .9, rationale: "Strong base rate.", made_at: "2026-12-07T13:00:00Z" };
+  const market = { method: "market_price_v1", probability: .5 };
+  const look = { method: "claude_second_look_v1", probability: .6 };
+  const open = { status: "pending", outcome: null, actual: null, resolves_on: "2026-12-10" };
+  await page.route("**/api/track-record", route => route.fulfill({ json: { generated_on: "2026-12-08", forecasters,
+    summary: { resolved: 40, right: 25, wrong: 15, toss_ups: 0, brier: .19, coin_flip_brier: .25, pending: 2, cancelled: 0, total: 42,
+      call_policy: { default_move: 0, own_from: "2026-11-23", second_look_from: "2026-12-07", second_look_gap: .2, promoted: [], bar: { questions: 40, dates: 10, interval: .9 } },
+      vs_market: { questions: 30, ours: .15, market: .15, claude: .2, claude_questions: 30,
+        since_anchored: { date: "2026-11-10", questions: 12, ours: .15, claude: .21, market: .15 } } },
+    questions: [
+      question("gap", "Will the far apart question resolve yes?", { ...open, topic: "Politics", forecasts: [claude, market, look],
+        call: { method: "claude_second_look_call_v1", members: 1, probability: .6, claude: .9, market: .5 } }),
+      question("near", "Will the close question resolve yes?", { ...open, topic: "Politics", forecasts: [claude, market],
+        call: { method: "claude_call_v1", members: 1, probability: .9 } })] } }));
+  await page.goto("/");
+  await expect(page.getByText("From Dec 7, when Claude’s forecast and the market’s price are 20 points or more apart, the call is Claude’s second look, made after seeing the price.").first()).toBeVisible();
+  await page.goto("/q/gap");
+  await expect(page.getByText("60.0% chance of yes · Claude’s second look, made after seeing the market’s price because Claude and the market were 20 points or more apart")).toBeVisible();
+  await expect(page.getByText("Claude’s first forecast (90%) and the market (50%) were 20 points or more apart, so Claude took a second look with the market’s price in front of it. Our call is that second look: 60% yes.")).toBeVisible();
+  await expect(page.getByText("Our call is the middle of the forecasters")).toHaveCount(0);
+  await page.goto("/q/near");
+  await expect(page.getByText("90.0% chance of yes · Claude’s own forecast")).toBeVisible();
+});
+
 test("a decided question Claude did not forecast shows no call, neither right nor wrong", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-01T12:00:00Z"));
   const note = "Claude made no forecast on this question, so we have no call on it and it counts in no score.";

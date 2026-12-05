@@ -39,7 +39,8 @@ export type EdgeBlock = { questions: number; dates: number; rule: number | null;
 // about is one plain sentence on what the edge would do to our call (absent in records built before it was added).
 export type EdgeTest = { id: string; label: string; about?: string; status: "testing" | "promoted"; registered: string; counted: EdgeBlock; before: EdgeBlock };
 // own_from: the first forecast day on which our call is Claude's own forecast again (absent in records built before that change).
-export type CallPolicy = { default_move: number; own_from?: string; promoted: string[]; bar: { questions: number; dates: number; interval: number } };
+// second_look_from / second_look_gap: from that day, a call where Claude and the market are second_look_gap or more apart is Claude's second look.
+export type CallPolicy = { default_move: number; own_from?: string; second_look_from?: string; second_look_gap?: number; promoted: string[]; bar: { questions: number; dates: number; interval: number } };
 // The weekly review of misses: counts by cause, the newest review and the research instructions in use.
 export type Learning = { reviews: number; misses_reviewed: number; first_review: string; last_review: string;
   causes: { cause: string; count: number }[];
