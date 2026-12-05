@@ -1,36 +1,36 @@
 {
   "calibration": {
-    "as_of": "2026-12-04",
-    "intercept": 0.269918,
-    "results": 335,
-    "slope": 0.722518
+    "as_of": "2026-12-05",
+    "intercept": 0.224312,
+    "results": 345,
+    "slope": 0.716467
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.2012535312015892,
+      "brier": 0.20120462743793474,
       "coin_flip_brier": 0.25,
       "forecasts": 410,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-04",
       "method": "combined_median_v1",
-      "resolved": 348,
-      "right": 244,
-      "toss_ups": 3,
-      "wrong": 101
+      "resolved": 352,
+      "right": 246,
+      "toss_ups": 4,
+      "wrong": 102
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.19640379008746356,
+      "brier": 0.19641008645533142,
       "coin_flip_brier": 0.25,
       "forecasts": 405,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-04",
       "method": "claude_code_forecaster_v1",
-      "resolved": 343,
-      "right": 234,
-      "toss_ups": 8,
-      "wrong": 101
+      "resolved": 347,
+      "right": 236,
+      "toss_ups": 9,
+      "wrong": 102
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
@@ -47,16 +47,16 @@
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.1518803076696889,
+      "brier": 0.15735165471476595,
       "coin_flip_brier": 0.25,
       "forecasts": 128,
       "label": "Learned model",
       "last_forecast_on": "2026-12-04",
       "method": "learned_model_v1",
-      "resolved": 90,
-      "right": 71,
+      "resolved": 94,
+      "right": 73,
       "toss_ups": 0,
-      "wrong": 19
+      "wrong": 21
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -216,29 +216,29 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.17979568840534815,
+      "brier": 0.180406818744,
       "coin_flip_brier": 0.25,
       "forecasts": 180,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-04",
       "method": "claude_calibrated_v1",
-      "resolved": 135,
-      "right": 104,
+      "resolved": 139,
+      "right": 107,
       "toss_ups": 0,
-      "wrong": 31
+      "wrong": 32
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16149173031496064,
+      "brier": 0.16298497868217054,
       "coin_flip_brier": 0.25,
       "forecasts": 300,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-04",
       "method": "market_price_v1",
-      "resolved": 254,
-      "right": 194,
+      "resolved": 258,
+      "right": 196,
       "toss_ups": 0,
-      "wrong": 60
+      "wrong": 62
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
@@ -267,18 +267,18 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-04",
+  "generated_on": "2026-12-05",
   "learned_model": {
-    "as_of": "2026-12-04",
-    "intercept": 0.131889,
-    "results": 306,
-    "slope": 0.994347,
+    "as_of": "2026-12-05",
+    "intercept": 0.084543,
+    "results": 314,
+    "slope": 0.979916,
     "weights": {
-      "Crypto": -0.107837,
-      "Economy": -0.11753,
-      "Politics": -0.33385,
-      "Tech": 0.413771,
-      "World": -0.281743
+      "Crypto": -0.112967,
+      "Economy": -0.170604,
+      "Politics": -0.345123,
+      "Tech": 0.476625,
+      "World": -0.287252
     }
   },
   "learning": {
@@ -385,6 +385,126 @@
     "reviews": 6
   },
   "questions": [
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.5
+      },
+      "detail": "This market will resolve to \"Yes\" if Donald Trump's approval rating according to RealClearPolling is equal to or higher than the listed value at 5:00 PM ET on December 4, 2026. Otherwise, this market will resolve to \"No\".\n\nThis market's resolution source will be RealClearPolling's presidential job approval poll average, https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating, specifically the value in the \"Approve\" column of the \"RCP Average\" row of the table titled \"President Trump Job Approval\" as displayed at 5:00 PM ET on the resolution date. Any updates or revisions to the RCP Average published after this time will not be considered, except for corrections of data integrity issues as described below. Changes in the methodology by which RealClearPolling calculates its average will have no bearing on the resolution of this market.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after the date on which such data is first released to allow for corrections. Data integrity issues refer only to clerical or other similar errors in the underlying data, and do not include cases where RealClearPolling differs from alternative sources.\n\nIf the RCP Average is unavailable at 5:00 PM ET on the resolution date, this market may remain open until the end of the third calendar day (ET) after the resolution date. If the RCP Average has not been updated by then, the most recent RCP Average published prior to 5:00 PM ET on the resolution date will be used.\n\nThe resolution source reports the rating value to only one decimal point (e.g., 42.8%, 33.9%, etc.). Thus, this is the level of precision that will be used when resolving the market.",
+      "forecasts": [
+        {
+          "made_at": "2026-11-30T12:41:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.5,
+          "rationale": "The last RCP-linked figures are 38.4% for polls of Oct 9-28 and 38.7% cited by Newsweek around Nov 12, when Silver Bulletin had 37.6% (https://newsweek.com/donald-trump-approval-rating-falling-midterm-losses-12709719). Poliwave's average fell to 37.8% by Nov 23 from 38.9% a month earlier (https://www.poliwave.com/us/approval/donald-trump), and Economist/YouGov hit record lows of 32% on Nov 9-11 (https://yougov.com/en-us/articles/55976-looking-to-2028-presidential-election-donald-trump-approval-nears-all-time-low-november-9-11-2026-economist-yougov-poll). RCP usually runs about a point above Silver Bulletin, but no dated RCP value after mid-November was read, so I put this near even.",
+          "sources": [
+            "https://newsweek.com/donald-trump-approval-rating-falling-midterm-losses-12709719",
+            "https://www.poliwave.com/us/approval/donald-trump",
+            "https://yougov.com/en-us/articles/55976-looking-to-2028-presidential-election-donald-trump-approval-nears-all-time-low-november-9-11-2026-economist-yougov-poll",
+            "https://newsweek.com/trump-approval-rating-final-weeks-before-midterms-12638540"
+          ]
+        },
+        {
+          "as_of": "2026-11-30",
+          "claude": 0.5,
+          "claude_weight": -0.406389,
+          "intercept": 0.123173,
+          "market": 0.215,
+          "method": "learned_model_v1",
+          "probability": 0.16148,
+          "results": 279,
+          "slope": 0.960689
+        },
+        {
+          "as_of": "2026-11-30",
+          "intercept": 0.269289,
+          "method": "claude_calibrated_v1",
+          "probability": 0.566918,
+          "raw": 0.5,
+          "results": 306,
+          "slope": 0.725407
+        },
+        {
+          "made_at": "2026-11-30T10:12:28.762255+00:00",
+          "method": "market_price_v1",
+          "probability": 0.215
+        }
+      ],
+      "id": "polymarket-7389632",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-05",
+      "scored": true,
+      "source": "prospective_markets_20261130",
+      "source_url": "https://polymarket.com/event/trump-approval-rating-at-least-on-december-4",
+      "status": "resolved",
+      "title": "Will Trump's approval rating be at least 38.0 on December 4, 2026?",
+      "topic": "Politics",
+      "verdict": "toss_up"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.72
+      },
+      "detail": "Donald Trump is scheduled to deliver a keynote address at the 2026 Reagan National Defense Forum at the Ronald Reagan Presidential Library in Simi Valley, California, on December 4, 2026, at 6:00 PM ET (see: https://reaganfoundation.org/about-us/press-releases/president-donald-j-trump-to-speak-at-the-2026-reagan-national-defense-forum).\n\nThis market will resolve to \"Yes\" if Donald Trump says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Trump's keynote address at the 2026 Reagan National Defense Forum on December 4, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
+      "forecasts": [
+        {
+          "made_at": "2026-12-02T12:55:22+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.72,
+          "rationale": "Trump is scheduled to give the keynote at the Reagan National Defense Forum on 2026-12-04, the first time a sitting president has done so (Breaking Defense, https://breakingdefense.com/2026/11/trump-to-keynote-reagan-national-defense-forum/, from a snippet only). Golden Dome is his own signature defense program, announced 2025-05-20, and Hegseth used it at this forum in 2025. No transcript-based count was possible, and a speech built around other topics, a schedule change or a paraphrase would give No.",
+          "sources": [
+            "https://breakingdefense.com/2026/11/trump-to-keynote-reagan-national-defense-forum/",
+            "https://reaganfoundation.org/about-us/press-releases/president-donald-j-trump-to-speak-at-the-2026-reagan-national-defense-forum",
+            "https://www.govinfo.gov/content/pkg/DCPD-202500622/html/DCPD-202500622.htm",
+            "https://dailysignal.com/2026/10/06/golden-dome-senate-hearing-missiles"
+          ]
+        },
+        {
+          "as_of": "2026-12-02",
+          "claude": 0.72,
+          "claude_weight": -0.404369,
+          "intercept": 0.146621,
+          "market": 0.62,
+          "method": "learned_model_v1",
+          "probability": 0.611384,
+          "results": 301,
+          "slope": 1.001875
+        },
+        {
+          "as_of": "2026-12-02",
+          "intercept": 0.294779,
+          "method": "claude_calibrated_v1",
+          "probability": 0.728505,
+          "raw": 0.72,
+          "results": 329,
+          "slope": 0.732978
+        },
+        {
+          "made_at": "2026-12-02T12:38:39.969893+00:00",
+          "method": "market_price_v1",
+          "probability": 0.62
+        }
+      ],
+      "id": "polymarket-7433090",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-05",
+      "scored": true,
+      "source": "prospective_markets_20261202",
+      "source_url": "https://polymarket.com/event/what-will-trump-say-during-his-reagan-national-defense-forum-keynote",
+      "status": "resolved",
+      "title": "Will Trump say \"Golden Dome\" during his Reagan National Defense Forum keynote?",
+      "topic": "Politics",
+      "verdict": "wrong"
+    },
     {
       "actual": "4.0%",
       "call": {
@@ -865,6 +985,126 @@
       "title": "Will large amounts of GTA VI-related time-off requests be reported within two weeks of release?",
       "topic": "Economy",
       "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.13
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "Binance ETHUSDT was about 1,708 at 10:20 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT), so a noon ET Dec 4 close above 1,800 needs about +5.3%. Historically 143 of 996 three-day windows rose more than that (14%), and the 30-day daily volatility of 3.4% gives roughly 17-19%, but 7-day volatility is only about 1.1-1.3% and ETF outflows continued through Nov 30 (https://crypto.news/ethereum-price-november-2026-etf-outflows). No scheduled catalyst falls before Dec 4.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=1000",
+            "https://crypto.news/ethereum-price-november-2026-etf-outflows",
+            "https://www.federalreserve.gov/newsevents/2026-december.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.13,
+          "claude_weight": -0.162458,
+          "intercept": 0.101999,
+          "market": 0.15,
+          "method": "learned_model_v1",
+          "probability": 0.176676,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.256284,
+          "raw": 0.13,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.15
+        }
+      ],
+      "id": "polymarket-7397530",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-04",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://polymarket.com/event/ethereum-above-on-december-4-2026",
+      "status": "resolved",
+      "title": "Will the price of Ethereum be above $1,800 on December 4?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.05
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for SOL/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the SOL/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/SOL_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance SOL/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.05,
+          "rationale": "Binance SOLUSDT was 73.35 at 10:29 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT), so a noon ET Dec 4 close above 80 needs about +9.1%. Only 8.7% of historical three-day windows rose that much, daily volatility is 3.35%, no close from Nov 14 to Nov 30 reached 80, and spot SOL ETFs still had net outflows on Nov 30 (https://panews.io/articles/01a22f52-ee75-71f4-a8ec-f50b5f23b40b). The next unlock falls on Dec 11, after resolution.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=31",
+            "https://panews.io/articles/01a22f52-ee75-71f4-a8ec-f50b5f23b40b",
+            "https://www.tradingpedia.com/2026/11/30/solana-falters-as-etf-outflows-bearish-signals-persist/"
+          ]
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.05,
+          "claude_weight": -0.162458,
+          "intercept": 0.101999,
+          "market": 0.09,
+          "method": "learned_model_v1",
+          "probability": 0.117078,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.142017,
+          "raw": 0.05,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "market_price_v1",
+          "probability": 0.09
+        }
+      ],
+      "id": "polymarket-7397589",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-04",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://polymarket.com/event/solana-above-on-december-4-2026",
+      "status": "resolved",
+      "title": "Will the price of Solana be above $80 on December 4?",
+      "topic": "Crypto",
+      "verdict": "right"
     },
     {
       "actual": "181,000 claims",
@@ -23249,126 +23489,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.13
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-01T12:40:12+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.13,
-          "rationale": "Binance ETHUSDT was about 1,708 at 10:20 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT), so a noon ET Dec 4 close above 1,800 needs about +5.3%. Historically 143 of 996 three-day windows rose more than that (14%), and the 30-day daily volatility of 3.4% gives roughly 17-19%, but 7-day volatility is only about 1.1-1.3% and ETF outflows continued through Nov 30 (https://crypto.news/ethereum-price-november-2026-etf-outflows). No scheduled catalyst falls before Dec 4.",
-          "sources": [
-            "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
-            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=1000",
-            "https://crypto.news/ethereum-price-november-2026-etf-outflows",
-            "https://www.federalreserve.gov/newsevents/2026-december.htm"
-          ]
-        },
-        {
-          "as_of": "2026-12-01",
-          "claude": 0.13,
-          "claude_weight": -0.162458,
-          "intercept": 0.101999,
-          "market": 0.15,
-          "method": "learned_model_v1",
-          "probability": 0.176676,
-          "results": 282,
-          "slope": 0.961637
-        },
-        {
-          "as_of": "2026-12-01",
-          "intercept": 0.270443,
-          "method": "claude_calibrated_v1",
-          "probability": 0.256284,
-          "raw": 0.13,
-          "results": 310,
-          "slope": 0.702707
-        },
-        {
-          "made_at": "2026-12-01T10:11:50.803434+00:00",
-          "method": "market_price_v1",
-          "probability": 0.15
-        }
-      ],
-      "id": "polymarket-7397530",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-04",
-      "scored": true,
-      "source": "prospective_markets_20261201",
-      "source_url": "https://polymarket.com/event/ethereum-above-on-december-4-2026",
-      "status": "pending",
-      "title": "Will the price of Ethereum be above $1,800 on December 4?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.05
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for SOL/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the SOL/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/SOL_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance SOL/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-01T12:40:12+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.05,
-          "rationale": "Binance SOLUSDT was 73.35 at 10:29 UTC on 2026-12-01 (https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT), so a noon ET Dec 4 close above 80 needs about +9.1%. Only 8.7% of historical three-day windows rose that much, daily volatility is 3.35%, no close from Nov 14 to Nov 30 reached 80, and spot SOL ETFs still had net outflows on Nov 30 (https://panews.io/articles/01a22f52-ee75-71f4-a8ec-f50b5f23b40b). The next unlock falls on Dec 11, after resolution.",
-          "sources": [
-            "https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT",
-            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=31",
-            "https://panews.io/articles/01a22f52-ee75-71f4-a8ec-f50b5f23b40b",
-            "https://www.tradingpedia.com/2026/11/30/solana-falters-as-etf-outflows-bearish-signals-persist/"
-          ]
-        },
-        {
-          "as_of": "2026-12-01",
-          "claude": 0.05,
-          "claude_weight": -0.162458,
-          "intercept": 0.101999,
-          "market": 0.09,
-          "method": "learned_model_v1",
-          "probability": 0.117078,
-          "results": 282,
-          "slope": 0.961637
-        },
-        {
-          "as_of": "2026-12-01",
-          "intercept": 0.270443,
-          "method": "claude_calibrated_v1",
-          "probability": 0.142017,
-          "raw": 0.05,
-          "results": 310,
-          "slope": 0.702707
-        },
-        {
-          "made_at": "2026-12-01T10:11:50.803434+00:00",
-          "method": "market_price_v1",
-          "probability": 0.09
-        }
-      ],
-      "id": "polymarket-7397589",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-04",
-      "scored": true,
-      "source": "prospective_markets_20261201",
-      "source_url": "https://polymarket.com/event/solana-above-on-december-4-2026",
-      "status": "pending",
-      "title": "Will the price of Solana be above $80 on December 4?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.97
       },
       "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
@@ -23422,66 +23542,6 @@
       "status": "pending",
       "title": "Will the price of Bitcoin be above $52,000 on December 5?",
       "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.5
-      },
-      "detail": "This market will resolve to \"Yes\" if Donald Trump's approval rating according to RealClearPolling is equal to or higher than the listed value at 5:00 PM ET on December 4, 2026. Otherwise, this market will resolve to \"No\".\n\nThis market's resolution source will be RealClearPolling's presidential job approval poll average, https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating, specifically the value in the \"Approve\" column of the \"RCP Average\" row of the table titled \"President Trump Job Approval\" as displayed at 5:00 PM ET on the resolution date. Any updates or revisions to the RCP Average published after this time will not be considered, except for corrections of data integrity issues as described below. Changes in the methodology by which RealClearPolling calculates its average will have no bearing on the resolution of this market.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after the date on which such data is first released to allow for corrections. Data integrity issues refer only to clerical or other similar errors in the underlying data, and do not include cases where RealClearPolling differs from alternative sources.\n\nIf the RCP Average is unavailable at 5:00 PM ET on the resolution date, this market may remain open until the end of the third calendar day (ET) after the resolution date. If the RCP Average has not been updated by then, the most recent RCP Average published prior to 5:00 PM ET on the resolution date will be used.\n\nThe resolution source reports the rating value to only one decimal point (e.g., 42.8%, 33.9%, etc.). Thus, this is the level of precision that will be used when resolving the market.",
-      "forecasts": [
-        {
-          "made_at": "2026-11-30T12:41:56+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.5,
-          "rationale": "The last RCP-linked figures are 38.4% for polls of Oct 9-28 and 38.7% cited by Newsweek around Nov 12, when Silver Bulletin had 37.6% (https://newsweek.com/donald-trump-approval-rating-falling-midterm-losses-12709719). Poliwave's average fell to 37.8% by Nov 23 from 38.9% a month earlier (https://www.poliwave.com/us/approval/donald-trump), and Economist/YouGov hit record lows of 32% on Nov 9-11 (https://yougov.com/en-us/articles/55976-looking-to-2028-presidential-election-donald-trump-approval-nears-all-time-low-november-9-11-2026-economist-yougov-poll). RCP usually runs about a point above Silver Bulletin, but no dated RCP value after mid-November was read, so I put this near even.",
-          "sources": [
-            "https://newsweek.com/donald-trump-approval-rating-falling-midterm-losses-12709719",
-            "https://www.poliwave.com/us/approval/donald-trump",
-            "https://yougov.com/en-us/articles/55976-looking-to-2028-presidential-election-donald-trump-approval-nears-all-time-low-november-9-11-2026-economist-yougov-poll",
-            "https://newsweek.com/trump-approval-rating-final-weeks-before-midterms-12638540"
-          ]
-        },
-        {
-          "as_of": "2026-11-30",
-          "claude": 0.5,
-          "claude_weight": -0.406389,
-          "intercept": 0.123173,
-          "market": 0.215,
-          "method": "learned_model_v1",
-          "probability": 0.16148,
-          "results": 279,
-          "slope": 0.960689
-        },
-        {
-          "as_of": "2026-11-30",
-          "intercept": 0.269289,
-          "method": "claude_calibrated_v1",
-          "probability": 0.566918,
-          "raw": 0.5,
-          "results": 306,
-          "slope": 0.725407
-        },
-        {
-          "made_at": "2026-11-30T10:12:28.762255+00:00",
-          "method": "market_price_v1",
-          "probability": 0.215
-        }
-      ],
-      "id": "polymarket-7389632",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-05",
-      "scored": true,
-      "source": "prospective_markets_20261130",
-      "source_url": "https://polymarket.com/event/trump-approval-rating-at-least-on-december-4",
-      "status": "pending",
-      "title": "Will Trump's approval rating be at least 38.0 on December 4, 2026?",
-      "topic": "Politics",
       "verdict": null
     },
     {
@@ -23543,66 +23603,6 @@
       "status": "pending",
       "title": "Will the price of Ethereum be above $1,800 on December 5?",
       "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.72
-      },
-      "detail": "Donald Trump is scheduled to deliver a keynote address at the 2026 Reagan National Defense Forum at the Ronald Reagan Presidential Library in Simi Valley, California, on December 4, 2026, at 6:00 PM ET (see: https://reaganfoundation.org/about-us/press-releases/president-donald-j-trump-to-speak-at-the-2026-reagan-national-defense-forum).\n\nThis market will resolve to \"Yes\" if Donald Trump says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Trump's keynote address at the 2026 Reagan National Defense Forum on December 4, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
-      "forecasts": [
-        {
-          "made_at": "2026-12-02T12:55:22+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.72,
-          "rationale": "Trump is scheduled to give the keynote at the Reagan National Defense Forum on 2026-12-04, the first time a sitting president has done so (Breaking Defense, https://breakingdefense.com/2026/11/trump-to-keynote-reagan-national-defense-forum/, from a snippet only). Golden Dome is his own signature defense program, announced 2025-05-20, and Hegseth used it at this forum in 2025. No transcript-based count was possible, and a speech built around other topics, a schedule change or a paraphrase would give No.",
-          "sources": [
-            "https://breakingdefense.com/2026/11/trump-to-keynote-reagan-national-defense-forum/",
-            "https://reaganfoundation.org/about-us/press-releases/president-donald-j-trump-to-speak-at-the-2026-reagan-national-defense-forum",
-            "https://www.govinfo.gov/content/pkg/DCPD-202500622/html/DCPD-202500622.htm",
-            "https://dailysignal.com/2026/10/06/golden-dome-senate-hearing-missiles"
-          ]
-        },
-        {
-          "as_of": "2026-12-02",
-          "claude": 0.72,
-          "claude_weight": -0.404369,
-          "intercept": 0.146621,
-          "market": 0.62,
-          "method": "learned_model_v1",
-          "probability": 0.611384,
-          "results": 301,
-          "slope": 1.001875
-        },
-        {
-          "as_of": "2026-12-02",
-          "intercept": 0.294779,
-          "method": "claude_calibrated_v1",
-          "probability": 0.728505,
-          "raw": 0.72,
-          "results": 329,
-          "slope": 0.732978
-        },
-        {
-          "made_at": "2026-12-02T12:38:39.969893+00:00",
-          "method": "market_price_v1",
-          "probability": 0.62
-        }
-      ],
-      "id": "polymarket-7433090",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-05",
-      "scored": true,
-      "source": "prospective_markets_20261202",
-      "source_url": "https://polymarket.com/event/what-will-trump-say-during-his-reagan-national-defense-forum-keynote",
-      "status": "pending",
-      "title": "Will Trump say \"Golden Dome\" during his Reagan National Defense Forum keynote?",
-      "topic": "Politics",
       "verdict": null
     },
     {
@@ -25736,7 +25736,7 @@
     }
   ],
   "summary": {
-    "brier": 0.2012535312015892,
+    "brier": 0.20120462743793474,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -25745,7 +25745,9 @@
       },
       "default_move": 0.0,
       "own_from": "2026-11-23",
-      "promoted": []
+      "promoted": [],
+      "second_look_from": "2026-12-07",
+      "second_look_gap": 0.2
     },
     "cancelled": 1,
     "coin_flip_brier": 0.25,
@@ -25794,16 +25796,16 @@
           "rule": 0.16316072166666665
         },
         "counted": {
-          "dates": 21,
-          "difference": -0.00031631104166668367,
+          "dates": 22,
+          "difference": -0.0018856586000000064,
           "interval": [
-            -0.007905,
-            0.007977
+            -0.009215,
+            0.006295
           ],
-          "market": 0.16982816041666668,
+          "market": 0.173347284,
           "meets_bar": false,
-          "questions": 96,
-          "rule": 0.169511849375
+          "questions": 100,
+          "rule": 0.17146162539999998
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -25848,16 +25850,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 20,
-          "difference": -0.0014703566972111282,
+          "dates": 21,
+          "difference": -0.00033106005626595825,
           "interval": [
-            -0.01122,
-            0.005406
+            -0.009666,
+            0.007048
           ],
-          "market": 0.15977420166666667,
+          "market": 0.16394577819148937,
           "meets_bar": false,
-          "questions": 90,
-          "rule": 0.15830384496945554
+          "questions": 94,
+          "rule": 0.1636147181352234
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -25865,7 +25867,7 @@
         "status": "testing"
       }
     ],
-    "pending": 56,
+    "pending": 52,
     "progress": {
       "changes": [
         {
@@ -25887,14 +25889,18 @@
         {
           "date": "2026-11-23",
           "label": "Call is Claude\u2019s own forecast"
+        },
+        {
+          "date": "2026-12-07",
+          "label": "Second look on big disagreements"
         }
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.18158514851485147,
-          "market": 0.16358402831683166,
-          "ours": 0.17806798799642573,
-          "questions": 101
+          "claude": 0.1821704761904762,
+          "market": 0.1671734462857143,
+          "ours": 0.17878730273941906,
+          "questions": 105
         },
         "before": {
           "claude": 0.20082227488151658,
@@ -25978,36 +25984,43 @@
           "wrong": 8
         },
         {
-          "claude": 0.3153,
-          "market": 0.35104434,
-          "ours": 0.3153,
-          "questions": 4,
-          "right": 2,
+          "claude": 0.256125,
+          "market": 0.30442529500000004,
+          "ours": 0.256125,
+          "questions": 8,
+          "right": 4,
           "start": "2026-11-30",
-          "wrong": 2
+          "wrong": 3
         }
       ]
     },
-    "resolved": 348,
-    "right": 244,
-    "toss_ups": 3,
+    "resolved": 352,
+    "right": 246,
+    "second_look_check": {
+      "call": null,
+      "claude": null,
+      "dates": 0,
+      "market": null,
+      "questions": 0
+    },
+    "toss_ups": 4,
     "total": 412,
     "unscored": 6,
     "vs_market": {
-      "claude": 0.19459487179487178,
-      "claude_questions": 312,
-      "market": 0.1565142524679487,
-      "ours": 0.19502849931935576,
-      "questions": 312,
+      "claude": 0.19462468354430382,
+      "claude_questions": 316,
+      "market": 0.15779642965189875,
+      "ours": 0.19505282211278166,
+      "questions": 316,
       "since_anchored": {
-        "claude": 0.18884166666666669,
+        "claude": 0.189166,
         "date": "2026-11-10",
-        "market": 0.16982816041666668,
-        "ours": 0.18276493645833333,
-        "questions": 96
+        "market": 0.173347284,
+        "ours": 0.183332339,
+        "questions": 100
       }
     },
-    "wrong": 101
+    "wrong": 102
   },
   "version": "track_record_v2"
 }
