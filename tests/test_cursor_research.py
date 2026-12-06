@@ -1567,9 +1567,10 @@ def test_the_claude_prompt_is_never_a_positional_argument_after_allowed_tools(tm
     assert tail == ["WebSearch", "WebFetch"]  # --allowedTools is variadic: anything after the tools would be swallowed
 
 
-def fill_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, config: dict[str, Any]) -> tuple[list[dict[str, Any]], Path]:
+def fill_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, config: dict[str, Any],
+               count: int = 1) -> tuple[list[dict[str, Any]], Path]:
     """Run ``fill`` on a daily directory with a stub agent factory; returns the claude_agent calls and the directory."""
-    directory = rates_dir(tmp_path)
+    directory = rates_dir(tmp_path, count)
     calls: list[dict[str, Any]] = []
     prompts: list[str] = []
 
@@ -1594,6 +1595,32 @@ def test_fill_uses_the_main_model_five_passes_and_the_timeout_when_claude_resear
     assert data["researched_by"]["q1"] == "claude-haiku" and data["passes"] == 5
     assert data["findings"]["q1"]["passes_done"][:2] == ["rules", "outside"]
     assert "primary_sources" in data["findings"]["q1"]  # the primary-source gate ran
+
+
+def test_the_committed_config_caps_a_cloud_fill_at_110_runs() -> None:
+    settings = cr.load_settings(ROOT / cr.CONFIG_FILE)
+    assert settings.cloud_run_cap == 110 and settings.daily_run_cap == 200
+    assert 18 * cr.runs_per_question(settings.passes) <= 110 < 19 * cr.runs_per_question(settings.passes)  # 18 questions of 6 runs
+    live = json.loads((ROOT / cr.CONFIG_FILE).read_text())
+    assert cr.load_settings(write_config({k: v for k, v in live.items() if k != "cloud_run_cap"})).cloud_run_cap is None
+
+
+def test_fill_honours_the_cloud_run_cap_and_falls_back_to_the_daily_cap(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    live = json.loads((ROOT / cr.CONFIG_FILE).read_text())
+    each = cr.runs_per_question(live["passes"])
+    args = type("Args", (), {"branch": "claude/daily-forecasts-20261031"})()
+    # cloud_run_cap allows two questions although daily_run_cap would allow all four
+    calls, directory = fill_setup(tmp_path / "capped", monkeypatch, {**live, "daily_run_cap": 200, "cloud_run_cap": 2 * each}, count=4)
+    research_script.fill(args)
+    assert sorted(json.loads((directory / "research.json").read_text())["findings"]) == ["q1", "q2"]
+    assert "leaves 2 question(s) without research" in capsys.readouterr().out
+    # without the key, daily_run_cap is the cap
+    calls, directory = fill_setup(tmp_path / "fallback", monkeypatch,
+                                  {**{k: v for k, v in live.items() if k != "cloud_run_cap"}, "daily_run_cap": 3 * each}, count=4)
+    research_script.fill(args)
+    assert sorted(json.loads((directory / "research.json").read_text())["findings"]) == ["q1", "q2", "q3"]
+    assert "leaves 1 question(s) without research" in capsys.readouterr().out
 
 
 def test_fill_with_cursor_still_uses_the_sonnet_fallback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

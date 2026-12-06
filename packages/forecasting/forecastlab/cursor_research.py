@@ -109,6 +109,9 @@ class Settings:
     passes: int = 1  # agent runs per question, see PLANS: 5 = rules, outside, inside, against, gap; 3 = the first three without rules; 1 = one combined run
     fallback_passes: int = 1
     provider: str = "cursor"  # "claude": the claude CLI researches (cloud routine, `fill`); "cursor": cursor-agent on the Mac
+    # The cloud `fill` is the fallback to the Mac's research and is paid per run: when set, it caps one fill's runs
+    # (provider claude) instead of daily_run_cap. None: not set, daily_run_cap applies.
+    cloud_run_cap: int | None = None
 
     @property
     def families(self) -> tuple[str, ...]:
@@ -159,7 +162,7 @@ def load_settings(path: Path) -> Settings:
                     base_branch=data["base_branch"],
                     fallback_model=fallback.get("model", ""), fallback_family=fallback.get("model_family", "").lower(),
                     fallback_timeout_s=int(fallback.get("timeout_s", 600)), passes=passes, fallback_passes=fallback_passes,
-                    provider=provider)
+                    provider=provider, cloud_run_cap=int(data["cloud_run_cap"]) if "cloud_run_cap" in data else None)
 
 
 def load_checklists(path: Path) -> dict[str, list[str]]:
