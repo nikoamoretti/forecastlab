@@ -66,7 +66,7 @@ by 0.037 to 0.059. But the 2 to 10 day window let in only 1 or 2 Tech questions 
 2026-12-06 with a 2 to 30 day window found 53 new Polymarket Tech candidates (one per event) and 31 Kalshi Tech
 candidates, against 1 and 2 in the 2 to 10 day window; most close on December 31. So Tech now has its own limits: a
 closing window of 2 to 30 days (``TOPIC_MAX_DAYS``, ``max_days``), up to 12 questions a day (``TOPIC_LIMITS``,
-``topic_limit``) and a cluster cap of 60 (``TOPIC_CLUSTER_LIMITS``, ``cluster_limit``); ``DAILY_LIMIT`` rises from 18 to
+``topic_limit``) and a cluster cap of 100 (``TOPIC_CLUSTER_LIMITS``, ``cluster_limit``); ``DAILY_LIMIT`` rises from 18 to
 28 (12 Tech plus up to 4 for each of the other four topics). The events fetch follows full pages (``offset``, at most
 ``MAX_EVENT_PAGES`` per tag) so a tag with more than 100 events in the window is read in full. Every other topic is
 unchanged: 2 to 10 days, 4 a day, clusters of 5. Most of these Tech questions settle on one day, December 31, so their
@@ -153,7 +153,7 @@ TOPIC_LIMITS: dict[str, int] = {"Tech": 12}
 # Pending questions in one topic resolving within CLUSTER_DAYS of each other hinge on much the same news.
 CLUSTER_LIMIT = 5
 # Tech questions mostly settle together on one day (December 31), so its cluster may hold more (v10).
-TOPIC_CLUSTER_LIMITS: dict[str, int] = {"Tech": 60}
+TOPIC_CLUSTER_LIMITS: dict[str, int] = {"Tech": 100}
 CLUSTER_DAYS = 1
 # Several price thresholds or windows on one asset are one bet.
 ASSET_LIMIT = 2

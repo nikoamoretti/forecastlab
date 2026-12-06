@@ -1038,10 +1038,10 @@ def test_select_takes_twelve_tech_but_four_of_another_topic_in_one_call() -> Non
 
 
 def test_the_cluster_cap_is_sixty_for_tech_and_five_for_another_topic() -> None:
-    assert (cluster_limit("Tech"), cluster_limit("Politics"), CLUSTER_LIMIT) == (60, 5, 5)
-    tech = [_pend(f"p{i}", "2026-12-31", "Tech", question=f"Tech item {i}?") for i in range(59)]
-    assert [c["id"] for c in select([_cand("t", "2026-12-31", "Tech")], set(), pending=tech)] == ["t"]  # the 60th
-    tech.append(_pend("p59", "2026-12-31", "Tech", question="Tech item 59?"))
+    assert (cluster_limit("Tech"), cluster_limit("Politics"), CLUSTER_LIMIT) == (100, 5, 5)
+    tech = [_pend(f"p{i}", "2026-12-31", "Tech", question=f"Tech item {i}?") for i in range(99)]
+    assert [c["id"] for c in select([_cand("t", "2026-12-31", "Tech")], set(), pending=tech)] == ["t"]  # the 100th
+    tech.append(_pend("p99", "2026-12-31", "Tech", question="Tech item 99?"))
     stats: dict[str, int] = {}
     assert select([_cand("t", "2026-12-31", "Tech")], set(), pending=tech, stats=stats) == []
     assert stats["select:cluster_cap:Tech"] == 1
