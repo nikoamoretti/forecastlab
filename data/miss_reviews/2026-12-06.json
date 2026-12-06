@@ -1,0 +1,122 @@
+{
+  "reviewed_on": "2026-12-06",
+  "summary": "Eleven misses: unlucky 4, overconfident 3, wrong_base_rate 2, other 2. Five were confident misses (75% or more on the wrong side); none clearly lacked the latest figure, though two Politics misses shared uncounted base rates, so one Politics item is added.",
+  "misses": [
+    {
+      "id": "manifold-LAcRZtCRAz",
+      "cause": "overconfident",
+      "note": "Gave 2% although the research itself named a public claimed proof, so a reading of solved without an award was live.",
+      "topic": "Tech",
+      "resolves_on": "2026-11-30",
+      "probability": 0.02,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-6172689",
+      "cause": "unlucky",
+      "note": "Spot was already within 0.6% of the threshold and the intraday lows were unread; 42% for a touch was a fair hedge.",
+      "topic": "Economy",
+      "resolves_on": "2026-12-01",
+      "probability": 0.42,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-6403111",
+      "cause": "other",
+      "note": "Day count rested on search snippets only, no primary page opened, and the Nov 5-24 search was thin, so an extra launch day was missed.",
+      "topic": "World",
+      "resolves_on": "2026-12-01",
+      "probability": 0.48,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-6440122",
+      "cause": "wrong_base_rate",
+      "note": "Rate of Trump-Musk meetings came from a partial snippet list with no primary page opened, so 8% understated how often they meet.",
+      "topic": "Politics",
+      "resolves_on": "2026-12-01",
+      "probability": 0.08,
+      "outcome": 1
+    },
+    {
+      "id": "08234779c801fccc",
+      "cause": "wrong_base_rate",
+      "note": "Count used revised claims, not first prints, and leaned on mean reversion after a 189,000 print; the week came in at 181,000.",
+      "topic": "Jobs",
+      "resolves_on": "2026-12-03",
+      "probability": 0.74,
+      "outcome": 0
+    },
+    {
+      "id": "polymarket-7231495",
+      "cause": "unlucky",
+      "note": "Saw the fresh Fabric link and priced a mention at 33%; a one-word mention call, the miss is sampling.",
+      "topic": "Tech",
+      "resolves_on": "2026-12-03",
+      "probability": 0.33,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-7372252",
+      "cause": "unlucky",
+      "note": "Read the Nov 30 spot at about 59,640 and the 3-day move math was sound; the price then fell below 58,000.",
+      "topic": "Crypto",
+      "resolves_on": "2026-12-03",
+      "probability": 0.76,
+      "outcome": 0
+    },
+    {
+      "id": "e119fe30-495d-4ef4-ad72-11c080f90a53",
+      "cause": "unlucky",
+      "note": "Made 62 days ahead with a first-print spread of about 75k; 55% was reasonable and the first print was -6,000.",
+      "topic": "Jobs",
+      "resolves_on": "2026-12-04",
+      "probability": 0.55,
+      "outcome": 0
+    },
+    {
+      "id": "manifold-Np0QUuA96q",
+      "cause": "other",
+      "note": "Research found no Tier-1 original report by Nov 30 and gave 20%; the resolution was met anyway, so the Tier-1 bar was read more loosely.",
+      "topic": "Economy",
+      "resolves_on": "2026-12-04",
+      "probability": 0.2,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-5197570",
+      "cause": "overconfident",
+      "note": "85% on a snippet-only poll while a hold report and a conflicting rate level were left unresolved; the hike did not come.",
+      "topic": "Economy",
+      "resolves_on": "2026-12-04",
+      "probability": 0.85,
+      "outcome": 0
+    },
+    {
+      "id": "polymarket-7433090",
+      "cause": "overconfident",
+      "note": "72% with no transcript count of past speeches and no opened source; a keynote saying a specific phrase needed a counted rate.",
+      "topic": "Politics",
+      "resolves_on": "2026-12-05",
+      "probability": 0.72,
+      "outcome": 0
+    }
+  ],
+  "checklist_items": {
+    "Politics": [
+      "For a question on whether a named person will say a phrase or meet another person, count how often it happened on the last 5 to 10 comparable occasions from transcripts or dated reports, and state the count with the occasions listed; if no transcript or dated report opens, say plainly that the rate is uncounted."
+    ]
+  },
+  "checklist_added": {
+    "Politics": [
+      "For a question on whether a named person will say a phrase or meet another person, count how often it happened on the last 5 to 10 comparable occasions from transcripts or dated reports, and state the count with the occasions listed; if no transcript or dated report opens, say plainly that the rate is uncounted."
+    ]
+  },
+  "checklist_dropped": {
+    "Politics": [
+      "List the latest polls from at least three pollsters, independent and government-aligned ones included, with fieldwork dates and sample sizes, and the polling error in the country's last two elections measured against the electoral board's official results."
+    ]
+  },
+  "checklist_version": 4,
+  "saved_on": "2026-12-06"
+}
