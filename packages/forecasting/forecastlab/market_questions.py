@@ -1,11 +1,11 @@
 """Questions borrowed from Polymarket, Manifold and Kalshi, resolved by the market they come from.
 
 Selection is a fixed rule (``SELECTION_VERSION``): yes/no markets on economics, finance,
-politics, geopolitics, world affairs, technology and crypto; closing in 2 to 10 days; at
+politics, geopolitics, world affairs, technology and crypto; closing in 2 to 10 days (Tech: 2 to 30, since v10); at
 least ``MIN_VOLUME`` ($2,500, since v7; $1,000 for Tech, since v8) traded; a price between 5% and 95% (near-certain questions say nothing
 about skill); one market per Polymarket event, so siblings such as "who will be prime
 minister" do not crowd the sample; topics taken in turn, at most ``TOPIC_LIMIT`` per topic
-and ``DAILY_LIMIT`` in all a day.
+(Tech: 12, since v10) and ``DAILY_LIMIT`` in all a day.
 
 v2 (2026-10-07) also skips "who will be the next prime minister/president" markets. Their
 trading closes on election day, but they settle only when someone takes office, often
@@ -58,6 +58,21 @@ day). The rule adds no forecasts by itself: the 2026-11-18 pool run with it drop
 questions, as many as were forecast that day without it, because Politics had no other new candidate. What it does is
 stop paying for research that does not succeed and keep Politics' places free for the days the pool has other events.
 
+v10 (2026-12-07, owner's call) takes every Tech question. Tech is the one topic where Claude's own forecast beats the
+market's price: on the 38 decided Tech questions from real-money markets (Polymarket and Kalshi) Claude's Brier score is
+0.117 against the market's 0.165 and it called the right side 35 times against the market's 30 (a bootstrap by result day
+puts 91% of resamples below zero: promising, not yet proven). On Crypto, Economy, Politics and World the market is ahead,
+by 0.037 to 0.059. But the 2 to 10 day window let in only 1 or 2 Tech questions a day. A read-only supply run on
+2026-12-06 with a 2 to 30 day window found 53 new Polymarket Tech candidates (one per event) and 31 Kalshi Tech
+candidates, against 1 and 2 in the 2 to 10 day window; most close on December 31. So Tech now has its own limits: a
+closing window of 2 to 30 days (``TOPIC_MAX_DAYS``, ``max_days``), up to 12 questions a day (``TOPIC_LIMITS``,
+``topic_limit``) and a cluster cap of 60 (``TOPIC_CLUSTER_LIMITS``, ``cluster_limit``); ``DAILY_LIMIT`` rises from 18 to
+28 (12 Tech plus up to 4 for each of the other four topics). The events fetch follows full pages (``offset``, at most
+``MAX_EVENT_PAGES`` per tag) so a tag with more than 100 events in the window is read in full. Every other topic is
+unchanged: 2 to 10 days, 4 a day, clusters of 5. Most of these Tech questions settle on one day, December 31, so their
+results arrive together and a bootstrap by result day will stay wide; the aim is about 130 Tech results by early
+January instead of 38.
+
 Manifold (``MANIFOLD_SELECTION_VERSION``, added 2026-10-07; v2 on 2026-10-25 raised the limit
 from 4 to 10 under the v3 window and topic cap; v3 on 2026-11-04 adds the v5 cluster and asset caps; v4 on 2026-11-18 adds the v9 post-count rule) adds up to ``MANIFOLD_DAILY_LIMIT``
 more questions a day from Manifold's economics, politics, technology and world topics, under
@@ -74,7 +89,8 @@ did worst against the price: on the 57 decided Manifold questions Claude scored 
 ("large amounts of time-off requests reported"), which once-a-day research cannot pin down. Questions already
 selected still resolve and count; ``pool`` still reports Manifold's funnel.
 
-Kalshi (``KALSHI_SELECTION_VERSION``, added 2026-11-10) adds up to ``KALSHI_DAILY_LIMIT`` Tech questions a day from its
+Kalshi (``KALSHI_SELECTION_VERSION``, added 2026-11-10; v2 on 2026-12-07 widens the window to Tech's 30 days and raises
+the limit from 4 to 8) adds up to ``KALSHI_DAILY_LIMIT`` Tech questions a day from its
 Science and Technology series (weekly "Best AI" leaderboards, release-date markets), under the same window, price band
 and one-per-event rule. It leaves out binary markets that are a threshold on a live number (``strike_type`` other than
 custom), because once-a-day research cannot judge them, and markets whose best bid and ask are more than
@@ -104,7 +120,7 @@ from typing import Any
 
 from forecastlab import live_counts
 
-SELECTION_VERSION = "polymarket_selection_v9"
+SELECTION_VERSION = "polymarket_selection_v10"
 MARKET_METHOD = "market_price_v1"
 GAMMA = "https://gamma-api.polymarket.com"
 USER_AGENT = "ForecastLab/0.3 (+https://github.com/nikoamoretti/forecastlab)"
@@ -116,11 +132,15 @@ RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 TOPICS = {"economy": "Economy", "finance": "Economy", "politics": "Politics", "geopolitics": "World",
           "world": "World", "tech": "Tech", "crypto": "Crypto"}
 MIN_DAYS, MAX_DAYS = 2, 10
+# Topics whose markets may close further out than MAX_DAYS (v10): Tech takes every question closing in 2 to 30 days.
+TOPIC_MAX_DAYS: dict[str, int] = {"Tech": 30}
 MIN_VOLUME = 2_500
 # Topics that take their markets at a lower traded-volume floor (v8): Tech has the edges under test and too few results.
 TOPIC_MIN_VOLUME: dict[str, int] = {"Tech": 1_000}
 MIN_PRICE, MAX_PRICE = 0.05, 0.95
-DAILY_LIMIT = 18
+DAILY_LIMIT = 28  # v10: 12 Tech plus up to TOPIC_LIMIT for each of the other four topics
+EVENT_PAGE_SIZE = 100  # events asked for per request
+MAX_EVENT_PAGES = 5  # pages per tag (v10): a full page is followed by the next one, up to this many
 # Markets that settle when someone takes office, not when trading closes.
 SLOW_SETTLING = re.compile(r"\bnext (prime minister|president|chancellor|premier|pm|leader|speaker)\b", re.IGNORECASE)
 # Rules that allow settling this long after the listed end date mark a slow-settling market.
@@ -128,8 +148,12 @@ LATE_SETTLING = timedelta(days=30)
 RULES_DATE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)"
                         r" (\d{1,2}),? (\d{4})\b")
 TOPIC_LIMIT = 4
+# Topics that take more questions a day than TOPIC_LIMIT (v10).
+TOPIC_LIMITS: dict[str, int] = {"Tech": 12}
 # Pending questions in one topic resolving within CLUSTER_DAYS of each other hinge on much the same news.
 CLUSTER_LIMIT = 5
+# Tech questions mostly settle together on one day (December 31), so its cluster may hold more (v10).
+TOPIC_CLUSTER_LIMITS: dict[str, int] = {"Tech": 60}
 CLUSTER_DAYS = 1
 # Several price thresholds or windows on one asset are one bet.
 ASSET_LIMIT = 2
@@ -229,6 +253,21 @@ def volume_floor(topic: str) -> int:
     return TOPIC_MIN_VOLUME.get(topic, MIN_VOLUME)
 
 
+def max_days(topic: str) -> int:
+    """How many days ahead a market of ``topic`` may close (v10: 30 for Tech, ``MAX_DAYS`` for the rest)."""
+    return TOPIC_MAX_DAYS.get(topic, MAX_DAYS)
+
+
+def topic_limit(topic: str) -> int:
+    """The most questions of ``topic`` one ``select`` call takes (v10: 12 for Tech, ``TOPIC_LIMIT`` for the rest)."""
+    return TOPIC_LIMITS.get(topic, TOPIC_LIMIT)
+
+
+def cluster_limit(topic: str) -> int:
+    """The most pending questions of ``topic`` that may resolve within ``CLUSTER_DAYS`` of one another."""
+    return TOPIC_CLUSTER_LIMITS.get(topic, CLUSTER_LIMIT)
+
+
 # A market on how many posts someone makes in a window names what is counted in its title, mostly with the number:
 # "post 320-339 tweets", "200+ Truth Social posts", "fewer than 100 posts".
 POST_NOUN = re.compile(r"\b(?:posts?|tweets?|retweets?)\b", re.IGNORECASE)
@@ -250,7 +289,7 @@ def is_post_count(question: str, rules: str, now: datetime) -> bool:
 
 
 def _polymarket_reject(market: dict[str, Any], price: float | None, volume: float, now: datetime,
-                       floor: int = MIN_VOLUME) -> str | None:
+                       floor: int = MIN_VOLUME, days: int = MAX_DAYS) -> str | None:
     """The first rule a market fails (None if it passes), in the order the rule has always been applied."""
     closes = market.get("endDate")
     if market.get("closed"):
@@ -265,7 +304,7 @@ def _polymarket_reject(market: dict[str, Any], price: float | None, volume: floa
         return "price_band"
     if SLOW_SETTLING.search(market.get("question") or ""):
         return "next_leader"
-    if not now + timedelta(days=MIN_DAYS) <= _parse_time(closes) <= now + timedelta(days=MAX_DAYS):
+    if not now + timedelta(days=MIN_DAYS) <= _parse_time(closes) <= now + timedelta(days=days):
         return "window"
     if settles_late(market.get("description") or "", _parse_time(closes)):
         return "settles_late"
@@ -283,7 +322,7 @@ def _volume_band(volume: float) -> str:
     return next(name for name, low, high in VOLUME_BANDS if low <= volume < high)
 
 
-def _window_side(closes: Any, now: datetime) -> str:
+def _window_side(closes: Any, now: datetime, days: int = MAX_DAYS) -> str:
     """Where a market's end date sits against the closing window, for the funnel only."""
     try:
         moment = _parse_time(str(closes))
@@ -293,7 +332,7 @@ def _window_side(closes: Any, now: datetime) -> str:
         return "no_end_date"
     if moment < now + timedelta(days=MIN_DAYS):
         return "ends_too_soon"
-    return "ends_in_window" if moment <= now + timedelta(days=MAX_DAYS) else "ends_too_late"
+    return "ends_in_window" if moment <= now + timedelta(days=days) else "ends_too_late"
 
 
 def candidates(now: datetime, fetch: Fetch = fetch_json, stats: Stats | None = None) -> list[dict[str, Any]]:
@@ -302,13 +341,19 @@ def candidates(now: datetime, fetch: Fetch = fetch_json, stats: Stats | None = N
     ``stats``, if given, counts the funnel (events and markets fetched per tag, markets dropped per rule)
     without changing what is returned.
     """
-    window = {"closed": "false", "active": "true", "limit": "100", "order": "volume", "ascending": "false",
-              "end_date_min": _iso(now + timedelta(days=MIN_DAYS)), "end_date_max": _iso(now + timedelta(days=MAX_DAYS))}
+    window = {"closed": "false", "active": "true", "limit": str(EVENT_PAGE_SIZE), "order": "volume", "ascending": "false",
+              "end_date_min": _iso(now + timedelta(days=MIN_DAYS))}
     found: dict[str, dict[str, Any]] = {}
     band_events: dict[str, set[str]] = {}  # funnel only: events with a market passing every rule but the volume floor
     for tag, topic in TOPICS.items():
-        floor = volume_floor(topic)
-        events = fetch(f"{GAMMA}/events?{urllib.parse.urlencode(window | {'tag_slug': tag})}")
+        floor, days = volume_floor(topic), max_days(topic)
+        query = window | {"tag_slug": tag, "end_date_max": _iso(now + timedelta(days=days))}
+        events: list[dict[str, Any]] = []
+        for page in range(MAX_EVENT_PAGES):  # a full page may have more behind it; a short one is the last
+            batch = fetch(f"{GAMMA}/events?{urllib.parse.urlencode(query | ({'offset': str(page * EVENT_PAGE_SIZE)} if page else {}))}")
+            events += batch
+            if len(batch) < EVENT_PAGE_SIZE:
+                break
         _count(stats, f"events:{tag}", len(events))
         for event in events:
             if event["id"] in found:
@@ -317,14 +362,14 @@ def candidates(now: datetime, fetch: Fetch = fetch_json, stats: Stats | None = N
             eligible = []
             for market in event.get("markets", []):
                 _count(stats, f"markets:{tag}")
-                _count(stats, f"fetched:{_window_side(market.get('endDate'), now)}")
+                _count(stats, f"fetched:{_window_side(market.get('endDate'), now, days)}")
                 price = _yes_price(market)
                 volume = float(market.get("volumeNum") or 0)
-                if stats is not None and _polymarket_reject(market, price, float("inf"), now) is None:
+                if stats is not None and _polymarket_reject(market, price, float("inf"), now, days=days) is None:
                     band = _volume_band(volume)
                     _count(stats, f"volume_band:markets:{band}")
                     band_events.setdefault(band, set()).add(str(event["id"]))
-                reason = _polymarket_reject(market, price, volume, now, floor)
+                reason = _polymarket_reject(market, price, volume, now, floor, days)
                 if reason:
                     _count(stats, f"drop:{reason}")
                     continue
@@ -371,7 +416,7 @@ def _near(a: dict[str, Any], b: dict[str, Any]) -> bool:
 def _crowd(item: dict[str, Any], held: list[dict[str, Any]]) -> str | None:
     """Which cap ("cluster" or "asset") the pending questions in ``held`` already fill around ``item``, else None."""
     near = [other for other in held if _near(item, other)]
-    if sum(other.get("topic") == item["topic"] for other in near) >= CLUSTER_LIMIT:
+    if sum(other.get("topic") == item["topic"] for other in near) >= cluster_limit(item["topic"]):
         return "cluster"
     asset = asset_of(item.get("question") or "")
     if asset is not None and sum(asset_of(other.get("question") or "") == asset for other in near) >= ASSET_LIMIT:
@@ -414,7 +459,7 @@ def select(pool: list[dict[str, Any]], seen: set[str], limit: int = DAILY_LIMIT,
     chosen: list[dict[str, Any]] = []
     while len(chosen) < limit and any(by_topic.values()):
         for topic in sorted(by_topic):
-            while by_topic[topic] and taken[topic] < TOPIC_LIMIT and len(chosen) < limit:
+            while by_topic[topic] and taken[topic] < topic_limit(topic) and len(chosen) < limit:
                 item = by_topic[topic].pop(0)
                 if _event_key(item) and _event_key(item) in open_events:
                     _count(stats, f"select:event_already_open:{topic}")
@@ -561,14 +606,14 @@ def manifold_resolution(market_id: str, fetch: Fetch = fetch_json) -> dict[str, 
     return {"status": "cancelled"}
 
 
-KALSHI_SELECTION_VERSION = "kalshi_selection_v1"
+KALSHI_SELECTION_VERSION = "kalshi_selection_v2"
 KALSHI_METHOD = "kalshi_price_v1"
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 KALSHI_CATEGORY = "Science and Technology"
 KALSHI_TOPIC = "Tech"
 KALSHI_MIN_VOLUME = 1_000  # contracts
 KALSHI_MAX_SPREAD = 0.10
-KALSHI_DAILY_LIMIT = 4
+KALSHI_DAILY_LIMIT = 8  # kalshi_selection_v2 (was 4); select applies the Tech topic limit (12) per call
 KALSHI_MAX_PAGES = 100  # about 29 pages exist; a cursor that never ends must not hang the run
 
 
@@ -602,7 +647,7 @@ def _kalshi_reject(market: dict[str, Any], now: datetime) -> tuple[str, float | 
         closes = _parse_time(str(market.get("close_time")))
     except ValueError:
         return "window", None
-    if closes.tzinfo is None or not now + timedelta(days=MIN_DAYS) <= closes <= now + timedelta(days=MAX_DAYS):
+    if closes.tzinfo is None or not now + timedelta(days=MIN_DAYS) <= closes <= now + timedelta(days=max_days(KALSHI_TOPIC)):
         return "window", None
     if market.get("strike_type") not in (None, "", "custom"):
         return "numeric_strike", None
@@ -629,7 +674,7 @@ def kalshi_candidates(now: datetime, fetch: Fetch = fetch_json, stats: Stats | N
     rows = fetch(f"{KALSHI}/series?{urllib.parse.urlencode({'category': KALSHI_CATEGORY})}").get("series", [])
     series = [row["ticker"] for row in rows if row.get("category") == KALSHI_CATEGORY]
     query = {"status": "open", "min_close_ts": str(int((now + timedelta(days=MIN_DAYS)).timestamp())),
-             "max_close_ts": str(int((now + timedelta(days=MAX_DAYS)).timestamp())), "mve_filter": "exclude", "limit": "1000"}
+             "max_close_ts": str(int((now + timedelta(days=max_days(KALSHI_TOPIC))).timestamp())), "mve_filter": "exclude", "limit": "1000"}
     by_event: dict[str, list[tuple[float, dict[str, Any], float, str]]] = {}
     cursor = ""
     for _ in range(KALSHI_MAX_PAGES + 1):

@@ -11,18 +11,29 @@ import pytest
 
 from forecastlab.live_counts import NO_TALLY
 from forecastlab.market_questions import (
+    CLUSTER_LIMIT,
+    DAILY_LIMIT,
+    EVENT_PAGE_SIZE,
+    KALSHI_DAILY_LIMIT,
     KALSHI_MAX_PAGES,
+    MANIFOLD_DAILY_LIMIT,
+    MAX_DAYS,
+    MAX_EVENT_PAGES,
+    TOPIC_LIMIT,
     asset_of,
     candidates,
+    cluster_limit,
     is_post_count,
     kalshi_candidates,
     kalshi_question,
     kalshi_resolution,
     manifold_candidates,
     manifold_resolution,
+    max_days,
     resolution,
     select,
     settles_late,
+    topic_limit,
     volume_floor,
 )
 from forecastlab_api.track_record import build_track_record
@@ -311,7 +322,7 @@ def test_manifold_is_not_read_while_its_daily_limit_is_zero(tmp_path: Path) -> N
     directory = script.prepare(NOW, artifacts, no_manifold)
     assert directory is not None
     selected = json.loads((directory / "questions.json").read_text())
-    assert selected["selection"] == "polymarket_selection_v9+manifold_selection_v5+kalshi_selection_v1"
+    assert selected["selection"] == "polymarket_selection_v10+manifold_selection_v5+kalshi_selection_v2"
     ids = [q["id"] for q in selected["questions"]]
     assert "polymarket-m1" in ids and any(i.startswith("kalshi-") for i in ids)
     assert not [i for i in ids if i.startswith("manifold-")]
@@ -326,7 +337,7 @@ def test_manifold_questions_join_the_daily_set_with_their_own_benchmark(tmp_path
     assert directory is not None
     selected = json.loads((directory / "questions.json").read_text())
     by_id = {q["id"]: q for q in selected["questions"]}
-    assert selected["selection"] == "polymarket_selection_v9+manifold_selection_v5+kalshi_selection_v1"
+    assert selected["selection"] == "polymarket_selection_v10+manifold_selection_v5+kalshi_selection_v2"
     assert {"polymarket-m1", "manifold-f1", "manifold-f7"} <= set(by_id)
     assert by_id["manifold-f1"]["resolution_criteria"] == "Rules for f1."
     assert "market_price" not in json.dumps(selected)
@@ -369,7 +380,7 @@ KALSHI_PAGES = {
         _kalshi("KXLLM1-26OCT15-GEMINI", "KXLLM1-26OCT15", title="Best AI this week", yes_sub_title="Gemini", volume_fp="14839.00"),
         _kalshi("KXPOL-1", "KXPOL-1"), _kalshi("SPORTS-1", "SPORTS-1"),  # other categories
         _kalshi("KXNUM-1", "KXNUM-1", market_type="scalar"),
-        _kalshi("KXNUM-2", "KXNUM-2", close_time="2026-10-30T00:00:00Z"),
+        _kalshi("KXNUM-2", "KXNUM-2", close_time="2026-11-30T00:00:00Z"),
         _kalshi("KXNUM-3", "KXNUM-3", strike_type="greater"),
         _kalshi("KXNUM-4", "KXNUM-4", yes_bid_dollars="0.0000"),
         _kalshi("KXNUM-5", "KXNUM-5", yes_ask_dollars=""),
@@ -392,7 +403,7 @@ def kalshi_fetch(url: str):
         return {"series": _KALSHI_SERIES}
     if "api.elections.kalshi.com/trade-api/v2/markets?" in url:
         assert "status=open" in url and "mve_filter=exclude" in url and "limit=1000" in url
-        assert f"min_close_ts={int(NOW.timestamp()) + 2 * 86_400}" in url and f"max_close_ts={int(NOW.timestamp()) + 10 * 86_400}" in url
+        assert f"min_close_ts={int(NOW.timestamp()) + 2 * 86_400}" in url and f"max_close_ts={int(NOW.timestamp()) + 30 * 86_400}" in url
         return KALSHI_PAGES[url.split("cursor=")[1] if "cursor=" in url else ""]
     if "api.elections.kalshi.com/trade-api/v2/markets/" in url:
         ticker = url.rsplit("/", 1)[1]
@@ -480,7 +491,7 @@ def test_kalshi_questions_join_the_daily_set_after_manifold_with_their_own_bench
     assert directory is not None
     selected = json.loads((directory / "questions.json").read_text())
     ids = [q["id"] for q in selected["questions"]]
-    assert selected["selection"] == "polymarket_selection_v9+manifold_selection_v5+kalshi_selection_v1"
+    assert selected["selection"] == "polymarket_selection_v10+manifold_selection_v5+kalshi_selection_v2"
     assert ids[-3:] == ["kalshi-KXGPT-ASTRA61", "kalshi-KXLLM1-26OCT15-CLAUDE", "kalshi-KX-HY-26OCT15-A"]  # most traded first
     assert "manifold-f1" in ids[:-3]
     assert "market_price" not in json.dumps(selected)
@@ -582,7 +593,7 @@ def test_pool_lists_the_kalshi_funnel_and_the_ids_it_chose(tmp_path: Path, capsy
     result = script.pool(NOW, artifacts, kalshi_fetch)
     assert result["kalshi"]["candidates:kalshi"] == 3 and result["kalshi"]["select:chosen:Tech"] == 3
     out = capsys.readouterr().out
-    assert "KALSHI funnel (limit 4):" in out and "chosen ids: kalshi-" in out and "chosen ids: polymarket-m1" in out
+    assert "KALSHI funnel (limit 8):" in out and "chosen ids: kalshi-" in out and "chosen ids: polymarket-m1" in out
     assert "market_price" not in out and "0.52" not in out
     assert list(artifacts.iterdir()) == []
 
@@ -737,7 +748,7 @@ def test_pool_counts_each_rule_and_changes_nothing(tmp_path: Path, capsys: pytes
 def test_volume_floor_is_two_thousand_five_hundred_and_kept_per_question(tmp_path: Path) -> None:
     from forecastlab.market_questions import MIN_VOLUME, SELECTION_VERSION
 
-    assert (MIN_VOLUME, SELECTION_VERSION) == (2_500, "polymarket_selection_v9")
+    assert (MIN_VOLUME, SELECTION_VERSION) == (2_500, "polymarket_selection_v10")
     events = {"economy": [
         {"id": "a", "slug": "a", "markets": [_market("ma", "Will A happen?", 0.5, 2_600)]},
         {"id": "b", "slug": "b", "markets": [_market("mb", "Will B happen?", 0.5, 2_400)]}]}
@@ -986,3 +997,113 @@ def test_a_tech_question_priced_only_by_kalshi_is_included_in_the_second_look(tm
     out = tmp_path / "scratch" / "packet.json"
     assert script.second_look_export(directory, out, today="2026-11-11") == 1
     assert _ids(out) == ["kalshi-KXGPT-ASTRA61"] and json.loads(out.read_text())[0]["market_price"] == 0.52
+
+
+# --- selection v10: every Tech question -----------------------------------------------------------------------------
+
+
+def _tag_of(url: str) -> str:
+    return url.split("tag_slug=")[1].split("&")[0]
+
+
+def test_tech_closes_up_to_thirty_days_out_and_every_other_topic_still_ten() -> None:
+    assert (max_days("Tech"), max_days("Politics"), max_days("Crypto"), MAX_DAYS) == (30, 10, 10, 10)
+    day25 = "2026-11-01T12:00:00Z"  # 25 days after NOW
+    events = {"tech": [{"id": "t", "slug": "t", "markets": [_market("mt", "Will T happen?", 0.5, 5_000, ends=day25)]}],
+              "politics": [{"id": "p", "slug": "p", "markets": [_market("mp", "Will P happen?", 0.5, 5_000, ends=day25)]}]}
+    stats: dict[str, int] = {}
+    seen_urls: list[str] = []
+
+    def fetch(url: str) -> list:
+        seen_urls.append(url)
+        return events.get(_tag_of(url), [])
+
+    assert [(c["market_id"], c["topic"]) for c in candidates(NOW, fetch, stats)] == [("mt", "Tech")]
+    assert stats["drop:window"] == 1 and stats["candidates:tech"] == 1
+    assert stats["fetched:ends_in_window"] == 1 and stats["fetched:ends_too_late"] == 1  # judged per topic
+    by_tag = {_tag_of(u): u for u in seen_urls}
+    assert "end_date_max=2026-11-06T12%3A00%3A00Z" in by_tag["tech"]  # 30 days
+    assert "end_date_max=2026-10-17T12%3A00%3A00Z" in by_tag["politics"]  # 10 days
+    assert "end_date_max=2026-10-17T12%3A00%3A00Z" in by_tag["crypto"]
+
+
+def test_select_takes_twelve_tech_but_four_of_another_topic_in_one_call() -> None:
+    assert (topic_limit("Tech"), topic_limit("Politics"), TOPIC_LIMIT, DAILY_LIMIT) == (12, 4, 4, 28)
+    pool = ([_cand(f"t{i}", "2026-12-31", "Tech", volume=1000 - i) for i in range(20)]
+            + [_cand(f"p{i}", "2026-10-12", "Politics", volume=500 - i) for i in range(10)])
+    stats: dict[str, int] = {}
+    chosen = select(pool, set(), stats=stats)
+    assert sum(c["topic"] == "Tech" for c in chosen) == 12 and sum(c["topic"] == "Politics" for c in chosen) == 4
+    assert stats["select:left_at_topic_limit:Tech"] == 8 and stats["select:left_at_topic_limit:Politics"] == 6
+
+
+def test_the_cluster_cap_is_sixty_for_tech_and_five_for_another_topic() -> None:
+    assert (cluster_limit("Tech"), cluster_limit("Politics"), CLUSTER_LIMIT) == (60, 5, 5)
+    tech = [_pend(f"p{i}", "2026-12-31", "Tech", question=f"Tech item {i}?") for i in range(59)]
+    assert [c["id"] for c in select([_cand("t", "2026-12-31", "Tech")], set(), pending=tech)] == ["t"]  # the 60th
+    tech.append(_pend("p59", "2026-12-31", "Tech", question="Tech item 59?"))
+    stats: dict[str, int] = {}
+    assert select([_cand("t", "2026-12-31", "Tech")], set(), pending=tech, stats=stats) == []
+    assert stats["select:cluster_cap:Tech"] == 1
+    other = [_pend(f"o{i}", "2026-12-31") for i in range(5)]
+    assert select([_cand("o", "2026-12-31")], set(), pending=other) == []
+
+
+def test_kalshi_takes_a_thirty_day_window_and_eight_questions_a_day() -> None:
+    assert (KALSHI_DAILY_LIMIT, max_days("Tech"), MANIFOLD_DAILY_LIMIT) == (8, 30, 0)
+    urls: list[str] = []
+
+    def fetch(url: str):
+        if "/series?" in url:
+            return {"series": [{"ticker": "KXT", "category": "Science and Technology"}]}
+        urls.append(url)
+        return {"markets": [
+            _kalshi(f"KXT-{i}", f"KXT-{i}", close_time="2026-11-01T00:00:00Z") for i in range(10)]
+            + [_kalshi("KXT-LATE", "KXT-LATE", close_time="2026-11-20T00:00:00Z")]}
+
+    stats: dict[str, int] = {}
+    found = kalshi_candidates(NOW, fetch, stats)
+    assert len(found) == 10 and stats["drop:window"] == 1  # 25 days is in, 44 days is out
+    assert f"max_close_ts={int(NOW.timestamp()) + 30 * 86_400}" in urls[0]
+    assert len(select(found, set(), KALSHI_DAILY_LIMIT)) == 8
+
+
+def _event(i: int, ends: str = "2026-10-15T00:00:00Z") -> dict:
+    return {"id": f"e{i}", "slug": f"e{i}", "markets": [_market(f"m{i}", f"Will {i} happen?", 0.5, 5_000, ends=ends)]}
+
+
+def test_the_events_fetch_pages_while_a_page_is_full_and_stops_at_a_short_one() -> None:
+    pages = {0: [_event(i) for i in range(100)], 100: [_event(i) for i in range(100, 200)], 200: [_event(i) for i in range(200, 230)]}
+    urls: list[str] = []
+
+    def fetch(url: str) -> list:
+        if _tag_of(url) != "economy":
+            return []
+        urls.append(url)
+        assert "limit=100" in url
+        offset = int(url.split("offset=")[1].split("&")[0]) if "offset=" in url else 0
+        return pages[offset]
+
+    stats: dict[str, int] = {}
+    found = candidates(NOW, fetch, stats)
+    assert len(urls) == 3 and "offset" not in urls[0] and "offset=100" in urls[1] and "offset=200" in urls[2]
+    assert stats["events:economy"] == 230 and len(found) == 230  # counted over all pages
+
+
+def test_the_events_fetch_stops_after_the_page_limit_and_after_an_exact_hundred() -> None:
+    asked: list[str] = []
+
+    def endless(url: str) -> list:
+        if _tag_of(url) == "economy":
+            asked.append(url)
+            return [_event(len(asked) * 1000 + i) for i in range(EVENT_PAGE_SIZE)]
+        return []
+
+    stats: dict[str, int] = {}
+    candidates(NOW, endless, stats)
+    assert len(asked) == MAX_EVENT_PAGES == 5 and stats["events:economy"] == 500
+    asked.clear()
+    # a page of exactly 100 asks for one more; the empty page after it ends the loop
+    full_then_empty = lambda url: ([_event(i) for i in range(EVENT_PAGE_SIZE)] if "offset=" not in url else []) if _tag_of(url) == "economy" else []  # noqa: E731
+    stats = {}
+    assert len(candidates(NOW, full_then_empty, stats)) == 100 and stats["events:economy"] == 100

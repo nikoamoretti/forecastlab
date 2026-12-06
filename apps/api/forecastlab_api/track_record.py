@@ -237,6 +237,8 @@ CALIBRATED = "claude_calibrated_v1"
 CALIBRATED_FROM = date(2026, 10, 31)
 # The research upgrade (5 research passes) applies to forecasts made from this day.
 DEEPER_RESEARCH_FROM = date(2026, 11, 9)
+# From this day the market selection takes every Tech question (polymarket_selection_v10): closing in 2 to 30 days, up to 12 a day.
+MORE_TECH_FROM = date(2026, 12, 7)
 # Milestones drawn on the "Are we improving?" chart, in plain words.
 CHANGES = (
     {"date": WEIGHTED_FROM, "label": "Weighted by track record"},
@@ -245,6 +247,7 @@ CHANGES = (
     {"date": ANCHORED_FROM, "label": "Call anchored to market"},
     {"date": OWN_CALL_FROM, "label": "Call is Claude’s own forecast"},
     {"date": SECOND_LOOK_CALL_FROM, "label": "Second look on big disagreements"},
+    {"date": MORE_TECH_FROM, "label": "Every Tech question"},
 )
 # "Before / after" splits forecasts made on or after this day against earlier ones.
 PROGRESS_SPLIT = CORRECTED_CALL_FROM

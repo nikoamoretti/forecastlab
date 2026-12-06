@@ -335,7 +335,9 @@ def fill(args: argparse.Namespace) -> None:
     dirs = question_dirs(branch, found.group(1), settings.base_branch, create=True)
     checklists = load_checklists(ROOT / CHECKLIST_FILE)
     each = runs_per_question(passes)
-    left = settings.daily_run_cap if settings.provider == "claude" else None  # the cloud has no ledger: the cap is per fill
+    # the cloud has no ledger: the cap is per fill, and cloud_run_cap (the paid fallback's budget) wins over daily_run_cap
+    cap = settings.cloud_run_cap if settings.cloud_run_cap is not None else settings.daily_run_cap
+    left = cap if settings.provider == "claude" else None
     changed = []
     for directory in dirs:
         path = directory / RESEARCH_FILE
@@ -347,6 +349,10 @@ def fill(args: argparse.Namespace) -> None:
                           by=by, passes=passes, checklists=checklists)
         if left is not None:
             left -= result["runs"]
+            known = set(saved.get("findings", {})) | set(result["findings"]) | set(result["failed"])
+            waiting = sum(t["id"] not in known for t in tasks(directory))
+            if waiting:
+                log(f"{directory.name}: the cloud run cap of {cap} leaves {waiting} question(s) without research")
         if not result["runs"]:
             log(f"{directory.name}: every question already has research (or the run cap is reached)")
             continue
