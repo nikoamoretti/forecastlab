@@ -148,6 +148,7 @@ jobs:
           # Read-only: fetches like prepare, writes nothing, commits nothing.
           uv sync --frozen
           { echo '```'; uv run --frozen python scripts/market_questions.py pool; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo '```'; uv run --frozen python scripts/pool_sweep.py; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Probe the market APIs
         if: env.STEP == 'probe'
         run: |
