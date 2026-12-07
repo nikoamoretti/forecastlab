@@ -1,17 +1,21 @@
 {
   "cells": [
     {
+      "brier": 0.23337274112877637,
       "entry_id": "e13ca0db7b60dd57",
+      "log_loss": 0.6598800795770063,
       "method": "statistical_baseline_v1",
-      "outcome": null,
+      "outcome": 1,
       "probability": 0.5169133192389006,
       "release_event": "dgs10-2026-12-04",
       "status": "forecasted"
     },
     {
+      "brier": 0.20249999999999996,
       "entry_id": "e13ca0db7b60dd57",
+      "log_loss": 0.5978370007556204,
       "method": "claude_code_forecaster_v1 (post-freeze supplement)",
-      "outcome": null,
+      "outcome": 1,
       "probability": 0.55,
       "release_event": "dgs10-2026-12-04",
       "status": "forecasted"
@@ -24,27 +28,32 @@
     "claude_code_forecaster_v1 (post-freeze supplement)": {
       "assigned": 1,
       "forecasted": 1,
-      "mean_brier": null,
-      "mean_log_loss": null,
-      "resolved_forecasts": 0,
-      "uninformed_50pct_brier": null
+      "mean_brier": 0.20249999999999996,
+      "mean_log_loss": 0.5978370007556204,
+      "resolved_forecasts": 1,
+      "uninformed_50pct_brier": 0.25
     },
     "statistical_baseline_v1": {
       "assigned": 1,
       "forecasted": 1,
-      "mean_brier": null,
-      "mean_log_loss": null,
-      "resolved_forecasts": 0,
-      "uninformed_50pct_brier": null
+      "mean_brier": 0.23337274112877637,
+      "mean_log_loss": 0.6598800795770063,
+      "resolved_forecasts": 1,
+      "uninformed_50pct_brier": 0.25
     }
   },
   "outcomes": {
     "e13ca0db7b60dd57": {
-      "reason": "fred_initial_release_not_yet_published",
-      "status": "pending"
+      "basis": "alfred_initial_vintage",
+      "outcome": 1,
+      "prior_vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS10&cosd=2026-11-20&coed=2026-12-04&vintage_date=2026-12-06",
+      "status": "resolved",
+      "value": "5.01",
+      "vintage_date": "2026-12-07",
+      "vintage_url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS10&cosd=2026-11-20&coed=2026-12-04&vintage_date=2026-12-07"
     }
   },
-  "resolved_entries": 0,
+  "resolved_entries": 1,
   "scored_on": "2026-12-07",
   "scoring_version": "prospective_artifact_scoring_v1",
   "total_entries": 1

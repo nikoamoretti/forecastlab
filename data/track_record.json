@@ -8,53 +8,53 @@
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20713183525947923,
+      "brier": 0.20656766996718293,
       "coin_flip_brier": 0.25,
       "forecasts": 438,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-07",
       "method": "combined_median_v1",
-      "resolved": 359,
-      "right": 249,
+      "resolved": 361,
+      "right": 251,
       "toss_ups": 4,
       "wrong": 106
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.20251581920903955,
+      "brier": 0.20196966292134833,
       "coin_flip_brier": 0.25,
       "forecasts": 433,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-07",
       "method": "claude_code_forecaster_v1",
-      "resolved": 354,
-      "right": 239,
+      "resolved": 356,
+      "right": 241,
       "toss_ups": 9,
       "wrong": 106
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
-      "brier": 0.13927142857142857,
+      "brier": 0.13310454545454545,
       "coin_flip_brier": 0.25,
       "forecasts": 49,
       "label": "Claude, second look",
       "last_forecast_on": "2026-12-07",
       "method": "claude_second_look_v1",
-      "resolved": 21,
-      "right": 16,
+      "resolved": 22,
+      "right": 17,
       "toss_ups": 1,
       "wrong": 4
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.16442399168027722,
+      "brier": 0.16287018264188236,
       "coin_flip_brier": 0.25,
       "forecasts": 156,
       "label": "Learned model",
       "last_forecast_on": "2026-12-07",
       "method": "learned_model_v1",
-      "resolved": 101,
-      "right": 77,
+      "resolved": 102,
+      "right": 78,
       "toss_ups": 0,
       "wrong": 24
     },
@@ -203,27 +203,27 @@
     },
     {
       "about": "A fixed rule based on past data, with no AI. The bar to beat.",
-      "brier": 0.2438389359458392,
+      "brier": 0.24352177852714033,
       "coin_flip_brier": 0.25,
       "forecasts": 36,
       "label": "Statistical baseline",
       "last_forecast_on": "2026-12-04",
       "method": "statistical_baseline_v1",
-      "resolved": 32,
-      "right": 15,
+      "resolved": 33,
+      "right": 16,
       "toss_ups": 0,
       "wrong": 17
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.19430596806511644,
+      "brier": 0.19286866666597974,
       "coin_flip_brier": 0.25,
       "forecasts": 208,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-07",
       "method": "claude_calibrated_v1",
-      "resolved": 146,
-      "right": 110,
+      "resolved": 148,
+      "right": 112,
       "toss_ups": 0,
       "wrong": 36
     },
@@ -255,14 +255,14 @@
     },
     {
       "about": "Kalshi's price when we forecast: the midpoint of its best bid and ask. Used for questions that come from Kalshi. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
-      "brier": 0.009025,
+      "brier": 0.0069624999999999965,
       "coin_flip_brier": 0.25,
       "forecasts": 11,
       "label": "Kalshi (benchmark)",
       "last_forecast_on": "2026-12-07",
       "method": "kalshi_price_v1",
-      "resolved": 1,
-      "right": 1,
+      "resolved": 2,
+      "right": 2,
       "toss_ups": 0,
       "wrong": 0
     }
@@ -394,6 +394,56 @@
   },
   "questions": [
     {
+      "actual": "5.01%",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.55
+      },
+      "detail": "Will the first published U.S. 10-year Treasury constant-maturity yield (FRED DGS10) for 2026-12-04 be above 4.94 percent?",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:39:57+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.55,
+          "rationale": "The official 10-year was 4.94 on 2026-11-27 and 4.93 on 2026-11-30 (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611), while CNBC had it near 4.965 on 2026-12-01 (https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html), about 2.5 bp above the strict threshold. Five-day windows rise about 50% of the time, but the November payrolls report lands on the target day itself (https://www.bls.gov/schedule/2026/12_sched_list.htm), so the spread is wide (roughly 12 bp) and a tie at 4.94 counts as NO. A small edge from the pre-open level above the threshold is partly offset by that noise and the earlier 25 bp drop.",
+          "sources": [
+            "https://fred.stlouisfed.org/series/DGS10",
+            "https://www.federalreserve.gov/releases/h15/",
+            "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
+            "https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html",
+            "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+          ]
+        },
+        {
+          "method": "statistical_baseline_v1",
+          "probability": 0.5169133192389006
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.601437,
+          "raw": 0.55,
+          "results": 310,
+          "slope": 0.702707
+        }
+      ],
+      "id": "e13ca0db7b60dd57",
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-07",
+      "scored": true,
+      "series": "treasury_10y",
+      "series_label": "10-year U.S. Treasury yield",
+      "source": "prospective_daily_20261201",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10",
+      "status": "resolved",
+      "title": "Will the 10-year U.S. Treasury yield on Dec 4, 2026 be above 4.94%?",
+      "topic": "Interest rates",
+      "verdict": "right"
+    },
+    {
       "actual": "Polymarket: Yes",
       "call": {
         "members": 1,
@@ -512,6 +562,73 @@
       "status": "resolved",
       "title": "Will Ethereum reach $1,800 November 30-December 6?",
       "topic": "Crypto",
+      "verdict": "right"
+    },
+    {
+      "actual": "Kalshi: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.91
+      },
+      "detail": "If DeepSeek is the Highest usage model company model on OpenRouter Top Model by weekly usage on week of Nov 30, 2026, then the market resolves to Yes.\n\nThis event will resolve based on the updated values for the week of Nov 30, 2026. The \"Highest usage model company\" refers to the model author company of the single model with the greatest weekly token volume as displayed on the OpenRouter Top Models chart, not the company with the greatest aggregate token volume across all of its models.\n\nTied rankings shall be resolved using the publisher's official tie-breaking methodology; if none exists, all tied entities share the highest rank among them.\n\nIf multiple candidates are tied for a given rank, then their Contracts will resolve to $1/(the number of candidates tied), rounded down.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-01T12:40:12+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.91,
+          "rationale": "The OpenRouter weekly tokens list shows DeepSeek V4.1 Flash 1017 first at 107.3T (https://openrouter.ai/rankings), and for the week of Nov 9 it led at 55.4T tokens, more than three times the runner-up (https://officechai.com/ai/these-are-the-top-ai-models-on-openrouter-by-number-of-tokens-november-2026/, 2026-11-15). It also led the Oct 5-11 and Jul 27-Aug 2 weeks. The risks are that the page is undated, a non-DeepSeek model such as GPT 5.6 Luna could surge, and the author label could differ; the lead is large enough that none of these is likely.",
+          "sources": [
+            "https://openrouter.ai/rankings",
+            "https://openrouter.ai/rankings?view=week",
+            "https://officechai.com/ai/these-are-the-top-ai-models-on-openrouter-by-number-of-tokens-november-2026/",
+            "https://magica.com/news/chinese-models-openrouter-weekly-token-usage",
+            "https://technode.com/2026/08/05/deepseek-v4-flash-tops-openrouter-weekly-ranking-with-7-22-trillion-tokens/"
+          ]
+        },
+        {
+          "made_at": "2026-12-01T12:42:15.954522+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.94,
+          "rationale": "DeepSeek V4.1 Flash 1017 led the Nov 9 week at 55.4T tokens with more than three times the runner-up, and tops the live page at 107.3T; a single-model flip in a week is unlikely. Close to market."
+        },
+        {
+          "as_of": "2026-12-01",
+          "claude": 0.91,
+          "claude_weight": 0.389028,
+          "intercept": 0.101999,
+          "market": 0.93,
+          "method": "learned_model_v1",
+          "probability": 0.922958,
+          "results": 282,
+          "slope": 0.961637
+        },
+        {
+          "as_of": "2026-12-01",
+          "intercept": 0.270443,
+          "method": "claude_calibrated_v1",
+          "probability": 0.869467,
+          "raw": 0.91,
+          "results": 310,
+          "slope": 0.702707
+        },
+        {
+          "made_at": "2026-12-01T10:11:50.803434+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.93
+        }
+      ],
+      "id": "kalshi-KXTOPUSAGEAI-26NOV30-DEEP",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-07",
+      "scored": true,
+      "source": "prospective_markets_20261201",
+      "source_url": "https://kalshi.com/events/KXTOPUSAGEAI-26NOV30",
+      "status": "resolved",
+      "title": "Most popular AI this week: DeepSeek?",
+      "topic": "Tech",
       "verdict": "right"
     },
     {
@@ -23859,56 +23976,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.55
-      },
-      "detail": "Will the first published U.S. 10-year Treasury constant-maturity yield (FRED DGS10) for 2026-12-04 be above 4.94 percent?",
-      "forecasts": [
-        {
-          "made_at": "2026-12-01T12:39:57+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.55,
-          "rationale": "The official 10-year was 4.94 on 2026-11-27 and 4.93 on 2026-11-30 (https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611), while CNBC had it near 4.965 on 2026-12-01 (https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html), about 2.5 bp above the strict threshold. Five-day windows rise about 50% of the time, but the November payrolls report lands on the target day itself (https://www.bls.gov/schedule/2026/12_sched_list.htm), so the spread is wide (roughly 12 bp) and a tie at 4.94 counts as NO. A small edge from the pre-open level above the threshold is partly offset by that noise and the earlier 25 bp drop.",
-          "sources": [
-            "https://fred.stlouisfed.org/series/DGS10",
-            "https://www.federalreserve.gov/releases/h15/",
-            "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
-            "https://www.cnbc.com/2026/12/01/treasury-yields-bonds-fed.html",
-            "https://www.bls.gov/schedule/2026/12_sched_list.htm"
-          ]
-        },
-        {
-          "method": "statistical_baseline_v1",
-          "probability": 0.5169133192389006
-        },
-        {
-          "as_of": "2026-12-01",
-          "intercept": 0.270443,
-          "method": "claude_calibrated_v1",
-          "probability": 0.601437,
-          "raw": 0.55,
-          "results": 310,
-          "slope": 0.702707
-        }
-      ],
-      "id": "e13ca0db7b60dd57",
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-07",
-      "scored": true,
-      "series": "treasury_10y",
-      "series_label": "10-year U.S. Treasury yield",
-      "source": "prospective_daily_20261201",
-      "source_url": "https://fred.stlouisfed.org/series/DGS10",
-      "status": "pending",
-      "title": "Will the 10-year U.S. Treasury yield on Dec 4, 2026 be above 4.94%?",
-      "topic": "Interest rates",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.5
       },
       "detail": "A by-election for the Canadian federal electoral district of Brantford\u2014Brant South is currently scheduled to be held on December 7, 2026.\n\nThis market will resolve according to the candidate who wins the 2026 Brantford\u2014Brant South by-election.\n\nIf the election results are not known definitively by December 31, 2026, 11:59 PM ET, this market will resolve to \"Other\".\n\nThe resolution source for this market will be a consensus of credible reporting. In case of ambiguity, this market will resolve solely based on official election results as published by Elections Canada (https://www.elections.ca/).",
@@ -24022,73 +24089,6 @@
       "status": "pending",
       "title": "Will Chantal Soucy win the 2026 Saint-Hyacinthe\u2014Bagot\u2014Acton by-election?",
       "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.91
-      },
-      "detail": "If DeepSeek is the Highest usage model company model on OpenRouter Top Model by weekly usage on week of Nov 30, 2026, then the market resolves to Yes.\n\nThis event will resolve based on the updated values for the week of Nov 30, 2026. The \"Highest usage model company\" refers to the model author company of the single model with the greatest weekly token volume as displayed on the OpenRouter Top Models chart, not the company with the greatest aggregate token volume across all of its models.\n\nTied rankings shall be resolved using the publisher's official tie-breaking methodology; if none exists, all tied entities share the highest rank among them.\n\nIf multiple candidates are tied for a given rank, then their Contracts will resolve to $1/(the number of candidates tied), rounded down.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-01T12:40:12+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.91,
-          "rationale": "The OpenRouter weekly tokens list shows DeepSeek V4.1 Flash 1017 first at 107.3T (https://openrouter.ai/rankings), and for the week of Nov 9 it led at 55.4T tokens, more than three times the runner-up (https://officechai.com/ai/these-are-the-top-ai-models-on-openrouter-by-number-of-tokens-november-2026/, 2026-11-15). It also led the Oct 5-11 and Jul 27-Aug 2 weeks. The risks are that the page is undated, a non-DeepSeek model such as GPT 5.6 Luna could surge, and the author label could differ; the lead is large enough that none of these is likely.",
-          "sources": [
-            "https://openrouter.ai/rankings",
-            "https://openrouter.ai/rankings?view=week",
-            "https://officechai.com/ai/these-are-the-top-ai-models-on-openrouter-by-number-of-tokens-november-2026/",
-            "https://magica.com/news/chinese-models-openrouter-weekly-token-usage",
-            "https://technode.com/2026/08/05/deepseek-v4-flash-tops-openrouter-weekly-ranking-with-7-22-trillion-tokens/"
-          ]
-        },
-        {
-          "made_at": "2026-12-01T12:42:15.954522+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.94,
-          "rationale": "DeepSeek V4.1 Flash 1017 led the Nov 9 week at 55.4T tokens with more than three times the runner-up, and tops the live page at 107.3T; a single-model flip in a week is unlikely. Close to market."
-        },
-        {
-          "as_of": "2026-12-01",
-          "claude": 0.91,
-          "claude_weight": 0.389028,
-          "intercept": 0.101999,
-          "market": 0.93,
-          "method": "learned_model_v1",
-          "probability": 0.922958,
-          "results": 282,
-          "slope": 0.961637
-        },
-        {
-          "as_of": "2026-12-01",
-          "intercept": 0.270443,
-          "method": "claude_calibrated_v1",
-          "probability": 0.869467,
-          "raw": 0.91,
-          "results": 310,
-          "slope": 0.702707
-        },
-        {
-          "made_at": "2026-12-01T10:11:50.803434+00:00",
-          "method": "kalshi_price_v1",
-          "probability": 0.93
-        }
-      ],
-      "id": "kalshi-KXTOPUSAGEAI-26NOV30-DEEP",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-07",
-      "scored": true,
-      "source": "prospective_markets_20261201",
-      "source_url": "https://kalshi.com/events/KXTOPUSAGEAI-26NOV30",
-      "status": "pending",
-      "title": "Most popular AI this week: DeepSeek?",
-      "topic": "Tech",
       "verdict": null
     },
     {
@@ -27547,7 +27547,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20713183525947923,
+    "brier": 0.20656766996718293,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -27577,16 +27577,16 @@
           "rule": 0.11523577566666666
         },
         "counted": {
-          "dates": 11,
-          "difference": -0.014436755000000023,
+          "dates": 12,
+          "difference": -0.01366993956521742,
           "interval": [
-            -0.031186,
-            0.00113
+            -0.029592,
+            0.001317
           ],
-          "market": 0.1679365731818182,
+          "market": 0.16084802652173916,
           "meets_bar": false,
-          "questions": 22,
-          "rule": 0.15349981818181818
+          "questions": 23,
+          "rule": 0.14717808695652174
         },
         "id": "tech_move_v1",
         "label": "Tech questions",
@@ -27608,15 +27608,15 @@
         },
         "counted": {
           "dates": 23,
-          "difference": -0.0004315711214953333,
+          "difference": -0.0003979454629629564,
           "interval": [
-            -0.007048,
-            0.006769
+            -0.006923,
+            0.006763
           ],
-          "market": 0.18090639392523364,
+          "market": 0.1792767050925926,
           "meets_bar": false,
-          "questions": 107,
-          "rule": 0.1804748228037383
+          "questions": 108,
+          "rule": 0.17887875962962965
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -27634,16 +27634,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 10,
-          "difference": -0.01579445761904763,
+          "dates": 11,
+          "difference": -0.015135618636363646,
           "interval": [
-            -0.040089,
-            0.001366
+            -0.036448,
+            0.000943
           ],
-          "market": 0.17439069571428573,
+          "market": 0.1666865731818182,
           "meets_bar": false,
-          "questions": 21,
-          "rule": 0.1585962380952381
+          "questions": 22,
+          "rule": 0.15155095454545456
         },
         "id": "tech_second_look_v1",
         "label": "Second look on Tech",
@@ -27662,15 +27662,15 @@
         },
         "counted": {
           "dates": 22,
-          "difference": -0.0006266965685049197,
+          "difference": -0.0006104008201470446,
           "interval": [
-            -0.008655,
-            0.006253
+            -0.00846,
+            0.006194
           ],
-          "market": 0.1726055336633663,
+          "market": 0.1709613617647059,
           "meets_bar": false,
-          "questions": 101,
-          "rule": 0.1719788370948614
+          "questions": 102,
+          "rule": 0.17035096094455884
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -27678,7 +27678,7 @@
         "status": "testing"
       }
     ],
-    "pending": 73,
+    "pending": 71,
     "progress": {
       "changes": [
         {
@@ -27712,10 +27712,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.2023589285714286,
-          "market": 0.17478096080357144,
-          "ours": 0.1991872034610625,
-          "questions": 112
+          "claude": 0.20063982300884955,
+          "market": 0.17327758946902655,
+          "ours": 0.19749616626229202,
+          "questions": 113
         },
         "before": {
           "claude": 0.20082227488151658,
@@ -27799,18 +27799,18 @@
           "wrong": 8
         },
         {
-          "claude": 0.3925214285714286,
-          "market": 0.31633986500000005,
-          "ours": 0.3925214285714286,
-          "questions": 14,
-          "right": 6,
+          "claude": 0.36689333333333335,
+          "market": 0.29557720733333337,
+          "ours": 0.36689333333333335,
+          "questions": 15,
+          "right": 7,
           "start": "2026-11-30",
           "wrong": 7
         }
       ]
     },
-    "resolved": 359,
-    "right": 249,
+    "resolved": 361,
+    "right": 251,
     "second_look_check": {
       "call": null,
       "claude": null,
@@ -27822,17 +27822,17 @@
     "total": 440,
     "unscored": 6,
     "vs_market": {
-      "claude": 0.20135510835913312,
-      "claude_questions": 323,
-      "market": 0.160637546501548,
-      "ours": 0.2017739683827833,
-      "questions": 323,
+      "claude": 0.20075864197530865,
+      "claude_questions": 324,
+      "market": 0.1601568750617284,
+      "ours": 0.20117620922110804,
+      "questions": 324,
       "since_anchored": {
-        "claude": 0.20984018691588785,
+        "claude": 0.2079722222222222,
         "date": "2026-11-10",
-        "market": 0.18090639392523364,
-        "ours": 0.20438816728971962,
-        "questions": 107
+        "market": 0.1792767050925926,
+        "ours": 0.20257068425925925,
+        "questions": 108
       }
     },
     "wrong": 106
