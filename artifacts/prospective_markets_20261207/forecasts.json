@@ -49,6 +49,13 @@
             "https://www.rankia.cl/noticias/bolsa/7537990-minuta-banco-central-chile-consejo-evaluo-subir-tpm-4-75-octubre",
             "https://www.bcentral.cl/areas/monetary-politics/monetary-policy-meeting-rpm"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.77,
+          "rationale": "Unanimous holds in Sep and Oct at 4.5% and the Nov operators survey expects a hold on 15 Dec; the Oct minutes show a 25bp hike was only debated, so I leave some hike risk (market 0.655 seems to price oil/CPI upside heavily).",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-5673503",
@@ -112,6 +119,13 @@
             "https://theweek.com/tech/what-does-ais-proof-of-the-riemann-hypothesis-mean-for-mathematics",
             "https://www.anthropic.com/news/riemann-zeta"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.3,
+          "rationale": "Alpoge (Anthropic staff) posted a Lean-certified RH proof on 2026-11-20, but Anthropic declined comment and no official lab statement exists; Yes needs an official announcement or a lenient reading of the employee post.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-4418549",
@@ -204,6 +218,13 @@
             "https://www.investing.com/news/analyst-ratings/gitlab-stock-jumps-on-renewed-takeover-speculation-by-datadog-93CH-4294669",
             "https://www.fool.com/investing/2026/12/02/why-gitlab-stock-skyrocketed-today/"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.03,
+          "rationale": "No deal report beyond old 2024/2025 sale leaks; 8-K list shows no agreement and the Dec 2 share rise was earnings-driven; 24 days left.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-694940",
@@ -297,6 +318,13 @@
             "https://www.anthropic.com/news",
             "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.85,
+          "rationale": "Google held Arena text #1 from 2026-09-30 with Gemini 4 Carbon 7 points ahead on the Nov 22 style-control-off snapshot; no Anthropic model since Nov 9.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-2431412",
@@ -357,6 +385,13 @@
             "https://data.ornn.com/markets/b200",
             "https://data.ornn.com/methodology"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.21,
+          "rationale": "Dec 1-6 sum 52.58 with the index at 8.60 after six daily declines, so Dec 7-31 must average about 9.06; volatile index but trend is down.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-7277635",
@@ -386,6 +421,13 @@
             "https://data.ornn.com/api/public-index/gpu/B300/index-history",
             "https://data.ornn.com/markets/b300"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.04,
+          "rationale": "B300 at 10.45 and falling, Dec 1-6 mean 10.67, remaining days need to average about 12.32.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-7277464",
@@ -415,6 +457,13 @@
             "https://data.ornn.com/api/public-index/gpu/H100%20SXM/index-history",
             "https://data.ornn.com/markets/h100-sxm"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.15,
+          "rationale": "H100 at 2.85, Dec 1-6 mean 2.915, remaining 25 days need to average about 3.13, upper end of the recent 2.78-3.39 range.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-7276616",
@@ -445,6 +494,13 @@
             "https://data.ornn.com/markets/h200",
             "https://data.ornn.com/methodology"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.32,
+          "rationale": "H200 at 5.92 after a 17% weekly drop; needs Dec 7-31 average about 6.24 (+5%); Nov averaged 6.70 and the index is very volatile, so mean reversion is plausible but trend is down.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-7362306",
@@ -476,6 +532,13 @@
             "https://bostonglobe.com/2026/11/21/nation/anthropic-worker-solve-math-problems-ai-riemann-hypothesis/",
             "https://www.newser.com/story/400956/he-solved-a-1m-math-problem-whether-he-gets-1m-is-murky.html"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.67,
+          "rationale": "Coherent with the RH market: P(at least one qualifying lab announcement) is mostly the Alpoge/Anthropic RH path (about 0.3) plus a small allowance for other problems.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-4412321",
@@ -507,6 +570,13 @@
             "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm",
             "https://hollywoodlife.com/feature/who-is-kimberly-powell-nvidia-5583031/"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.15,
+          "rationale": "Bloomberg says Powell is on leave (does not count) and the board probe is open, but no official statement and VP exits are often quiet; 24 days left.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-6975336",
@@ -537,6 +607,13 @@
             "https://evertiq.com/design/2026-11-17-us-confirms-criminal-export-control-investigation-into-megaspeed",
             "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.02,
+          "rationale": "No charge or warrant for Huang; the criminal probe targets Megaspeed and DOJ reportedly says Nvidia is not the target; Trump/AG said no criminal liability.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-6977084",
@@ -568,6 +645,13 @@
             "https://gizmodo.com/the-jensen-huang-affair-tally-is-reportedly-up-to-at-least-four-2000844456",
             "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.5,
+          "rationale": "Market 0.83 vs first forecast 0.2: Gizmodo 2026-11-23 reports Huang told the board of additional affairs beyond the two reported (implies a fourth), but it is not a qualifying outlet and I found no qualifying report; unclear-identity rule favors No; I weight the market heavily.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-6999516",
@@ -598,6 +682,13 @@
             "https://www.intc.com/news-events/press-releases/detail/1748/intel-and-trump-administration-reach-historic-agreement-to-accelerate-american-technology-and-manufacturing-leadership",
             "https://www.foxbusiness.com/politics/bessent-says-trump-exploring-stakes-other-industries-after-intel-deal-rules-out-nvidia"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.03,
+          "rationale": "Only Trump musing (Nov 23) and Semafor; not raised with Nvidia, no talks, Treasury ruled it out; a binding agreement in 24 days is very unlikely.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-1323320",
@@ -629,6 +720,13 @@
             "https://www.anthropic.com/news",
             "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.11,
+          "rationale": "Google led by 7 points on the Nov 22 style-control-off board with Claude Fable 5.2 around #8 at 1,502; Anthropic needs a new release to flip it in 24 days.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXLLM1-26DEC31-A",
@@ -661,6 +759,13 @@
             "https://www.fda.gov/drugs/resources-drugs/psychedelic-drugs",
             "https://www.fda.gov/news-events/press-announcements/fda-accelerates-action-treatments-serious-mental-illness-following-executive-order"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.1,
+          "rationale": "COMP360 NDA completed 2026-11-09 with a 1-2 month voucher target, but the voucher program was reportedly shelved and Compass guides to H1 2027 launch.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXFDAAPPROVALPSYCHEDELIC-27-ANYPSYCH",
@@ -693,6 +798,13 @@
             "https://buttondown.com/MPC_newsletter/archive/newsletter-october-2026/",
             "https://en.wikipedia.org/wiki/Interstellar_object"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.03,
+          "rationale": "Only 3 interstellar objects ever; the sole 2026 candidate (DVAq1) was withdrawn; 24 days left.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXINTERSTELLAR-26",
@@ -726,6 +838,13 @@
             "https://www.anthropic.com/news",
             "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.37,
+          "rationale": "Leader on LiveBench coding is unverified; an aggregator showed Fable 5 Max ahead of GPT 5.6 Sol, but LiveBench 2.0 launched Dec 1 and may change the ranking; close to the market.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXCODINGMODEL-26DEC-ANTH",
@@ -758,6 +877,13 @@
             "https://electrek.co/2026/09/01/waymo-public-robotaxi-denver-san-diego-tampa/",
             "https://techcrunch.com/2026/09/01/waymo-accelerates-robotaxi-expansion-with-launches-in-denver-san-diego-and-tampa/"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.55,
+          "rationale": "Market 0.14 vs first forecast 0.9: Waymo blog 2026-09-01 and KUNC 2026-09-25 show paid driverless public service in Denver, but rollout was staged/invite-based and the market stays open, so the no-waitlist clause is the doubt.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXWAYMOCITY-26DEC-DEN",
@@ -790,6 +916,13 @@
             "https://www.kuow.org/npr-news/2026-11-21/anthropic-worker-claims-to-have-solved-a-holy-grail-of-math-problems-with-the-help-of-ai",
             "https://www.anthropic.com/research/riemann-zeta"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.15,
+          "rationale": "Alpoge (Anthropic staff) claims RH and NS proofs made with Claude, but Anthropic itself has not announced anything and the market requires an Anthropic announcement; stricter than the Polymarket RH wording.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXANTHROPICMILLENNIUM-27-JAN01",
@@ -822,6 +955,13 @@
             "https://www.anthropic.com/news/claude-opus-5-5",
             "https://funnel-ai.jp/media/claude-opus-6-leak/"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.03,
+          "rationale": "Opus page on 2026-12-07 lists Opus 5.5 (Sep 22) as latest with no Opus 6; next Opus would likely be a 5.x; Opus 6 leaks are tied to a misread codename.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXCLAUDE-OPUS6-26DEC16",
@@ -854,6 +994,13 @@
             "https://www.anthropic.com/news/claude-opus-5",
             "https://anthropic.com/research/measuring-capabilities-pacing-frontier"
           ]
+        },
+        {
+          "created_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.05,
+          "rationale": "No Claude 6 listed on newsroom or models page; generation jumps have been 8-14 months apart and Claude 5 launched in July 2026; unreleased models exist but nothing signals a 6 launch by Dec 31.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXCLAUDE-CLAUDE6-26DEC31",
