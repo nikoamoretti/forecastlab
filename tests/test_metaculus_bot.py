@@ -24,6 +24,8 @@ from forecastlab.metaculus_bot import (
     aggregate_binary,
     aggregate_multiple_choice,
     build_question_view,
+    fetch_search_credits,
+    load_spend,
     load_state,
     parse_forecast_json,
     parse_multiple_choice_json,
@@ -31,6 +33,7 @@ from forecastlab.metaculus_bot import (
     parse_percentiles_json,
     render_question_view,
     run,
+    searches_per_question,
 )
 from forecastlab.metaculus_cdf import validate_cdf
 
@@ -101,8 +104,10 @@ class Fake:
         notes_reply: str | None = None,
         reject_reasoning: bool = False,
         forecast_post_statuses: list[int] | None = None,
+        usage: dict | None = None,
     ) -> None:
         self.posts = posts
+        self.usage = usage  # reply of the search key's usage endpoint; None = HTTP 404 (credits unknown)
         self.calls: list[tuple[str, str, Any]] = []
         self.forecast_reply = forecast_reply
         self.cost = cost
@@ -142,6 +147,8 @@ class Fake:
             return httpx.Response(self.forecast_post_statuses.pop(0), json={})
         if url.endswith("/questions/forecast/") or url.endswith("/comments/create/"):
             return httpx.Response(201, json={})
+        if "api.tavily.com" in url and url.endswith("/usage"):
+            return httpx.Response(200, json=self.usage) if self.usage is not None else httpx.Response(404)
         if "api.tavily.com" in url:
             return httpx.Response(
                 200,
@@ -589,6 +596,78 @@ def test_failed_searches_are_not_billed() -> None:
     assert (log["usage"]["searches"], log["usage"]["search_usd"]) == (0, 0)
 
 
+def plan(used: int, limit: int = 1000, **more: Any) -> dict:
+    return {"key": {"usage": used, "limit": None}, "account": {"plan_usage": used, "plan_limit": limit, **more}}
+
+
+def test_search_credits_left_on_the_key() -> None:
+    def credits(usage: dict | None) -> int | None:
+        return fetch_search_credits(Fake([], usage=usage).client(), "tv")
+
+    assert credits(plan(24)) == 976
+    assert credits(plan(1200)) == 0  # never negative
+    assert credits(plan(1000, paygo_usage=30, paygo_limit=100)) == 70  # pay-as-you-go counts when it is on
+    assert credits(plan(1000, paygo_usage=0, paygo_limit=None)) == 0
+    assert credits({"key": {"usage": 90, "limit": 100}, "account": {"plan_usage": 0, "plan_limit": 1000}}) == 10
+    # Unknown: no plan limit in the reply, a reply that is not an object, an error status.
+    assert credits({"account": {"plan_usage": 5, "plan_limit": None}}) is None
+    assert credits({"results": []}) is None
+    assert credits(None) is None
+
+
+def test_searches_per_question_spread_the_credits_over_the_month() -> None:
+    day = datetime(2026, 12, 8, 16, 0, tzinfo=UTC)  # 24 days left, the 8th included
+    assert searches_per_question(888, day, 1) == 8  # 37 a day for one question: the full 5 + 3
+    assert searches_per_question(888, day, 7) == 5
+    assert searches_per_question(888, day, 15) == 3  # never under 3 while credits remain
+    assert searches_per_question(40, datetime(2026, 12, 31, 9, 0, tzinfo=UTC), 6) == 6  # last day: use what is left
+    assert searches_per_question(None, day, 50) == 8  # unknown credits: no limit
+
+
+def test_low_search_credits_shorten_the_research() -> None:
+    # NOW is Nov 28: 3 days left. 45 credits for one question a day is 15 each, so the full plan runs.
+    rich = go(Fake([post(1)], usage=plan(955)))
+    assert (rich["search_credits_left"], rich["searches_per_question"]) == (45, 8)
+    assert (rich["results"][0]["searches"], rich["results"][0]["search_passes"]) == (6, 2)
+    # 30 credits for two questions is 5 each: five planned searches and no follow-up.
+    tight = go(Fake([post(1), post(2)], usage=plan(970)))
+    assert tight["searches_per_question"] == 5
+    assert [(r["searches"], r["search_passes"]) for r in tight["results"]] == [(5, 1), (5, 1)]
+    assert all(r["posted"] and r["mode"] == "full" for r in tight["results"])
+    # 12 credits for two questions is 2 each, raised to the floor of 3.
+    scarce = go(Fake([post(1), post(2)], usage=plan(988)))
+    assert scarce["searches_per_question"] == 3
+    assert [r["searches"] for r in scarce["results"]] == [3, 3]
+
+
+def test_no_search_credits_means_no_spend_and_no_failure(tmp_path: Path) -> None:
+    state = tmp_path / "state.json"
+    # 4 credits: enough to research one question, not two.
+    fake = Fake([post(1), post(2)], usage=plan(996))
+    log = go(fake, RunConfig(state_path=str(state), question_workers=1))
+    assert log["stopped"] == "search credits exhausted"
+    assert [r["post_id"] for r in log["results"]] == [1]
+    assert load_state(str(state)) == {}  # the question that was not started is not a failure
+    # None left: nothing is started and no model call is made.
+    fake = Fake([post(1), post(2)], usage=plan(1000))
+    log = go(fake, RunConfig(state_path=str(state), question_workers=1))
+    assert log["stopped"] == "search credits exhausted" and log["results"] == []
+    assert fake.of("POST", "openrouter.ai") == [] and log["usage"]["cost_usd"] == 0
+
+
+def test_recent_questions_slow_the_searching(tmp_path: Path) -> None:
+    state = tmp_path / "state.json"
+    now = NOW.timestamp()
+    # 20 questions in the last 48 hours is 10 a day; 90 credits over 3 days is 30 a day: 3 searches per question.
+    state.write_text(json.dumps({"failures": {}, "spend": [[now - 3600, 1.0, 12], [now - 40 * 3600, 1.0, 8]]}))
+    log = go(Fake([post(1)], usage=plan(910)), RunConfig(state_path=str(state), question_workers=1))
+    assert log["searches_per_question"] == 3
+    assert load_spend(str(state))[-1][2] == 1  # this run's question count is saved for the next run
+    # An entry from before the count existed still loads, as 0 questions.
+    state.write_text(json.dumps({"failures": {}, "spend": [[now - 3600, 1.0]]}))
+    assert load_spend(str(state)) == [(now - 3600, 1.0, 0)]
+
+
 def test_tavily_excludes_forecasting_sites_and_drops_their_hits() -> None:
     fake = Fake([post(1)])
     go(fake)
@@ -957,6 +1036,8 @@ def test_script_flags_summary_and_details(
             ],
             "open_questions": {"binary": 3, "numeric": 2},
             "open_binary_questions": 3,
+            "search_credits_left": 640,
+            "searches_per_question": 5,
             "usage": {"cost_usd": 0.35},
         }  # fmt: skip
 
@@ -983,5 +1064,6 @@ def test_script_flags_summary_and_details(
     out = capsys.readouterr().out
     assert "dry run: open binary=3 forecast=1 posted=0 errors=1 cost=$0.3500 stopped=no" in out
     assert "open=5 lean=1" in out
+    assert "search credits left=640 searches per question=5" in out
     assert "[numeric] post 7 'A title'" in out and "mode=lean" in out and "error: boom" in out and "member 1:" in out
     assert "secret" not in out

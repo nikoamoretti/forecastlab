@@ -17,6 +17,7 @@ prediction, forecaster count or price reaches a model. Nothing is posted that ha
 
 from __future__ import annotations
 
+import calendar
 import json
 import math
 import os
@@ -72,6 +73,12 @@ REASONING_FALLBACK_MAX_TOKENS = 2500
 # Tavily bills in credits: 1 per basic search, 2 per advanced one, $0.008 a credit at the pay-as-you-go price
 # (2026-12-08). Counted as spend so the daily budget covers searches as well as model calls.
 SEARCH_FEE_USD = {"basic": 0.008, "advanced": 0.016}
+SEARCH_CREDITS = {"basic": 1, "advanced": 2}
+TAVILY_USAGE_URL = "https://api.tavily.com/usage"
+# Search credits one question may use: full mode plans 5 queries and up to 3 follow-ups; a question is not started
+# with fewer than MIN_SEARCHES credits left.
+MAX_SEARCHES = 8
+MIN_SEARCHES = 3
 
 # Forecasting and prediction-market sites: searches never return them, so their odds cannot leak into research.
 EXCLUDED_DOMAINS = [
@@ -288,6 +295,7 @@ class QuestionResult:
     queries: list[str] = field(default_factory=list)
     searches: int = 0
     search_passes: int = 0
+    search_budget: int = MAX_SEARCHES  # search credits this question may use (see searches_per_question)
     members: list[dict[str, Any]] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     info: dict[str, Any] = field(default_factory=dict)
@@ -912,6 +920,42 @@ def tavily_search(
     return hits
 
 
+def fetch_search_credits(client: httpx.Client, api_key: str) -> int | None:
+    """Search credits left this month on the key: the plan's, plus pay-as-you-go when that is switched on.
+    None when unknown (the request failed, or the reply names no plan limit)."""
+    try:
+        response = client.get(TAVILY_USAGE_URL, headers={"Authorization": f"Bearer {api_key}"})
+        if response.status_code >= 400:
+            return None
+        data = response.json()
+    except (httpx.HTTPError, ValueError):
+        return None
+    account = data.get("account") if isinstance(data, dict) else None
+    if not isinstance(account, dict) or not _is_number(account.get("plan_limit")):
+        return None
+
+    def left(limit: Any, used: Any) -> float:
+        return max(0.0, limit - (used if _is_number(used) else 0)) if _is_number(limit) else 0.0
+
+    credits = left(account["plan_limit"], account.get("plan_usage"))
+    credits += left(account.get("paygo_limit"), account.get("paygo_usage"))
+    key = data.get("key")
+    if isinstance(key, dict) and _is_number(key.get("limit")):
+        credits = min(credits, left(key["limit"], key.get("usage")))
+    return int(credits)
+
+
+def searches_per_question(credits_left: int | None, now: datetime, questions_per_day: float) -> int:
+    """Search credits one question may use. The credits left this month are spread over the days left in it (the
+    plan refills on the 1st) and the questions expected per day, so the bot slows its searching down instead of
+    running dry before the month ends. Between MIN_SEARCHES and MAX_SEARCHES; unknown credits mean no limit."""
+    if credits_left is None:
+        return MAX_SEARCHES
+    days_left = calendar.monthrange(now.year, now.month)[1] - now.day + 1
+    per_question = credits_left / days_left / max(1.0, questions_per_day)
+    return max(MIN_SEARCHES, min(MAX_SEARCHES, int(per_question)))
+
+
 def format_search_results(results: list[dict[str, str]], per_hit_chars: int = 900) -> str:
     seen: set[str] = set()
     lines = []
@@ -1106,7 +1150,7 @@ def _research_lean(
     focus = QUERY_FOCUS[question.qtype]
     queries = parse_queries(
         chat.complete(LEAN_QUERY_PROMPT.format(today=today, focus=focus, question=rendered), config.queries_max_tokens),
-        limit=4,
+        limit=max(1, min(4, result.search_budget)),
     ) or [question.title]
     result.queries = list(queries)
     result.search_passes = 1
@@ -1140,7 +1184,7 @@ def _research_full(
             PLAN_PROMPT.format(today=today, focus=QUERY_FOCUS[question.qtype], question=rendered),
             config.queries_max_tokens,
         ),
-        limit=5,
+        limit=max(1, min(5, result.search_budget)),
     ) or [question.title]
     result.queries = list(queries)
     result.search_passes = 1
@@ -1153,6 +1197,9 @@ def _research_full(
             config.notes_max_tokens,
         )
     )
+    # Follow-ups only as far as the question's search credits reach (an advanced search costs two).
+    per_follow_up = SEARCH_CREDITS.get(config.followup_search_depth, 1)
+    follow_ups = follow_ups[: max(0, (result.search_budget - len(queries)) // per_follow_up)]
     follow_hits: list[dict[str, str]] = []
     if follow_ups:
         result.queries.extend(follow_ups)
@@ -1271,8 +1318,9 @@ def load_state(path: str | None) -> dict[str, int]:
         return {}
 
 
-def load_spend(path: str | None) -> list[tuple[float, float]]:
-    """(unix time, USD) of earlier runs, from the state file. A missing or corrupt file means none."""
+def load_spend(path: str | None) -> list[tuple[float, float, int]]:
+    """(unix time, USD, questions) of earlier runs, from the state file. A missing or corrupt file means none;
+    entries written before the question count existed count as 0 questions."""
     if not path:
         return []
     try:
@@ -1283,15 +1331,15 @@ def load_spend(path: str | None) -> list[tuple[float, float]]:
             return []
         spend = []
         for item in raw:
-            if isinstance(item, list) and len(item) == 2 and _is_number(item[0]) and _is_number(item[1]):
+            if isinstance(item, list) and len(item) in (2, 3) and all(_is_number(value) for value in item):
                 if item[1] >= 0:
-                    spend.append((float(item[0]), float(item[1])))
+                    spend.append((float(item[0]), float(item[1]), max(0, int(item[2])) if len(item) == 3 else 0))
         return spend
     except (OSError, ValueError, TypeError):
         return []
 
 
-def save_state(path: str, failures: dict[str, int], spend: list[tuple[float, float]] | None = None) -> None:
+def save_state(path: str, failures: dict[str, int], spend: list[tuple[float, float, int]] | None = None) -> None:
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     handle = tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=directory, delete=False, suffix=".tmp")
@@ -1386,7 +1434,7 @@ def run(
         recent = sum(1 for q in candidates.values() for t in q.forecast_times if t >= cutoff)
         failures = load_state(config.state_path)
         spend = load_spend(config.state_path)
-        spent_24h = sum(usd for stamp, usd in spend if stamp >= cutoff)
+        spent_24h = sum(usd for stamp, usd, _ in spend if stamp >= cutoff)
         eligible = [q for q in candidates.values() if config.include_forecasted or not q.already_forecasted]
         eligible.sort(key=_sort_key)  # soonest closing first
         skipped_after_failures = [
@@ -1409,6 +1457,20 @@ def run(
         if listing_only:
             log["note"] = "dry run without model or search keys: listed questions only"
         batch = [] if listing_only else todo[:allowance]
+
+        # Pace the searches on the credits the search key has left this month (docs/metaculus-bot.md, Search credits).
+        search_budget = MAX_SEARCHES
+        if batch:
+            credits_left = fetch_search_credits(http, tavily_key)
+            two_days = (now - timedelta(hours=SPEND_HISTORY_HOURS)).timestamp()
+            recent_per_day = sum(count for stamp, _, count in spend if stamp >= two_days) / (SPEND_HISTORY_HOURS / 24)
+            search_budget = searches_per_question(credits_left, now, max(recent_per_day, len(batch)))
+            log.update(search_credits_left=credits_left, searches_per_question=search_budget)
+            if credits_left is not None and credits_left // MIN_SEARCHES < len(batch):
+                # Not enough credits to research every question: start only those that can be, spend nothing on
+                # the rest and do not count them as failures.
+                batch = batch[: credits_left // MIN_SEARCHES]
+                log["stopped"] = "search credits exhausted"
 
         lock = threading.Lock()
         started = 0
@@ -1435,6 +1497,7 @@ def run(
                 mode=mode,
                 dry_run=config.dry_run,
                 info=question_info(question),
+                search_budget=search_budget,
             )
             spent = CostTracker(ceiling_usd=float("inf"))
             chat = OpenRouterChat(openrouter_key, http, config.model, costs, also=spent)
@@ -1460,6 +1523,7 @@ def run(
             if ceiling_hit:
                 log["stopped"] = "cost ceiling reached"
             if config.state_path and not config.dry_run:
+                done = sum(1 for r in outcomes if r is not None)
                 for r in outcomes:
                     if r is None:
                         continue
@@ -1471,8 +1535,8 @@ def run(
                 # Keep failure counts only for questions that are still open, and two days of spend.
                 open_ids = {str(q.question_id) for q in candidates.values()}
                 failures = {key: count for key, count in failures.items() if key in open_ids}
-                if costs.spent_usd > 0:
-                    spend.append((now.timestamp(), round(costs.spent_usd, 6)))
+                if costs.spent_usd > 0 or done:
+                    spend.append((now.timestamp(), round(costs.spent_usd, 6), done))
                 oldest = (now - timedelta(hours=SPEND_HISTORY_HOURS)).timestamp()
                 save_state(config.state_path, failures, [item for item in spend if item[0] >= oldest])
     finally:

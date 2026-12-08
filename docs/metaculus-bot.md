@@ -33,6 +33,20 @@ two posts are retried up to three times on a network error, a 429 or a 5xx; any 
   `spent_last_24h_usd`. With `--include-forecasted` (practice) earlier forecasts do not count toward the count
   limit, so a rehearsal always starts in FULL.
 
+**Search credits.** The search key is on Tavily's free plan: 1,000 credits a month (a basic search costs 1, an
+advanced one 2), refilled on the 1st, no pay-as-you-go. Full research on every question would use them up before
+the month ends (about 8 a question against about 200 questions a month in season), and then every search fails. So
+before it forecasts, a run asks Tavily how many credits are left (`fetch_search_credits`; plan credits plus
+pay-as-you-go when that is on) and gives each question a search budget (`searches_per_question`): credits left,
+divided by the days left in the month, divided by the questions expected per day (the average of the last 48
+hours from the state file, or this run's batch if larger), between 3 and 8. Full mode spends it on up to 5 planned
+queries first and follow-ups with what remains; lean mode on up to 4 queries. If fewer than 3 credits per question
+are left, the questions that cannot be researched are not started: no model call, no failure count, and the run
+log says `stopped: search credits exhausted`. If the usage request fails the budget is 8 (no limit). The run log
+has `search_credits_left` and `searches_per_question`, and the script prints both on a line of their own whenever
+questions were up. A practice run uses about 45 credits. More credits (pay-as-you-go at $0.008 each, or the free
+search credits Metaculus hands out each season) would lift the limit with no code change.
+
 **Forecast prompts** (one per type) state today's date, say the question is still open and must never be answered as
 if decided, and ask for JSON with `reasoning` first and the numbers after it: `probability`; `probabilities` per
 option (exact labels); or `percentiles` 2.5 to 97.5 in the question's unit (plain numbers, strictly increasing, wide
@@ -111,9 +125,9 @@ questions, every type): $0.093 of model calls per FULL question (3 research and 
 and 4,500 completion tokens) plus 5-8 searches, so about $0.15 with search fees. LEAN is about $0.05 of model calls
 (3 calls) plus 3-4 searches, about $0.08. Every successful search is counted as spend at Tavily's pay-as-you-go
 price ($0.008 basic, $0.016 advanced; `SEARCH_FEE_USD`), in the per-question cost, the run total, the cost ceiling
-and the 24-hour budget; the run log's `usage` shows `searches` and `search_usd`. Both workflows print one
-`search credits:` line (plan and credits used, from Tavily's usage endpoint) because searches fail once the credits
-run out. A run stops starting new questions once it has spent $6.00 (OpenRouter's reported cost, else a token
+and the 24-hour budget; the run log's `usage` shows `searches` and `search_usd`. On the free plan that money is
+not actually charged, so reported costs are an upper bound. Both workflows also print one `search credits:` line
+(plan and credits used) at the start of a run. A run stops starting new questions once it has spent $6.00 (OpenRouter's reported cost, else a token
 estimate, plus search fees; questions already running finish). If OpenRouter rejects the reasoning parameter (HTTP
 400) the call is retried once without it (temperature 0.3, at most 2500 tokens) and the run log counts
 `reasoning_fallbacks`.

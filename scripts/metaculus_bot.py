@@ -141,6 +141,11 @@ def main(argv: list[str] | None = None) -> int:
         f"open={sum(log.get('open_questions', {}).values())} lean={sum(1 for r in log['results'] if r['mode'] == 'lean')} "
         f"log={path}"
     )
+    if "searches_per_question" in log:
+        # Printed whenever questions were up for forecasting: the weekly health check reads it.
+        print(
+            f"search credits left={log.get('search_credits_left')} searches per question={log['searches_per_question']}"
+        )
     if args.print_details:
         print_details(log)
     if log.get("skipped"):
