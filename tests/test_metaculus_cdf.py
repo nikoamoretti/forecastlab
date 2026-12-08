@@ -84,6 +84,56 @@ def test_ties_in_values_are_nudged() -> None:
     validate_cdf(cdf, b)
 
 
+def test_a_repeated_value_puts_the_jump_at_or_before_that_value() -> None:
+    # "the 10th, 20th and 30th percentiles are all 40" means P(outcome <= 40) is at least 30%.
+    b = bounds(True, True)
+    cdf = build_cdf({10: 40, 20: 40, 30: 40, 50: 50, 90: 80}, b)
+    at_40 = cdf[80]  # 40 on a 0..100 range with 201 points
+    assert at_40 == pytest.approx(0.30, abs=0.02)
+    assert cdf[79] < 0.12  # just before 40 the CDF is still near the lowest tied percentile
+
+
+def test_repeated_values_at_an_open_upper_bound_stay_inside_the_range() -> None:
+    # cdf[-1] is P(outcome <= upper bound): mass declared at the bound is not mass above it.
+    b = bounds(False, True)
+    cdf = build_cdf({10: 20, 30: 60, 50: 100, 70: 100, 90: 100}, b)
+    validate_cdf(cdf, b)
+    assert cdf[-1] > 0.85
+
+
+def test_repeated_values_at_an_open_lower_bound_stay_inside_the_range() -> None:
+    # cdf[0] is P(outcome < lower bound): mass declared at the bound is not mass below it.
+    b = bounds(True, False)
+    cdf = build_cdf({10: 0, 30: 0, 50: 0, 70: 40, 90: 80}, b)
+    validate_cdf(cdf, b)
+    assert cdf[0] < 0.12
+
+
+def test_repeated_values_beyond_an_open_bound_keep_their_place() -> None:
+    # 30% of the mass is declared at -20, below the open lower bound of 0, and the 50th percentile is 50.
+    b = bounds(True, True)
+    cdf = build_cdf({10: -20, 20: -20, 30: -20, 50: 50, 90: 80}, b)
+    validate_cdf(cdf, b)
+    assert 0.30 < cdf[0] < 0.40  # between the declared 30% at -20 and 50% at 50, by interpolation
+
+
+def test_values_all_below_an_open_lower_bound_put_the_mass_below_it() -> None:
+    b = bounds(True, False)
+    cdf = build_cdf({10: -20, 30: -15, 50: -10, 70: -8, 90: -5}, b)
+    validate_cdf(cdf, b)
+    assert cdf[0] > 0.85
+
+
+def test_interpolation_never_extrapolates_past_a_narrow_segment() -> None:
+    # Many tied values make very narrow segments; every height must stay within [0, 1] and increase.
+    b = NumericBounds(759.552, 946.528, None, True, False)
+    values = [743, 744, 744, 744, 744, 744, 744, 744, 745, 745, 745, 745, 746]
+    percents = [2.5, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95, 97.5]
+    cdf = build_cdf(dict(zip(percents, values, strict=True)), b)
+    validate_cdf(cdf, b)
+    assert cdf[0] > 0.9
+
+
 def test_values_at_closed_bounds() -> None:
     b = bounds(False, False)
     cdf = build_cdf({10: 0, 25: 0, 50: 1, 75: 100, 90: 100}, b)

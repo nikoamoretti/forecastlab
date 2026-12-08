@@ -10,9 +10,10 @@ Anything else (date, conditional, group of questions, malformed) is skipped and 
 `unsupported` with its type string, so we notice if one ever appears. The listing request sends `forecast_type` once
 per supported type. Questions are taken soonest closing first.
 
-**Per run:** list open questions, skip those this account already forecast (and those that failed twice, see State),
-take up to 15 (and no more than 60 per rolling 24 hours, counted from our own forecast timestamps), process them with
-3 worker threads. Each question is forecast in one of two modes, posted, then commented on privately.
+**Per run:** list open questions, skip those this account already forecast (and those that failed three times, see
+State), take up to 15 (and no more than 60 per rolling 24 hours, counted from our own forecast timestamps), process
+them with 3 worker threads. Each question is forecast in one of two modes, posted, then commented on privately. The
+two posts are retried up to three times on a network error, a 429 or a 5xx; any other 4xx is not resent.
 
 **Modes**
 
@@ -24,11 +25,13 @@ take up to 15 (and no more than 60 per rolling 24 hours, counted from our own fo
   upcoming releases; for multiple choice the evidence for each option. Then a panel of 3 independent forecast calls
   runs in parallel threads, each seeing only the question view and the digest, with reasoning effort `medium` and up
   to 8000 tokens.
-* **LEAN.** 3-4 queries, one search pass, one digest call, ONE forecast call, no reasoning effort. Used when our own
-  forecasts in the last rolling 24 hours plus the questions already started in this run reach `full_per_24h`
-  (default 12). That keeps spend near a fixed daily amount on burst days without skipping questions. The run log
-  records the mode per question. With `--include-forecasted` (practice) earlier forecasts do not count toward the
-  switch, so a rehearsal always starts in FULL.
+* **LEAN.** 3-4 queries, one search pass, one digest call, ONE forecast call, no reasoning effort. Used when either
+  limit is reached: the money spent in the last rolling 24 hours (earlier runs from the state file plus this run)
+  is at or above `daily_full_budget_usd` (default $4), or our own forecasts in the last 24 hours on questions that
+  are still open plus the questions already started in this run reach `full_per_24h` (default 12). That keeps spend
+  near $5 a day on burst days without skipping questions. The run log records the mode per question and
+  `spent_last_24h_usd`. With `--include-forecasted` (practice) earlier forecasts do not count toward the count
+  limit, so a rehearsal always starts in FULL.
 
 **Forecast prompts** (one per type) state today's date, say the question is still open and must never be answered as
 if decided, and ask for JSON with `reasoning` first and the numbers after it: `probability`; `probabilities` per
@@ -50,7 +53,12 @@ explicit bound points, evaluated on the question's grid (201 points, or `inbound
 and standardised: nothing beyond a closed bound, at least 0.001 beyond an open one, a minimum step of
 0.01/(size-1), a maximum step of 0.2 scaled to the grid. `validate_cdf` then checks length, range, strictly
 increasing steps within those limits and the end points before anything is posted. Nothing that fails validation is
-ever sent.
+ever sent. Checked against the SDK itself on 2026-12-08 (random percentile sets, all bound combinations, linear and
+log scales, grids of 6 to 201 points): identical to within 1e-5 whenever the declared values are all different, and
+rejected by both in the same cases. The one deliberate difference is repeated values (several percentiles with the
+same value): the CDF jumps to the highest of them at that value, mass declared exactly at a bound stays inside the
+range, and repeated values beyond an open bound keep their place (the SDK moves them onto the bound, and fails
+outright on some of these inputs).
 
 **Isolation:** the question view is an allowlist (title, type, description, resolution criteria, fine print, options,
 unit, bound sentences, open, close and resolve times, today). Community prediction, aggregations, forecaster counts
@@ -77,18 +85,20 @@ and does not chain. Dry runs, tournament inputs other than `33121,minibench`, a 
 run starts, so later runs do one bot run and do not chain) and cancel the running run to stop it now. The Mac timer is
 now only a backup.
 
-**State.** The watch loop passes `--state-file $OUT/state.json`: a JSON file with a failure count per question id. A
-question that failed twice is skipped (`skipped_after_failures` in the run log) so one broken question cannot burn
-money every 20 minutes. A missing or corrupt file means empty state; it is written atomically at the end of a run and
-not on dry runs.
+**State.** The watch loop passes `--state-file`: a JSON file with a failure count per question id and the money
+spent by each run of the last 48 hours. A question that failed three times is skipped (`skipped_after_failures` in
+the run log) so one broken question cannot burn money every 20 minutes; counts are kept only while the question is
+open. The spend history drives the LEAN switch above. The file travels from one watch run to the next through the
+Actions cache (`metaculus-bot-state-<run id>`, newest entry wins). A missing or corrupt file means empty state; it is
+written atomically at the end of a run and not on dry runs.
 
 **Practice:** `.github/workflows/metaculus-bot-practice.yml` (manual dispatch, or a push to a branch named
 `claude/metaculus-bot-practice-**`) runs (a) real posts in `bot-testing-area` with `--include-forecasted`, up to 6
 questions, all FULL, $3 ceiling, then (b) a dry run on the real tournaments, 4 questions with `--full-per-24h 2` (two
-FULL, two LEAN), $2 ceiling. Both print a block per question (`--print-details`: type, post id, title, mode, final
-forecast, each member's summary or error, searches, cost, error), and both run directories are uploaded as an artifact
-(7 days). Step (b) runs even if (a) failed, and the job fails if either failed. Read the artifact before trusting a
-change to the bot.
+FULL, two LEAN), $2 ceiling. Both print a block per question (`--print-details`: type, post id, title, mode, the
+question's options or bounds, final forecast, each member's summary or error, searches, cost, error), and both run
+directories are uploaded as an artifact (7 days). Step (b) runs even if (a) failed, and the job fails if either
+failed. Read the job log or the artifact before trusting a change to the bot.
 
 **Token:** add the repo secret `METACULUS_TOKEN` (the bot account's API token; sent as `Authorization: Token ...`).
 Without it every run prints `METACULUS_TOKEN not set; skipping` and stays green. Model and search keys use the same
@@ -105,6 +115,6 @@ cost, else a token estimate; questions already running finish). If OpenRouter re
 
 **Flags** (`scripts/metaculus_bot.py`): `--dry-run`, `--tournament` (repeatable or comma separated; default
 `33121,minibench`), `--max-questions 15`, `--max-per-24h 60`, `--cost-ceiling 6.0`, `--panel-size 3`,
-`--full-per-24h 12`, `--question-workers 3`, `--include-forecasted` (practice only), `--types`, `--state-file`,
+`--full-per-24h 12`, `--daily-full-budget 4.0`, `--question-workers 3`, `--include-forecasted` (practice only), `--types`, `--state-file`,
 `--reasoning-effort` (`none` switches it off), `--followup-search-depth`, `--print-details`, `--model`, `--out-dir`.
 The summary line is `open binary=N forecast=N posted=N errors=N cost=$X stopped=... open=N lean=N log=PATH`.

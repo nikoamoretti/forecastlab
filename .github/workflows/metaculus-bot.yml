@@ -61,6 +61,16 @@ jobs:
           python-version: "3.12"
       - name: Install Python from lockfile
         run: uv sync --frozen
+      # The state file holds what the bot spent in the last 24 hours and how often a question failed. It travels
+      # from one watch run to the next through the Actions cache (newest entry wins); without it the bot simply
+      # starts from an empty state.
+      - name: Restore bot state
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/metaculus-bot-state
+          key: metaculus-bot-state-${{ github.run_id }}
+          restore-keys: |
+            metaculus-bot-state-
       - name: Run bot (watch loop)
         id: loop
         run: |
@@ -68,6 +78,8 @@ jobs:
           # Failures are recorded and shown at the end.
           set +e
           OUT="$RUNNER_TEMP/metaculus-bot"
+          STATE_DIR="$RUNNER_TEMP/metaculus-bot-state"
+          mkdir -p "$STATE_DIR"
           WATCH=true
           if [ "$DRY_RUN" = "true" ] || [ "$TOURNAMENT" != "33121,minibench" ] || [ -z "$METACULUS_TOKEN" ] \
              || [ "$LOOP_SWITCH" = "off" ] || [[ "$(date -u +%F)" > "2027-04-30" ]]; then
@@ -81,7 +93,7 @@ jobs:
           while true; do
             N=$((N + 1))
             ITER="$OUT/iter-$(printf '%02d' "$N")"
-            ARGS=(--tournament "$TOURNAMENT" --max-questions "$MAX_QUESTIONS" --state-file "$OUT/state.json" --out-dir "$ITER")
+            ARGS=(--tournament "$TOURNAMENT" --max-questions "$MAX_QUESTIONS" --state-file "$STATE_DIR/state.json" --out-dir "$ITER")
             if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
             echo "::group::Bot run $N at $(date -u +%FT%TZ)"
             timeout 25m uv run --frozen python scripts/metaculus_bot.py "${ARGS[@]}"
@@ -113,6 +125,13 @@ jobs:
           echo "chain=$CHAIN" >> "$GITHUB_OUTPUT"
           echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
           exit 0
+      - name: Save bot state
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/metaculus-bot-state
+          key: metaculus-bot-state-${{ github.run_id }}
       - name: Start next watch run
         if: always() && steps.loop.outputs.chain == 'true'
         env:

@@ -100,6 +100,7 @@ class Fake:
         cost: float = 0.01,
         notes_reply: str | None = None,
         reject_reasoning: bool = False,
+        forecast_post_statuses: list[int] | None = None,
     ) -> None:
         self.posts = posts
         self.calls: list[tuple[str, str, Any]] = []
@@ -109,6 +110,7 @@ class Fake:
             notes_reply or '{"notes": "Notes: facts https://example.org/a", "follow_up_queries": ["follow up"]}'
         )
         self.reject_reasoning = reject_reasoning
+        self.forecast_post_statuses = list(forecast_post_statuses or [])
         self.lock = threading.Lock()
         self.forecast_calls = 0
 
@@ -136,6 +138,8 @@ class Fake:
         self.calls.append((request.method, url, body))
         if "metaculus.com/api/posts/" in url:
             return httpx.Response(200, json={"results": self.posts})
+        if url.endswith("/questions/forecast/") and self.forecast_post_statuses:
+            return httpx.Response(self.forecast_post_statuses.pop(0), json={})
         if url.endswith("/questions/forecast/") or url.endswith("/comments/create/"):
             return httpx.Response(201, json={})
         if "api.tavily.com" in url:
@@ -720,21 +724,98 @@ def test_include_forecasted_forecasts_again_and_resets_the_mode_counter() -> Non
     assert all(r["posted"] for r in log["results"]) and len(fake.of("POST", "/questions/forecast/")) == 2
 
 
-def test_state_file_skips_after_two_failures(tmp_path: Path) -> None:
+def test_state_file_skips_after_three_failures(tmp_path: Path) -> None:
     state = tmp_path / "sub" / "state.json"
     config = RunConfig(state_path=str(state), question_workers=1, panel_size=1, full_per_24h=0)
     fake = Fake([post(1), post(2)], forecast_reply="garbage")
     first = go(fake, config)
     assert len(first["results"]) == 2 and json.loads(state.read_text())["failures"] == {"1001": 1, "1002": 1}
     go(fake, config)
-    assert json.loads(state.read_text())["failures"] == {"1001": 2, "1002": 2}
-    third = go(fake, config)
-    assert third["results"] == [] and third["skipped_after_failures"] == [1, 2]
+    go(fake, config)
+    assert json.loads(state.read_text())["failures"] == {"1001": 3, "1002": 3}
+    fourth = go(fake, config)
+    assert fourth["results"] == [] and fourth["skipped_after_failures"] == [1, 2]
     # a skipped question no longer uses the allowance, so others still run
     fake.posts.append(post(3))
-    fourth = go(fake, config)
-    assert [r["post_id"] for r in fourth["results"]] == [3] and fourth["skipped_after_failures"] == [1, 2]
+    fifth = go(fake, config)
+    assert [r["post_id"] for r in fifth["results"]] == [3] and fifth["skipped_after_failures"] == [1, 2]
     assert not list(state.parent.glob("*.tmp"))
+
+
+def test_state_file_forgets_failures_of_questions_that_are_no_longer_open(tmp_path: Path) -> None:
+    state = tmp_path / "state.json"
+    state.write_text(json.dumps({"failures": {"1001": 2, "999999": 3}, "spend": []}))
+    go(Fake([post(1), post(2)], forecast_reply="garbage"), RunConfig(state_path=str(state), question_workers=1))
+    assert json.loads(state.read_text())["failures"] == {"1001": 3, "1002": 1}
+
+
+def test_spend_of_the_last_24_hours_switches_to_lean_mode(tmp_path: Path) -> None:
+    state = tmp_path / "state.json"
+    now = NOW.timestamp()
+    # $3.99 spent an hour ago counts; $50 spent 30 hours ago does not; the 60-hour-old entry is dropped on save.
+    state.write_text(
+        json.dumps({"failures": {}, "spend": [[now - 3600, 3.99], [now - 30 * 3600, 50.0], [now - 60 * 3600, 1.0]]})
+    )
+    fake = Fake([post(1), post(2)], cost=0.01)
+    log = go(fake, RunConfig(state_path=str(state), question_workers=1, daily_full_budget_usd=4.0))
+    # The first question starts under the budget (full: 6 model calls, $0.06); the second starts over it (lean).
+    assert [r["mode"] for r in log["results"]] == ["full", "lean"]
+    assert log["spent_last_24h_usd"] == 3.99
+    saved = json.loads(state.read_text())["spend"]
+    assert [round(item[0] - now) for item in saved] == [-3600, -30 * 3600, 0]
+    assert saved[-1][1] == pytest.approx(log["usage"]["cost_usd"])
+
+
+def test_spend_guard_needs_no_state_file() -> None:
+    log = go(Fake([post(1), post(2)], cost=0.7), RunConfig(question_workers=1, daily_full_budget_usd=4.0))
+    # Without a state file only this run's own spend counts: $4.20 after the first question (six model calls),
+    # which is over the $4 budget and under the $6 ceiling of one run, so the second question is lean.
+    assert [r["mode"] for r in log["results"]] == ["full", "lean"]
+
+
+def test_forecast_post_is_retried_on_a_server_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("forecastlab.metaculus_bot.time.sleep", lambda seconds: None)
+    fake = Fake([post(1)], forecast_post_statuses=[503, 429])
+    log = go(fake)
+    assert log["results"][0]["posted"] is True and log["results"][0]["error"] is None
+    assert len(fake.of("POST", "/questions/forecast/")) == 3 and len(fake.of("POST", "/comments/create/")) == 1
+
+
+def test_rejected_forecast_is_not_resent(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("forecastlab.metaculus_bot.time.sleep", lambda seconds: None)
+    fake = Fake([post(1)], forecast_post_statuses=[400])
+    log = go(fake)
+    assert log["results"][0]["posted"] is False and "HTTPStatusError" in log["results"][0]["error"]
+    assert len(fake.of("POST", "/questions/forecast/")) == 1 and fake.of("POST", "/comments/create/") == []
+
+
+def test_forecast_post_gives_up_after_three_server_errors(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("forecastlab.metaculus_bot.time.sleep", lambda seconds: None)
+    fake = Fake([post(1)], forecast_post_statuses=[500, 502, 503])
+    log = go(fake)
+    assert log["results"][0]["posted"] is False and log["results"][0]["error"]
+    assert len(fake.of("POST", "/questions/forecast/")) == 3
+
+
+def test_multiple_choice_reply_in_percentages_is_accepted() -> None:
+    reply = '{"reasoning": "r", "probabilities": {"Red": 50, "Green": 30, "Blue": 20}}'
+    log = go(Fake([post(1, qtype="multiple_choice")], forecast_reply=reply))
+    assert log["results"][0]["forecast"] == {"Red": 0.5, "Green": 0.3, "Blue": 0.2}
+
+
+def test_outcome_count_given_as_a_whole_float_is_accepted() -> None:
+    item = post(1, qtype="discrete")
+    item["question"]["scaling"]["inbound_outcome_count"] = 10.0
+    question = MetaculusClient.parse_post(item)
+    assert question is not None and question.bounds is not None and question.bounds.cdf_size == 11
+
+
+def test_results_carry_the_question_facts() -> None:
+    log = go(Fake([post(1, qtype="multiple_choice"), post(2, qtype="discrete"), post(3)]))
+    by_id = {r["post_id"]: r["info"] for r in log["results"]}
+    assert by_id[1] == {"options": ["Red", "Green", "Blue"]}
+    assert by_id[2]["cdf_size"] == 11 and by_id[2]["range_max"] == 100.0 and by_id[2]["unit"] == "widgets"
+    assert by_id[3] == {}
 
 
 def test_state_file_missing_or_corrupt_is_empty(tmp_path: Path) -> None:

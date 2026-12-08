@@ -61,7 +61,8 @@ MAX_PAGES = 5
 SUPPORTED_TYPES = ("binary", "multiple_choice", "numeric", "discrete")
 NUMERIC_TYPES = ("numeric", "discrete")
 SUMMARY_PERCENTILES = (5, 25, 50, 75, 95)
-MAX_FAILURES_PER_QUESTION = 2
+MAX_FAILURES_PER_QUESTION = 3
+SPEND_HISTORY_HOURS = 48
 MODE_FULL = "full"
 MODE_LEAN = "lean"
 # Used only when OpenRouter reports no cost: USD per million tokens (input, output), OpenRouter list price for
@@ -278,6 +279,7 @@ class QuestionResult:
     search_passes: int = 0
     members: list[dict[str, Any]] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    info: dict[str, Any] = field(default_factory=dict)
     cost_usd: float = 0.0
 
 
@@ -297,6 +299,7 @@ class RunConfig:
     search_results_per_query: int = 5
     panel_size: int = 3
     full_per_24h: int = 12
+    daily_full_budget_usd: float = 4.0  # full mode until this much was spent in the last 24 hours (state file)
     question_workers: int = 3
     include_forecasted: bool = False
     types: Sequence[str] = SUPPORTED_TYPES
@@ -390,6 +393,8 @@ def parse_numeric_bounds(question_json: dict[str, Any]) -> NumericBounds | None:
     count = scaling.get("inbound_outcome_count")
     if count is None:
         count = 200
+    if isinstance(count, float) and count.is_integer():
+        count = int(count)
     if isinstance(count, bool) or not isinstance(count, int) or not 2 <= count <= 1000:
         return None
     flags: list[bool] = []
@@ -582,6 +587,9 @@ def parse_multiple_choice_json(text: str, options: list[str]) -> tuple[dict[str,
         found[option] = number
     values = {option: found.get(option, 0.0) for option in options}  # a missing option counts as 0
     total = sum(values.values())
+    if 90.0 <= total <= 110.0:  # given as percentages
+        values = {option: value / 100.0 for option, value in values.items()}
+        total /= 100.0
     if not 0.9 <= total <= 1.1:
         raise MetaculusBotError(f"option probabilities sum to {total:.3f}, expected about 1")
     return {option: value / total for option, value in values.items()}, str(data.get("reasoning") or "").strip()
@@ -630,10 +638,34 @@ def parse_notes(text: str, limit: int = 3) -> tuple[str, list[str]]:
 
 
 class MetaculusClient:
-    def __init__(self, token: str, client: httpx.Client, base_url: str = METACULUS_BASE) -> None:
+    def __init__(
+        self, token: str, client: httpx.Client, base_url: str = METACULUS_BASE, retry_pause: float = 2.0
+    ) -> None:
         self.token = token
         self.client = client
         self.base_url = base_url.rstrip("/")
+        self.retry_pause = retry_pause
+
+    def _post_with_retry(self, url: str, payload: Any, attempts: int = 3) -> None:
+        """POST. Network errors, 429 and 5xx are retried after a short pause; any other 4xx is raised at once
+        (a rejected forecast will not get better by resending it)."""
+        last: Exception | None = None
+        for attempt in range(attempts):
+            try:
+                response = self.client.post(url, json=payload, headers=self._headers())
+                if response.status_code != 429 and response.status_code < 500:
+                    response.raise_for_status()
+                    return
+                last = httpx.HTTPStatusError(
+                    f"HTTP {response.status_code}", request=response.request, response=response
+                )
+            except httpx.TransportError as exc:
+                last = exc
+            if attempt + 1 < attempts:
+                time.sleep(self.retry_pause * (attempt + 1))
+        if last is None:  # attempts < 1
+            raise MetaculusBotError("no attempt was made")
+        raise last
 
     def _headers(self) -> dict[str, str]:
         headers = {"Accept-Language": "en"}
@@ -748,20 +780,15 @@ class MetaculusClient:
             body = {"continuous_cdf": forecast}
         else:
             body = {"probability_yes": forecast}
-        response = self.client.post(
-            f"{self.base_url}/questions/forecast/",
-            json=[{"question": question_id, "source": "api", **body}],
-            headers=self._headers(),
+        self._post_with_retry(
+            f"{self.base_url}/questions/forecast/", [{"question": question_id, "source": "api", **body}]
         )
-        response.raise_for_status()
 
     def post_private_comment(self, post_id: int, text: str) -> None:
-        response = self.client.post(
+        self._post_with_retry(
             f"{self.base_url}/comments/create/",
-            json={"on_post": post_id, "text": text, "is_private": True, "included_forecast": True},
-            headers=self._headers(),
+            {"on_post": post_id, "text": text, "is_private": True, "included_forecast": True},
         )
-        response.raise_for_status()
 
 
 @dataclass
@@ -1224,13 +1251,34 @@ def load_state(path: str | None) -> dict[str, int]:
         return {}
 
 
-def save_state(path: str, failures: dict[str, int]) -> None:
+def load_spend(path: str | None) -> list[tuple[float, float]]:
+    """(unix time, USD) of earlier runs, from the state file. A missing or corrupt file means none."""
+    if not path:
+        return []
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+        raw = data.get("spend") if isinstance(data, dict) else None
+        if not isinstance(raw, list):
+            return []
+        spend = []
+        for item in raw:
+            if isinstance(item, list) and len(item) == 2 and _is_number(item[0]) and _is_number(item[1]):
+                if item[1] >= 0:
+                    spend.append((float(item[0]), float(item[1])))
+        return spend
+    except (OSError, ValueError, TypeError):
+        return []
+
+
+def save_state(path: str, failures: dict[str, int], spend: list[tuple[float, float]] | None = None) -> None:
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     handle = tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=directory, delete=False, suffix=".tmp")
     try:
         with handle:
-            json.dump({"failures": failures}, handle, indent=2, sort_keys=True)
+            payload = {"failures": failures, "spend": [list(item) for item in (spend or [])]}
+            json.dump(payload, handle, indent=2, sort_keys=True)
         os.replace(handle.name, path)
     except BaseException:
         try:
@@ -1238,6 +1286,26 @@ def save_state(path: str, failures: dict[str, int]) -> None:
         except OSError:
             pass
         raise
+
+
+def question_info(question: Question) -> dict[str, Any]:
+    """The type-specific facts of a question, for the run log (public question data only)."""
+    if question.qtype == "multiple_choice":
+        return {"options": list(question.options)}
+    if question.bounds is not None:
+        b = question.bounds
+        return {
+            "range_min": b.range_min,
+            "range_max": b.range_max,
+            "zero_point": b.zero_point,
+            "open_lower": b.open_lower,
+            "open_upper": b.open_upper,
+            "cdf_size": b.cdf_size,
+            "nominal_min": b.nominal_min,
+            "nominal_max": b.nominal_max,
+            "unit": b.unit,
+        }
+    return {}
 
 
 def _sort_key(question: Question) -> tuple[bool, float, int]:
@@ -1266,6 +1334,7 @@ def run(
         "cost_ceiling_usd": config.cost_ceiling_usd,
         "panel_size": config.panel_size,
         "full_per_24h": config.full_per_24h,
+        "daily_full_budget_usd": config.daily_full_budget_usd,
         "types": list(config.types),
         "include_forecasted": config.include_forecasted,
         "results": [],
@@ -1278,7 +1347,7 @@ def run(
         return log
     costs = CostTracker(ceiling_usd=config.cost_ceiling_usd)
     owns_client = client is None
-    http = client or httpx.Client(timeout=120.0)
+    http = client or httpx.Client(timeout=180.0)
     try:
         metaculus = MetaculusClient(metaculus_token, http)
         candidates: dict[int, Question] = {}
@@ -1296,6 +1365,8 @@ def run(
         cutoff = (now - timedelta(hours=24)).timestamp()
         recent = sum(1 for q in candidates.values() for t in q.forecast_times if t >= cutoff)
         failures = load_state(config.state_path)
+        spend = load_spend(config.state_path)
+        spent_24h = sum(usd for stamp, usd in spend if stamp >= cutoff)
         eligible = [q for q in candidates.values() if config.include_forecasted or not q.already_forecasted]
         eligible.sort(key=_sort_key)  # soonest closing first
         skipped_after_failures = [
@@ -1310,6 +1381,7 @@ def run(
             open_binary_questions=open_by_type["binary"],
             already_forecasted=sum(1 for q in candidates.values() if q.already_forecasted),
             forecasts_last_24h=recent,
+            spent_last_24h_usd=round(spent_24h, 4),
             allowance=allowance,
             skipped_after_failures=skipped_after_failures,
         )
@@ -1330,7 +1402,10 @@ def run(
                 if costs.exceeded:
                     ceiling_hit = True
                     return None
-                mode = MODE_FULL if mode_base + started < config.full_per_24h else MODE_LEAN
+                # Full mode until either the count or the money spent in the last 24 hours says otherwise.
+                over_budget = spent_24h + costs.spent_usd >= config.daily_full_budget_usd
+                under_count = mode_base + started < config.full_per_24h
+                mode = MODE_FULL if under_count and not over_budget else MODE_LEAN
                 started += 1
             result = QuestionResult(
                 post_id=question.post_id,
@@ -1339,6 +1414,7 @@ def run(
                 qtype=question.qtype,
                 mode=mode,
                 dry_run=config.dry_run,
+                info=question_info(question),
             )
             spent = CostTracker(ceiling_usd=float("inf"))
             chat = OpenRouterChat(openrouter_key, http, config.model, costs, also=spent)
@@ -1372,7 +1448,13 @@ def run(
                         failures[key] = failures.get(key, 0) + 1
                     elif r.posted:
                         failures.pop(key, None)
-                save_state(config.state_path, failures)
+                # Keep failure counts only for questions that are still open, and two days of spend.
+                open_ids = {str(q.question_id) for q in candidates.values()}
+                failures = {key: count for key, count in failures.items() if key in open_ids}
+                if costs.spent_usd > 0:
+                    spend.append((now.timestamp(), round(costs.spent_usd, 6)))
+                oldest = (now - timedelta(hours=SPEND_HISTORY_HOURS)).timestamp()
+                save_state(config.state_path, failures, [item for item in spend if item[0] >= oldest])
     finally:
         if owns_client:
             http.close()

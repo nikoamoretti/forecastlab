@@ -7,8 +7,11 @@ Ported from the official ``forecasting-tools`` SDK, version 0.3.7 (MIT licensed)
 
 Differences from the SDK, all on the safe side:
 
-* ties in the declared values are nudged upward instead of being rejected, and a zero-width segment (two declared
-  points that land on the same place after the bound buffers are applied) is stepped over instead of dividing by zero;
+* repeated values are resolved the way the SDK's ``_check_and_update_repeating_values`` does inside the range (a
+  repeated value means the probability mass sits at or before that value), with a tolerance that scales with the
+  question's range; repeated values outside the range keep their place instead of being moved onto the bound; a
+  zero-width segment (two declared points that land on the same place) is stepped over instead of dividing by zero,
+  and interpolation never extrapolates past a segment's ends;
 * the bisection in the standardisation stops at a tighter tolerance, so the minimum step survives it;
 * every result is checked by :func:`validate_cdf`, which enforces what the Metaculus API requires (length, range,
   minimum and maximum step, and the end points for closed and open bounds), and raises :class:`CdfError` otherwise.
@@ -145,7 +148,8 @@ def _cdf_at(location: float, mapping: list[tuple[float, float]]) -> float:
     for current in mapping[1:]:
         width = current[0] - previous[0]
         if width > 0 and previous[0] - epsilon <= location <= current[0] + epsilon:
-            result = previous[1] + (current[1] - previous[1]) * (location - previous[0]) / width
+            fraction = min(1.0, max(0.0, (location - previous[0]) / width))
+            result = previous[1] + (current[1] - previous[1]) * fraction
             if math.isnan(result):
                 raise CdfError(f"result is NaN for cdf location {location}")
             return result
@@ -225,30 +229,48 @@ def _prepare_points(percentiles: dict[float, float], bounds: NumericBounds) -> l
     points.sort()
     if len(points) < 2:
         raise CdfError("at least 2 percentiles are needed")
-    span = bounds.range_max - bounds.range_min
     values = [v for _, v in points]
     if any(b < a for a, b in zip(values, values[1:], strict=False)):
         raise CdfError("percentile values must not decrease")
-    # Make values strictly increasing: nudge ties upward by a tiny amount that grows with the run of ties.
-    nudged = [values[0]]
-    run_length = 0
-    for value in values[1:]:
-        if value <= nudged[-1]:
-            run_length += 1
-            nudged.append(nudged[-1] + 1e-9 * span * run_length)
-        else:
-            run_length = 0
-            nudged.append(value)
-    return [(p, v) for (p, _), v in zip(points, nudged, strict=True)]
+    # The range checks look at the values as declared, before repeated values are resolved (SDK order).
+    _check_log_scaled_fields(values, bounds)
+    _check_too_far_from_bounds(values, bounds)
+    return _resolve_ties(points, bounds)
+
+
+def _resolve_ties(points: list[tuple[float, float]], bounds: NumericBounds) -> list[tuple[float, float]]:
+    """Repeated values: the CDF at a repeated value is its HIGHEST declared percentile (a jump that ends there).
+
+    Each tied point moves down by a tiny amount (lower percentiles move further), as the SDK does for values inside
+    the range. Unlike the SDK, ties outside the range are treated the same way and keep their place: the SDK moves
+    them onto the bound, which changes how much mass lies beyond an open bound. Ties exactly at the lower bound move
+    up instead, because cdf[0] is P(outcome < lower bound) while cdf[-1] is P(outcome <= upper bound): mass declared
+    at either bound stays inside the range. Values that still coincide afterwards are harmless: zero-width segments
+    are stepped over.
+    """
+    span = bounds.range_max - bounds.range_min
+    counts: dict[float, int] = {}
+    for _, value in points:
+        counts[value] = counts.get(value, 0) + 1
+    resolved: list[tuple[float, float]] = []
+    for percent, value in points:
+        if counts[value] > 1:
+            epsilon = max(1e-6 * min(1.0, span), 256 * math.ulp(abs(value)))
+            if value == bounds.range_min:
+                # cdf[0] is P(outcome < lower bound): mass declared AT the lower bound belongs inside the range.
+                value = value + (percent / 100.0) * epsilon
+            else:
+                value = value - (1.0 - percent / 100.0) * epsilon
+        if resolved and value < resolved[-1][1]:
+            value = resolved[-1][1]
+        resolved.append((percent, value))
+    return resolved
 
 
 def build_cdf(percentiles: dict[float, float], bounds: NumericBounds) -> list[float]:
     """Turn declared percentiles (percent -> value) into a CDF of ``bounds.cdf_size`` points that passes validation."""
     _check_bounds(bounds)
     points = _prepare_points(percentiles, bounds)
-    values = [v for _, v in points]
-    _check_log_scaled_fields(values, bounds)
-    _check_too_far_from_bounds(values, bounds)
 
     bounded = _add_explicit_bound_points(points, bounds)
     mapping = [(nominal_to_cdf_location(value, bounds), percent / 100.0) for percent, value in bounded]

@@ -32,9 +32,17 @@ from forecastlab.metaculus_bot import (  # noqa: E402
 
 def print_details(log: dict) -> None:
     """One compact block per question: type, post id, title, mode, forecast, members, searches, cost, error."""
+    print(
+        f"open by type: {log.get('open_questions', {})} unsupported: {log.get('unsupported', {})} "
+        f"already forecast: {log.get('already_forecasted', 0)} forecasts last 24h: {log.get('forecasts_last_24h', 0)} "
+        f"spent last 24h: ${log.get('spent_last_24h_usd', 0):.2f} modes: {log.get('modes', {})} "
+        f"usage: {log.get('usage', {})}"
+    )
     for r in log.get("results", []):
         print(f"[{r['qtype']}] post {r['post_id']} {r['title'][:90]!r}")
         print(f"  mode={r['mode']} cost=${r['cost_usd']:.4f} posted={r['posted']}")
+        if r.get("info"):
+            print(f"  question: {r['info']}")
         print(f"  forecast: {r['forecast']}")
         for number, member in enumerate(r.get("members", []), start=1):
             print(f"  member {number}: {member}")
@@ -65,12 +73,20 @@ def main(argv: list[str] | None = None) -> int:
         default=12,
         help="questions answered in full mode per rolling 24 hours; later ones use lean mode",
     )
+    parser.add_argument(
+        "--daily-full-budget",
+        type=float,
+        default=4.0,
+        help="USD: full mode until this much was spent in the last 24 hours (needs --state-file); then lean mode",
+    )
     parser.add_argument("--question-workers", type=int, default=3, help="questions processed in parallel")
     parser.add_argument(
         "--include-forecasted", action="store_true", help="practice only: also forecast questions already forecast"
     )
     parser.add_argument("--types", default=",".join(SUPPORTED_TYPES), help="comma separated question types")
-    parser.add_argument("--state-file", default=None, help="JSON file with failure counts per question")
+    parser.add_argument(
+        "--state-file", default=None, help="JSON file with failure counts per question and the spend of recent runs"
+    )
     parser.add_argument(
         "--reasoning-effort", default="medium", help="reasoning effort for full-mode forecasts; 'none' switches it off"
     )
@@ -100,6 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         model=args.model,
         panel_size=args.panel_size,
         full_per_24h=args.full_per_24h,
+        daily_full_budget_usd=args.daily_full_budget,
         question_workers=args.question_workers,
         include_forecasted=args.include_forecasted,
         types=types,
