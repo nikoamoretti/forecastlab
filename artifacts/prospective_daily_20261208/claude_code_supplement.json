@@ -1,0 +1,24 @@
+{
+  "cells": [
+    {
+      "computed_at": "2026-12-08T12:41:25+00:00",
+      "entry_id": "142364e33f29a373",
+      "probability": 0.48,
+      "rationale": "The last published DGS10 value (2026-12-04) is exactly 5.01, so the strict-above test is a coin flip minus the chance of an unchanged print (about 5% historically, and about 3% given roughly 15 bp of five-day volatility). Five-day pairs since 2020 ended strictly higher 51.1% of the time, but 46-48% over longer histories (https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10, read 2026-12-07). The FOMC hike on 9 Dec is near-unanimously expected (https://www.kitco.com/news/off-the-wire/2026-12-02/fed-raise-interest-rates-month-and-again-early-next-year) and RBC expects a soft headline CPI on 10 Dec (https://www.rbc.com/en/economics/us-week-ahead/us-week-ahead-fed-hike-wont-solve-the-inflation-problem/, 2026-12-04), which gives no clear directional edge.",
+      "release_event": "dgs10-2026-12-11",
+      "sources": [
+        "https://fred.stlouisfed.org/series/DGS10",
+        "https://www.federalreserve.gov/releases/h15/",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+        "https://www.kitco.com/news/off-the-wire/2026-12-02/fed-raise-interest-rates-month-and-again-early-next-year",
+        "https://www.rbc.com/en/economics/us-week-ahead/us-week-ahead-fed-hike-wont-solve-the-inflation-problem/"
+      ],
+      "status": "forecasted"
+    }
+  ],
+  "cohort_id": "prospective_daily_20261208",
+  "generated_at": "2026-12-08T12:41:25+00:00",
+  "manifest_hash": "2855650ffd544656edb5721a74197b47d435a5918a72dd845f75667cdfbdfa03",
+  "method": "claude_code_forecaster_v1",
+  "note": "Recorded before every entry's cutoff; scored as a separate method."
+}

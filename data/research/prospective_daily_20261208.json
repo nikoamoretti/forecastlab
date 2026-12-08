@@ -1,0 +1,234 @@
+{
+ "142364e33f29a373": {
+  "against": "The evidence most consistent with a DGS10 value at or below 5.01 on 2026-12-11 is the recent path and the data calendar.\nThe yield dropped 7 bp in the single session from 2026-12-03 (5.08) to 2026-12-04 (5.01), and 5.01 is the lowest of the last four prints (FRED CSV).\nRBC Economics forecast a -0.1% m/m headline November CPI for release on 10 Dec 2026 (RBC page, dated 4 Dec 2026), a soft print one day before the observation, which would argue against yields rising.\nUnder the strict-inequality rule, an unchanged 5.01 also resolves no, so the threshold sits on the current level rather than above it.\nWeaknesses: RBC is a single forecaster and no consensus CPI median was found; the 7 Dec value was not in the FRED feed I read; and the 9 Dec FOMC hike is expected by all 93 economists in the Reuters poll, so the policy decision is largely priced and its guidance could move yields either way.",
+  "base_rate": "Reference class: every five-trading-day-ahead comparison in FRED DGS10 (daily, percent, not seasonally adjusted), counting whether the later value is strictly above the starting value.\nSince 1962-01-02: 7,781 of 16,211 pairs above (48.0%), 7,676 below, 754 unchanged (4.7%).\nSince 2000-01-01: 3,111 of 6,729 above (46.2%), 3,350 below, 268 unchanged.\nSince 2020-01-01: 883 of 1,727 above (51.1%), 773 below, 71 unchanged.\nSince 2024-01-01: 372 of 726 above (51.2%).\nThe threshold equals the last observed value (5.01 on 2026-12-04), so an unchanged print would not be above it.\nCounts were computed b",
+  "brief": "The question asks whether the first published FRED DGS10 value for 2026-12-11 is strictly above 5.01 percent. The latest published observation is exactly 5.01 for 2026-12-04, per FRED (https://fred.stlouisfed.org/series/DGS10, updated 2026-12-07) and the H.15 release of 2026-12-07 (https://www.federalreserve.gov/releases/h15/), which shows 4.93, 5.06, 5.07, 5.08 and 5.01 for 30 Nov to 4 Dec. The threshold therefore equals the current level, and an unchanged print resolves No. The target date is five trading days after the last known print. In the full DGS10 history since 1962, 48.0% of five-day pairs ended strictly above the start, 47.4% below and 4.7% unchanged; since 2000 the share above is 46.2%, and since 2020 it is 51.1% (https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10). Daily changes over 5 Nov to 4 Dec had a standard deviation of about 6.6 bp, so five-day moves have a standard deviation near 15 bp and the chance of an exactly unchanged print is about 3%. That puts the starting estimate near 48-49% before event adjustments. Two events fall inside the window: the FOMC decision on 9 Dec, where all 93 economists in a Reuters poll expect a 25 bp hike to 4.00-4.25% and a further hike in early 2027 (https://www.kitco.com/news/off-the-wire/2026-12-02/fed-raise-interest-rates-month-and-again-early-next-year), and the November CPI on 10 Dec. RBC forecasts headline CPI at -0.1% m/m and core +0.3% (https://www.rbc.com/en/economics/us-week-ahead/us-week-ahead-fed-hike-wont-solve-the-inflation-problem/), and Continuum Economics expects core near 0.3% (https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm); no consensus median was found. The 7 Dec value, published 8 Dec, was not visible, so the path since the 7 bp drop on 4 Dec is unknown. Because the hike is already expected, the guidance and dissent pattern or a CPI surprise would decide the direction. Evidence that would change the answer: the 7 and 8 Dec prints (published 8 and 9 Dec), a hawkish or dovish statement on 9 Dec, or a CPI print well away from forecasts.",
+  "brief_written_at": "2026-12-08T12:41:32+00:00",
+  "different_now": "Two scheduled market events fall inside the window before the 11 December observation: the FOMC decision on 9 December, which the Reuters poll (all 93 economists) expects to be a 25 bp hike, and the November CPI on 10 December, for which only single-firm forecasts were found (RBC: headline -0.1% m/m, core +0.3% m/m).\nBecause the hike is near-unanimously expected, a level move on the decision day would most likely come from its guidance or dissent pattern rather than the hike itself.\nThe poll also expects a further hike in early 2027 (52 of 93), so hawkish guidance would be in line with consens",
+  "facts": [
+   {
+    "fact": "FRED's DGS10 page shows the latest observation as 5.01 percent for 2026-12-04, page updated Dec 7, 2026 3:16 PM CST, and 'Next Release Date: Dec 8, 2026'.",
+    "source": 0
+   },
+   {
+    "fact": "The H.15 release dated December 7, 2026 shows the 10-year Treasury constant maturity at 4.93 (Nov 30), 5.06 (Dec 1), 5.07 (Dec 2), 5.08 (Dec 3) and 5.01 (Dec 4), matching FRED's 2026-12-04 value.",
+    "source": 1
+   },
+   {
+    "fact": "The H.15 release is posted daily Monday through Friday at 4:15pm and is not posted on holidays or when the Board is closed.",
+    "source": 1
+   },
+   {
+    "fact": "2026-12-11 is a Friday with no holiday on the H.15 schedule, so its value is expected in the release that falls on about Monday 2026-12-14.",
+    "source": 1
+   },
+   {
+    "fact": "The latest FRED DGS10 observation before 2026-12-08 is 5.01 percent for 2026-12-04, and the series page shows it updated Dec 7, 2026 with the next release date Dec 8, 2026.",
+    "source": 0
+   },
+   {
+    "fact": "The preceding DGS10 values were 5.06 (2026-12-01), 5.07 (2026-12-02) and 5.08 (2026-12-03), so the 5.01 print on 2026-12-04 is the lowest of the last four trading days.",
+    "source": 0
+   },
+   {
+    "fact": "The CSV has no DGS10 value for 2026-11-26 (blank, a holiday) and no row after 2026-12-04 at the time of export.\nThe target date 2026-12-11 is five trading days after 2026-12-04.",
+    "source": 2
+   },
+   {
+    "fact": "Counting every pair of observations five trading days apart in the full DGS10 history from 1962-01-02: 7,781 of 16,211 pairs (48.0%) ended strictly above the starting value, 7,676 ended below and 754 were unchanged.",
+    "source": 2
+   },
+   {
+    "fact": "From 2000-01-01: 3,111 of 6,729 five-day pairs (46.2%) ended strictly above, 3,350 below and 268 unchanged.\nFrom 2020-01-01: 883 of 1,727 (51.1%) ended strictly above, 773 below and 71 unchanged.\nFrom 2024-01-01: 372 of 726 (51.2%) ended strictly above.",
+    "source": 2
+   },
+   {
+    "fact": "The December 2026 FOMC meeting is 8-9 December, and the asterisk marks it as a meeting with a Summary of Economic Projections.",
+    "source": 3
+   },
+   {
+    "fact": "The last FOMC decision, on 28 October 2026, kept the federal funds target range at 3-3/4 to 4 percent by a 10-2 vote; Lisa D.\nCook and Beth M.\nHammack dissented.",
+    "source": 4
+   },
+   {
+    "fact": "The Reuters poll of 30 Nov to 2 Dec 2026 found all 93 economists expecting the FOMC to raise the federal funds rate on 9 December, to a 4.00%-4.25% range.",
+    "source": 6
+   },
+   {
+    "fact": "The November 2026 CPI is scheduled for Thursday 10 December 2026 at 8:30 AM ET, one day before the 11 December observation and inside the window.",
+    "source": 5
+   },
+   {
+    "fact": "The November 2026 PPI is scheduled for 15 December 2026, after the 11 December observation and after the 14 December release date.",
+    "source": 5
+   },
+   {
+    "fact": "RBC Economics forecasts the November 2026 headline CPI at -0.1% m/m and core CPI at +0.3% m/m (page dated 4 Dec 2026).\nNo survey-median consensus for November CPI was found in any page opened.",
+    "source": 7
+   },
+   {
+    "fact": "Over the 20 daily changes from 5 Nov to 4 Dec 2026 in the FRED DGS10 series (blanks on 11 Nov and 26 Nov excluded), the sample standard deviation of daily changes is about 6.6 basis points (computed by hand from the CSV rows).\nThe mean change is about +0.6 bp.",
+    "source": 2
+   },
+   {
+    "fact": "The latest DGS10 value, 5.01 on 2026-12-04, equals the 5.01 threshold, so the gap is 0 basis points.\nTrading days from 4 Dec to 11 Dec are five (7, 8, 9, 10, 11 Dec).",
+    "source": 2
+   },
+   {
+    "fact": "The DGS10 series reached 5.15 on 2026-11-13, its highest print in the rows read, and was 4.84 on 2026-11-25, the lowest, so the 5.01 level sits in the middle of the late-November to early-December range.",
+    "source": 2
+   },
+   {
+    "fact": "The FRED DGS10 value fell from 5.08 on 2026-12-03 to 5.01 on 2026-12-04, a one-day drop of 7 basis points.",
+    "source": 2
+   },
+   {
+    "fact": "The FRED DGS10 value was 5.06 on 2026-12-01 and 5.07 on 2026-12-02, so the 5.01 print on 2026-12-04 is the lowest of those four trading days.",
+    "source": 2
+   },
+   {
+    "fact": "The FRED CSV export read on 2026-12-08 has no DGS10 row after 2026-12-04, so no 2026-12-07 value was visible in that feed.",
+    "source": 2
+   },
+   {
+    "fact": "The H.15 release of 2026-12-07 is the latest Fed release read, and its 10-year figure is the same Treasury constant-maturity series that FRED publishes as DGS10.",
+    "source": 1
+   },
+   {
+    "fact": "Treasury constant-maturity yields are interpolated from the daily yield curve at fixed maturities, so the 10-year figure is a curve-derived rate rather than the yield of one bond, and it is published to two decimals.",
+    "source": 1
+   },
+   {
+    "fact": "RBC Economics forecasts November 2026 headline CPI at -0.1% month on month, with core CPI at +0.3%, in a page dated 4 Dec 2026; the CPI print is due 10 Dec 2026, one day before the 11 Dec observation.",
+    "source": 7
+   },
+   {
+    "fact": "Continuum Economics, in a preview published 2026-11-20 for the 10 December 2026 release, expects November 2026 core CPI up about 0.3% month on month and headline CPI unchanged, with a 0.04% rise before rounding.",
+    "source": 8
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against",
+   "gap"
+  ],
+  "quotes_checked_at": "2026-12-08T11:11:05.810350+00:00",
+  "research_cost_usd": 0.2351,
+  "research_failed": null,
+  "research_seconds": 239.5,
+  "researched_at": "2026-12-08T10:29:33+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "2026-12-07",
+    "quotes": [
+     "Updated: Dec 7, 2026 3:16 PM CST",
+     "2026-12-04: 5.01 | Percent, Not Seasonally Adjusted | Daily",
+     "All data are subject to revision.",
+     "Observations 2026-12-04: 5.01 | Percent, Not Seasonally Adjusted | Daily Updated: Dec 7, 2026 3:16 PM CST Next Release Date: Dec 8, 2026",
+     "2026-12-03: 5.08 2026-12-02: 5.07 2026-12-01: 5.06 2026-11-30: 4.93"
+    ],
+    "title": "Market Yield on U.S.\nTreasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis (DGS10), FRED",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "verified": false
+   },
+   {
+    "published": "2026-12-07",
+    "quotes": [
+     "The release is posted daily Monday through Friday at 4:15pm.",
+     "The release is not posted on holidays or in the event that the Board is closed.",
+     "Release date: December 7, 2026",
+     "The constant maturity yield values are read from the yield curve at fixed maturities, currently 1, 3, and 6 months and 1, 2, 3, 5, 7, 10, 20, and 30 years."
+    ],
+    "title": "H.15 Selected Interest Rates, Board of Governors of the Federal Reserve System",
+    "url": "https://www.federalreserve.gov/releases/h15/",
+    "verified": false
+   },
+   {
+    "published": "2026-12-07",
+    "quotes": [
+     "observation_date,DGS10",
+     "2026-12-04,5.01",
+     "2026-11-25,4.85",
+     "2026-11-27,4.94",
+     "2026-11-30,4.93"
+    ],
+    "title": "FRED series DGS10 full history (CSV export, observation_date and DGS10)",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+    "verified": null
+   },
+   {
+    "published": "2026-11-18",
+    "quotes": [
+     "8-9*",
+     "* Meeting associated with a Summary of Economic Projections."
+    ],
+    "title": "The Fed - Meeting calendars and information",
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "verified": false
+   },
+   {
+    "published": "2026-10-28",
+    "quotes": [
+     "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent",
+     "The Federal Open Market Committee approved the following statement for release by a 10 \u2013 2 vote:",
+     "Voting against the monetary policy action were Lisa D.\nCook and Beth M.\nHammack,"
+    ],
+    "title": "Federal Reserve press release, October 28, 2026 (FOMC statement)",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+    "verified": true
+   },
+   {
+    "published": "2026-12-07",
+    "quotes": [
+     "Thursday, December 10, 2026 | 08:30 AM | Consumer Price Index for November 2026",
+     "Tuesday, December 15, 2026 | 08:30 AM | Producer Price Index for November 2026"
+    ],
+    "title": "Schedule of Selected Releases for December 2026, BLS",
+    "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+    "verified": null
+   },
+   {
+    "published": "2026-12-02",
+    "quotes": [
+     "All 93 economists in the November 30 to December 2 Reuters poll predicted the Federal Open Market Committee would lift",
+     "The Federal Reserve will raise its key interest rate on December 9 and again in the first quarter of next year"
+    ],
+    "title": "Fed to raise interest rates this month and again early next year (Reuters poll)",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-02/fed-raise-interest-rates-month-and-again-early-next-year",
+    "verified": true
+   },
+   {
+    "published": "2026-12-04",
+    "quotes": [
+     "The November inflation reading is expected to show relief in headline prices (we forecast -0.1% m/m).",
+     "We look for core prices to remain sticky \u2013 we forecast a rise of 0.3% m/m."
+    ],
+    "title": "US week ahead: Fed hike won't solve the inflation problem, RBC Economics",
+    "url": "https://www.rbc.com/en/economics/us-week-ahead/us-week-ahead-fed-hike-wont-solve-the-inflation-problem/",
+    "verified": true
+   },
+   {
+    "published": "2026-11-20",
+    "quotes": [
+     "We expect a third straight 0.3% increase in the November CPI's core rate excluding food and energy, with only a marginal slowing to 0.28% before rounding",
+     "for a fall in gasoline prices to restrain the overall CPI to an unchanged headline, with a rise before rounding of 0.04%."
+    ],
+    "title": "Preview: Due December 10 - U.S.\nNovember CPI - Gasoline to slip but core rate to remain firm (Continuum Economics)",
+    "url": "https://continuumeconomics.com/a/709c624a/preview-due-december-10-us-november-cpi-gasoline-to-slip-but-core-rate-to-remain-firm",
+    "verified": true
+   }
+  ],
+  "unknowns": [
+   "The FOMC decision of 9 December 2026 and the statement, dissents and guidance are not yet published, so the direction of the market reaction is unknown.",
+   "No consensus median for November 2026 CPI was found; RBC and a second forecaster disagree on the headline monthly direction.",
+   "The Treasury daily par yield curve page for December 2026 did not load (no rows), so no Treasury-published value was confirmed; the FRED CSV is the only official series read.",
+   "The FRED CSV rows from 5 Nov to 4 Dec were read, but the 7 Dec value (published 8 Dec) was not seen, so the number of trading days from the last known print is uncertain.",
+   "The count of 12-month windows where the yield ended higher was not computed: the full series was not read in this pass.",
+   "The 2026-12-07 and 2026-12-08 DGS10 values were not visible in the FRED CSV read on 2026-12-08, so the most recent trend may be incomplete."
+  ]
+ }
+}
