@@ -26,10 +26,10 @@ two posts are retried up to three times on a network error, a 429 or a 5xx; any 
   runs in parallel threads, each seeing only the question view and the digest, with reasoning effort `medium` and up
   to 8000 tokens.
 * **LEAN.** 3-4 queries, one search pass, one digest call, ONE forecast call, no reasoning effort. Used when either
-  limit is reached: the money spent in the last rolling 24 hours (earlier runs from the state file plus this run)
-  is at or above `daily_full_budget_usd` (default $4), or our own forecasts in the last 24 hours on questions that
-  are still open plus the questions already started in this run reach `full_per_24h` (default 12). That keeps spend
-  near $5 a day on burst days without skipping questions. The run log records the mode per question and
+  limit is reached: the money spent in the last rolling 24 hours (earlier runs from the state file plus this run,
+  model calls and search fees) is at or above `daily_full_budget_usd` (default $4, about 27 FULL questions), or our
+  own forecasts in the last 24 hours on questions that are still open plus the questions already started in this
+  run reach `full_per_24h` (default 30). That keeps spend near $5 a day on burst days without skipping questions. The run log records the mode per question and
   `spent_last_24h_usd`. With `--include-forecasted` (practice) earlier forecasts do not count toward the count
   limit, so a rehearsal always starts in FULL.
 
@@ -106,15 +106,20 @@ secrets as the daily run (`OPENROUTER_API_KEY` or `FORECASTLAB_MODEL_API_KEY`, `
 `FORECASTLAB_SEARCH_API_KEY`).
 
 **Costs:** model `anthropic/claude-sonnet-5.5` on OpenRouter (override with `--model` or `METACULUS_BOT_MODEL`;
-Sonnet 5.5 lists at $2 in and $10 out per million tokens). Estimates, to be confirmed by the practice run: about
-$0.30-0.40 per FULL question (3 research and 3 panel model calls, 5-8 searches) and about $0.05 per LEAN question
-(3 model calls, 3-4 searches). A run stops starting new questions once it has spent $6.00 (OpenRouter's reported
-cost, else a token estimate; questions already running finish). If OpenRouter rejects the reasoning parameter (HTTP
+Sonnet 5.5 lists at $2 in and $10 out per million tokens). Measured in the practice run of 2026-12-08 (6 FULL
+questions, every type): $0.093 of model calls per FULL question (3 research and 3 panel calls, about 24,000 prompt
+and 4,500 completion tokens) plus 5-8 searches, so about $0.15 with search fees. LEAN is about $0.05 of model calls
+(3 calls) plus 3-4 searches, about $0.08. Every successful search is counted as spend at Tavily's pay-as-you-go
+price ($0.008 basic, $0.016 advanced; `SEARCH_FEE_USD`), in the per-question cost, the run total, the cost ceiling
+and the 24-hour budget; the run log's `usage` shows `searches` and `search_usd`. Both workflows print one
+`search credits:` line (plan and credits used, from Tavily's usage endpoint) because searches fail once the credits
+run out. A run stops starting new questions once it has spent $6.00 (OpenRouter's reported cost, else a token
+estimate, plus search fees; questions already running finish). If OpenRouter rejects the reasoning parameter (HTTP
 400) the call is retried once without it (temperature 0.3, at most 2500 tokens) and the run log counts
 `reasoning_fallbacks`.
 
 **Flags** (`scripts/metaculus_bot.py`): `--dry-run`, `--tournament` (repeatable or comma separated; default
 `33121,minibench`), `--max-questions 15`, `--max-per-24h 60`, `--cost-ceiling 6.0`, `--panel-size 3`,
-`--full-per-24h 12`, `--daily-full-budget 4.0`, `--question-workers 3`, `--include-forecasted` (practice only), `--types`, `--state-file`,
+`--full-per-24h 30`, `--daily-full-budget 4.0`, `--question-workers 3`, `--include-forecasted` (practice only), `--types`, `--state-file`,
 `--reasoning-effort` (`none` switches it off), `--followup-search-depth`, `--print-details`, `--model`, `--out-dir`.
 The summary line is `open binary=N forecast=N posted=N errors=N cost=$X stopped=... open=N lean=N log=PATH`.

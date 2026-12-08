@@ -32,6 +32,14 @@ jobs:
           python-version: "3.12"
       - name: Install Python from lockfile
         run: uv sync --frozen
+      # Credits left on the search key: plan name and counts only, nothing secret. The weekly health check reads
+      # this line, because searches fail once the credits run out.
+      - name: Search credits
+        continue-on-error: true
+        run: |
+          curl -sS --max-time 20 -H "Authorization: Bearer $TAVILY_API_KEY" https://api.tavily.com/usage \
+            | jq -r '"search credits: plan=\(.account.current_plan // "n/a") plan_used=\(.account.plan_usage // "n/a") plan_limit=\(.account.plan_limit // "n/a") paygo_used=\(.account.paygo_usage // "n/a") paygo_limit=\(.account.paygo_limit // "n/a") key_used=\(.key.usage // "n/a") key_limit=\(.key.limit // "n/a")"' \
+            || echo "search credits: unavailable"
       - name: Practice run in the testing area (real posts)
         id: area
         continue-on-error: true

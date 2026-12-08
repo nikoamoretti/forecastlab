@@ -70,7 +70,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--full-per-24h",
         type=int,
-        default=12,
+        default=30,
         help="questions answered in full mode per rolling 24 hours; later ones use lean mode",
     )
     parser.add_argument(

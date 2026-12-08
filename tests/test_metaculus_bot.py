@@ -515,7 +515,7 @@ def test_default_config_covers_both_tournaments_and_all_types() -> None:
     config = RunConfig()
     assert config.tournaments == ["33121", "minibench"]
     assert (config.max_questions, config.max_per_24h, config.cost_ceiling_usd) == (15, 60, 6.0)
-    assert (config.panel_size, config.full_per_24h, config.question_workers) == (3, 12, 3)
+    assert (config.panel_size, config.full_per_24h, config.question_workers) == (3, 30, 3)
     assert config.include_forecasted is False and config.state_path is None
     assert set(config.types) == set(SUPPORTED_TYPES)
     assert config.forecast_reasoning_effort == "medium" and config.forecast_max_tokens == 8000
@@ -555,12 +555,38 @@ def test_rolling_24h_cap_uses_own_forecast_times() -> None:
 
 
 def test_cost_ceiling_stops_processing() -> None:
-    fake = Fake([post(i) for i in range(1, 6)], cost=0.4)  # lean: 3 calls x $0.4 = $1.2 per question
+    # lean: 3 model calls x $0.4 plus 2 searches x $0.008 = $1.216 per question
+    fake = Fake([post(i) for i in range(1, 6)], cost=0.4)
     log = go(fake, RunConfig(cost_ceiling_usd=1.0, full_per_24h=0, question_workers=1))
     assert len(log["results"]) == 1
     assert log["stopped"] == "cost ceiling reached"
-    assert log["usage"]["cost_usd"] == pytest.approx(1.2)
-    assert log["results"][0]["cost_usd"] == pytest.approx(1.2)
+    assert log["usage"]["cost_usd"] == pytest.approx(1.216)
+    assert log["results"][0]["cost_usd"] == pytest.approx(1.216)
+
+
+def test_search_fees_count_as_spend() -> None:
+    # full: 6 model calls x $0.01, 5 basic searches and 1 advanced follow-up
+    fake = Fake([post(1)])
+    log = go(fake, RunConfig(question_workers=1, followup_search_depth="advanced"))
+    usage = log["usage"]
+    assert (usage["calls"], usage["searches"]) == (6, 6)
+    assert usage["search_usd"] == pytest.approx(5 * 0.008 + 0.016)
+    assert usage["cost_usd"] == pytest.approx(0.06 + 0.056)
+    assert log["results"][0]["cost_usd"] == pytest.approx(0.116)
+
+
+def test_failed_searches_are_not_billed() -> None:
+    class SearchDown(Fake):
+        def __call__(self, request: httpx.Request) -> httpx.Response:
+            if "api.tavily.com" in str(request.url):
+                self.calls.append((request.method, str(request.url), None))
+                return httpx.Response(432, json={"detail": "usage limit exceeded"})
+            return super().__call__(request)
+
+    log = go(SearchDown([post(1)]), RunConfig(question_workers=1))
+    assert log["results"][0]["error"].startswith("MetaculusBotError: all searches failed")
+    assert log["results"][0]["posted"] is False
+    assert (log["usage"]["searches"], log["usage"]["search_usd"]) == (0, 0)
 
 
 def test_tavily_excludes_forecasting_sites_and_drops_their_hits() -> None:

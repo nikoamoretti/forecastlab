@@ -69,6 +69,9 @@ MODE_LEAN = "lean"
 # anthropic/claude-sonnet-5.5 on 2026-11-28.
 FALLBACK_RATE_PER_MTOK = (2.0, 10.0)
 REASONING_FALLBACK_MAX_TOKENS = 2500
+# Tavily bills in credits: 1 per basic search, 2 per advanced one, $0.008 a credit at the pay-as-you-go price
+# (2026-12-08). Counted as spend so the daily budget covers searches as well as model calls.
+SEARCH_FEE_USD = {"basic": 0.008, "advanced": 0.016}
 
 # Forecasting and prediction-market sites: searches never return them, so their odds cannot leak into research.
 EXCLUDED_DOMAINS = [
@@ -244,6 +247,8 @@ class CostTracker:
     completion_tokens: int = 0
     calls: int = 0
     reasoning_fallbacks: int = 0
+    searches: int = 0
+    search_usd: float = 0.0
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
     @property
@@ -256,6 +261,12 @@ class CostTracker:
             self.prompt_tokens += prompt_tokens
             self.completion_tokens += completion_tokens
             self.calls += 1
+
+    def add_search(self, fee: float) -> None:
+        with self._lock:
+            self.spent_usd += fee
+            self.search_usd += fee
+            self.searches += 1
 
     def note_reasoning_fallback(self) -> None:
         with self._lock:
@@ -298,7 +309,7 @@ class RunConfig:
     lean_forecast_max_tokens: int = 1800
     search_results_per_query: int = 5
     panel_size: int = 3
-    full_per_24h: int = 12
+    full_per_24h: int = 30
     daily_full_budget_usd: float = 4.0  # full mode until this much was spent in the last 24 hours (state file)
     question_workers: int = 3
     include_forecasted: bool = False
@@ -812,6 +823,13 @@ class OpenRouterChat:
         self.costs = costs
         self.also = also  # a per-question tracker that sees the same spend
 
+    def note_search(self, depth: str) -> None:
+        """Count one successful search's fee as spend, in the run total and the question's own total."""
+        fee = SEARCH_FEE_USD.get(depth, SEARCH_FEE_USD["basic"])
+        self.costs.add_search(fee)
+        if self.also is not None:
+            self.also.add_search(fee)
+
     def _post(self, body: dict[str, Any]) -> httpx.Response:
         return self.client.post(
             f"{DEFAULT_OPENROUTER_BASE}/chat/completions",
@@ -1061,6 +1079,7 @@ def _search_all(
     config: RunConfig,
     result: QuestionResult,
     depth: str,
+    chat: OpenRouterChat,
 ) -> tuple[list[dict[str, str]], int]:
     hits: list[dict[str, str]] = []
     succeeded = 0
@@ -1069,6 +1088,7 @@ def _search_all(
         try:
             hits.extend(tavily_search(http, tavily_key, query, config.search_results_per_query, depth))
             succeeded += 1
+            chat.note_search(depth)
         except (MetaculusBotError, httpx.HTTPError) as exc:
             result.warnings.append(f"search failed: {type(exc).__name__}")
     return hits, succeeded
@@ -1090,7 +1110,7 @@ def _research_lean(
     ) or [question.title]
     result.queries = list(queries)
     result.search_passes = 1
-    hits, succeeded = _search_all(queries, http, tavily_key, config, result, "basic")
+    hits, succeeded = _search_all(queries, http, tavily_key, config, result, "basic", chat)
     if succeeded == 0:
         raise MetaculusBotError("all searches failed")
     return chat.complete(
@@ -1124,7 +1144,7 @@ def _research_full(
     ) or [question.title]
     result.queries = list(queries)
     result.search_passes = 1
-    hits, succeeded = _search_all(queries, http, tavily_key, config, result, "basic")
+    hits, succeeded = _search_all(queries, http, tavily_key, config, result, "basic", chat)
     if succeeded == 0:
         raise MetaculusBotError("all searches failed")
     notes, follow_ups = parse_notes(
@@ -1137,7 +1157,7 @@ def _research_full(
     if follow_ups:
         result.queries.extend(follow_ups)
         result.search_passes = 2
-        follow_hits, _ = _search_all(follow_ups, http, tavily_key, config, result, config.followup_search_depth)
+        follow_hits, _ = _search_all(follow_ups, http, tavily_key, config, result, config.followup_search_depth, chat)
     evidence = f"RESEARCH NOTES\n{notes or '(none)'}\n\nFOLLOW-UP SEARCH RESULTS\n{format_search_results(follow_hits)}"
     return chat.complete(
         DIGEST_PROMPT.format(
@@ -1465,6 +1485,8 @@ def run(
         "prompt_tokens": costs.prompt_tokens,
         "completion_tokens": costs.completion_tokens,
         "cost_usd": round(costs.spent_usd, 6),
+        "searches": costs.searches,
+        "search_usd": round(costs.search_usd, 6),
         "reasoning_fallbacks": costs.reasoning_fallbacks,
     }
     log["finished_at"] = datetime.now(UTC).isoformat()
