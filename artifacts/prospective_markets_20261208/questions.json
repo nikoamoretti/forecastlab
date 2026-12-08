@@ -1,0 +1,222 @@
+{
+  "questions": [
+    {
+      "closes_at": "2026-12-14T05:00:00Z",
+      "id": "polymarket-7650813",
+      "market_url": "https://polymarket.com/event/what-price-will-ethereum-hit-december-7-13-2026",
+      "question": "Will Ethereum dip to $1,200 December 7-13?",
+      "resolution_criteria": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Ethereum (ETH/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Low\" prices available at https://www.binance.com/en/trade/ETH_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance ETH/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "topic": "Crypto"
+    },
+    {
+      "closes_at": "2026-12-17T23:59:00Z",
+      "id": "polymarket-5727014",
+      "market_url": "https://polymarket.com/event/bank-of-england-decision-in-december-2026",
+      "question": "Bank of England increases interest rates by 25 bps after December 2026 meeting?",
+      "resolution_criteria": "This market will resolve according to the change in basis points in the Bank Rate resulting from the December 2026 meeting of the Bank of England\u2019s Monetary Policy Committee, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Bank of England, including the statement or release from its December 2026 Monetary Policy Committee meeting, scheduled for December 17, 2026, as listed on the official Bank of England calendar (https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates). This market may resolve as soon as the statement or release of the Bank of England's December 2026 Monetary Policy Committee meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+      "topic": "Economy"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "polymarket-6976743",
+      "market_url": "https://polymarket.com/event/jensen-huang-resigned-or-removed-and-nvidia-market-cap-above-4t-end-of-2026",
+      "question": "Will Jensen Huang's resignation or removal be announced and Nvidia's market cap be above $4T at the end of 2026?",
+      "resolution_criteria": "This market will resolve according to the combined outcome of (1) whether Jensen Huang\u2019s departure through resignation or removal as CEO of NVIDIA is officially announced by December 31, 2026, 11:59 PM ET and (2) whether Nvidia's public market capitalization at the close of regular trading on the final trading day of 2026 is above $4 trillion.\n\nOptions beginning \"Resigned/removed\" require Jensen Huang\u2019s departure through resignation or removal as CEO of NVIDIA to be officially announced by December 31, 2026, 11:59 PM ET. Options beginning \"Not resigned/removed\" require no such announcement by that time. Each option then names the result of the second component (\"Over $4T\" or \"Under $4T\"), as defined below. The option matching both results will resolve to \"Yes\", and all other options will resolve to \"No\".\n\nJensen Huang resignation or removal: The departure will be considered to be announced when Jensen Huang, NVIDIA, or their authorized representatives publicly and definitively announce that Huang has resigned or been removed, or will resign or be removed, as CEO of NVIDIA. Such an announcement will qualify regardless of when the specified person formally leaves the position; resignation includes retiring or stepping down as CEO, including to take another role at NVIDIA, and removal includes dismissal or termination by NVIDIA\u2019s Board of Directors.\n\nOnly announcements which are framed as announcing a departure through resignation or removal intended to be effective within 18 months of the date of the announcement will qualify (e.g., neither \u201cI will leave office in 2 years,\u201d nor \u201cI will not be in office forever,\u201d would qualify).\n\nAnnouncements of temporary leaves of absence, dated suspensions, indefinite suspensions, administrative leaves, or other temporary changes to the specified person\u2019s duties in the specified position do not qualify.\n\nThe following do not qualify as public and definitive announcements: statements that the specified person is considering or open to departing; conditional statements that the specified person will depart only if certain conditions are met; the announcement of an offer of resignation that requires acceptance and remains pending or has been refused; media reports that the specified person plans to depart; statements made in sarcasm or jest; and statements by persons other than the specified person, the relevant authority governing the specified position, or their respective authorized representatives.\n\nIf the specified person holds the specified position on a predefined term with a scheduled end date, only announcements that they will depart the position prior to the scheduled end of their term qualify.\n\nIf the specified person formally ceases to hold the specified position before the end of their scheduled term through such a departure without a qualifying announcement, this component will be \"Resigned/removed\" if a qualifying resignation or removal occurs by December 31, 2026, 11:59 PM ET. If the specified person ceases to hold the specified position by any other means, this component will be \"Not resigned/removed\".\n\nThe primary resolution sources for this component will be official information from Jensen Huang and NVIDIA; however, a consensus of credible reporting may also be used.\n\nNvidia market cap: This component is \"Over $4T\" if Nvidia's public market capitalization at the close of regular trading on the final trading day of 2026 is $4 trillion or greater. Otherwise, it is \"Under $4T\".\n\nPublic market capitalization will be determined through appropriate calculation using the final official regular-hours closing prices published for the company's listed equities on its primary exchange for the last trading day of 2026, multiplied by the company's total number of shares outstanding at the relevant time. If necessary, to accurately capture the company\u2019s total market capitalization, rather than a stock-class-specific market capitalization, the calculation will include all outstanding share classes and apply any stated conversion ratios to the publicly traded class. Where no conversion right exists, such shares will be counted at their stated outstanding amount without discount, unless official filings explicitly specify differently. The number of outstanding shares will be determined from official company filings or disclosures (e.g., SEC filings).\n\nIf the listed company merges with or acquires another entity and remains the parent company, no change to resolution methodology applies.\n\nIf the listed company is acquired, merges into another entity and is no longer the surviving parent company, or otherwise ceases to exist as an independent entity prior to the end of the period, the public market capitalizations achieved prior to completion of the transaction will be considered for resolution. No transaction, acquisition, or merger consideration will be considered for resolution.\n\nThe resolution source for this component is official exchange trading data and publicly reported share counts.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2026-12-11T17:00:00Z",
+      "id": "polymarket-7580395",
+      "market_url": "https://polymarket.com/event/bitcoin-price-on-december-11-2026",
+      "question": "Will the price of Bitcoin be between $44,000 and $46,000 on December 11?",
+      "resolution_criteria": "This market will resolve according to the final \"Close\" price of the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.",
+      "topic": "Crypto"
+    },
+    {
+      "closes_at": "2026-12-18T00:00:00Z",
+      "id": "polymarket-5785091",
+      "market_url": "https://polymarket.com/event/central-bank-of-colombia-decision-in-december-2026",
+      "question": "Will the Central Bank of Colombia make no change to the monetary policy interest rate at the December meeting?",
+      "resolution_criteria": "This market will resolve according to the change in basis points in the monetary policy interest rate resulting from the December 2026 meeting of the Central Bank of Colombia (Banco de la Republica), relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Central Bank of Colombia, including the statement or release from its December 2026 meeting, scheduled for December 18, 2026, as listed on the official Central Bank of Colombia calendar (https://www.banrep.gov.co/es/calendario-eventos). This market may resolve as soon as the statement or release of the Central Bank of Colombia's December 2026 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+      "topic": "Economy"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "polymarket-676812",
+      "market_url": "https://polymarket.com/event/spacex-starship-fully-reusable-before-2027",
+      "question": "SpaceX Starship fully reusable before 2027?",
+      "resolution_criteria": "On February 28, Elon Musk posted that it was likely Starship would become fully reusable in 2025. You can see the X post here: https://x.com/elonmusk/status/1895598258225106984\n\nThis market will resolve to \"Yes\" if SpaceX or Elon Musk announces that Starship is fully reusable by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nNote, this market refers to the Starship upper stage and does not require reusability for the Super-Heavy booster.\n\nFor this market to resolve to \"Yes\" it is not necessary that an actual reuse occur, only that SpaceX or Elon Musk announces that Starship is fully reusable by this market's resolution date.\n\nThe resolution source for this market is announcements by Elon Musk and SpaceX, or their official representatives.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2026-12-12T17:00:00Z",
+      "id": "polymarket-7611429",
+      "market_url": "https://polymarket.com/event/ethereum-above-on-december-12-2026",
+      "question": "Will the price of Ethereum be above $1,400 on December 12?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "topic": "Crypto"
+    },
+    {
+      "closes_at": "2026-12-18T06:00:00Z",
+      "id": "polymarket-7359730",
+      "market_url": "https://polymarket.com/event/university-of-michigan-consumer-sentiment-december-2026",
+      "question": "Will UMich Consumer Sentiment be between 53.0 and 55.9 in December?",
+      "resolution_criteria": "This is a market about the University of Michigan Index of Consumer Sentiment (ICS) for December 2026, as reported by the University of Michigan Surveys of Consumers.\n\nThis market will resolve to the bracket containing the final University of Michigan Index of Consumer Sentiment for December 2026, as reported in the University of Michigan Surveys of Consumers final release.\n\nThe resolution source for this market will be the University of Michigan Surveys of Consumers home page (https://www.sca.isr.umich.edu/), which, upon the final release, displays a \"Final Results for December 2026\" table. The relevant figure is the December 2026 value in the \"Index of Consumer Sentiment\" row of that table. The final release is currently scheduled for December 18, 2026, at 10:00 AM ET. Resolution of this market will take place upon release of the aforementioned data. If the home page is unavailable, the December 2026 value in \"Table 1: The Index of Consumer Sentiment\" (https://data.sca.isr.umich.edu/data-archive/mine.php) may be used.\n\nNote: This market resolves based only on the final results for the specified month; preliminary results will not be considered.\n\nNote: The University of Michigan Index of Consumer Sentiment is reported to one decimal point (e.g., 44.8). Thus, this is the level of precision that will be used when resolving the market. A value displayed as a whole number (e.g., \"48\") will be treated as that number with a zero decimal (e.g., 48.0).\n\nIf the University of Michigan does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next Surveys of Consumers report. If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "topic": "Economy"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "polymarket-676804",
+      "market_url": "https://polymarket.com/event/will-openai-launch-a-consumer-hardware-product-by",
+      "question": "Will OpenAI launch a new consumer hardware product by December 31, 2026?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if OpenAI publicly announces and launches a new consumer hardware product by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\". \n\nA \"consumer hardware product\" is defined as a physical device intended for direct use by individual consumers, rather than enterprise or developer tools. The product must be newly introduced and not a rebrand, update, or iteration of any previously released device.\n\nExamples that would qualify include an AI-powered wearable, smart home assistant, or augmented reality device. Developer tools, AI chips, or servers marketed exclusively for enterprise use would not qualify.\n\nThe resolution source will be official information from OpenAI.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2026-12-17T22:00:00Z",
+      "id": "polymarket-7354235",
+      "market_url": "https://polymarket.com/event/mu-quarterly-earnings-nongaap-eps-12-17-2026-39pt37",
+      "question": "Will Micron (MU) beat quarterly earnings?",
+      "resolution_criteria": "As of market creation, Micron is estimated to release earnings on December 17, 2026. The Street consensus estimate for Micron\u2019s non-GAAP EPS for the relevant quarter is $39.37 as of market creation. This market will resolve to \"Yes\" if Micron reports non-GAAP EPS greater than $39.37 for the relevant quarter in its next quarterly earnings release. Otherwise, it will resolve to \"No.\" The resolution source will be the non-GAAP EPS listed in the company\u2019s official earnings documents.\n\nIf Micron releases earnings without non-GAAP EPS, then the market will resolve according to the non-GAAP EPS figure reported by SeekingAlpha. If no such figure is published within 96h of market close (4:00:00pm ET) on the day earnings are announced, the market will resolve according to the GAAP EPS listed in the company\u2019s official earnings documents; or, if not published there, according to the GAAP EPS provided by SeekingAlpha. If no GAAP EPS number is available from either source at that time, the market will resolve to \u201cNo.\u201d (For the purposes of this market, GAAP EPS refers to diluted GAAP EPS, unless it is not published, in which case it refers to basic GAAP EPS.)\n\nIf the company does not release earnings within 45 calendar days of the estimated earnings date, this market will resolve to \u201cNo.\u201d\n\nNote: Subsequent restatements, corrections, or revisions made to the initially announced non-GAAP EPS figure will not qualify for resolution, except in the case of obvious and immediate mistakes (e.g., fat finger errors, as with Lyft's (LYFT) earnings release in February 2024).\nNote: The strike prices used in these markets reflect the selected street consensus estimate for non-GAAP EPS as of market creation.\nNote: All figures will be rounded to the nearest cent using standard rounding.\nNote: For the purposes of this market, IFRS EPS will be treated as GAAP EPS.\nNote: If multiple versions of non-GAAP EPS are published, the market will resolve according to the primary headline non-GAAP EPS number, which is typically presented on a diluted basis. If diluted is not published, then basic non-GAAP EPS will qualify.\nNote: All figures are expressed in USD, unless otherwise indicated.\nNote: For primarily internationally listed companies, this market refers specifically to the shares traded in the United States on U.S. stock exchanges such as the NYSE or Nasdaq. In cases where the company trades in the U.S. through an American Depositary Receipt (ADR) or American Depositary Share (ADS), this market will refer to the ADR/ADS.",
+      "topic": "Economy"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "polymarket-1390948",
+      "market_url": "https://polymarket.com/event/will-tesla-sell-a-cybercab-for-30k-or-less-in-2026",
+      "question": "Will Tesla sell a Cybercab for 30k or less in 2026?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if Tesla sells at least one Cybercab vehicle to a qualifying retail customer for a base purchase price of $30,000 USD or less by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \u201cNo.\u201d\n\n\u201cCybercab\u201d refers to the specific autonomous vehicle unveiled by Tesla in October 2024 under the Cybercab name, or a clearly designated successor product marketed by Tesla as the same vehicle model.\n\nA qualifying retail customer must be a member of the general public purchasing the vehicle in a bona fide retail transaction under publicly available terms. Sales to employees, executives, family members, subsidiaries, internal entities, or for promotional, testing, or internal fleet purposes will not qualify.\n\nThe base purchase price refers to the vehicle\u2019s listed retail price before taxes, registration fees, delivery fees, financing costs, or third-party incentives. Official Tesla discounts or manufacturer incentives count toward the base price.\n\nPreorders, deposits, announced pricing targets, prototype deliveries, or internal fleet deployments will not qualify unless a completed retail sale meeting the above criteria occurs.\n\nThe primary resolution source will be official information from Tesla, however a consensus of credible reporting may also be used.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "polymarket-2873443",
+      "market_url": "https://polymarket.com/event/will-a-chinese-company-have-the-best-ai-model-by-december-31",
+      "question": "Will a Chinese company have one of the top 3 AI models by December 31?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if a Chinese company owns a model that ranks within the top 3, based on the Chatbot Arena LLM Leaderboard (https://arena.ai/) when the table under the \"Leaderboard\" tab is checked at any point between market creation and December 31, 2026, 11:59 PM ET.\n\nResults from the \"Rank\" section under the \"Text Arena | Overall\" Leaderboard tab at https://arena.ai/leaderboard/text/overall-no-style-control with style control off will be used to resolve this market.\n\nChinese Companies include but are not limited to Alibaba, ByteDance, Baidu, Moonshot, Z.ai, DeepSeek, Meituan, Xiaomi, StepFun, Tencent, and MiniMax. Companies not headquartered in China or not primarily owned or operating within the Chinese technology ecosystem are not considered primarily Chinese.\n\nModels will be ordered primarily by their leaderboard rank at the market\u2019s check time. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie remains, alphabetical order of company names will be used as a final tiebreaker. This market resolves to \u201cYes\u201d only if a Chinese company\u2019s model occupies one of the top three positions under this ranking system.\n\nThe resolution source for this market is the Chatbot Arena LLM Leaderboard found at https://arena.ai/leaderboard/text/overall-no-style-control. If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve based on another resolution source.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "polymarket-2839991",
+      "market_url": "https://polymarket.com/event/will-any-state-enact-a-data-center-moratorium-by-december-31-20260707003733282",
+      "question": "Will any state enact a data center moratorium by December 31?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if any U.S. state enacts legislation that establishes a statewide moratorium on new data centers by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA qualifying moratorium must temporarily or indefinitely prohibit, suspend, or pause the approval, permitting, construction, connection to the electrical grid or other utility infrastructure, or operation of new data centers, or a defined category of new data centers, within that state.\n\nQualifying legislation includes any state bill that establishes such a data center moratorium.\n\nQualifying legislation must be enacted into law in accordance with the applicable state\u2019s constitutional and legal procedures. This generally requires final passage by the relevant state legislature and approval by the governor, becoming law without signature, or taking effect through a veto override or other lawful mechanism. Legislation that does not become law under the applicable state process, including vetoed bills that do not take effect, does not qualify.\n\nThe primary resolution sources for this market will be official state legislative trackers, governor\u2019s office announcements, secretary of state records, and other official information from the relevant state government; however, a consensus of credible reporting may also be used.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "polymarket-1831760",
+      "market_url": "https://polymarket.com/event/will-any-ai-model-reach-coding-arena-score-by-december-31",
+      "question": "Will any AI model reach 1580 Coding Arena Score by December 31, 2026?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if any model on the Arena.AI Leaderboard (arena.ai/leaderboard/text) reaches at least the specified Arena Score on the \"Leaderboard\" tab for \"Coding\" by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nResults from the \"Score\" column under the \"Text Arena | Coding\" Leaderboard tab at https://arena.ai/leaderboard/text/coding-no-style-control with style control off will be used to resolve this market.\n\nThe resolution source for this market is the Chatbot Arena LLM Leaderboard found at arena.ai/leaderboard/text. If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If permanently unavailable, this market will resolve to \"No\".",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "polymarket-1294328",
+      "market_url": "https://polymarket.com/event/will-openai-release-a-social-network-in-2026",
+      "question": "Will OpenAI release a social network in 2026?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if OpenAI launches a social network by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA social network refers to a platform or service developed by OpenAI that is primarily intended for users to create profiles or identities and publicly share, view, or interact with content or other users in a feed, network, or similar format. \n\nTools or features whose primary purpose is not to function as a social network, even if they allow limited user interaction, such as comments, reactions, or sharing, will not qualify unless they are clearly released and presented by OpenAI as a social network, social platform, or similar.\n\nA qualifying social network must be publicly accessible, including via open beta or open rolling waitlist signups. A closed beta or any form of private access will not suffice. The release must be clearly defined and publicly announced by OpenAI as being accessible to the general public.\n\nSocial networks may qualify regardless of whether they are launched as a standalone platform or as social-network functionality integrated into another OpenAI product, provided that OpenAI clearly presents the product or feature as a social network or social platform, or similar.\n\nMessaging or messenger-style applications solely designed for private one-to-one or small-group communication will not qualify for this market.\n\nThe primary resolution source for this market will be official information from OpenAI; however, a consensus of credible reporting will also be used.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "polymarket-2698814",
+      "market_url": "https://polymarket.com/event/how-many-cities-will-waymo-operate-in-by-december-31-20260626203648850",
+      "question": "Will Waymo operate in 12-15 cities on December 31 2026?",
+      "resolution_criteria": "This market will resolve according to the number of distinct cities in which Waymo\u2019s ride-hailing service is publicly available, either through the Waymo One app or a partner platform such as Uber, as of December 31, 2026, at 11:59 PM ET.\n\nA city counts if riders can book a Waymo vehicle through either the Waymo One app or the Uber app at that time. Any taxi service available to the general public which operates without a human driver actively controlling the vehicle will count, regardless of membership or other financial restrictions. Limited pilot programs, internal employee testing, or invite-only service will not qualify.\n\nIf Waymo describes a broader region (e.g., \u201cLos Angeles County\u201d or \u201cSan Francisco Bay Area\u201d) as a single service area, it will count as one city/region for this market.\n\nThe primary resolution source is official information from Waymo, however a consensus of credible reporting may also be used.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "polymarket-1831672",
+      "market_url": "https://polymarket.com/event/will-any-ai-model-reach-math-arena-score-by-december-31",
+      "question": "Will any AI model reach 1575 Math Arena Score by December 31, 2026?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if any model on the Arena.AI Leaderboard (arena.ai/leaderboard/text) reaches at least the specified Arena Score on the \"Leaderboard\" tab for \"Math\" by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nResults from the \"Score\" column under the \"Text Arena | Math\" Leaderboard tab at https://arena.ai/leaderboard/text/math-no-style-control with style control off will be used to resolve this market.\n\nThe resolution source for this market is the Chatbot Arena LLM Leaderboard found at arena.ai/leaderboard/text. If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If permanently unavailable, this market will resolve to \"No\".",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "polymarket-3072318",
+      "market_url": "https://polymarket.com/event/highest-grok-score-on-humanitys-last-exam-in-2026-20260723191502948",
+      "question": "Will the highest score achieved by a SpaceXAI Grok model on Humanity\u2019s Last Exam in 2026 be 45% or higher?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if any SpaceXAI Grok model achieves at least the specified accuracy on Humanity\u2019s Last Exam by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor resolution, \u201caccuracy\u201d refers solely to the value labeled \u201cHLE Accuracy\u201d or a clear equivalent metric if the data\u2019s presentation or terminology is restructured, regardless of the model\u2019s Calibration Error or any other displayed metric.\n\nThe resolution source will be the official Humanity\u2019s Last Exam leaderboard at https://agi.safe.ai/. If the resolution source becomes unavailable during the listed timeframe, this market will remain open to allow the relevant data to become available again. If the source remains unavailable after the end of the listed timeframe or is otherwise confirmed to be permanently unavailable, official Humanity\u2019s Last Exam results published elsewhere may be used. If no official alternative source is available, this market will resolve to \"No\".",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "polymarket-5676703",
+      "market_url": "https://polymarket.com/event/who-will-the-openai-spy-be-accused-of-working-for-in-2026",
+      "question": "Will the OpenAI spy be accused of working for Saudi Arabia by December 31?",
+      "resolution_criteria": "On October 13, 2026, the U.S. Department of Justice announced that Abdulrahman Alfozan, an OpenAI employee and Saudi national, had been arrested and charged after allegedly installing a covert audio recording device in an executive conference room at OpenAI's San Francisco offices (see: https://www.justice.gov/opa/pr/saudi-national-arrested-installing-surreptitious-audio-recording-device-openai).\n\nThis market will resolve to \"Yes\" if the U.S. federal government or OpenAI publicly alleges that Abdulrahman Alfozan acted on behalf of the listed entity in connection with this incident between market creation and December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor listed countries, the alleged conduct must be attributed to the government of the listed country, its intelligence or security services, or a state-affiliated entity of the listed country. Alfozan's nationality alone will not qualify.\n\nFor listed companies or individuals, the alleged conduct must be attributed to the listed company, its subsidiaries, or the listed individual.\n\nA qualifying allegation must definitively state that Alfozan acted on behalf of, or under the direction, control, or sponsorship of, the listed entity. Statements that merely speculate about or suggest possible ties, or that describe only contact, cooperation, or association with the listed entity, will not qualify.\n\nQualifying allegations include charging documents, court filings, and on-the-record statements by the U.S. Department of Justice, the FBI, or other U.S. federal agencies or their authorized representatives acting in an official capacity, as well as official statements by OpenAI.\n\nOnce a qualifying allegation has been made, no subsequent retraction will be relevant for purposes of this market.\n\nThe primary resolution source for this market will be official information from the U.S. government and OpenAI.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "kalshi-KXOPENAIANOTHERMILLENNIUM-28-27JAN01",
+      "market_url": "https://kalshi.com/events/KXOPENAIANOTHERMILLENNIUM-28",
+      "question": "Will OpenAI announce another Millennium Prize solution before Jan 1, 2027?",
+      "resolution_criteria": "If OpenAI announces a complete solution developed by OpenAI or researchers collaborating directly with OpenAI on that solution to one of the five qualifying Millennium Prize Problems (Birch and Swinnerton-Dyer, Hodge, P versus NP, Riemann, or Yang-Mills), excluding the Navier-Stokes existence and smoothness problem and the Poincare conjecture before Jan 1, 2027, then the market resolves to Yes.\n\nThe qualifying announcement must expressly state that OpenAI developed or co-developed the solution, or expressly identify outside researchers as having collaborated with OpenAI on developing that solution.\n\nThe qualifying problems are the Birch and Swinnerton-Dyer Conjecture, Hodge Conjecture, P versus NP, Riemann Hypothesis, and Yang-Mills existence and mass gap problem. The Navier-Stokes existence and smoothness problem and the Poincare conjecture do NOT count.\n\nWork by an independent ChatGPT user does NOT count, even if OpenAI publicizes it. Providing model access or research credits alone is not direct collaboration on the solution. Partial results, numerical evidence, or formalization of a previously known solution do NOT count as a complete solution.\n\nClay acceptance, peer review, and a prize award are not required.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T15:00:00Z",
+      "id": "kalshi-KXMODELHIGH-27-1550-GEMI",
+      "market_url": "https://kalshi.com/events/KXMODELHIGH-27-1550",
+      "question": "Will Gemini be the first to hit 1550 on Text Arena?",
+      "resolution_criteria": "If a model by Google is the first to hit 1550 on Text Arena before Jan 1, 2027, then the market resolves to Yes.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "kalshi-KXEBOLACOUNTRY-27-SUD",
+      "market_url": "https://kalshi.com/events/KXEBOLACOUNTRY-27",
+      "question": "Will a human case of Ebola disease in South Sudan be reported before Jan 1, 2027?",
+      "resolution_criteria": "If a confirmed human case of Ebola disease in South Sudan is officially reported after Issuance and before Jan 1, 2027, then the market resolves to Yes.\n\nOnly confirmed cases qualify; suspected, probable, or presumptive cases do not. Animal cases do not qualify. The case must be confirmed in South Sudan \u2014 a citizen of South Sudan diagnosed elsewhere does not count. Imported cases diagnosed within South Sudan do count. Resolution is based on the date of official confirmation, not symptom onset. Cases confirmed after Jan 1, 2027 do not qualify even if infection occurred earlier.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "kalshi-KXOAIPERSONALAGENT-27JAN01-27JAN01",
+      "market_url": "https://kalshi.com/events/KXOAIPERSONALAGENT-27JAN01",
+      "question": "Will OpenAI release a personal AI agent before Jan 1, 2027?",
+      "resolution_criteria": "If an OpenAI product has implemented a general-purpose personal AI agent that remembers the user and starts multi-step tasks across third-party apps on its own before Jan 1, 2027, then the market resolves to Yes.\n\nThe function must be live and processing user interactions, not explicitly labeled as \"beta,\" \"test,\" \"experimental,\" \"preview,\" or \"early access\" or similar, and officially acknowledged by the company through announcements, documentation, or help pages. Implementation includes direct integration into the product's interface, automatic application to user accounts, user-initiated activation through official controls, API implementation, or policy changes that operationally enforce the function. Announcements without deployment, employee-only testing, technical documentation without implementation, and third-party additions without authorization do not qualify. The implementation must occur in the United States unless otherwise specified. If it meets these conditions, it counts from the first date it is live for users outside the company, including in a gradual rollout or a waitlist, invitation-only, or paid-tier release.\n\nA general-purpose personal AI agent acts for an individual user on that user's own goals, is not limited to a single category of task or app, such as only code, only documents, or only shopping, and (1) retains user-specific information, such as preferences, relationships, goals, or ongoing activities, across separate interactions, and (2) as a built-in capability, on its own initiative and outside any conversation or task the user has started, begins new multi-step actions across third-party apps, websites, or services to advance the user's ongoing goals, based on what it has retained. The agent must itself take at least one such action before asking the user anything, and may then pause for approval before a step such as sending a message or making a purchase. An action means changing something in a third-party app, website, or service on the user's behalf, such as sending, posting, booking, purchasing, submitting a form, or creating, editing, or deleting an item; reading, searching, or summarizing does not count. An agent focused on work qualifies if it acts across email, calendar, messaging, and the web for an individual user.\n\nThe following do not qualify: carrying out a task the user started, however long-running; running tasks on a user-defined schedule, event trigger, or monitor, or under a standing instruction that tells the agent what to do or which app, source, or workflow to watch; a briefing or notification on its own; a proposed task or suggestion that does nothing until the user accepts it; an offer made in reply to the user's message; memory alone; an agent configured by an organization to run shared team workflows; and a developer platform, SDK, or API for building agents, unless the company itself offers through it an agent that meets (1) and (2) for end users. A goal or preference the user has shared, from which the agent itself decides what new task to start, is not a standing instruction, and neither is turning the capability on, connecting apps, or granting permissions.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "kalshi-KXSPACEXSTARSHIP-16-27JAN01",
+      "market_url": "https://kalshi.com/events/KXSPACEXSTARSHIP-16",
+      "question": "Will SpaceX launch another Starship before Jan 1, 2027?",
+      "resolution_criteria": "If SpaceX launches Starship flight test number 16 After issuance and before Jan 1, 2027, then the market resolves to Yes.\n\nFor the purpose of this market, the launch date is the calendar date on which liftoff occurred, measured in the local timezone of the launch site, as publicly confirmed by SpaceX",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T04:59:00Z",
+      "id": "kalshi-KXAINEURALESE-27",
+      "market_url": "https://kalshi.com/events/KXAINEURALESE-27",
+      "question": "Will an AI model using neuralese recurrence be first released to the public before 2027?",
+      "resolution_criteria": "If an AI model using neuralese recurrence is first released to the public before Jan 1, 2027, then the market resolves to Yes.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2026-12-31T04:59:00Z",
+      "id": "kalshi-KXGPT-ASTRA63-26DEC31",
+      "market_url": "https://kalshi.com/events/KXGPT-ASTRA63",
+      "question": "Will OpenAI release Astra 6.3 or greater before Dec 31, 2026?",
+      "resolution_criteria": "If OpenAI releases Astra 6.3 or greater before Dec 31, 2026, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable.",
+      "topic": "Tech"
+    },
+    {
+      "closes_at": "2027-01-01T15:00:00Z",
+      "id": "kalshi-KXOAISCREEN-27",
+      "market_url": "https://kalshi.com/events/KXOAISCREEN-27",
+      "question": "Will the OpenAI/Jony Ive device have a screen: Before 2027?",
+      "resolution_criteria": "If the first hardware device announced by the OpenAI/Jony Ive collaboration before Jan 1, 2027 has a screen, then the market resolves to Yes.",
+      "topic": "Tech"
+    }
+  ],
+  "selected_at": "2026-12-08T10:24:49.504947+00:00",
+  "selection": "polymarket_selection_v10+manifold_selection_v5+kalshi_selection_v2"
+}
