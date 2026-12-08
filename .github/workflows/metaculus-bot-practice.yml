@@ -1,0 +1,70 @@
+name: Metaculus bot practice
+
+# Rehearsal for the Metaculus bot (docs/metaculus-bot.md, Practice). Two steps, both with full output per question:
+#   (a) real posts in the bot-testing-area tournament, so every question type goes through the real API;
+#   (b) a dry run on the real tournaments (nothing posted) with two full-mode and two lean-mode questions.
+# Skips with a green run until the METACULUS_TOKEN secret exists. Never pushes anything.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "claude/metaculus-bot-practice-**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: metaculus-bot-practice
+  cancel-in-progress: false
+
+jobs:
+  practice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.FORECASTLAB_MODEL_API_KEY }}
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY || secrets.FORECASTLAB_SEARCH_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python from lockfile
+        run: uv sync --frozen
+      # Credits left on the search key: plan name and counts only, nothing secret. The weekly health check reads
+      # this line, because searches fail once the credits run out.
+      - name: Search credits
+        continue-on-error: true
+        run: |
+          curl -sS --max-time 20 -H "Authorization: Bearer $TAVILY_API_KEY" https://api.tavily.com/usage \
+            | jq -r '"search credits: plan=\(.account.current_plan // "n/a") plan_used=\(.account.plan_usage // "n/a") plan_limit=\(.account.plan_limit // "n/a") paygo_used=\(.account.paygo_usage // "n/a") paygo_limit=\(.account.paygo_limit // "n/a") key_used=\(.key.usage // "n/a") key_limit=\(.key.limit // "n/a")"' \
+            || echo "search credits: unavailable"
+      - name: Practice run in the testing area (real posts)
+        id: area
+        continue-on-error: true
+        run: |
+          uv run --frozen python scripts/metaculus_bot.py \
+            --tournament bot-testing-area --include-forecasted --max-questions 6 --max-per-24h 1000 \
+            --full-per-24h 1000 --cost-ceiling 3 --print-details --out-dir "$RUNNER_TEMP/practice/area"
+      - name: Dry run on the real tournaments
+        id: dry
+        if: always()
+        continue-on-error: true
+        run: |
+          uv run --frozen python scripts/metaculus_bot.py \
+            --dry-run --include-forecasted --max-questions 4 --max-per-24h 1000 \
+            --full-per-24h 2 --cost-ceiling 2 --print-details --out-dir "$RUNNER_TEMP/practice/dry"
+      - name: Upload practice logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: metaculus-bot-practice
+          path: ${{ runner.temp }}/practice
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Fail if either practice run failed
+        if: always() && (steps.area.outcome == 'failure' || steps.dry.outcome == 'failure')
+        run: |
+          echo "Testing-area run: ${{ steps.area.outcome }}; dry run: ${{ steps.dry.outcome }}"
+          exit 1
