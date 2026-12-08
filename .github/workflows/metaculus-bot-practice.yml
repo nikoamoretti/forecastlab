@@ -45,16 +45,14 @@ jobs:
         continue-on-error: true
         run: |
           uv run --frozen python scripts/metaculus_bot.py \
-            --tournament bot-testing-area --include-forecasted --max-questions 6 --max-per-24h 1000 \
-            --full-per-24h 1000 --cost-ceiling 3 --print-details --out-dir "$RUNNER_TEMP/practice/area"
+            --tournament 33121,minibench --max-questions 15 --cost-ceiling 3 --print-details \
+            --out-dir "$RUNNER_TEMP/practice/area"
       - name: Dry run on the real tournaments
         id: dry
         if: always()
         continue-on-error: true
         run: |
-          uv run --frozen python scripts/metaculus_bot.py \
-            --dry-run --include-forecasted --max-questions 4 --max-per-24h 1000 \
-            --full-per-24h 2 --cost-ceiling 2 --print-details --out-dir "$RUNNER_TEMP/practice/dry"
+          echo "skipped in this one-off run"
       - name: Upload practice logs
         if: always()
         uses: actions/upload-artifact@v4
