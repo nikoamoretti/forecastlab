@@ -1,31 +1,49 @@
-"""Binary-question forecasting bot for the Metaculus FutureEval tournament.
+"""Forecasting bot for the Metaculus FutureEval tournament: binary, multiple choice, numeric and discrete questions.
 
 API facts come from the official ``forecasting-tools`` SDK (``helpers/metaculus_client.py`` v0.3.7):
 
 * base ``https://www.metaculus.com/api``, header ``Authorization: Token <token>``
-* ``GET /posts/?tournaments=<id|slug>&statuses=open&forecast_type=binary&limit&offset&order_by``
-* ``POST /questions/forecast/`` with ``[{"question": <question id>, "source": "api", "probability_yes": p}]``
+* ``GET /posts/?tournaments=<id|slug>&statuses=open&forecast_type=<type>&limit&offset&order_by`` (``forecast_type``
+  repeated once per supported type)
+* ``POST /questions/forecast/`` with ``[{"question": <question id>, "source": "api", ...}]`` where ``...`` is
+  ``probability_yes`` (binary), ``probability_yes_per_category`` (multiple choice, keyed by the exact option labels)
+  or ``continuous_cdf`` (numeric and discrete; see :mod:`forecastlab.metaculus_cdf`)
 * ``POST /comments/create/`` with ``{"on_post": <post id>, "text", "is_private": true, "included_forecast": true}``
 
 The forecaster only ever sees an allowlisted view of the question (:func:`build_question_view`) plus a research
 digest built from searches that exclude forecasting and prediction-market sites. No aggregate, community
-prediction, forecaster count or price reaches a model.
+prediction, forecaster count or price reaches a model. Nothing is posted that has not passed validation.
 """
 
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
+import statistics
+import tempfile
+import threading
 import time
-from dataclasses import dataclass, field
+from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from typing import Any
 from urllib.parse import urlsplit
 
 import httpx
 
 from forecastlab.hashing import redact_secrets
+from forecastlab.metaculus_cdf import (
+    CdfError,
+    NumericBounds,
+    average_cdfs,
+    build_cdf,
+    cdf_percentile_value,
+    validate_cdf,
+)
 from forecastlab.providers.openai_compatible import DEFAULT_OPENROUTER_BASE
 
 METACULUS_BASE = "https://www.metaculus.com/api"
@@ -33,14 +51,23 @@ TAVILY_URL = "https://api.tavily.com/search"
 FALL_2026_TOURNAMENT = "33121"  # slug fall-futureeval-2026
 MINIBENCH_TOURNAMENT = "minibench"
 TESTING_TOURNAMENT = "bot-testing-area"
-DEFAULT_MODEL = "anthropic/claude-sonnet-5.5"  # OpenRouter slug (listed 2026-11-28); override with --model / METACULUS_BOT_MODEL
+DEFAULT_MODEL = (
+    "anthropic/claude-sonnet-5.5"  # OpenRouter slug (listed 2026-11-28); override with --model / METACULUS_BOT_MODEL
+)
 MIN_PROBABILITY = 0.01
 MAX_PROBABILITY = 0.99
 PAGE_SIZE = 100
 MAX_PAGES = 5
+SUPPORTED_TYPES = ("binary", "multiple_choice", "numeric", "discrete")
+NUMERIC_TYPES = ("numeric", "discrete")
+SUMMARY_PERCENTILES = (5, 25, 50, 75, 95)
+MAX_FAILURES_PER_QUESTION = 2
+MODE_FULL = "full"
+MODE_LEAN = "lean"
 # Used only when OpenRouter reports no cost: USD per million tokens (input, output), OpenRouter list price for
 # anthropic/claude-sonnet-5.5 on 2026-11-28.
 FALLBACK_RATE_PER_MTOK = (2.0, 10.0)
+REASONING_FALLBACK_MAX_TOKENS = 2500
 
 # Forecasting and prediction-market sites: searches never return them, so their odds cannot leak into research.
 EXCLUDED_DOMAINS = [
@@ -64,7 +91,8 @@ EXCLUDED_DOMAINS = [
     "oddschecker.com",
 ]
 
-# The only question fields a model may see (Metaculus question json key -> view key).
+# The only question fields a model may see (Metaculus question json key -> view key). Question type, options, unit
+# and bounds are added by build_question_view from their own fields.
 QUESTION_VIEW_FIELDS = {
     "title": "title",
     "description": "description",
@@ -75,20 +103,53 @@ QUESTION_VIEW_FIELDS = {
     "scheduled_resolve_time": "scheduled_resolve_time",
 }
 
-QUERY_PROMPT = """You help a forecaster research a yes/no question. Today is {today}.
-Write 3 to 4 web search queries that would surface the facts needed to forecast it: the current state of affairs,
-recent news, scheduled events and dates, and historical base rates. Search for facts and data, never for forecasts,
-odds, or prediction markets. Return JSON only: {{"queries": ["...", "..."]}}
+PERCENTILE_KEYS = ("2.5", "5", "10", "20", "30", "40", "50", "60", "70", "80", "90", "95", "97.5")
+
+TYPE_LABELS = {
+    "binary": "yes/no",
+    "multiple_choice": "multiple choice (exactly one option will be the outcome)",
+    "numeric": "numeric (a number in the stated unit)",
+    "discrete": "discrete numeric (a whole-number count or a value from a short list, in the stated unit)",
+}
+
+QUERY_FOCUS = {
+    "binary": "the facts that decide a yes/no outcome",
+    "multiple_choice": "the evidence for and against each of the options",
+    "numeric": "the latest observed values of the quantity, its trend and its usual range",
+    "discrete": "the latest observed values of the quantity, its trend and its usual range",
+}
+
+DIGEST_FOCUS = {
+    "binary": "key current facts, relevant dates and deadlines, base rates and historical analogues, and what could change the outcome",
+    "multiple_choice": "the evidence for and against each option (name every option), relevant dates and deadlines, base rates and historical analogues, and what could change the outcome",
+    "numeric": "the latest observed value or values with their dates, the recent trend, the historical range or volatility, upcoming scheduled releases or events, and what could move the number",
+    "discrete": "the latest observed value or values with their dates, the recent trend, the historical range or volatility, upcoming scheduled releases or events, and what could move the number",
+}
+
+PLAN_PROMPT = """You help a forecaster research a question. Today is {today}.
+Write exactly 5 web search queries that would surface {focus}. Cover, one query each: (1) the current state of
+affairs; (2) the latest data release or the official source named in the resolution criteria; (3) scheduled dates
+and deadlines that matter; (4) history and base rates; (5) what could change the outcome. Search for facts and
+data, never for forecasts, odds, or prediction markets. Return JSON only: {{"queries": ["...", "..."]}}
 
 {question}
 """
 
-DIGEST_PROMPT = """You write the research digest for a forecaster. Today is {today}.
-Use only the search results below. Write at most 450 words covering: key current facts, relevant dates and
-deadlines, base rates and historical analogues, and what could change the outcome. Cite sources by URL.
+LEAN_QUERY_PROMPT = """You help a forecaster research a question. Today is {today}.
+Write 3 to 4 web search queries that would surface {focus}: the current state of affairs, recent news, scheduled
+events and dates, and historical base rates. Search for facts and data, never for forecasts, odds, or prediction
+markets. Return JSON only: {{"queries": ["...", "..."]}}
+
+{question}
+"""
+
+NOTES_PROMPT = """You write research notes for a forecaster. Today is {today}.
+Use only the search results below. Write at most 500 words of notes: facts with their dates and source URLs.
 Drop any probability, odds, price or forecast that comes from a prediction market, betting site or forecasting
 platform or aggregator (Metaculus, Polymarket, Manifold, Kalshi, PredictIt, Good Judgment and the like); mention
-nothing of them. Say plainly when the results are thin or conflicting.
+nothing of them. Then name up to 3 follow-up web search queries for what is still missing (fresh data, the exact
+official source, a date you could not find); leave the list empty if nothing important is missing.
+Return JSON only: {{"notes": "<the notes>", "follow_up_queries": ["...", "..."]}}
 
 {question}
 
@@ -96,21 +157,59 @@ SEARCH RESULTS
 {results}
 """
 
-FORECAST_PROMPT = """You are a careful superforecaster answering a yes/no question. Today is {today}.
-You see only the question and a research digest. Reason about the status quo and how slowly the world changes,
-base rates for similar events, the time left until the question closes, and the exact wording of the resolution
-criteria. Weigh the evidence in the digest by its reliability, state what is unknown, and avoid both
-overconfidence and reflexive 50% answers; extreme values are right only with strong evidence.
+DIGEST_PROMPT = """You write the research digest for a forecaster. Today is {today}.
+Use only the {evidence_name} below. Write at most {words} words covering: {focus}. Cite sources by URL.
+Drop any probability, odds, price or forecast that comes from a prediction market, betting site or forecasting
+platform or aggregator (Metaculus, Polymarket, Manifold, Kalshi, PredictIt, Good Judgment and the like); mention
+nothing of them. Say plainly when the results are thin or conflicting.
 
 {question}
 
-RESEARCH DIGEST
-{digest}
-
-Return JSON only, with this shape:
-{{"probability": <number between 0.01 and 0.99, the chance the question resolves YES>,
-"reasoning": "<concise reasoning, under 300 words>"}}
+{evidence}
 """
+
+FORECAST_COMMON = """You are a careful superforecaster. Today is {today}.
+You see only the question and a research digest. The question is still open: never answer as if it were already
+decided, even when the digest suggests the outcome is nearly settled, and stay inside the allowed range of answers.
+Weigh the status quo and how slowly the world changes, base rates for similar events, the time left until the
+question closes, and the exact wording of the resolution criteria. Weigh the evidence in the digest by its
+reliability and state what is unknown.
+"""
+
+BINARY_FORECAST_TAIL = """Avoid both overconfidence and reflexive 50% answers; extreme values are right only with strong evidence.
+
+Return JSON only, with the reasoning first and the number after it:
+{"reasoning": "<concise reasoning, under 300 words>", "probability": <number between 0.01 and 0.99, the chance the question resolves YES>}
+"""
+
+MC_FORECAST_TAIL = """Good forecasters put extra weight on the status quo outcome and leave some probability on every option to
+account for unexpected outcomes.
+
+Return JSON only, with the reasoning first and the numbers after it. Use every option exactly as written, give each
+a probability between 0 and 1, and make them sum to 1:
+{"reasoning": "<concise reasoning, under 300 words>", "probabilities": {"<option exactly as written>": <0-1>, "...": <0-1>}}
+"""
+
+NUMERIC_FORECAST_TAIL = """Before answering, consider (a) the time left until the outcome is known, (b) the outcome if nothing changed,
+(c) the outcome if the current trend continued, (d) the expectations of experts, (e) a low scenario and (f) a high
+scenario. Good forecasters are humble and set wide intervals to account for unknown unknowns.
+
+Give values in the question's unit as plain numbers: no scientific notation, no thousands separators, no unit
+strings. Values must be strictly increasing from the 2.5th to the 97.5th percentile.
+
+Return JSON only, with the reasoning first and the numbers after it:
+{"reasoning": "<concise reasoning, under 300 words>", "percentiles": {"2.5": <v>, "5": <v>, "10": <v>, "20": <v>, "30": <v>, "40": <v>, "50": <v>, "60": <v>, "70": <v>, "80": <v>, "90": <v>, "95": <v>, "97.5": <v>}}
+"""
+
+
+def build_forecast_prompt(qtype: str, rendered: str, digest: str, today: str) -> str:
+    tail = {
+        "binary": BINARY_FORECAST_TAIL,
+        "multiple_choice": MC_FORECAST_TAIL,
+        "numeric": NUMERIC_FORECAST_TAIL,
+        "discrete": NUMERIC_FORECAST_TAIL,
+    }[qtype]
+    return FORECAST_COMMON.format(today=today) + f"\n{rendered}\n\nRESEARCH DIGEST\n{digest}\n\n" + tail
 
 
 class MetaculusBotError(Exception):
@@ -122,9 +221,18 @@ class Question:
     post_id: int
     question_id: int
     url: str
-    view: dict[str, str]
+    view: dict[str, Any]
     already_forecasted: bool
     forecast_times: list[float] = field(default_factory=list)
+    qtype: str = "binary"
+    title: str = ""
+    options: list[str] = field(default_factory=list)
+    bounds: NumericBounds | None = None
+
+    @property
+    def close_timestamp(self) -> float | None:
+        closes = _parse_time(self.view.get("close_time"))
+        return closes.timestamp() if closes else None
 
 
 @dataclass
@@ -134,10 +242,23 @@ class CostTracker:
     prompt_tokens: int = 0
     completion_tokens: int = 0
     calls: int = 0
+    reasoning_fallbacks: int = 0
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
     @property
     def exceeded(self) -> bool:
         return self.spent_usd >= self.ceiling_usd
+
+    def add(self, cost: float, prompt_tokens: int = 0, completion_tokens: int = 0) -> None:
+        with self._lock:
+            self.spent_usd += cost
+            self.prompt_tokens += prompt_tokens
+            self.completion_tokens += completion_tokens
+            self.calls += 1
+
+    def note_reasoning_fallback(self) -> None:
+        with self._lock:
+            self.reasoning_fallbacks += 1
 
 
 @dataclass
@@ -145,26 +266,84 @@ class QuestionResult:
     post_id: int
     question_id: int
     title: str
+    qtype: str = "binary"
+    mode: str = ""
     probability: float | None = None
+    forecast: Any = None
     posted: bool = False
     dry_run: bool = False
     error: str | None = None
     queries: list[str] = field(default_factory=list)
+    searches: int = 0
+    search_passes: int = 0
+    members: list[dict[str, Any]] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
     cost_usd: float = 0.0
 
 
 @dataclass
 class RunConfig:
-    tournaments: list[str] = field(default_factory=lambda: [FALL_2026_TOURNAMENT])
-    max_questions: int = 5
-    max_per_24h: int = 30
-    cost_ceiling_usd: float = 1.5
+    tournaments: list[str] = field(default_factory=lambda: [FALL_2026_TOURNAMENT, MINIBENCH_TOURNAMENT])
+    max_questions: int = 15
+    max_per_24h: int = 60
+    cost_ceiling_usd: float = 6.0
     dry_run: bool = False
     model: str = DEFAULT_MODEL
     queries_max_tokens: int = 400
     digest_max_tokens: int = 1500
-    forecast_max_tokens: int = 1800
+    notes_max_tokens: int = 1500
+    forecast_max_tokens: int = 8000  # FULL mode panel calls (reasoning tokens count against it)
+    lean_forecast_max_tokens: int = 1800
     search_results_per_query: int = 5
+    panel_size: int = 3
+    full_per_24h: int = 12
+    question_workers: int = 3
+    include_forecasted: bool = False
+    types: Sequence[str] = SUPPORTED_TYPES
+    state_path: str | None = None
+    forecast_reasoning_effort: str | None = "medium"
+    followup_search_depth: str = "basic"
+
+
+@dataclass
+class Member:
+    """One panel forecast: parsed and validated, or an error."""
+
+    ok: bool
+    reasoning: str = ""
+    probability: float | None = None
+    option_probs: dict[str, float] | None = None
+    percentiles: dict[float, float] | None = None
+    cdf: list[float] | None = None
+    error: str | None = None
+    reasoning_fallback: bool = False
+
+
+@dataclass
+class Forecast:
+    """The final, validated forecast for one question plus how it was made."""
+
+    qtype: str
+    probability: float | None = None
+    option_probs: dict[str, float] | None = None
+    cdf: list[float] | None = None
+    reasoning: str = ""
+    digest: str = ""
+    mode: str = MODE_FULL
+    members: list[Member] = field(default_factory=list)
+    used: int = 0
+    asked: int = 0
+    searches: int = 0
+    passes: int = 1
+
+    def payload(self) -> float | dict[str, float] | list[float]:
+        if self.qtype == "binary" and self.probability is not None:
+            return self.probability
+        if self.qtype == "multiple_choice" and self.option_probs is not None:
+            return self.option_probs
+        if self.cdf is not None:
+            return self.cdf
+        raise MetaculusBotError("no forecast to post")
 
 
 def _parse_time(value: Any) -> datetime | None:
@@ -177,32 +356,147 @@ def _parse_time(value: Any) -> datetime | None:
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
 
 
-def build_question_view(question_json: dict[str, Any], today: datetime | None = None) -> dict[str, str]:
+def _is_number(value: Any) -> bool:
+    return isinstance(value, int | float) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def format_number(value: float) -> str:
+    """Plain decimal text: never scientific notation, no trailing zeros."""
+    text = format(Decimal(repr(float(value))), "f")
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
+    return text or "0"
+
+
+def format_value(value: float) -> str:
+    """A forecast value rounded to 6 significant digits, as plain text."""
+    return format_number(float(f"{value:.6g}"))
+
+
+def parse_numeric_bounds(question_json: dict[str, Any]) -> NumericBounds | None:
+    """Bounds of a numeric or discrete question as the SDK reads them; None when anything is unusable."""
+    scaling = question_json.get("scaling")
+    if not isinstance(scaling, dict):
+        return None
+    raw_min: Any = scaling.get("range_min")
+    raw_max: Any = scaling.get("range_max")
+    if not _is_number(raw_min) or not _is_number(raw_max) or not raw_min < raw_max:
+        return None
+    range_min, range_max = float(raw_min), float(raw_max)
+    zero_point = scaling.get("zero_point")
+    if zero_point is not None:
+        if not _is_number(zero_point) or range_min <= zero_point:
+            return None
+    count = scaling.get("inbound_outcome_count")
+    if count is None:
+        count = 200
+    if isinstance(count, bool) or not isinstance(count, int) or not 2 <= count <= 1000:
+        return None
+    flags: list[bool] = []
+    for key in ("open_lower_bound", "open_upper_bound"):
+        flag = question_json.get(key, True)  # missing means open, as in the SDK
+        if not isinstance(flag, bool):
+            return None
+        flags.append(flag)
+    nominal_min, nominal_max = scaling.get("nominal_min"), scaling.get("nominal_max")
+    unit = question_json.get("unit")
+    return NumericBounds(
+        range_min=float(range_min),
+        range_max=float(range_max),
+        zero_point=float(zero_point) if zero_point is not None else None,
+        open_lower=flags[0],
+        open_upper=flags[1],
+        cdf_size=count + 1,
+        nominal_min=float(nominal_min) if _is_number(nominal_min) else None,
+        nominal_max=float(nominal_max) if _is_number(nominal_max) else None,
+        unit=unit.strip() if isinstance(unit, str) and unit.strip() else None,
+    )
+
+
+def parse_options(question_json: dict[str, Any]) -> list[str] | None:
+    options = question_json.get("options")
+    if not isinstance(options, list) or len(options) < 2:
+        return None
+    if not all(isinstance(o, str) and o.strip() for o in options):
+        return None
+    if len({o.strip().casefold() for o in options}) != len(options):
+        return None
+    return list(options)
+
+
+def bound_messages(bounds: NumericBounds) -> tuple[str, str]:
+    """(upper, lower) bound sentences worded like the SDK's _create_upper_and_lower_bound_messages."""
+    upper = bounds.nominal_max if bounds.nominal_max is not None else bounds.range_max
+    lower = bounds.nominal_min if bounds.nominal_min is not None else bounds.range_min
+    unit = bounds.unit or ""
+    if bounds.open_upper:
+        upper_message = (
+            f"The question creator thinks the number is likely not higher than {format_number(upper)} {unit}."
+        )
+    else:
+        upper_message = f"The outcome can not be higher than {format_number(upper)} {unit}."
+    if bounds.open_lower:
+        lower_message = (
+            f"The question creator thinks the number is likely not lower than {format_number(lower)} {unit}."
+        )
+    else:
+        lower_message = f"The outcome can not be lower than {format_number(lower)} {unit}."
+    return upper_message.replace(" .", "."), lower_message.replace(" .", ".")
+
+
+def build_question_view(question_json: dict[str, Any], today: datetime | None = None) -> dict[str, Any]:
     """Allowlisted fields only. Anything else in the API payload (aggregations, counts, scores) is dropped."""
     today = today or datetime.now(UTC)
-    view: dict[str, str] = {"today": today.date().isoformat()}
+    view: dict[str, Any] = {"today": today.date().isoformat()}
     for source_key, view_key in QUESTION_VIEW_FIELDS.items():
         value = question_json.get(source_key)
         if isinstance(value, str) and value.strip():
             view[view_key] = value.strip()
+    qtype = question_json.get("type")
+    if qtype in SUPPORTED_TYPES:
+        view["question_type"] = qtype
+    if qtype == "multiple_choice":
+        options = parse_options(question_json)
+        if options:
+            view["options"] = [o.strip() for o in options]
+    elif qtype in NUMERIC_TYPES:
+        bounds = parse_numeric_bounds(question_json)
+        if bounds:
+            if bounds.unit:
+                view["unit"] = bounds.unit
+            view["upper_bound_message"], view["lower_bound_message"] = bound_messages(bounds)
     return view
 
 
-def render_question_view(view: dict[str, str]) -> str:
+def render_question_view(view: dict[str, Any]) -> str:
     labels = [
         ("title", "QUESTION"),
+        ("question_type", "QUESTION TYPE"),
         ("description", "BACKGROUND"),
         ("resolution_criteria", "RESOLUTION CRITERIA"),
         ("fine_print", "FINE PRINT"),
+        ("options", "OPTIONS (use exactly these labels)"),
+        ("unit", "UNIT OF THE ANSWER"),
+        ("lower_bound_message", "LOWER BOUND"),
+        ("upper_bound_message", "UPPER BOUND"),
         ("open_time", "OPENED"),
         ("close_time", "CLOSES"),
         ("scheduled_resolve_time", "SCHEDULED TO RESOLVE"),
     ]
-    return "\n\n".join(f"{label}:\n{view[key]}" for key, label in labels if key in view)
+    blocks = []
+    for key, label in labels:
+        if key not in view:
+            continue
+        value = view[key]
+        if key == "question_type":
+            value = TYPE_LABELS.get(str(value), str(value))
+        elif key == "options":
+            value = "\n".join(f"- {option}" for option in value)
+        blocks.append(f"{label}:\n{value}")
+    return "\n\n".join(blocks)
 
 
-def parse_forecast_json(text: str) -> tuple[float, str]:
-    """Pull {probability, reasoning} out of a model reply; clip the probability to [0.01, 0.99]."""
+def _extract_json_object(text: str) -> dict[str, Any] | None:
     candidates = [text.strip()]
     fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
     if fenced:
@@ -215,12 +509,18 @@ def parse_forecast_json(text: str) -> tuple[float, str]:
             data = json.loads(candidate)
         except json.JSONDecodeError:
             continue
-        if not isinstance(data, dict) or "probability" not in data:
-            continue
+        if isinstance(data, dict):
+            return data
+    return None
+
+
+def parse_forecast_json(text: str) -> tuple[float, str]:
+    """Pull {probability, reasoning} out of a model reply; clip the probability to [0.01, 0.99]."""
+    data = _extract_json_object(text)
+    if data is not None and "probability" in data:
         probability = _coerce_probability(data["probability"])
-        if probability is None:
-            continue
-        return probability, str(data.get("reasoning") or "").strip()
+        if probability is not None:
+            return probability, str(data.get("reasoning") or "").strip()
     match = re.search(r'"?probability"?\s*[:=]\s*"?([0-9.]+%?)', text)
     if match:
         probability = _coerce_probability(match.group(1))
@@ -238,22 +538,95 @@ def _coerce_probability(value: Any) -> float | None:
             number = float(value)
     except (TypeError, ValueError):
         return None
-    if number != number:  # NaN
+    if not math.isfinite(number):
         return None
     if number > 1.0:  # a percentage such as 35
         number /= 100
     return min(MAX_PROBABILITY, max(MIN_PROBABILITY, number))
 
 
-def parse_queries(text: str, limit: int = 4) -> list[str]:
-    start, end = text.find("{"), text.rfind("}")
+def _coerce_number(value: Any) -> float | None:
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, str):
+        value = value.strip().replace(",", "").replace(" ", "")
     try:
-        data = json.loads(text[start : end + 1])
-        raw = data.get("queries", []) if isinstance(data, dict) else []
-    except json.JSONDecodeError:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def parse_multiple_choice_json(text: str, options: list[str]) -> tuple[dict[str, float], str]:
+    """Option probabilities from a reply, normalised to sum 1. Raises MetaculusBotError when unusable."""
+    data = _extract_json_object(text)
+    if data is None or not isinstance(data.get("probabilities"), dict):
+        raise MetaculusBotError("reply has no probabilities object")
+    exact = {option.strip(): option for option in options}
+    folded = {option.strip().casefold(): option for option in options}
+    found: dict[str, float] = {}
+    for key, raw in data["probabilities"].items():
+        label = str(key).strip()
+        option = exact.get(label) or folded.get(label.casefold())
+        if option is None:
+            continue  # unknown keys are ignored
+        value = raw
+        if isinstance(raw, str) and raw.strip().endswith("%"):
+            percent = _coerce_number(raw.strip()[:-1])
+            value = percent / 100 if percent is not None else None
+        number = _coerce_number(value)
+        if number is None or number < 0:
+            raise MetaculusBotError(f"bad probability for option {option!r}")
+        if option in found:
+            raise MetaculusBotError(f"option {option!r} given twice")
+        found[option] = number
+    values = {option: found.get(option, 0.0) for option in options}  # a missing option counts as 0
+    total = sum(values.values())
+    if not 0.9 <= total <= 1.1:
+        raise MetaculusBotError(f"option probabilities sum to {total:.3f}, expected about 1")
+    return {option: value / total for option, value in values.items()}, str(data.get("reasoning") or "").strip()
+
+
+_PERCENTILE_KEY = re.compile(r"^\s*(?:p|percentile)?\s*([0-9]*\.?[0-9]+)\s*%?\s*$", re.IGNORECASE)
+
+
+def parse_percentiles_json(text: str) -> tuple[dict[float, float], str]:
+    """Percentile map from a reply; keys may be "2.5", 2.5 or "p2.5". Needs at least 5 valid points."""
+    data = _extract_json_object(text)
+    if data is None or not isinstance(data.get("percentiles"), dict):
+        raise MetaculusBotError("reply has no percentiles object")
+    points: dict[float, float] = {}
+    for key, raw in data["percentiles"].items():
+        match = _PERCENTILE_KEY.match(str(key))
+        number = _coerce_number(raw)
+        if not match or number is None:
+            continue
+        percent = float(match.group(1))
+        if not 0.0 < percent < 100.0 or percent in points:
+            continue
+        points[percent] = number
+    if len(points) < 5:
+        raise MetaculusBotError(f"only {len(points)} usable percentiles, need at least 5")
+    return points, str(data.get("reasoning") or "").strip()
+
+
+def parse_queries(text: str, limit: int = 4) -> list[str]:
+    data = _extract_json_object(text)
+    raw = data.get("queries", []) if data else []
+    if not isinstance(raw, list):
         raw = []
     queries = [q.strip() for q in raw if isinstance(q, str) and q.strip()]
     return queries[:limit]
+
+
+def parse_notes(text: str, limit: int = 3) -> tuple[str, list[str]]:
+    """(notes, follow-up queries). When the JSON cannot be parsed the raw text is the notes and there are none."""
+    data = _extract_json_object(text)
+    if data is None or not isinstance(data.get("notes"), str):
+        return text.strip(), []
+    follow = data.get("follow_up_queries")
+    queries = [q.strip() for q in follow if isinstance(q, str) and q.strip()] if isinstance(follow, list) else []
+    return data["notes"].strip(), queries[:limit]
 
 
 class MetaculusClient:
@@ -268,15 +641,24 @@ class MetaculusClient:
             headers["Authorization"] = f"Token {self.token}"
         return headers
 
-    def list_open_binary(self, tournament: str, today: datetime | None = None) -> list[Question]:
+    def list_open_questions(
+        self,
+        tournament: str,
+        today: datetime | None = None,
+        types: Sequence[str] = SUPPORTED_TYPES,
+        unsupported: dict[str, int] | None = None,
+    ) -> list[Question]:
         questions: list[Question] = []
+        wanted = [t for t in SUPPORTED_TYPES if t in types]
+        if not wanted:
+            return questions
         for page in range(MAX_PAGES):
             response = self.client.get(
                 f"{self.base_url}/posts/",
                 params={
                     "tournaments": tournament,
                     "statuses": "open",
-                    "forecast_type": "binary",
+                    "forecast_type": wanted,
                     "limit": PAGE_SIZE,
                     "offset": page * PAGE_SIZE,
                     "order_by": "-published_time",
@@ -287,7 +669,7 @@ class MetaculusClient:
             response.raise_for_status()
             results = response.json().get("results") or []
             for post in results:
-                question = self.parse_post(post, today)
+                question = self.parse_post(post, today, types, unsupported)
                 if question is not None:
                     questions.append(question)
             if len(results) < PAGE_SIZE:
@@ -295,35 +677,80 @@ class MetaculusClient:
         return questions
 
     @staticmethod
-    def parse_post(post: dict[str, Any], today: datetime | None = None) -> Question | None:
-        """Plain open binary questions only. Groups, conditionals, notebooks and anything unclear are skipped."""
+    def parse_post(
+        post: dict[str, Any],
+        today: datetime | None = None,
+        types: Sequence[str] = SUPPORTED_TYPES,
+        unsupported: dict[str, int] | None = None,
+    ) -> Question | None:
+        """Plain open questions of a supported type only. Groups, conditionals, notebooks and anything unclear are
+        skipped, and counted by type string in ``unsupported`` so the run log shows if one ever appears."""
+
+        def skip(kind: str) -> None:
+            if unsupported is not None:
+                unsupported[kind] = unsupported.get(kind, 0) + 1
+
+        for kind in ("notebook", "group_of_questions", "conditional"):
+            if post.get(kind):
+                skip(kind)
+                return None
         question_json = post.get("question")
-        if not isinstance(question_json, dict) or "notebook" in post:
+        if not isinstance(question_json, dict):
+            skip("no_question")
             return None
-        if question_json.get("type") != "binary" or question_json.get("status") != "open":
+        if question_json.get("status") != "open":
+            return None
+        qtype = question_json.get("type")
+        if qtype not in SUPPORTED_TYPES:
+            skip(str(qtype))
+            return None
+        if qtype not in types:
             return None
         post_id, question_id = post.get("id"), question_json.get("id")
-        if not isinstance(post_id, int) or not isinstance(question_id, int):
-            return None
+        options: list[str] = []
+        bounds: NumericBounds | None = None
+        valid = isinstance(post_id, int) and isinstance(question_id, int)
+        if qtype == "multiple_choice":
+            parsed_options = parse_options(question_json)
+            valid = valid and parsed_options is not None
+            options = parsed_options or []
+        elif qtype in NUMERIC_TYPES:
+            bounds = parse_numeric_bounds(question_json)
+            valid = valid and bounds is not None
         mine = question_json.get("my_forecasts")
         if not isinstance(mine, dict):
             # Cannot tell whether this account already forecast it; fail closed rather than forecast twice.
+            valid = False
+        if not valid or not isinstance(post_id, int) or not isinstance(question_id, int) or not isinstance(mine, dict):
+            skip(f"malformed:{qtype}")
             return None
         history = mine.get("history") or []
         times = [float(item["start_time"]) for item in history if isinstance(item, dict) and item.get("start_time")]
+        view = build_question_view(question_json, today)
         return Question(
             post_id=post_id,
             question_id=question_id,
             url=f"https://www.metaculus.com/questions/{post_id}",
-            view=build_question_view(question_json, today),
+            view=view,
             already_forecasted=len(history) > 0,
             forecast_times=times,
+            qtype=qtype,
+            title=view.get("title", ""),
+            options=options,
+            bounds=bounds,
         )
 
-    def post_forecast(self, question_id: int, probability: float) -> None:
+    def post_forecast(self, question_id: int, forecast: float | dict[str, float] | list[float]) -> None:
+        """float -> probability_yes, dict -> probability_yes_per_category, list -> continuous_cdf."""
+        if isinstance(forecast, dict):
+            body: dict[str, Any] = {"probability_yes_per_category": forecast}
+        elif isinstance(forecast, list):
+            body = {"continuous_cdf": forecast}
+        else:
+            body = {"probability_yes": forecast}
         response = self.client.post(
             f"{self.base_url}/questions/forecast/",
-            json=[{"question": question_id, "source": "api", "probability_yes": probability}],
+            json=[{"question": question_id, "source": "api", **body}],
             headers=self._headers(),
         )
         response.raise_for_status()
@@ -337,25 +764,59 @@ class MetaculusClient:
         response.raise_for_status()
 
 
+@dataclass
+class Completion:
+    text: str
+    reasoning_fallback: bool = False
+
+
 class OpenRouterChat:
-    def __init__(self, api_key: str, client: httpx.Client, model: str, costs: CostTracker) -> None:
+    def __init__(
+        self,
+        api_key: str,
+        client: httpx.Client,
+        model: str,
+        costs: CostTracker,
+        also: CostTracker | None = None,
+    ) -> None:
         self.api_key = api_key
         self.client = client
         self.model = model
         self.costs = costs
+        self.also = also  # a per-question tracker that sees the same spend
 
-    def complete(self, prompt: str, max_tokens: int) -> str:
-        response = self.client.post(
+    def _post(self, body: dict[str, Any]) -> httpx.Response:
+        return self.client.post(
             f"{DEFAULT_OPENROUTER_BASE}/chat/completions",
             headers={"Authorization": f"Bearer {self.api_key}"},
-            json={
-                "model": self.model,
-                "messages": [{"role": "user", "content": prompt}],
-                "max_tokens": max_tokens,
-                "temperature": 0.3,
-                "usage": {"include": True},
-            },
+            json=body,
         )
+
+    def complete(self, prompt: str, max_tokens: int, reasoning_effort: str | None = None) -> str:
+        return self.complete_detailed(prompt, max_tokens, reasoning_effort).text
+
+    def complete_detailed(self, prompt: str, max_tokens: int, reasoning_effort: str | None = None) -> Completion:
+        """One chat call. With ``reasoning_effort`` the request carries ``reasoning`` and no temperature; if that
+        gets an HTTP 400 it is retried once without reasoning (temperature 0.3, at most 2500 tokens)."""
+        body: dict[str, Any] = {
+            "model": self.model,
+            "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": max_tokens,
+            "usage": {"include": True},
+        }
+        if reasoning_effort:
+            body["reasoning"] = {"effort": reasoning_effort}
+        else:
+            body["temperature"] = 0.3
+        response = self._post(body)
+        fallback = False
+        if reasoning_effort and response.status_code == 400:
+            fallback = True
+            self.costs.note_reasoning_fallback()
+            del body["reasoning"]
+            body["temperature"] = 0.3
+            body["max_tokens"] = min(max_tokens, REASONING_FALLBACK_MAX_TOKENS)
+            response = self._post(body)
         if response.status_code >= 400:
             raise MetaculusBotError(f"OpenRouter HTTP {response.status_code}: {redact_secrets(response.text[:200])}")
         data = response.json()
@@ -366,12 +827,13 @@ class OpenRouterChat:
         if not isinstance(cost, int | float):
             rate_in, rate_out = FALLBACK_RATE_PER_MTOK
             cost = (prompt_tokens * rate_in + completion_tokens * rate_out) / 1_000_000
-        self.costs.spent_usd += float(cost)
-        self.costs.prompt_tokens += prompt_tokens
-        self.costs.completion_tokens += completion_tokens
-        self.costs.calls += 1
+        self.costs.add(float(cost), prompt_tokens, completion_tokens)
+        if self.also is not None:
+            self.also.add(float(cost), prompt_tokens, completion_tokens)
+            if fallback:
+                self.also.note_reasoning_fallback()
         try:
-            return str(data["choices"][0]["message"]["content"] or "")
+            return Completion(str(data["choices"][0]["message"]["content"] or ""), fallback)
         except (KeyError, IndexError, TypeError) as exc:
             raise MetaculusBotError("OpenRouter reply had no message content") from exc
 
@@ -381,13 +843,15 @@ def _is_excluded(url: str) -> bool:
     return any(host == domain or host.endswith("." + domain) for domain in EXCLUDED_DOMAINS)
 
 
-def tavily_search(client: httpx.Client, api_key: str, query: str, max_results: int = 5) -> list[dict[str, str]]:
+def tavily_search(
+    client: httpx.Client, api_key: str, query: str, max_results: int = 5, search_depth: str = "basic"
+) -> list[dict[str, str]]:
     response = client.post(
         TAVILY_URL,
         json={
             "api_key": api_key,
             "query": query,
-            "search_depth": "basic",
+            "search_depth": search_depth,
             "max_results": max_results,
             "include_answer": False,
             "exclude_domains": EXCLUDED_DOMAINS,
@@ -414,14 +878,301 @@ def format_search_results(results: list[dict[str, str]], per_hit_chars: int = 90
     return "\n".join(lines) or "(no results)"
 
 
-def build_comment(probability: float, reasoning: str, digest: str, model: str) -> str:
+# ---------------------------------------------------------------- aggregation and validation
+
+
+def aggregate_binary(probabilities: list[float]) -> float:
+    return min(MAX_PROBABILITY, max(MIN_PROBABILITY, statistics.median(probabilities)))
+
+
+def aggregate_multiple_choice(members: list[dict[str, float]], options: list[str]) -> dict[str, float]:
+    """Mean per option, a floor of min(0.01, 0.5/n) per option, then sums to exactly 1.0 at 6 decimals."""
+    n = len(options)
+    if n < 2 or n > 500 or not members:
+        raise MetaculusBotError("cannot aggregate this multiple choice question")
+    floor = min(0.01, 0.5 / n)
+    means = {option: sum(m[option] for m in members) / len(members) for option in options}
+    values = dict(means)
+    pinned: set[str] = set()
+    while True:
+        newly = {option for option, value in values.items() if value < floor and option not in pinned}
+        if not newly:
+            break
+        pinned |= newly
+        free_total = sum(value for option, value in means.items() if option not in pinned)
+        mass = 1.0 - floor * len(pinned)
+        values = {option: floor if option in pinned else means[option] * mass / free_total for option in options}
+    micro = {option: round(value * 1_000_000) for option, value in values.items()}
+    largest = max(options, key=lambda option: micro[option])
+    micro[largest] += 1_000_000 - sum(micro.values())
+    result = {option: micro[option] / 1_000_000 for option in options}
+    validate_multiple_choice(result, options)
+    return result
+
+
+def validate_multiple_choice(probabilities: dict[str, float], options: list[str]) -> None:
+    if set(probabilities) != set(options) or len(probabilities) != len(options):
+        raise MetaculusBotError("multiple choice forecast does not cover exactly the question's options")
+    for option, value in probabilities.items():
+        if not _is_number(value) or not 0.001 <= value <= 0.999:
+            raise MetaculusBotError(f"probability {value!r} for option {option!r} is outside [0.001, 0.999]")
+    if round(sum(probabilities.values()), 6) != 1.0:
+        raise MetaculusBotError("multiple choice probabilities do not sum to 1")
+
+
+def validate_forecast(question: Question, forecast: Forecast) -> None:
+    """Last check before anything is posted. Raises MetaculusBotError or CdfError."""
+    if forecast.qtype == "binary":
+        p = forecast.probability
+        if p is None or not _is_number(p) or not MIN_PROBABILITY <= p <= MAX_PROBABILITY:
+            raise MetaculusBotError("binary probability is missing or outside [0.01, 0.99]")
+    elif forecast.qtype == "multiple_choice":
+        if forecast.option_probs is None:
+            raise MetaculusBotError("multiple choice forecast is missing")
+        validate_multiple_choice(forecast.option_probs, question.options)
+    else:
+        if forecast.cdf is None or question.bounds is None:
+            raise MetaculusBotError("numeric forecast is missing")
+        validate_cdf(forecast.cdf, question.bounds)
+
+
+def cdf_summary(cdf: list[float], bounds: NumericBounds) -> dict[str, float]:
+    return {f"p{p}": float(format_value(cdf_percentile_value(cdf, bounds, p))) for p in SUMMARY_PERCENTILES}
+
+
+def member_summary(member: Member, question: Question) -> dict[str, Any]:
+    if not member.ok:
+        summary: dict[str, Any] = {"error": member.error or "failed"}
+    elif question.qtype == "binary":
+        summary = {"probability": round(member.probability or 0.0, 4)}
+    elif question.qtype == "multiple_choice":
+        summary = {"probabilities": {o: round(v, 4) for o, v in (member.option_probs or {}).items()}}
+    elif member.cdf is not None and question.bounds is not None:
+        summary = {"percentiles": cdf_summary(member.cdf, question.bounds)}
+    else:
+        summary = {"error": "no distribution"}
+    if member.reasoning_fallback:
+        summary["reasoning_fallback"] = True
+    return summary
+
+
+def forecast_summary(question: Question, forecast: Forecast) -> Any:
+    if forecast.qtype == "binary":
+        return forecast.probability
+    if forecast.qtype == "multiple_choice":
+        return forecast.option_probs
+    if forecast.cdf is not None and question.bounds is not None:
+        return cdf_summary(forecast.cdf, question.bounds)
+    return None
+
+
+def _distance(question: Question, member: Member, forecast: Forecast) -> float:
+    if question.qtype == "binary":
+        return abs((member.probability or 0.0) - (forecast.probability or 0.0))
+    if question.qtype == "multiple_choice":
+        final = forecast.option_probs or {}
+        return sum(abs(v - final.get(o, 0.0)) for o, v in (member.option_probs or {}).items())
+    return sum(abs(a - b) for a, b in zip(member.cdf or [], forecast.cdf or [], strict=False))
+
+
+def closest_member(question: Question, members: list[Member], forecast: Forecast) -> Member | None:
+    usable = [m for m in members if m.ok]
+    return min(usable, key=lambda m: _distance(question, m, forecast), default=None)
+
+
+# ---------------------------------------------------------------- comment
+
+
+def _how_it_was_made(forecast: Forecast) -> str:
+    combine = {
+        "binary": "taking the median",
+        "multiple_choice": "averaging each option's probability",
+    }.get(forecast.qtype, "averaging their cumulative distributions")
+    searches = f"{forecast.searches} web search{'es' if forecast.searches != 1 else ''}"
+    passes = f"{forecast.passes} pass{'es' if forecast.passes != 1 else ''}"
+    if forecast.mode == MODE_LEAN:
+        return f"Made from a single forecast (lean mode), after {searches} in {passes}."
+    count = f"{forecast.used} independent forecasts"
+    if forecast.used != forecast.asked:
+        count = f"{forecast.used} of {forecast.asked} independent forecasts (the rest failed validation)"
+    return f"Made from {count}, combined by {combine}, after {searches} in {passes}."
+
+
+def _forecast_lines(question: Question, forecast: Forecast) -> str:
+    if forecast.qtype == "binary":
+        return f"Forecast: {forecast.probability or 0.0:.1%} YES"
+    if forecast.qtype == "multiple_choice":
+        lines = [f"- {option}: {value:.1%}" for option, value in (forecast.option_probs or {}).items()]
+        return "Forecast:\n" + "\n".join(lines)
+    unit = f" {question.bounds.unit}" if question.bounds and question.bounds.unit else ""
+    summary = cdf_summary(forecast.cdf or [], question.bounds) if question.bounds and forecast.cdf else {}
+    names = {5: "5th", 25: "25th", 50: "50th (median)", 75: "75th", 95: "95th"}
+    lines = [f"- {names[p]} percentile: {format_number(summary.get(f'p{p}', 0.0))}{unit}" for p in SUMMARY_PERCENTILES]
+    return "Forecast:\n" + "\n".join(lines)
+
+
+def build_comment(question: Question, forecast: Forecast, model: str) -> str:
+    chosen = closest_member(question, forecast.members, forecast)
+    reasoning = chosen.reasoning if chosen else ""
     return (
-        f"Forecast: {probability:.1%} YES\n\n"
-        f"## Reasoning\n{reasoning or '(none)'}\n\n"
-        f"## Research highlights\n{digest.strip() or '(none)'}\n\n"
+        f"{_forecast_lines(question, forecast)}\n\n"
+        f"{_how_it_was_made(forecast)}\n\n"
+        f"## Reasoning (the forecast closest to the final answer)\n{reasoning or '(none)'}\n\n"
+        f"## Research highlights\n{forecast.digest.strip() or '(none)'}\n\n"
         f"Automated forecast by an AI bot ({model}). The forecaster saw only the question text and web research "
         f"that excluded forecasting and prediction-market sites."
     )[:20000]
+
+
+# ---------------------------------------------------------------- forecasting one question
+
+
+def _search_all(
+    queries: list[str],
+    http: httpx.Client,
+    tavily_key: str,
+    config: RunConfig,
+    result: QuestionResult,
+    depth: str,
+) -> tuple[list[dict[str, str]], int]:
+    hits: list[dict[str, str]] = []
+    succeeded = 0
+    for query in queries:
+        result.searches += 1
+        try:
+            hits.extend(tavily_search(http, tavily_key, query, config.search_results_per_query, depth))
+            succeeded += 1
+        except (MetaculusBotError, httpx.HTTPError) as exc:
+            result.warnings.append(f"search failed: {type(exc).__name__}")
+    return hits, succeeded
+
+
+def _research_lean(
+    question: Question,
+    chat: OpenRouterChat,
+    http: httpx.Client,
+    tavily_key: str,
+    config: RunConfig,
+    result: QuestionResult,
+) -> str:
+    rendered, today = render_question_view(question.view), question.view["today"]
+    focus = QUERY_FOCUS[question.qtype]
+    queries = parse_queries(
+        chat.complete(LEAN_QUERY_PROMPT.format(today=today, focus=focus, question=rendered), config.queries_max_tokens),
+        limit=4,
+    ) or [question.title]
+    result.queries = list(queries)
+    result.search_passes = 1
+    hits, succeeded = _search_all(queries, http, tavily_key, config, result, "basic")
+    if succeeded == 0:
+        raise MetaculusBotError("all searches failed")
+    return chat.complete(
+        DIGEST_PROMPT.format(
+            today=today,
+            evidence_name="search results",
+            words=450,
+            focus=DIGEST_FOCUS[question.qtype],
+            question=rendered,
+            evidence="SEARCH RESULTS\n" + format_search_results(hits),
+        ),
+        config.digest_max_tokens,
+    ).strip()
+
+
+def _research_full(
+    question: Question,
+    chat: OpenRouterChat,
+    http: httpx.Client,
+    tavily_key: str,
+    config: RunConfig,
+    result: QuestionResult,
+) -> str:
+    rendered, today = render_question_view(question.view), question.view["today"]
+    queries = parse_queries(
+        chat.complete(
+            PLAN_PROMPT.format(today=today, focus=QUERY_FOCUS[question.qtype], question=rendered),
+            config.queries_max_tokens,
+        ),
+        limit=5,
+    ) or [question.title]
+    result.queries = list(queries)
+    result.search_passes = 1
+    hits, succeeded = _search_all(queries, http, tavily_key, config, result, "basic")
+    if succeeded == 0:
+        raise MetaculusBotError("all searches failed")
+    notes, follow_ups = parse_notes(
+        chat.complete(
+            NOTES_PROMPT.format(today=today, question=rendered, results=format_search_results(hits)),
+            config.notes_max_tokens,
+        )
+    )
+    follow_hits: list[dict[str, str]] = []
+    if follow_ups:
+        result.queries.extend(follow_ups)
+        result.search_passes = 2
+        follow_hits, _ = _search_all(follow_ups, http, tavily_key, config, result, config.followup_search_depth)
+    evidence = f"RESEARCH NOTES\n{notes or '(none)'}\n\nFOLLOW-UP SEARCH RESULTS\n{format_search_results(follow_hits)}"
+    return chat.complete(
+        DIGEST_PROMPT.format(
+            today=today,
+            evidence_name="research notes and follow-up search results",
+            words=650,
+            focus=DIGEST_FOCUS[question.qtype],
+            question=rendered,
+            evidence=evidence,
+        ),
+        config.digest_max_tokens,
+    ).strip()
+
+
+def run_member(question: Question, prompt: str, chat: OpenRouterChat, config: RunConfig, mode: str) -> Member:
+    """One independent forecast. Never raises: a failure comes back as a Member with an error."""
+    full = mode == MODE_FULL
+    effort = config.forecast_reasoning_effort if full else None
+    max_tokens = config.forecast_max_tokens if full else config.lean_forecast_max_tokens
+    fallback = False
+    try:
+        completion = chat.complete_detailed(prompt, max_tokens, effort)
+        fallback = completion.reasoning_fallback
+        text = completion.text
+        if question.qtype == "binary":
+            probability, reasoning = parse_forecast_json(text)
+            return Member(ok=True, probability=probability, reasoning=reasoning, reasoning_fallback=fallback)
+        if question.qtype == "multiple_choice":
+            probs, reasoning = parse_multiple_choice_json(text, question.options)
+            return Member(ok=True, option_probs=probs, reasoning=reasoning, reasoning_fallback=fallback)
+        if question.bounds is None:
+            raise MetaculusBotError("numeric question without bounds")
+        points, reasoning = parse_percentiles_json(text)
+        cdf = build_cdf(points, question.bounds)
+        return Member(ok=True, percentiles=points, cdf=cdf, reasoning=reasoning, reasoning_fallback=fallback)
+    except Exception as exc:  # a failed member is dropped, never fatal
+        return Member(ok=False, error=redact_secrets(f"{type(exc).__name__}: {exc}")[:200], reasoning_fallback=fallback)
+
+
+def combine_members(question: Question, members: list[Member]) -> Forecast:
+    usable = [m for m in members if m.ok]
+    if not usable:
+        errors = "; ".join(m.error or "failed" for m in members)
+        raise MetaculusBotError(f"no valid forecast from {len(members)} attempt(s): {errors}"[:400])
+    forecast = Forecast(qtype=question.qtype, members=members, used=len(usable), asked=len(members))
+    if question.qtype == "binary":
+        forecast.probability = aggregate_binary([m.probability for m in usable if m.probability is not None])
+    elif question.qtype == "multiple_choice":
+        forecast.option_probs = aggregate_multiple_choice(
+            [m.option_probs for m in usable if m.option_probs is not None], question.options
+        )
+    else:
+        if question.bounds is None:
+            raise MetaculusBotError("numeric question without bounds")
+        try:
+            forecast.cdf = average_cdfs([m.cdf for m in usable if m.cdf is not None])
+        except CdfError as exc:
+            raise MetaculusBotError(f"could not combine distributions: {exc}") from exc
+    validate_forecast(question, forecast)
+    chosen = closest_member(question, members, forecast)
+    forecast.reasoning = chosen.reasoning if chosen else ""
+    return forecast
 
 
 def forecast_question(
@@ -431,29 +1182,67 @@ def forecast_question(
     tavily_key: str,
     config: RunConfig,
     result: QuestionResult,
-) -> tuple[float, str, str]:
-    rendered = render_question_view(question.view)
-    today = question.view["today"]
-    queries = parse_queries(
-        chat.complete(QUERY_PROMPT.format(today=today, question=rendered), config.queries_max_tokens)
-    ) or [question.view.get("title", "")]
-    result.queries = queries
-    hits: list[dict[str, str]] = []
-    for query in queries:
+    mode: str = MODE_FULL,
+) -> Forecast:
+    """Research, then one forecast (lean) or a panel of independent forecasts (full), aggregated and validated."""
+    if mode == MODE_FULL:
+        digest = _research_full(question, chat, http, tavily_key, config, result)
+    else:
+        digest = _research_lean(question, chat, http, tavily_key, config, result)
+    # Blind forecasts: separate calls, allowlisted question view and the digest only.
+    prompt = build_forecast_prompt(question.qtype, render_question_view(question.view), digest, question.view["today"])
+    size = max(1, config.panel_size) if mode == MODE_FULL else 1
+    if size == 1:
+        members = [run_member(question, prompt, chat, config, mode)]
+    else:
+        with ThreadPoolExecutor(max_workers=size) as pool:
+            members = list(pool.map(lambda _: run_member(question, prompt, chat, config, mode), range(size)))
+    result.members = [member_summary(m, question) for m in members]
+    forecast = combine_members(question, members)
+    forecast.digest = digest
+    forecast.mode = mode
+    forecast.searches = result.searches
+    forecast.passes = result.search_passes
+    return forecast
+
+
+# ---------------------------------------------------------------- state and run
+
+
+def load_state(path: str | None) -> dict[str, int]:
+    """Failure count per question id. A missing or corrupt file is an empty state."""
+    if not path:
+        return {}
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+        failures = data.get("failures") if isinstance(data, dict) else None
+        if not isinstance(failures, dict):
+            return {}
+        return {str(k): int(v) for k, v in failures.items() if isinstance(v, int) and not isinstance(v, bool) and v > 0}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def save_state(path: str, failures: dict[str, int]) -> None:
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    handle = tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=directory, delete=False, suffix=".tmp")
+    try:
+        with handle:
+            json.dump({"failures": failures}, handle, indent=2, sort_keys=True)
+        os.replace(handle.name, path)
+    except BaseException:
         try:
-            hits.extend(tavily_search(http, tavily_key, query, config.search_results_per_query))
-        except (MetaculusBotError, httpx.HTTPError) as exc:
-            result.error = f"search failed: {type(exc).__name__}"
-    digest = chat.complete(
-        DIGEST_PROMPT.format(today=today, question=rendered, results=format_search_results(hits)),
-        config.digest_max_tokens,
-    ).strip()
-    # Blind forecast: separate call, allowlisted question view and the digest only.
-    reply = chat.complete(
-        FORECAST_PROMPT.format(today=today, question=rendered, digest=digest), config.forecast_max_tokens
-    )
-    probability, reasoning = parse_forecast_json(reply)
-    return probability, reasoning, digest
+            os.unlink(handle.name)
+        except OSError:
+            pass
+        raise
+
+
+def _sort_key(question: Question) -> tuple[bool, float, int]:
+    closes = question.close_timestamp
+    return (closes is None, closes or 0.0, question.post_id)
 
 
 def run(
@@ -475,6 +1264,10 @@ def run(
         "max_questions": config.max_questions,
         "max_per_24h": config.max_per_24h,
         "cost_ceiling_usd": config.cost_ceiling_usd,
+        "panel_size": config.panel_size,
+        "full_per_24h": config.full_per_24h,
+        "types": list(config.types),
+        "include_forecasted": config.include_forecasted,
         "results": [],
     }
     if not metaculus_token:
@@ -485,13 +1278,14 @@ def run(
         return log
     costs = CostTracker(ceiling_usd=config.cost_ceiling_usd)
     owns_client = client is None
-    http = client or httpx.Client(timeout=60.0)
+    http = client or httpx.Client(timeout=120.0)
     try:
         metaculus = MetaculusClient(metaculus_token, http)
         candidates: dict[int, Question] = {}
+        unsupported: dict[str, int] = {}
         try:
             for tournament in config.tournaments:
-                for question in metaculus.list_open_binary(tournament, now):
+                for question in metaculus.list_open_questions(tournament, now, config.types, unsupported):
                     candidates.setdefault(question.post_id, question)
         except httpx.HTTPError as exc:
             log["error"] = f"listing questions failed: {type(exc).__name__}"
@@ -501,50 +1295,95 @@ def run(
             return log
         cutoff = (now - timedelta(hours=24)).timestamp()
         recent = sum(1 for q in candidates.values() for t in q.forecast_times if t >= cutoff)
-        todo = [q for q in candidates.values() if not q.already_forecasted]
+        failures = load_state(config.state_path)
+        eligible = [q for q in candidates.values() if config.include_forecasted or not q.already_forecasted]
+        eligible.sort(key=_sort_key)  # soonest closing first
+        skipped_after_failures = [
+            q.post_id for q in eligible if failures.get(str(q.question_id), 0) >= MAX_FAILURES_PER_QUESTION
+        ]
+        todo = [q for q in eligible if q.post_id not in skipped_after_failures]
         allowance = max(0, min(config.max_questions, config.max_per_24h - recent))
+        open_by_type = {t: sum(1 for q in candidates.values() if q.qtype == t) for t in SUPPORTED_TYPES}
         log.update(
-            open_binary_questions=len(candidates),
-            already_forecasted=len(candidates) - len(todo),
+            open_questions={t: n for t, n in open_by_type.items() if n},
+            unsupported=unsupported,
+            open_binary_questions=open_by_type["binary"],
+            already_forecasted=sum(1 for q in candidates.values() if q.already_forecasted),
             forecasts_last_24h=recent,
             allowance=allowance,
+            skipped_after_failures=skipped_after_failures,
         )
-        chat = OpenRouterChat(openrouter_key, http, config.model, costs)
         listing_only = config.dry_run and not (openrouter_key and tavily_key)
         if listing_only:
             log["note"] = "dry run without model or search keys: listed questions only"
-        for question in [] if listing_only else todo[:allowance]:
-            if costs.exceeded:
-                log["stopped"] = "cost ceiling reached"
-                break
+        batch = [] if listing_only else todo[:allowance]
+
+        lock = threading.Lock()
+        started = 0
+        ceiling_hit = False
+        # In practice runs (include_forecasted) earlier forecasts do not count toward the full/lean switch.
+        mode_base = 0 if config.include_forecasted else recent
+
+        def process(question: Question) -> QuestionResult | None:
+            nonlocal started, ceiling_hit
+            with lock:
+                if costs.exceeded:
+                    ceiling_hit = True
+                    return None
+                mode = MODE_FULL if mode_base + started < config.full_per_24h else MODE_LEAN
+                started += 1
             result = QuestionResult(
                 post_id=question.post_id,
                 question_id=question.question_id,
-                title=question.view.get("title", ""),
+                title=question.title,
+                qtype=question.qtype,
+                mode=mode,
                 dry_run=config.dry_run,
             )
-            spent_before = costs.spent_usd
+            spent = CostTracker(ceiling_usd=float("inf"))
+            chat = OpenRouterChat(openrouter_key, http, config.model, costs, also=spent)
             try:
-                probability, reasoning, digest = forecast_question(question, chat, http, tavily_key, config, result)
-                result.probability = probability
+                forecast = forecast_question(question, chat, http, tavily_key, config, result, mode)
+                validate_forecast(question, forecast)  # never post anything that has not passed validation
+                result.forecast = forecast_summary(question, forecast)
+                if question.qtype == "binary":
+                    result.probability = forecast.probability
                 if not config.dry_run:
-                    metaculus.post_forecast(question.question_id, probability)
+                    metaculus.post_forecast(question.question_id, forecast.payload())
                     result.posted = True
-                    metaculus.post_private_comment(
-                        question.post_id, build_comment(probability, reasoning, digest, config.model)
-                    )
-            except (MetaculusBotError, httpx.HTTPError) as exc:
+                    metaculus.post_private_comment(question.post_id, build_comment(question, forecast, config.model))
+            except Exception as exc:  # one question never stops the run
                 result.error = redact_secrets(f"{type(exc).__name__}: {exc}")[:300]
-            result.cost_usd = round(costs.spent_usd - spent_before, 6)
-            log["results"].append(result.__dict__)
+            result.cost_usd = round(spent.spent_usd, 6)
+            return result
+
+        if batch:
+            with ThreadPoolExecutor(max_workers=max(1, config.question_workers)) as pool:
+                outcomes = list(pool.map(process, batch))
+            log["results"] = [asdict(r) for r in outcomes if r is not None]
+            if ceiling_hit:
+                log["stopped"] = "cost ceiling reached"
+            if config.state_path and not config.dry_run:
+                for r in outcomes:
+                    if r is None:
+                        continue
+                    key = str(r.question_id)
+                    if r.error and not r.posted:
+                        failures[key] = failures.get(key, 0) + 1
+                    elif r.posted:
+                        failures.pop(key, None)
+                save_state(config.state_path, failures)
     finally:
         if owns_client:
             http.close()
+    results = log["results"]
+    log["modes"] = {m: sum(1 for r in results if r["mode"] == m) for m in (MODE_FULL, MODE_LEAN)}
     log["usage"] = {
         "calls": costs.calls,
         "prompt_tokens": costs.prompt_tokens,
         "completion_tokens": costs.completion_tokens,
         "cost_usd": round(costs.spent_usd, 6),
+        "reasoning_fallbacks": costs.reasoning_fallbacks,
     }
     log["finished_at"] = datetime.now(UTC).isoformat()
     return log

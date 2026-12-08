@@ -1,6 +1,7 @@
 name: Metaculus bot
 
-# Forecasts open binary questions in the Metaculus FutureEval tournament (docs/metaculus-bot.md).
+# Forecasts open binary, multiple choice, numeric and discrete questions in the Metaculus FutureEval tournament and
+# the minibench series (docs/metaculus-bot.md). A separate workflow, metaculus-bot-practice.yml, rehearses the bot.
 # Skips with a green run until the METACULUS_TOKEN secret exists. Never pushes anything.
 # Each run is a "watch" run: it runs the bot at :08, :28 and :48 for up to 320 minutes, then starts the next run
 # of this workflow, so the bot keeps going without any machine of ours. Kill switch: repository variable
@@ -13,6 +14,7 @@ on:
       - ".github/workflows/metaculus-bot.yml"
       - "scripts/metaculus_bot.py"
       - "packages/forecasting/forecastlab/metaculus_bot.py"
+      - "packages/forecasting/forecastlab/metaculus_cdf.py"
   # Tournament questions open at about five past the hour and stay open for a little over two hours,
   # so three tries an hour catch each one even when GitHub delays a scheduled run.
   schedule:
@@ -26,11 +28,11 @@ on:
       tournament:
         description: "Tournament id or slug, comma separated (33121 = fall-futureeval-2026; bot-testing-area; minibench)"
         type: string
-        default: "33121"
+        default: "33121,minibench"
       max_questions:
         description: "Questions to forecast in this run"
         type: string
-        default: "5"
+        default: "15"
 
 permissions:
   contents: read
@@ -49,8 +51,8 @@ jobs:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.FORECASTLAB_MODEL_API_KEY }}
       TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY || secrets.FORECASTLAB_SEARCH_API_KEY }}
       DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
-      TOURNAMENT: ${{ inputs.tournament || '33121' }}
-      MAX_QUESTIONS: ${{ inputs.max_questions || '5' }}
+      TOURNAMENT: ${{ inputs.tournament || '33121,minibench' }}
+      MAX_QUESTIONS: ${{ inputs.max_questions || '15' }}
       LOOP_SWITCH: ${{ vars.METACULUS_LOOP }}
     steps:
       - uses: actions/checkout@v4
@@ -67,8 +69,8 @@ jobs:
           set +e
           OUT="$RUNNER_TEMP/metaculus-bot"
           WATCH=true
-          if [ "$DRY_RUN" = "true" ] || [ "$TOURNAMENT" != "33121" ] || [ -z "$METACULUS_TOKEN" ] \
-             || [ "$LOOP_SWITCH" = "off" ] || [[ "$(date -u +%F)" > "2027-01-06" ]]; then
+          if [ "$DRY_RUN" = "true" ] || [ "$TOURNAMENT" != "33121,minibench" ] || [ -z "$METACULUS_TOKEN" ] \
+             || [ "$LOOP_SWITCH" = "off" ] || [[ "$(date -u +%F)" > "2027-04-30" ]]; then
             WATCH=false
           fi
           START=$(date +%s)
@@ -79,7 +81,7 @@ jobs:
           while true; do
             N=$((N + 1))
             ITER="$OUT/iter-$(printf '%02d' "$N")"
-            ARGS=(--tournament "$TOURNAMENT" --max-questions "$MAX_QUESTIONS" --out-dir "$ITER")
+            ARGS=(--tournament "$TOURNAMENT" --max-questions "$MAX_QUESTIONS" --state-file "$OUT/state.json" --out-dir "$ITER")
             if [ "$DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
             echo "::group::Bot run $N at $(date -u +%FT%TZ)"
             timeout 25m uv run --frozen python scripts/metaculus_bot.py "${ARGS[@]}"
@@ -96,7 +98,7 @@ jobs:
               fi
             fi
             if [ "$WATCH" != "true" ]; then break; fi
-            if [[ "$(date -u +%F)" > "2027-01-06" ]]; then CHAIN=false; break; fi
+            if [[ "$(date -u +%F)" > "2027-04-30" ]]; then CHAIN=false; break; fi
             # Sleep until the next :08, :28 or :48 UTC (at least 30 seconds away).
             NOW=$(date +%s)
             HOUR=$((NOW - NOW % 3600))
