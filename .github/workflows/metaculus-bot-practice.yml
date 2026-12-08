@@ -45,7 +45,7 @@ jobs:
         continue-on-error: true
         run: |
           uv run --frozen python scripts/metaculus_bot.py \
-            --tournament bot-testing-area --include-forecasted --max-questions 6 --max-per-24h 1000 \
+            --tournament bot-testing-area --include-forecasted --max-questions 1 --max-per-24h 1000 \
             --full-per-24h 1000 --cost-ceiling 3 --print-details --out-dir "$RUNNER_TEMP/practice/area"
       - name: Dry run on the real tournaments
         id: dry
