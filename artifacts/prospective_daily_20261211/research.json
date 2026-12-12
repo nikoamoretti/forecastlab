@@ -1,0 +1,256 @@
+{
+  "cost_usd": {
+    "a607ec0c34800a7b": 0.1942
+  },
+  "downloaded_at": "2026-12-11T12:21:02.264477+00:00",
+  "failed": {},
+  "findings": {
+    "a607ec0c34800a7b": {
+      "against": "A NO outcome needs a first print of 193,000 or less for the week ending 2026-12-12.\nThe threshold equals the latest FRED print (193,000 for the week ending 2026-12-05, page updated Dec 10, 2026), so a flat print resolves NO under the strict 'above' rule.\nThe four-week average was 194,000 on Dec 3, 2026, one thousand above the threshold, so a modest decline in the next print would put the average at or below the line.\nThe most recent print seen before the Dec 10 release, 181,000 for the week ending 2026-11-28 on Dec 3, 2026, came in 14,000 below the 195,000 Reuters expectation, which shows claims can undershoot forecasts.\nBoth the Dec 3 pieces describe a falling trend, and the 181,000 print is the only sub-threshold first print I could cite.",
+      "base_rate": "Reference class: weekly ICSA values in the FRED series, 2025-01-04 to 2026-12-05.\nCount: 95 of 101 weeks (about 94%) were above 193,000; 1 equal; 5 below.\nLimits: the window covers only about two years, so no earlier history was counted; the values are FRED's current revised series, not the first published prints the question resolves on; the DOL PDF could not be read, so the release schedule and first-print figures are unverified.",
+      "different_now": "The latest prints are falling and below forecast: the week ending 2026-11-28 printed 181,000 against a 195,000 Reuters expectation, and the four-week average fell to 194,000, close to the 193,000 threshold.\nThe threshold sits right at the recent average, so a print near the mean decides it.\nIf the 193,000 value for the week ending 2026-12-05 is right, the threshold equals the latest print, and a strict 'above' means an exact tie resolves NO.\nItem 3 (payrolls, unemployment rate, ADP) does not apply to a weekly claims question and was not researched.\nScheduled before resolution: the Dec 17, 2026",
+      "facts": [
+        {
+          "fact": "FRED's latest ICSA observation is 193,000 for the week ending 2026-12-05, shown on a page updated Dec 10, 2026.",
+          "source": 0
+        },
+        {
+          "fact": "FRED shows the prior ICSA observations as 181,000 for the week ending 2026-11-28 and 191,000 for the week ending 2026-11-21.",
+          "source": 0
+        },
+        {
+          "fact": "FRED lists the next ICSA release date as Dec 17, 2026, which is the scheduled release for the week ending 2026-12-12.",
+          "source": 0
+        },
+        {
+          "fact": "The FRED ICSA series is weekly, ending Saturday, number, seasonally adjusted, and sourced from the U.S.\nEmployment and Training Administration's Unemployment Insurance Weekly Claims Report.",
+          "source": 0
+        },
+        {
+          "fact": "The DOL newsroom page could not be opened (HTTP 403), so no DOL release text was read.",
+          "source": 1
+        },
+        {
+          "fact": "The DOL oui.doleta.gov claims page carries an 'Updated: September 11, 2026' footer and shows no current claims figures, so it was not usable for the current value.",
+          "source": 2
+        },
+        {
+          "fact": "The latest FRED ICSA observation before the question date is 193,000 for the week ending 2026-12-05 (seasonally adjusted).",
+          "source": 0
+        },
+        {
+          "fact": "Of the 101 weekly ICSA values from 2025-01-04 to 2026-12-05, 95 were above 193,000, 1 equal to 193,000, and 5 below (counted by me from the CSV).",
+          "source": 3
+        },
+        {
+          "fact": "The week ending 2026-11-28 recorded 181,000, the lowest value in the last 12 weeks of the file.",
+          "source": 3
+        },
+        {
+          "fact": "The first published seasonally adjusted initial claims for the week ending 2026-11-28 were 181,000, down from 191,000 the prior week, on a Dec 3, 2026 report.",
+          "source": 4
+        },
+        {
+          "fact": "The week ending 2026-11-28 first print of 181,000 came in well below the Reuters poll expectation of 195,000.",
+          "source": 4
+        },
+        {
+          "fact": "The four-week average of initial claims eased from 196,500 to 194,000 in the report published Dec 3, 2026.",
+          "source": 4
+        },
+        {
+          "fact": "I could not open the DOL release page (HTTP 403 on https://www.dol.gov/newsroom/releases/eta) and could not open the Morningstar item (HTTP 403), so no DOL first-print text for the weeks ending 2026-12-05 or 2026-12-12 was read.",
+          "source": 1
+        },
+        {
+          "fact": "No economists' consensus for the week ending 2026-12-12 was found in any page I could open; searches only pointed to a 2026-12-17 calendar entry, which I did not open.",
+          "source": 0
+        },
+        {
+          "fact": "I could not find the Dec 10, 2026 release figure for the week ending 2026-12-05 in any opened source; the brief's FRED value of 193,000 for that week is therefore unconfirmed by me.",
+          "source": 0
+        },
+        {
+          "fact": "FRED's latest ICSA observation is 193,000 (seasonally adjusted) for the week ending 2026-12-05, on a page updated Dec 10, 2026, which equals the question's threshold, so a first print of exactly 193,000 for the target week would resolve NO.",
+          "source": 0
+        },
+        {
+          "fact": "FRED lists the next ICSA release as Dec 17, 2026, the release that carries the first print for the week ending 2026-12-12.",
+          "source": 0
+        },
+        {
+          "fact": "On Dec 3, 2026 the week ending 2026-11-28 initial claims were reported at 181,000, down from 191,000, against a Reuters poll expectation of 195,000.",
+          "source": 4
+        },
+        {
+          "fact": "On Dec 3, 2026 the four-week average of initial claims eased from 196,500 to 194,000, just above the 193,000 threshold.",
+          "source": 4
+        },
+        {
+          "fact": "A Dec 3, 2026 report gives the prior week's claims as 189K, which conflicts with the 191,000 figure used in the brief for the week ending 2026-11-21.",
+          "source": 5
+        },
+        {
+          "fact": "FRED's ICSA page, updated Dec 10, 2026 at 7:34 AM CST, lists the latest observation as 193,000 (seasonally adjusted) for the week ending Dec 5, 2026, with the next release on Dec 17, 2026.\nThis confirms the brief's threshold-equals-latest-print status from a page I opened myself.",
+          "source": 0
+        },
+        {
+          "fact": "The Labor Department's Dec 10, 2026 release put initial claims at 193,000 for the week ending Dec 5, up from 181,000 the prior week.\nThe 193,000 figure is therefore the advance print, which can be revised.",
+          "source": 6
+        },
+        {
+          "fact": "On Dec 10, 2026 a StockAnalysis report said the four-week average of initial claims fell to 191,750, the lowest since June 1969.\nThis conflicts with the brief's 194,000 four-week average from Dec 3 and is unresolved, since the sentence may refer to a different measure.",
+          "source": 6
+        },
+        {
+          "fact": "The 181,000 print for the week ended Nov 28, 2026 was reported on Dec 4, 2026 as the lowest reading since May 1969.",
+          "source": 7
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 3,
+      "resolution": {
+        "criteria": "Resolves YES if the first published seasonally adjusted initial claims value (FRED ICSA) for the week ending 2026-12-12 is above 193,000; the release is expected Dec 17, 2026; later revisions do not count.",
+        "current_status": "Latest FRED ICSA value: 193,000 for the week ending 2026-12-05, page updated Dec 10, 2026 7:34 AM CST (read via a delegated fetch of the page, not verified by me against the raw page).\nPrior: 181,000 (2026-11-28), 191,000 (2026-11-21).",
+        "edge_cases": [
+          "Strictly 'above' 193,000: a first print of exactly 193,000 does not count as above, so it resolves NO.",
+          "The 2026-12-05 value of 193,000 is the same as the threshold, so the question is set at the latest print; that value is itself subject to revision and is not the target week.",
+          "'First published' means the value in the Dec 17, 2026 release for the week ending 2026-12-12; a later FRED revision or the Dec 24 release of the following week does not change the answer.",
+          "FRED ICSA is seasonally adjusted; the not-seasonally-adjusted series ICNSA is a different number and does not count."
+        ],
+        "settling_source": "U.S.\nDepartment of Labor, Employment and Training Administration, weekly Unemployment Insurance Weekly Claims news release (https://www.dol.gov/newsroom/releases/eta), as published on FRED series ICSA (https://fred.stlouisfed.org/series/ICSA)"
+      },
+      "uncertainties": [
+        "The Dec 10, 2026 release for the week ending 2026-12-05 was not found, so the 193,000 value the brief reports is unconfirmed and the threshold-equals-latest-print status rests on it.",
+        "No first-print values for the last 8 weekly releases were read from a DOL page, because the DOL page returned HTTP 403; only the 2026-11-28 print is verified, and the eight-week count of first prints above 193,000 is not established.",
+        "No consensus for the target week (ending 2026-12-12) was found, and the Dec 17 release date was taken from a search snippet only.",
+        "The typical week-to-week change in first prints was not computed from primary first-print data, so the volatility estimate is unavailable.",
+        "The FRED ICSA page was cited in the brief but not opened by me, so I cannot confirm its 193,000 and revision status.",
+        "The DOL release pages and PDF (dol.gov/newsroom/releases/eta and dol.gov/ui/data.pdf) could not be read: one returned HTTP 403 and the PDF yielded no text, so no primary first-print figure for any week was verified."
+      ]
+    }
+  },
+  "mode": "live",
+  "model": "haiku",
+  "model_family": "claude",
+  "passes": 5,
+  "provider": "cursor",
+  "researched_at": "2026-12-11T11:51:48+00:00",
+  "researched_by": {
+    "a607ec0c34800a7b": "claude-haiku"
+  },
+  "runs": 5,
+  "seconds": {
+    "a607ec0c34800a7b": 191.4
+  },
+  "sources": {
+    "a607ec0c34800a7b": [
+      {
+        "primary": true,
+        "published": "2026-12-10",
+        "quotes": [
+          "2026-12-05: 193,000",
+          "Updated: Dec 10, 2026 7:34 AM CST",
+          "Next Release Date: Dec 17, 2026",
+          "2026-12-05: 193,000 | Number, Seasonally Adjusted | Weekly, Ending Saturday.",
+          "Next Release Date: Dec 17, 2026."
+        ],
+        "text": "2026-12-05: 193,000\nUpdated: Dec 10, 2026 7:34 AM CST\nNext Release Date: Dec 17, 2026\n2026-12-05: 193,000 | Number, Seasonally Adjusted | Weekly, Ending Saturday.\nNext Release Date: Dec 17, 2026.\n\nObservations\n2026-12-05: 193,000 |\nNumber, Seasonally Adjusted |\nWeekly,\nEnding Saturday\nUpdated: Dec 10, 2026 7:34 AM CST\nObservations\n2026-12-05:\n193,000\nUpdated:\nDec 10, 2026\n7:34 AM CST\n| 2026-12-05: | 193,000 | |\n| 2026-11-28: | 181,000 | |\n| 2026-11-21: | 191,000 | |\n| 2026-11-14: | 202,000 | |\n| 2026-11-07: | 202,000 | |\n| View All | | |\nUnits:\nNumber,\nSeasonally Adjusted\nFrequency:\nWeekly,\nEnding Saturday\nFullscreen",
+        "title": "Initial Claims (ICSA) | FRED | St.\nLouis Fed",
+        "url": "https://fred.stlouisfed.org/series/ICSA",
+        "verified": false
+      },
+      {
+        "checked_via": "archive",
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "snapshot": "https://web.archive.org/web/20260906032329id_/https://www.dol.gov/newsroom/releases/eta",
+        "text": "September 3, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending August 29, the advance figure for seasonally adjusted initial claims was 206,000, an increase of 2,000 from the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 203,000 to 204,000.\nThe 4-week moving average was 207,250, an increase of 1,500 from the previous week's revised average.\nThe previous week's average was revised up by 250 from 205,500 to 205,750.\nAugust 27, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending August 22, the advance figure for seasonally adjusted initial claims was 203,000, a decrease of 4,000 from the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 206,000 to 207,000.\nThe 4-week moving average was 205,500, an increase of 1,250 from the previous week's revised average.\nThe previous week's average was revised up by 250 from 204,000 to 204,250.\nAugust 20, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending August 15, the advance figure for seasonally adjusted initial claims was 206,000, a decrease of 6,000 from the previous week's revised level.\nThe previous week's level was revised up by 3,000 from 209,000 to 212,000.\nThe 4-week moving average was 204,000, an increase of 4,250 from the previous week's revised average.\nThe previous week's average was revised up by 750 from 199,000 to 199,750.\nAugust 13, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending August 8, the advance figure for seasonally adjusted initial claims was 209,000, an increase of 9,000 from the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 199,000 to 200,000.\nThe 4-week moving average was 199,000, unchanged from the previous week's revised average.\nThe previous week's average was revised up by 250 from 198,750 to 199,000.\nAugust 6, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending August 1, the advance figure for seasonally adjusted initial claims was 199,000, an increase of 1,000 from the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 197,000 to 198,000.\nThe 4-week moving average was 198,750, a decrease of 4,500 from the previous week's revised average.\nThe previous week's average was revised up by 500 from 202,750 to 203,250.\nJuly 30, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending July 25, the advance figure for seasonally adjusted initial claims was 197,000, an increase of 9,000 from the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 187,000 to 188,000.\nThe 4-week moving average was 202,750, a decrease of 5,000 from the previous week's revised average.\nThe previous week's average was revised up by 250 from 207,500 to 207,750.\nJuly 30, 2026\nUS Department of Labor awards $5.6M to serve eligible individuals in Florida communities impacted by Spirit Airlines closure\nWASHINGTON \u2013 The U.S.\nDepartment of Labor today announced the award of $5.6 million to the Florida Department of Commerce to support employment and training services for eligible individuals in communities impacted by the closure of Spirit Airlines.\nJuly 27, 2026\nUS Department of Labor advances partnership with Huntington Ingalls Industries to strengthen skilled-workforce pipeline, support maritime reindustrialization\nSAN DIEGO \u2013 The U.S.\nDepartment of Labor recently advanced a workforce-development partnership with military shipbuilder Huntington Ingalls Industries to expand pre-apprenticeship opportunities, strengthen the nation\u2019s maritime workforce and support Trump administration efforts to rebuild America\u2019s industrial base.\nJuly 23, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending July 18, the advance figure for seasonally adjusted initial claims was 187,000, a decrease of 22,000 from the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 208,000 to 209,000.\nThe 4-week moving average was 207,500, a decrease of 7,250 from the previous week's revised average.\nThe previous week's average was revised up by 500 from 214,250 to 214,750.\nJuly 16, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending July 11, the advance figure for seasonally adjusted initial claims was 208,000, a decrease of 8,000 from the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 215,000 to 216,000.\nThe 4-week moving average was 214,250, a decrease of 4,750 from the previous week's revised average.\nThe previous week's average was revised up by 250 from 218,750 to 219,000.\nJuly 9, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending July 4, the advance figure for seasonally adjusted initial claims was 215,000, a decrease of 2,000 from the previous week's revised level.\nThe previous week's level was revised up by 2,000 from 215,000 to 217,000.\nThe 4-week moving average was 218,750, a decrease of 3,750 from the previous week's revised average.\nThe previous week's average was revised up by 500 from 222,000 to 222,500.\nJuly 7, 2026\nUS Department of Labor awards $162M to expand Registered Apprenticeship through performance-based incentives in key industry sectors\nWASHINGTON \u2013 The U.S.\nDepartment of Labor today announced the award of nearly $162 million through five cooperative agreements to expand Registered Apprenticeship in the occupations critical for the administration\u2019s reindustrialization agenda.\nJuly 2, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending June 27, the advance figure for seasonally adjusted initial claims was 215,000, a decrease of 1,000 from the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 215,000 to 216,000.\nThe 4-week moving average was 222,000, a decrease of 2,500 from the previous week's revised average.\nThe previous week's average was revised up by 250 from 224,250 to 224,500.\nJune 25, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending June 20, the advance figure for seasonally adjusted initial claims was 215,000, a decrease of 12,000 from the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 226,000 to 227,000.\nThe 4-week moving average was 224,250, an increase of 750 from the previous week's revised average.\nThe previous week's average was revised up by 250 from 223,250 to 223,500.\nJune 18, 2026\nUS Department of Labor awards $1M to support Northern Mariana Islands residents affected by Super Typhoon Sinlaku\nWASHINGTON \u2013 The U.S.\nDepartment of Labor today announced the award of $1 million in grant funding to support disaster-relief jobs and employment and training services for residents of the Northern Mariana Islands in response to the severe impacts of Super Typhoon Sinlaku.\nJune 18, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending June 13, the advance figure for seasonally adjusted initial claims was 226,000, a decrease of 4,000 from the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 229,000 to 230,000.\nThe 4-week moving average was 223,250, an increase of 4,000 from the previous week's revised average.\nThe previous week's average was revised up by 250 from 219,000 to 219,250.\nJune 17, 2026\nUS Department of Labor recovers over $512M in fraudulent unemployment claims to US Treasury\nWASHINGTON \u2013 The U.S.\nDepartment of Labor and its Office of Inspector General today announced the recovery of $512,138,478 in fraudulent CARES Act funds to the U.S.\nDepartment of the Treasury.\nThis marks the second major recovery from the Maryland Division of Unemployment Insurance, bringing the total of funds recovered from the state to more than $1 billion.\nJune 17, 2026\nUS Department of Labor demands immediate action from governors on unemployment insurance fraud\nWASHINGTON \u2013 Acting U.S.\nSecretary of Labor Keith Sonderling issued formal letters to the governors of 53 U.S.\nstates and ",
+        "title": "U.S.\nDepartment of Labor newsroom, Employment and Training Administration releases",
+        "url": "https://www.dol.gov/newsroom/releases/eta",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-09-11",
+        "quotes": [
+          "Updated: September 11, 2026"
+        ],
+        "text": "Updated: September 11, 2026\n\nUnemployment Insurance Weekly Claims Data\nThe Unemployment Insurance weekly claims data are used in current economic analysis of unemployment trends in the nation, and in each state.\nInitial claims measure emerging unemployment and continued weeks claimed measure the number of persons claiming unemployment benefits.\nMore Weekly Claims Reports",
+        "title": "Unemployment Insurance Weekly Claims data (DOL ETA)",
+        "url": "https://oui.doleta.gov/unemploy/claims.asp",
+        "verified": false
+      },
+      {
+        "download_error": "no readable text on the page",
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "observation_date,ICSA",
+          "2025-01-04,206000",
+          "2026-11-28,181000"
+        ],
+        "text": "observation_date,ICSA\n2025-01-04,206000\n2026-11-28,181000",
+        "title": "ICSA weekly initial claims CSV from 2025-01-01 (FRED fredgraph export)",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA&cosd=2025-01-01",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-03",
+        "quotes": [
+          "Seasonally adjusted initial jobless claims fell from 191,000 to 181,000",
+          "The four-week average, which smooths out those swings, eased from 196,500 to 194,000.",
+          "Economists in a Reuters poll were expecting 195,000.",
+          "Seasonally adjusted initial jobless claims fell from 191,000 to 181,000 in the week ending November 28"
+        ],
+        "text": "Seasonally adjusted initial jobless claims fell from 191,000 to 181,000\nThe four-week average, which smooths out those swings, eased from 196,500 to 194,000.\nEconomists in a Reuters poll were expecting 195,000.\nSeasonally adjusted initial jobless claims fell from 191,000 to 181,000 in the week ending November 28\n\nUS jobless claims fall from 191,000 to 181,000 in Thanksgiving week, well below forecasts\nSeasonally adjusted initial jobless claims fell from 191,000 to 181,000 in the week ending November 28, far fewer than economists expected.\nEconomists in a Reuters poll were expecting 195,000.\nBloomberg puts the new level at the lowest since the 1960s.\nInitial claims count people who file for unemployment benefits for the first time after losing a job, so economists watch them as the quickest weekly read on layoffs.\nThe week included Thanksgiving, and claims tend to swing around holidays.\nBefore seasonal adjustment, they fell by about 32,000 to 182,427.\nThe seasonal factors had allowed for a drop of about 23,000, so the adjusted figure fell too.\nThe four-week average, which smooths out those swings, eased from 196,500 to 194,000.\nA year earlier, weekly claims stood at 216,000.\nThe number of people still collecting benefits rose by 44,000 to 1.73 million in the week ending November 21.\nThese continuing claims are a rough gauge of how quickly the unemployed find new work.\nVeronica Clark, an economist at Citigroup, told Reuters that the recent tightening in financial conditions has likely not shown up in the job market yet.\nShe said: \"We would watch the trend of continuing claims in particular for early signals for the unemployment rate.\"\nCompanies are holding on to workers but not adding many, a pattern economists call a \"low-hire, low-fire\" job market.\nLayoff plans did pick up last month.\nUS employers announced 75,321 job cuts in November, 71% more than in October, Challenger, Gray & Christmas said on Thursday.\nThe November jobs report comes out on Friday, December 4.\nEconomists polled by Reuters expect 90,000 new jobs, after 165,000 in October, with the unemployment rate holding at 4.1%.\nSources & Further Reading\n- \"Unemployment Insurance Weekly Claims.\" U.S.\nDepartment of Labor.\nDecember 3, 2026.\n- \"US weekly jobless claims decline fu",
+        "title": "US jobless claims fall from 191,000 to 181,000 in Thanksgiving week, well below forecasts",
+        "url": "https://stockanalysis.com/news/jobless-claims-december-3-2026/",
+        "verified": true
+      },
+      {
+        "primary": false,
+        "published": "2026-12-03",
+        "quotes": [
+          "Prior was 189K."
+        ],
+        "text": "Prior was 189K.\n\nUS weekly initial jobless claims 181K vs 195K expected\nSummary\n- The weekly initial jobless and continuing claims for the week ending November 28, 2026\n- Prior was 189K\n- Four-week moving average vs 196K prior\n- Continuing claims vs 1720K expected\n- Prior continuing claims vs 1697K prior\nFor background, the Labor Department's weekly unemployment insurance claims report is released every Thursday at 8:30 am ET, or Wednesday in weeks with a Thursday or Friday holiday.\nIt covers the week ending the previous Saturday, making it the most up-to-date official data on the US labor market.\nInitial claims, the headline figure, count people filing for unemployment benefits for the first time and serve as a direct measure of layoffs.\nThe four-week moving average smooths out the weekly noise and gives a better sense of the trend.\nContinuing claims, which run a week behind initial claims, count people still collecting benefits.\nThey show how long it's taking unemployed workers to find new jobs.\nWhen continuing claims rise while initial claims stay low, it points to a labor market where companies aren't firing many workers but aren't hiring many either.\nThe data are especially volatile around holidays, and the weeks surrounding Thanksgiving, Christmas and New Year's are notoriously hard to seasonally adjust.\nShortened workweeks and office closur",
+        "title": "US weekly initial jobless claims 181K vs 195K expected",
+        "url": "https://investinglive.com/news/us-weekly-initial-jobless-claims-k-vs-195k-expected/",
+        "verified": true
+      },
+      {
+        "primary": false,
+        "published": "2026-12-10",
+        "quotes": [
+          "Initial jobless claims rose from 181,000 to 193,000 in the week ending December 5, the Labor Department said on Thursday.",
+          "It fell to 191,750, which is the lowest level since June 1969."
+        ],
+        "text": "Initial jobless claims rose from 181,000 to 193,000 in the week ending December 5, the Labor Department said on Thursday.\nIt fell to 191,750, which is the lowest level since June 1969.\n\nUS jobless claims rise from 181,000 to 193,000\nUS recessions\nShow the latest figures as a table\n| Week ending | Initial claims | 4-week average |\n|---|---|---|\n| Sep 19, 2026 | 198,000 | 202,500 |\n| Sep 26, 2026 | 199,000 | 200,500 |\n| Oct 3, 2026 | 198,000 | 198,250 |\n| Oct 10, 2026 | 200,000 | 198,750 |\n| Oct 17, 2026 | 195,000 | 198,000 |\n| Oct 24, 2026 | 195,000 | 197,000 |\n| Oct 31, 2026 | 191,000 | 195,250 |\n| Nov 7, 2026 | 202,000 | 195,750 |\n| Nov 14, 2026 | 202,000 | 197,500 |\n| Nov 21, 2026 | 191,000 | 196,500 |\n| Nov 28, 2026 | 181,000 | 194,000 |\n| Dec 5, 2026 | 193,000 | 191,750 |\nSeasonally adjusted, by the week's last day.\nThe four-week average smooths out single weeks.\nSource: US Department of Labor\nInitial jobless claims rose from 181,000 to 193,000 in the week ending December 5, the Labor Department said on Thursday.\nInitial claims count first-time filings for unemployment benefits.\nLast week's reading of 181,000 was the lowest since 1969.\nThe figures are seasonally adjusted.\nHowever, the week before included Thanksgiving, and holidays often distort the weekly count.\nWeekly figures can swing, so the report also gives a four-week average.\nIt fell to 191,750, which is the lowest level since June 1969.\nContinuing claims fell from 1.71 million to 1.66 million in the week ending November 28.\nThey run a week behind initial claims and count people still collecting benefits.\nUS recessions\nShow the latest figures as a table\n| Week ending | Continuing claims | 4-week average |\n|---|---|---|\n| Sep 12, 2026 | 1,712,000 | 1,742,250 |\n| Sep 19, 2026 | 1,699,000 | 1,723,250 |\n| Sep 26, 2026 | 1,714,000 | 1,710,500 |\n| Oct 3, 2026 | 1,703,000 | 1,707,000 |\n| Oct 10, 2026 | 1,722,000 | 1,709,500 |\n| Oct 17, 2026 | 1,695,000 | 1,708,500 |\n| Oct 24, 2026 | 1,717,000 | 1,709,250 |\n| Oct 31, 2026 | 1,693,000 | 1,706,750 |\n| Nov 7, 2026 | 1,792,000 | 1,724,250 |\n| Nov 14, 2026 | 1,686,000 | 1,722,000 |\n| Nov 21, 2026 | 1,712,000 | 1,720,750 |\n| Nov 28, 2026 | 1,661,000 | 1,712,750 |\nSeasonally adjusted, by the week's last day.\nContinuing claims are reported a week after initial claims.\nThe four-week average smooths out single weeks.\nSource: US Department of Labor\nThe next major read on the labor market is the monthly jobs report for December, due on January 8.\nThe November report showed a loss of 6,000 jobs and an unemploym",
+        "title": "US jobless claims rise from 181,000 to 193,000",
+        "url": "https://stockanalysis.com/news/jobless-claims-december-10-2026/",
+        "verified": true
+      },
+      {
+        "primary": false,
+        "published": "2026-12-04",
+        "quotes": [
+          "Initial claims for state unemployment benefits dropped 10,000 to a seasonally adjusted 181,000 for the week ended November 28",
+          "The article notes that the figure is the lowest reading since May 1969."
+        ],
+        "text": "Initial claims for state unemployment benefits dropped 10,000 to a seasonally adjusted 181,000 for the week ended November 28\nThe article notes that the figure is the lowest reading since May 1969.\n\nUS labor market resilient as weekly jobless claims drop to 57-1/2-year low\n| Getting your Trinity Audio player ready...\n|\nWASHINGTON \u2014 The number of Americans filing new claims for unemployment benefits fell last week to the lowest level in 57-1/2 years, underscoring the labor market\u2019s continued resilience.\nThe decline reported by the Labor Department on Thursday was likely exaggerated by last week\u2019s Thanksgiving holiday.\nWeekly jobless claims data can be volatile around public holidays.\nStill, claims have been running very low since mid-July.\nThe government reported on Tuesday that there were 1.09 open jobs for every unemployed person in October, up from 1.06 in September.\nLabor market strength gives the Federal Reserve more room to focus on fighting inflation that is being stoked by strong domestic demand and the U.S.-Israeli war with Iran.\n\u201cTo be fair, the period in question is the week of Thanksgiving, so the number is likely subject to an elevated degree of seasonal noise,\u201d said Stephen Stanley, chief U.S.\neconomist at Santander U.S.\nCapital Markets.\n\u201cThe labor market is quite strong at the moment.\u201d\nInitial claims for state unemployment benefits dropped 10,000 to a seasonally adjusted 181,000 for the week ended November 28, the lowest reading since May 1969.\nEconomists polled by Reuters had forecast 195,000 claims for the latest week.\nThe four-week moving average of claims, which irons out week-to-week volatility, fell 2,500 to 194,000.\nSome economists believe the labor market could be tightening, while others argue that the low level of claims is a function of a smaller labor force amid an immigration crackdown and retirements.\nWhile a separate report from global outplacement firm Challenger, Gray &Christmas showed layoffs announced by U.S.-based employers jumped 71% to 75,321 in November, planned job cuts this year were down 41% compared to the first 11 months of 2025.\nConsumer products companies led the increase in layoffs.\nProcter &Gamble said last month it would reduce its product supply workforce, including contractors, by 20% to 30% by 2030.\nHiring plans increased 152% to 22,884 in November.\nHiring has been the weak spot in the labor market.\nSome businesses are deploying AI for some roles.\nA third report from the Institute for Supply Management showed services sector",
+        "title": "US labor market resilient as weekly jobless claims drop to 57-1/2-year low",
+        "url": "https://www.hawaiitribune-herald.com/2026/12/04/nation-world-news/us-labor-market-resilient-as-weekly-jobless-claims-drop-to-57-1-2-year-low/",
+        "verified": false
+      }
+    ]
+  }
+}

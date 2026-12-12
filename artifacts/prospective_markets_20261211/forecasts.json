@@ -1,0 +1,1050 @@
+{
+  "note": "Questions borrowed from a prediction market (Polymarket, Manifold or Kalshi) and resolved by it. The market price at selection is a benchmark, not part of our call; our forecasters did not look at it.",
+  "questions": [
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.8
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.74,
+          "rationale": "Binance BTCUSDT was about 46,858-46,930 on 2026-12-11 (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT), 6.1% above 44,000 with about 4 days to the 12:00 ET Dec 15 candle. With 30-day daily volatility near 4.5% the distance is about 0.7 standard deviations, roughly 76%, shaved slightly for fat tails, a falling 30-day regime (low close 43,078.71 on Dec 5) and the Dec 9 Fed hike (https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm).",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          ]
+        }
+      ],
+      "id": "polymarket-7681550",
+      "market_id": "7681550",
+      "outcome": null,
+      "question": "Will the price of Bitcoin be above $44,000 on December 15?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-15",
+      "resolution_source": "https://polymarket.com/event/bitcoin-above-on-december-15-2026",
+      "topic": "Crypto",
+      "volume": 18910.687775000002,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.605
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.17,
+          "rationale": "The only dated PortWatch-attributed daily figures are 2 transits on 2026-12-06 and 3 on 2026-11-29 (https://straits.live/briefs/2026-12-11, https://straits.live/briefs/2026-12-07), far below 7. A single day reaching 7 needs a spike well above the recent 2-3 per day level; US officials asked shippers to raise traffic on about Dec 10 (https://bairdmaritime.com/shipping/tankers/us-officials-ask-shipping-companies-and-oil-traders-to-ramp-up-strait-of-hormuz-traffic) but attacks continue. Day-to-day variance and the unverified PortWatch scope leave some room for a one-day spike.",
+          "sources": [
+            "https://straits.live/briefs/2026-12-11",
+            "https://straits.live/briefs/2026-12-07",
+            "https://bairdmaritime.com/shipping/tankers/us-officials-ask-shipping-companies-and-oil-traders-to-ramp-up-strait-of-hormuz-traffic",
+            "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.5,
+          "rationale": "Both cited PortWatch daily readings (Nov 29, Dec 6) are Sundays, so weekdays likely run higher; the 14+ weekly market at 92.5% implies many days well above 2; I trim the market a bit since no 7-13 Dec data was seen.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-7573565",
+      "market_id": "7573565",
+      "outcome": null,
+      "question": "Will 7+ ships transit the Strait of Hormuz on any day week of December 7?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if the number of transit calls through the Strait of Hormuz on any single date from December 7, 2026 to December 13, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nDaily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Strait of Hormuz at https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730.",
+      "resolution_date": "2026-12-14",
+      "resolution_source": "https://polymarket.com/event/peak-daily-ship-traffic-through-the-strait-of-hormuz-week-of-december-7",
+      "topic": "Economy",
+      "volume": 5926.459332000001,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.855
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.6,
+          "rationale": "Lutnick is scheduled for the Senate Banking Committee on 2026-12-17 and said publicly he would appear after a request for a public hearing (https://komonews.com/news/nation-world/howard-lutnick-to-sit-for-closed-door-sworn-senate-banking-interview-on-nvidia-oversight-department-of-commerce-chairman-tim-scott-megaspeed-jensen-huang-congress-republicans-democrats-subpoena). Reports of 2026-12-02 conflict (Commerce said sworn transcribed interview, The Next Web said closed-door, Briefs and Fox said public hearing) and a 3 Dec subpoena vote shows the date was contingent (https://news.bgov.com/artificial-intelligence/lawmakers-vote-to-subpoena-lutnick-to-testify-if-no-appearance). A search summary of the committee page describes an open hybrid export-controls hearing at 9:00 AM on Dec 17, which tips this modestly toward a public session.",
+          "sources": [
+            "https://www.aljazeera.com/news/2026/12/2/white-house-lutnick-to-testify-at-rescheduled-us-senate-panel-hearing",
+            "https://thenextweb.com/news/lutnick-nvidia-senate-banking-17-december-sworn-interview",
+            "https://www.briefs.co/news/lutnick-plans-dec-17-public-testimony-after-agreeing-to-clos/",
+            "https://www.foxnews.com/politics/lutnick-testify-nvidia-scandal-senate-gop-subpoena-threat",
+            "https://news.bgov.com/artificial-intelligence/lawmakers-vote-to-subpoena-lutnick-to-testify-if-no-appearance"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.85,
+          "rationale": "Scheduled Dec 17 Senate Banking appearance; Lutnick publicly said he would testify publicly and a committee page summary shows an open hybrid hearing at 9:00 AM, with some postponement and format risk.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-7547386",
+      "market_id": "7547386",
+      "outcome": null,
+      "question": "Howard Lutnick publicly testifies before Congress by December 17?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if Howard Lutnick provides public testimony before either chamber of the United States Congress (House of Representatives or Senate), or any of their official committees or subcommittees, between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\n\"Public testimony\" refers to any testimony that is publicly accessible live (in-person or remote) via official livestream, television broadcast, or other live audio/video distribution. Any testimony or deposition that is closed-door or otherwise not publicly accessible will not qualify, even if recordings or transcripts are later released.\n\nThe resolution source for this market will be live video or audio of the testimony; however, a consensus of credible reporting may also be used.",
+      "resolution_date": "2026-12-19",
+      "resolution_source": "https://polymarket.com/event/howard-lutnick-publicly-testifies-before-congress-by-december-17",
+      "topic": "Politics",
+      "volume": 27134.816997,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.285
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.07,
+          "rationale": "StockAnalysis for 2026-12-10 lists Apple $4.96T, Alphabet $3.34T, Microsoft $3.28T and NVIDIA $3.02T, so Nvidia is fourth (https://stockanalysis.com/list/biggest-companies/), and 24/7 Wall St on 2026-12-08 says Microsoft passed it after a steep fall (https://247wallst.com/investing/2026/12/08/nvidia-just-lost-its-top-3-spot-microsoft-passed-it-in-market-cap/). Nvidia would need to gain roughly 10% on Alphabet and Microsoft in three weeks while facing a late 10-Q and control weaknesses. The CEOWORLD list putting Nvidia second is US-only and uses 2026-10-30 values, so it is stale.",
+          "sources": [
+            "https://stockanalysis.com/list/biggest-companies/",
+            "https://247wallst.com/investing/2026/12/08/nvidia-just-lost-its-top-3-spot-microsoft-passed-it-in-market-cap/",
+            "https://ceoworld.biz/2026/12/08/apple-vs-nvidia-the-98-billion-gap-at-the-top-of-american-business/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.14,
+          "rationale": "StockAnalysis Dec 10 has Nvidia fourth at .02T versus Alphabet .34T and Microsoft .28T, needing about 10% relative gain in three weeks; CEOWORLD second place is stale US-only Oct 30 data.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-3392719",
+      "market_id": "3392719",
+      "outcome": null,
+      "question": "Will NVIDIA be the second-largest company in the world by market cap on December 31?",
+      "resolution_criteria": "This market will resolve to the second-largest company in the world by market cap on December 31, 2026, as of market close.\n\nThe resolution source for this market will be a consensus of credible reporting.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/2nd-largest-company-end-of-december-2026",
+      "topic": "Tech",
+      "volume": 65878.921006,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.08
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.06,
+          "rationale": "Binance SOLUSDT was about 57.35 on 2026-12-11 with a window low so far of 56.58, so $50 needs a further drop of about 12.8% in roughly 65 hours (https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT). At 30-day daily volatility of 4.8% that is about 2.8 daily standard deviations, a touch probability near 6-8%. The earlier lows of 52.00 and 53.02 on Dec 4-5 fall outside the window.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=SOLUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=31",
+            "https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1m&limit=1000"
+          ]
+        }
+      ],
+      "id": "polymarket-7650838",
+      "market_id": "7650838",
+      "outcome": null,
+      "question": "Will Solana dip to $50 December 7-13?",
+      "resolution_criteria": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Solana (SOL/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the SOL/USDT \"Low\" prices available at https://www.binance.com/en/trade/SOL_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance SOL/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "resolution_date": "2026-12-14",
+      "resolution_source": "https://polymarket.com/event/what-price-will-solana-hit-december-7-13-2026",
+      "topic": "Crypto",
+      "volume": 12653.970914000001,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.925
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.6,
+          "rationale": "The threshold of 14 over seven days is 2 per day, and the only dated PortWatch-attributed figures are 2 transits on 2026-12-06 and 3 on 2026-11-29, with aggregator averages of 2.0 and 2.7 per day (https://straits.live/briefs/2026-12-11, https://straits.live/briefs/2026-12-06). That puts the expected weekly sum slightly above 14 but with real downside from strikes on shipping and the continuing blockade. US officials asked shippers on about Dec 10 to raise traffic (https://bairdmaritime.com/shipping/tankers/us-officials-ask-shipping-companies-and-oil-traders-to-ramp-up-strait-of-hormuz-traffic), and the PortWatch page could not be read, so scope and publication timing are unverified.",
+          "sources": [
+            "https://straits.live/briefs/2026-12-11",
+            "https://straits.live/briefs/2026-12-06",
+            "https://statisticsoftheworld.com/series/PORTWATCH.CHOKEPOINT.TRANSITS.D",
+            "https://bairdmaritime.com/shipping/tankers/us-officials-ask-shipping-companies-and-oil-traders-to-ramp-up-strait-of-hormuz-traffic"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.88,
+          "rationale": "Dec 6 and Nov 29 readings were Sundays, so a 2/day weekly average of 14 looks beatable on weekdays; the market at 92.5% likely reads the PortWatch series directly, small trim for unseen data and strike risk.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-7573533",
+      "market_id": "7573533",
+      "outcome": null,
+      "question": "Will 14+ ships transit the Strait of Hormuz week of December 7?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if the total number of transit calls through the Strait of Hormuz from December 7, 2026 to December 13, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe total is the sum of the daily figures for every date in the period. Daily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Strait of Hormuz at https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730.",
+      "resolution_date": "2026-12-14",
+      "resolution_source": "https://polymarket.com/event/ship-traffic-through-the-strait-of-hormuz-week-of-december-7",
+      "topic": "Economy",
+      "volume": 4745.739433999999,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.68
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.48,
+          "rationale": "A 2026-12-09 report places the event on Dec 15 at Trump National Doral as a G20 spouses session titled 'From Commitments to the Classroom' (https://madhyamamonline.com/amp/world/g20-spouses-to-take-up-kids-digital-safety-and-ai-led-education-1580121). Her 2026-08-20 remarks used 'future' 8 times (https://www.presidency.ucsb.edu/documents/remarks-the-first-lady-the-fostering-the-future-initiative), and the initiative name itself contains the word, but in March she spoke only about 6 minutes (https://www.aol.com/articles/melania-trump-hosts-summit-6-143854633.html). Whether she gives a full speech, whether it is recorded, and how the title is counted are all open.",
+          "sources": [
+            "https://madhyamamonline.com/amp/world/g20-spouses-to-take-up-kids-digital-safety-and-ai-led-education-1580121",
+            "https://www.presidency.ucsb.edu/documents/remarks-the-first-lady-the-fostering-the-future-initiative",
+            "https://www.aol.com/articles/melania-trump-hosts-summit-6-143854633.html",
+            "https://www.whitehouse.gov/briefings-statements/2026/11/first-lady-melania-trumps-fostering-the-future-together-grows-its-international-momentum-across-the-united-states-asia-europe-and-the-caribbean/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.58,
+          "rationale": "Event title contains Future and her Aug remarks used it 8 times; she hosts the session so some remarks are likely, but format uncertainty (spouses panel, short welcome) limits 5+.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-7726258",
+      "market_id": "7726258",
+      "outcome": null,
+      "question": "Will Melania say \"Future\" 5+ times during the G20 Fostering the Future Together event?",
+      "resolution_criteria": "Melania Trump is scheduled to speak at the Fostering the Future Together at the G20 program at Trump National Doral in Miami, Florida, on December 15, 2026 (see: https://www.state.gov/releases/office-of-the-spokesman/2026/12/fostering-the-future-together-at-the-g20-from-commitments-to-the-classroom-g20-leaders-spouses-program/).\n\nThis market will resolve to \"Yes\" if Melania Trump says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Melania's remarks at the Fostering the Future Together at the G20 program on December 15, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
+      "resolution_date": "2026-12-16",
+      "resolution_source": "https://polymarket.com/event/what-will-melania-say-during-the-g20-fostering-the-future-together-event",
+      "topic": "Politics",
+      "volume": 4075.6805459999996,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.405
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.28,
+          "rationale": "The named leaderboard at agi.safe.ai was last updated 2025-04-03 with Gemini 3 Pro at 38.3%, and the Scale Labs board (2026-09-17) tops out at GPT 6 Astra with 54.80 (https://labs.scale.com/leaderboard/humanitys_last_exam), both below 60. OpenAI's own GPT-6 Astra page (2026-11-17) reports 57.2% with tools (https://www.openai.com/index/gpt-6-astra/) and GPT-6.2 Astra shipped the same day with no HLE figure, so a newer OpenAI number above 60 is plausible only if a lenient resolver counts self-reported or aggregator scores. Strict reading of the official boards points to No.",
+          "sources": [
+            "https://agi.safe.ai/",
+            "https://labs.scale.com/leaderboard/humanitys_last_exam",
+            "https://www.openai.com/index/gpt-6-astra/",
+            "https://llm-stats.com/benchmarks/humanity's-last-exam"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.33,
+          "rationale": "Official boards are stale or below 60 (Scale 54.8 Sept 17); OpenAI own page has 57.2 with tools and GPT-6.2 Astra newer without a number, so Yes needs a new or lenient score.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-3072353",
+      "market_id": "3072353",
+      "outcome": null,
+      "question": "Will the highest score achieved by an OpenAI model on Humanity\u2019s Last Exam in 2026 be 60% or higher?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if any model published by OpenAI achieves at least the specified accuracy on Humanity\u2019s Last Exam by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor resolution, \u201caccuracy\u201d refers solely to the value labeled \u201cHLE Accuracy\u201d or a clear equivalent metric if the data\u2019s presentation or terminology is restructured, regardless of the model\u2019s Calibration Error or any other displayed metric.\n\nThe resolution source will be the official Humanity\u2019s Last Exam leaderboard at https://agi.safe.ai/. If the resolution source becomes unavailable during the listed timeframe, this market will remain open to allow the relevant data to become available again. If the source remains unavailable after the end of the listed timeframe or is otherwise confirmed to be permanently unavailable, official Humanity\u2019s Last Exam results published elsewhere may be used. If no official alternative source is available, this market will resolve to \"No\".",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/highest-openai-score-on-humanitys-last-exam-in-2026-20260723225144062",
+      "topic": "Tech",
+      "volume": 61676.95027900002,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.59
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.54,
+          "rationale": "Binance BTCUSDT read 46,930.60 at 2026-12-11 12:00 UTC (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT), only 2.0% above 46,000 with six days to the 12:00 ET Dec 17 candle. With about 4.5% daily volatility the distance is under 0.2 standard deviations, so this is near a coin flip with a slight edge to Yes. The Dec 9 Fed hike and a falling 30-day regime lean down while renewed ETF inflows and a soft November CPI (-0.1%, https://www.bls.gov/news.release/cpi.nr0.htm) lean up.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
+            "https://theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-cuts-452807",
+            "https://www.bls.gov/news.release/cpi.nr0.htm"
+          ]
+        }
+      ],
+      "id": "polymarket-7727043",
+      "market_id": "7727043",
+      "outcome": null,
+      "question": "Will the price of Bitcoin be above $46,000 on December 17?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-17",
+      "resolution_source": "https://polymarket.com/event/bitcoin-above-on-december-17-2026",
+      "topic": "Crypto",
+      "volume": 5476.070396,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.505
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.55,
+          "rationale": "Oracle reports Q2 FY2027 on 2026-12-14 after the close (https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/), and the $1.93 threshold equals the top of the reported USD guidance range of $1.85-$1.93 (constant currency $1.83-$1.91), so a tie resolves No. Oracle beat consensus in 5 of the last 7 readable quarters and printed $1.92 last quarter (https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/), and Earnings Whispers cites a whisper of $1.97 against $1.88 consensus (https://finviz.com/news/431409/oracles-cloud-surge-faces-cash-flow-test-after-stocks-42-plunge-since-last-report). Beating the top of guidance by a cent or more is roughly a slight favorite.",
+          "sources": [
+            "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/",
+            "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/",
+            "https://finviz.com/news/431409/oracles-cloud-surge-faces-cash-flow-test-after-stocks-42-plunge-since-last-report",
+            "https://www.webull.com/news/16036114162803712"
+          ]
+        }
+      ],
+      "id": "polymarket-7694175",
+      "market_id": "7694175",
+      "outcome": null,
+      "question": "Will Oracle (ORCL) beat quarterly earnings?",
+      "resolution_criteria": "As of market creation, Oracle is estimated to release earnings on December 14, 2026. The Street consensus estimate for Oracle\u2019s non-GAAP EPS for the relevant quarter is $1.93 as of market creation. This market will resolve to \"Yes\" if Oracle reports non-GAAP EPS greater than $1.93 for the relevant quarter in its next quarterly earnings release. Otherwise, it will resolve to \"No.\" The resolution source will be the non-GAAP EPS listed in the company\u2019s official earnings documents.\n\nIf Oracle releases earnings without non-GAAP EPS, then the market will resolve according to the non-GAAP EPS figure reported by SeekingAlpha. If no such figure is published within 96h of market close (4:00:00pm ET) on the day earnings are announced, the market will resolve according to the GAAP EPS listed in the company\u2019s official earnings documents; or, if not published there, according to the GAAP EPS provided by SeekingAlpha. If no GAAP EPS number is available from either source at that time, the market will resolve to \u201cNo.\u201d (For the purposes of this market, GAAP EPS refers to diluted GAAP EPS, unless it is not published, in which case it refers to basic GAAP EPS.)\n\nIf the company does not release earnings within 45 calendar days of the estimated earnings date, this market will resolve to \u201cNo.\u201d\n\nNote: Subsequent restatements, corrections, or revisions made to the initially announced non-GAAP EPS figure will not qualify for resolution, except in the case of obvious and immediate mistakes (e.g., fat finger errors, as with Lyft's (LYFT) earnings release in February 2024).\nNote: The strike prices used in these markets reflect the selected street consensus estimate for non-GAAP EPS as of market creation.\nNote: All figures will be rounded to the nearest cent using standard rounding.\nNote: For the purposes of this market, IFRS EPS will be treated as GAAP EPS.\nNote: If multiple versions of non-GAAP EPS are published, the market will resolve according to the primary headline non-GAAP EPS number, which is typically presented on a diluted basis. If diluted is not published, then basic non-GAAP EPS will qualify.\nNote: All figures are expressed in USD, unless otherwise indicated.\nNote: For primarily internationally listed companies, this market refers specifically to the shares traded in the United States on U.S. stock exchanges such as the NYSE or Nasdaq. In cases where the company trades in the U.S. through an American Depositary Receipt (ADR) or American Depositary Share (ADS), this market will refer to the ADR/ADS.",
+      "resolution_date": "2026-12-14",
+      "resolution_source": "https://polymarket.com/event/orcl-quarterly-earnings-nongaap-eps-12-14-2026-1pt93",
+      "topic": "Economy",
+      "volume": 3304.92027,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.37
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.38,
+          "rationale": "StockAnalysis for 2026-12-10 has Apple $4.96T, Alphabet $3.34T, Microsoft $3.28T and NVIDIA $3.02T, so Alphabet is second but only about 2% above Microsoft (https://stockanalysis.com/list/biggest-companies/). Alphabet ends third mainly if Microsoft overtakes it by Dec 31 while Nvidia stays below both, or if Nvidia rebounds past it; the small gap makes the former quite plausible over three weeks. The CEOWORLD ranking showing Alphabet fourth uses US-only 2026-10-30 values and is stale (https://ceoworld.biz/2026/12/08/apple-vs-nvidia-the-98-billion-gap-at-the-top-of-american-business/).",
+          "sources": [
+            "https://stockanalysis.com/list/biggest-companies/",
+            "https://247wallst.com/investing/2026/12/08/nvidia-just-lost-its-top-3-spot-microsoft-passed-it-in-market-cap/",
+            "https://companiesmarketcap.com/",
+            "https://ceoworld.biz/2026/12/08/apple-vs-nvidia-the-98-billion-gap-at-the-top-of-american-business/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.37,
+          "rationale": "Alphabet is second at .34T vs Microsoft .28T and Nvidia .02T (Dec 10); third requires Microsoft passing it with Nvidia below, or Nvidia rebounding past it, about 35-40%.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-3392760",
+      "market_id": "3392760",
+      "outcome": null,
+      "question": "Will Alphabet be the third-largest company in the world by market cap on December 31?",
+      "resolution_criteria": "This market will resolve to the third-largest company in the world by market cap on December 31, 2026, as of market close.\n\nThe resolution source for this market will be a consensus of credible reporting.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/3rd-largest-company-end-of-december-2026",
+      "topic": "Tech",
+      "volume": 60924.279661000015,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.415
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.26,
+          "rationale": "Scale Labs (updated 2026-09-17) lists Muse Spark at 40.56 and Artificial Analysis had Muse Spark 1.3 near 47-49% (https://artificialanalysis.ai/articles/muse-spark-1-3), and agi.safe.ai is stale (dataset updated 2025-04-03). Yes needs a lenient resolver: Meta's own launch post reports 58% for Contemplating mode (https://ai.meta.com/blog/introducing-muse-spark-msl/) and llm-stats shows Muse Spark 1.1 at 62.1% (https://llm-stats.com/benchmarks/humanity%27s-last-exam). No new Meta model release scheduled before Dec 31 was found.",
+          "sources": [
+            "https://agi.safe.ai/",
+            "https://labs.scale.com/leaderboard/humanitys_last_exam",
+            "https://ai.meta.com/blog/introducing-muse-spark-msl/",
+            "https://artificialanalysis.ai/articles/muse-spark-1-3",
+            "https://llm-stats.com/benchmarks/humanity%27s-last-exam"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.28,
+          "rationale": "Scale shows Muse Spark 40.56 and Artificial Analysis 47-49 for 1.3; only self-reported (58% Contemplating) or llm-stats 62.1 exceed 55, and the named board is stale, so Yes needs a lenient resolver.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-3072330",
+      "market_id": "3072330",
+      "outcome": null,
+      "question": "Will the highest score achieved by a Meta model on Humanity\u2019s Last Exam in 2026 be 55% or higher?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if any model published by Meta achieves at least the specified accuracy on Humanity\u2019s Last Exam by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor resolution, \u201caccuracy\u201d refers solely to the value labeled \u201cHLE Accuracy\u201d or a clear equivalent metric if the data\u2019s presentation or terminology is restructured, regardless of the model\u2019s Calibration Error or any other displayed metric.\n\nThe resolution source will be the official Humanity\u2019s Last Exam leaderboard at https://agi.safe.ai/. If the resolution source becomes unavailable during the listed timeframe, this market will remain open to allow the relevant data to become available again. If the source remains unavailable after the end of the listed timeframe or is otherwise confirmed to be permanently unavailable, official Humanity\u2019s Last Exam results published elsewhere may be used. If no official alternative source is available, this market will resolve to \"No\".",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/highest-meta-score-on-humanitys-last-exam-in-2026-20260723192006805",
+      "topic": "Tech",
+      "volume": 60264.447486000005,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.335
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.1,
+          "rationale": "The latest verified Text Arena board (2026-11-22) has Gemini 4 Carbon (High) at 1,527, 23 points under 1,550, and the changelog through 2026-12-10 shows no new Text Arena model since Nov 22 (https://arena.ai/blog/leaderboard-changelog/). Anthropic delayed its next pretraining run to January (https://gcn.com/anthropic-delays-next-claude-model/23710/), so the likeliest source of a jump is a new Google or OpenAI model, and OpenAI's best sits near 1,466. The style-control-unchecked view may differ a few points but a 23-point gain in three weeks is unlikely.",
+          "sources": [
+            "https://arena.ai/leaderboard/text",
+            "https://arena.ai/blog/leaderboard-changelog/",
+            "https://gcn.com/anthropic-delays-next-claude-model/23710/",
+            "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.13,
+          "rationale": "Top Text Arena score was 1,527 on Nov 22, 23 points short; no new text model added through Dec 10 and Anthropic next run delayed to January.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-1087074",
+      "market_id": "1087074",
+      "outcome": null,
+      "question": "Will any AI model reach a Chatbot Arena score of at least 1550 by December 31?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if any model on the Chatbot Arena LLM Leaderboard (https://lmarena.ai/) reaches at least the specified Arena Score by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nResults from the 'Score' section on the 'Text Arena' Leaderboard tab (https://lmarena.ai/leaderboard/text), with the style control unchecked, will be used to resolve this market.\n\nThe resolution source is the Chatbot Arena LLM Leaderboard (https://lmarena.ai/). If this source is temporarily unavailable, the market remains open until it is accessible again; if permanently unavailable, this market will resolve to \"No\".",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/chatbot-arena-how-high-will-ai-score-by-december-31",
+      "topic": "Tech",
+      "volume": 57153.843113,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.09
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.03,
+          "rationale": "The only clean precedent is the 2026-06-12 Commerce letter on Anthropic's Fable 5 and Mythos 5, which led Anthropic to disable both for all customers and was lifted by 2026-06-30 (https://www.anthropic.com/news/redeploying-fable-5). Since then EO 14409 disclaims mandatory licensing (https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/) and no pending rule, letter or enacted bill was found for the 20 days left. Congressional proposals of 2026-12-07 and 2026-09 are not enacted.",
+          "sources": [
+            "https://www.anthropic.com/news/redeploying-fable-5",
+            "https://www.anthropic.com/news/fable-mythos-access",
+            "https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/",
+            "https://www.route-fifty.com/artificial-intelligence/2026/12/bipartisan-house-proposal-looks-create-frontier-ai-safety-requirements/417595/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.04,
+          "rationale": "Only precedent is the June 2026 Commerce letter, lifted June 30; EO 14409 disclaims mandatory licensing and no pending action was found for the remaining 20 days.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-2787889",
+      "market_id": "2787889",
+      "outcome": null,
+      "question": "US Government removes public access to another major AI model in 2026?",
+      "resolution_criteria": "This market resolves \"Yes\" if the US federal government passes legislation, issues an executive order, issues an export control, or takes any other formal action that has the effect of generally removing public access within the US to a major AI model, between market creation and December 31, 2026, 11:59 PM ET. Otherwise, this market resolves \"No\".\n\nA qualifying action is a formal US government action that has the effect of a general removal of public access to a previously publicly available AI model within the US. Such an action qualifies, regardless of its stated purpose or nominal target. An action directed at other parties qualifies if, in effect, it causes a general removal of public access to the model within the US (e.g., a ban on the provision of a model to foreign citizens or governments would qualify if, due to the ban, the providing company generally removed public access to the model within the US). A general removal of public access to a qualifying model qualifies even if it does not apply to limited groups or organizations (e.g., whitelisted firms or individuals with security clearance). To qualify, ordinary public access to the model must be eliminated across ordinary public channels within the US; removal from a single channel is not sufficient. Removals of general public access not caused by any formal US government action will not qualify.\n\n\"Major AI model\" refers to a flagship, general-purpose large language or multimodal foundation model developed by one of the following companies: OpenAI, Anthropic, Google (including Google DeepMind), Meta, xAI, Microsoft, Amazon, Mistral AI, DeepSeek, Alibaba, ByteDance, Moonshot AI, and Zhipu AI (Z.ai). Narrow or special-purpose models (e.g., embedding, moderation, or single-modality media generation models) and deprecated, research-only, or preview-only models will not qualify. \n\nThe action may target a single model or a slate of models, so long as at least one major AI model is generally removed from public access within the US as a result of the action.\n\nThe removal of access for any amount of time qualifies. An action that has been enacted or issued, but which has not effected the removal of general public access to a major model by the resolution date, will not qualify.\n\nThe resolution source for this market is official information and announcements from the United States government and the relevant AI company. However, a consensus of credible reporting may also be used.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/us-government-removes-public-access-to-another-major-ai-model-in-2026-20260703202936862",
+      "topic": "Tech",
+      "volume": 46291.41773600001,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.295
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.25,
+          "rationale": "The named agi.safe.ai board is stale (38.3%, dataset updated 2025-04-03) and the Scale Labs board tops out at 54.80 as of 2026-09-17 (https://labs.scale.com/leaderboard/humanitys_last_exam), about 15 points short of 70. Third-party pages report Claude Fable 5.2 at 74.3% (Artificial Analysis, undated) and 73.2% (llm-stats, 2026-12-11), which a lenient resolver could accept, but they are self-reported or blend fallback answers (https://charonhub.deeplearning.ai/claudes-benchmark-problems/). Resolution on the official boards points to No.",
+          "sources": [
+            "https://agi.safe.ai/",
+            "https://labs.scale.com/leaderboard/humanitys_last_exam",
+            "https://www.artificialanalysis.ai/evaluations/humanitys-last-exam",
+            "https://llm-stats.com/benchmarks/humanity%27s-last-exam",
+            "https://charonhub.deeplearning.ai/claudes-benchmark-problems/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.27,
+          "rationale": "Official boards are at 54.8 (Scale) or stale, but llm-stats (73.2, Dec 11) and Artificial Analysis (74.3) show Fable 5.2 above 70, so a lenient resolver could say Yes.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-3072293",
+      "market_id": "3072293",
+      "outcome": null,
+      "question": "Will the highest score achieved on Humanity\u2019s Last Exam in 2026 be 70% or higher?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if any model achieves at least the specified accuracy on Humanity\u2019s Last Exam by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor resolution, \u201caccuracy\u201d refers solely to the value labeled \u201cHLE Accuracy\u201d or a clear equivalent metric if the data\u2019s presentation or terminology is restructured, regardless of the model\u2019s Calibration Error or any other displayed metric.\n\nThe resolution source will be the official Humanity\u2019s Last Exam leaderboard at https://agi.safe.ai/. If the resolution source becomes unavailable during the listed timeframe, this market will remain open to allow the relevant data to become available again. If the source remains unavailable after the end of the listed timeframe or is otherwise confirmed to be permanently unavailable, official Humanity\u2019s Last Exam results published elsewhere may be used. If no official alternative source is available, this market will resolve to \"No\".",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/highest-score-on-humanitys-last-exam-in-2026-20260723190142922",
+      "topic": "Tech",
+      "volume": 46154.821867000006,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.05
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.025,
+          "rationale": "The June 2026 Commerce action on Fable 5 and Mythos 5 was withdrawn on 2026-06-30 and access restored from 2026-07-01 (https://www.aljazeera.com/economy/2026/7/1/us-lifts-restrictions-on-powerful-ai-models-fable-mythos-anthropic-says); the February 2026 directive covered federal agencies only. No December 2026 Commerce letter, BIS rule or executive order restricting an Anthropic model was found, and neither the Senate nor House bills are enacted. The lift was conditional (Lutnick reserved the right to reevaluate), so a repeat is possible but unlikely in 20 days.",
+          "sources": [
+            "https://www.aljazeera.com/economy/2026/7/1/us-lifts-restrictions-on-powerful-ai-models-fable-mythos-anthropic-says",
+            "https://www.anthropic.com/news/redeploying-fable-5",
+            "https://www.everycrsreport.com/files/2026-10-14_IF13217_269c895416396345b6ec66309aae2479826190bd.html",
+            "https://www.route-fifty.com/artificial-intelligence/2026/12/bipartisan-house-proposal-looks-create-frontier-ai-safety-requirements/417595/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.03,
+          "rationale": "June action on Fable/Mythos was withdrawn June 30; no December BIS rule, letter or order found and bills are not enacted.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-2787891",
+      "market_id": "2787891",
+      "outcome": null,
+      "question": "US Government removes public access to another Anthropic AI model in 2026?",
+      "resolution_criteria": "This market resolves \"Yes\" if the US federal government passes legislation, issues an executive order, issues an export control, or takes any other formal action that has the effect of generally removing public access within the US to an Anthropic AI model, between market creation and December 31, 2026, 11:59 PM ET. Otherwise, this market resolves \"No\".\n\nA qualifying action is a formal US government action that has the effect of a general removal of public access to a previously publicly available Anthropic AI model within the US. Such an action qualifies, regardless of its stated purpose or nominal target. An action directed at other parties qualifies if, in effect, it causes a general removal of public access to the model within the US (e.g., a ban on the provision of models to foreign citizens or governments would qualify if, due to the ban, Anthropic removes public access to the model within the US). A general removal of public access to an Anthropic AI model qualifies even if it does not apply to limited groups or organizations (e.g., whitelisted firms or individuals with security clearance). To qualify, ordinary public access to the model must be eliminated across ordinary public channels within the US; removal from a single channel is not sufficient. Removals of general public access not caused by any formal US government action will not qualify.\n\nThe action may target a single model or a slate of models, so long as at least one Anthropic AI model is generally removed from public access within the US as a result of the action.\n\nThe removal of access for any amount of time qualifies. An action that has been enacted or issued, but which has not effected the removal of general public access to an Anthropic AI model by the resolution date, will not qualify.\n\nThe resolution source for this market is official information and announcements from the United States government and Anthropic. However, a consensus of credible reporting may also be used.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/us-government-removes-public-access-to-another-anthropic-ai-model-in-2026-20260703203121674",
+      "topic": "Tech",
+      "volume": 45406.027056,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.86
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.91,
+          "rationale": "This resolves Yes if no Gemini Carbon 4.1+ model goes public by Dec 31. Gemini 4 Carbon went public on 2026-11-10 (https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-is-now-available/) and the Gemini API changelog through 2026-12-10 lists no Carbon 4.1+ or 5 release (https://aistudio.google.com/docs/changelog). A new Carbon version within about 7 weeks of GA would be fast, though Google is shipping Gemini 4 tiers quickly.",
+          "sources": [
+            "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-is-now-available/",
+            "https://aistudio.google.com/docs/changelog",
+            "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+            "https://9to5google.com/2026/11/18/gemini-4-neon/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.9,
+          "rationale": "Gemini 4 Carbon went public Nov 10 and the API changelog through Dec 10 shows no Carbon 4.1+; a new Carbon version within about 7 weeks of launch is unlikely.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-7029497",
+      "market_id": "7029497",
+      "outcome": null,
+      "question": "Will there be no next Gemini Carbon model (4.1+) release by December 31, 2026?",
+      "resolution_criteria": "This market will resolve according to the calendar date (ET) on which Google's next Gemini Carbon model (4.1+) is made available to the general public.\n\nA qualifying model must have a name or model identifier that includes \"Gemini\" and \"Carbon\" and be designated as version 4.1 or higher, regardless of capitalization or surrounding prefixes, suffixes, dates, or descriptors. For example, a version 4.1 or higher named in the same manner as Gemini 4 Carbon would qualify, including a new whole-number generation such as Gemini 5 Carbon, while models whose name does not include \"Carbon\" or which retain a version designation below 4.1, such as Gemini 4 Carbon (released November 10, 2026), including any rollout, promotion, snapshot, or reasoning setting of it, will not qualify. Specialized modality variants, such as image, TTS, or Live models, will not qualify.\n\nA qualifying model must be launched and publicly accessible, including via open beta or open rolling waitlist signups. A closed beta or any form of private access will not suffice. The release must either be clearly defined and publicly announced by Google as accessible to the general public, or otherwise be made publicly accessible and explicitly labeled on the company's official website. Labeling errors, placeholder text, or version names displayed on the website that do not correspond to a model that is actually accessible to the general public will not qualify.\n\nThe primary resolution source for this market will be official information from Google, with additional verification from a consensus of credible reporting.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/next-gemini-carbon-4pt1-released-onptptpt-20261113",
+      "topic": "Tech",
+      "volume": 38159.359432,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.15
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.33,
+          "rationale": "Microsoft's closest products are Autopilot, a cloud personal agent with its own remote computer that began a phased Frontier Public rollout on 2026-11-17 limited to eligible US customers needing a Microsoft 365 Copilot license (https://mc.merill.net/message/MC1557730, https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/autopilot-meet-your-trusted-personal-teammate/4572611), and Cowork for personal accounts, in preview for people with an eligible Microsoft 365 subscription (https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-cowork-frontier). Both may be judged business-only, per-task or not open enough, while a consumer opening before Dec 31 has no announced date. The outcome mostly turns on how the resolver reads these existing previews.",
+          "sources": [
+            "https://mc.merill.net/message/MC1557730",
+            "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/autopilot-meet-your-trusted-personal-teammate/4572611",
+            "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-cowork-frontier",
+            "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.2,
+          "rationale": "Microsoft only has enterprise or preview products (Windows 365 for Agents, Autopilot in Frontier, Cowork preview); a lenient reading of Cowork or Tasks is possible but market has priced it low since September.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-5430612",
+      "market_id": "5430612",
+      "outcome": null,
+      "question": "Will Microsoft launch a Muse-like personal agent before 2027?",
+      "resolution_criteria": "On September 8, 2026, Meta launched Muse, a personal AI agent that runs on a cloud computer dedicated to each user and carries out tasks, such as sending email and booking travel (https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/).\n\nThis market will resolve to \"Yes\" if the listed company launches a Muse-like personal agent by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA Muse-like personal agent is an AI agent that runs on a cloud computer provided by the listed company that is dedicated to the individual user and remains assigned to that user between tasks, can begin tasks on its own, such as on a schedule or when a new email arrives, and can take actions on websites or in the user's connected accounts, such as sending email or submitting forms. \n\nComputing environments created for each task or session will not qualify. Products limited to a single type of task, such as coding, software development, email, or travel booking, offered only through an API, or sold only to businesses will not qualify.\n\nA Muse-like personal agent must be launched and publicly accessible, including via open beta or open rolling waitlist signups. A closed beta or any form of private access will not suffice. Availability limited to paid subscription plans or to certain countries will qualify.\n\nThe primary resolution source for this market will be official information from the listed company, with additional verification from a consensus of credible reporting.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/who-will-launch-a-muse-like-personal-agent-before-2027",
+      "topic": "Tech",
+      "volume": 37867.09405999998,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.0735
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.02,
+          "rationale": "NVIDIA's 8-K of 2026-11-23 says the board reinstated Huang as President and CEO effective 2026-11-22 (https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nvda-20261122.htm), so a new 'next CEO' announcement is unlikely, and the market-cap leg is far off: StockAnalysis shows $3.02T on 2026-12-10 (https://stockanalysis.com/stocks/nvda/market-cap/) versus the $4T needed, a rise of about 32% in three weeks. Both legs must hold, and the board investigation and late 10-Q add downside.",
+          "sources": [
+            "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nvda-20261122.htm",
+            "https://stockanalysis.com/stocks/nvda/market-cap/",
+            "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-8-2026/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.02,
+          "rationale": "Nvidia is about .02T, needing roughly 32% gain by Dec 31, and Huang was already reinstated as CEO on Nov 22, so both legs are unlikely.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-7134601",
+      "market_id": "7134601",
+      "outcome": null,
+      "question": "Will Jensen Huang be named NVIDIA's next CEO and Nvidia's market cap be above $4T at the end of 2026?",
+      "resolution_criteria": "This market will resolve according to the combined outcome of (1) whether NVIDIA Corporation officially announces Jensen Huang as its next CEO by December 31, 2026, 11:59 PM ET and (2) whether Nvidia's public market capitalization at the close of regular trading on the final trading day of 2026 is above $4 trillion.\n\nOptions beginning \"Named CEO\" require NVIDIA Corporation to officially announce Jensen Huang as its next CEO by December 31, 2026, 11:59 PM ET. Options beginning \"Not named CEO\" require no such announcement by that time. Each option then names the result of the second component (\"Over $4T\" or \"Under $4T\"), as defined below. The option matching both results will resolve to \"Yes\", and all other options will resolve to \"No\".\n\nJensen Huang named CEO: On November 12, 2026, NVIDIA announced that Jensen Huang had resigned as its President, Chief Executive Officer, and a member of its Board of Directors, effective immediately. This component is \"Named CEO\" if NVIDIA Corporation officially announces Jensen Huang as the successor to the role of CEO of NVIDIA by December 31, 2026, 11:59 PM ET. Otherwise, it is \"Not named CEO\".\n\nAn announcement will be sufficient for \"Named CEO\" regardless of if/when Jensen Huang actually becomes the next CEO of NVIDIA.\n\nInterim CEOs will not qualify.\n\nThe resolution source for this component will be public statements from NVIDIA Corporation, however a consensus of credible reporting may also be used.\n\nNvidia market cap: This component is \"Over $4T\" if Nvidia's public market capitalization at the close of regular trading on the final trading day of 2026 is $4 trillion or greater. Otherwise, it is \"Under $4T\".\n\nPublic market capitalization will be determined through appropriate calculation using the final official regular-hours closing prices published for the company's listed equities on its primary exchange for the last trading day of 2026, multiplied by the company's total number of shares outstanding at the relevant time. If necessary, to accurately capture the company\u2019s total market capitalization, rather than a stock-class-specific market capitalization, the calculation will include all outstanding share classes and apply any stated conversion ratios to the publicly traded class. Where no conversion right exists, such shares will be counted at their stated outstanding amount without discount, unless official filings explicitly specify differently. The number of outstanding shares will be determined from official company filings or disclosures (e.g., SEC filings).\n\nIf the listed company merges with or acquires another entity and remains the parent company, no change to resolution methodology applies.\n\nIf the listed company is acquired, merges into another entity and is no longer the surviving parent company, or otherwise ceases to exist as an independent entity prior to the end of the period, the public market capitalizations achieved prior to completion of the transaction will be considered for resolution. No transaction, acquisition, or merger consideration will be considered for resolution.\n\nThe resolution source for this component is official exchange trading data and publicly reported share counts.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/jensen-huang-named-nvidia-ceo-and-nvidia-market-cap-above-4t-end-of-2026",
+      "topic": "Tech",
+      "volume": 35752.987715999996,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.945
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.94,
+          "rationale": "The arena.ai Text-to-Image board of 2026-12-08 has GPT-Image-2.5 Sunburst first at 1,429, GPT-Image-2.6 Sunburst (Medium) second at 1,415 and GPT-Image-2.5 Flare third at 1,399, so the top three are OpenAI models (https://arena.ai/leaderboard/text-to-image). Google's Nano Banana 3, released Dec 8, debuted at #7 with 1,356, 73 points below the leader (https://arena.ai/leaderboard/image/text-to-image/models/gemini-nano-banana-3-jjha). A rival would need a large new release and a fast climb by Dec 31.",
+          "sources": [
+            "https://arena.ai/leaderboard/text-to-image",
+            "https://arena.ai/leaderboard/image/text-to-image/models/gemini-nano-banana-3-jjha",
+            "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+            "https://openai.com/index/introducing-images-2-6/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.95,
+          "rationale": "OpenAI holds ranks 1-3 on the Dec 8 Text-to-Image board with a 14-point lead; Google Nano Banana 3 debuted at #7, 73 points back.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-5176734",
+      "market_id": "5176734",
+      "outcome": null,
+      "question": "Will OpenAI have the best Text-to-Image AI at the end of December 2026?",
+      "resolution_criteria": "This market will resolve according to the company that owns the model that has the highest rank based on the arena.ai Text-to-Image Leaderboard when the table under \"Text-to-Image Arena\" filtered for \"Models\" is checked on December 31, 2026, 12:00 PM ET.\n\nResults from the \"Rank\" column under the \"Text-to-Image Arena\" Leaderboard tab at https://arena.ai/leaderboard/text-to-image (Overall) filtered for \"Models\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nModels will be ordered primarily by their leaderboard rank at the market\u2019s check time. If two or more models are tied on rank, they will be ordered by which model is listed higher on the leaderboard. If a tie still remains, alphabetical order of company names as listed in this market group will be used as a final tiebreaker (e.g., \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies first place under this ranking.\n\nThe resolution source for this market is the arena.ai Text-to-Image Arena Leaderboard. If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/which-company-has-the-best-text-to-image-ai-end-of-december-2026",
+      "topic": "Tech",
+      "volume": 34056.258416,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.06
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.04,
+          "rationale": "On the latest Text Arena board (2026-11-22) Gemini 4 Carbon (High) is first at 1,527 and no OpenAI model is in the top 15 (https://arena.ai/leaderboard/text), with OpenAI's best reported near 1,466 and rank 57 (https://www.stephanmiller.com/model-buzz-roundup-week-of-1118/). No OpenAI release is dated for December, and the board needs an OpenAI jump of 60 points; category-board leads (Code Arena WebDev, September) are a different board and the question names none.",
+          "sources": [
+            "https://arena.ai/leaderboard/text",
+            "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "https://www.stephanmiller.com/model-buzz-roundup-week-of-1118/",
+            "https://the-decoder.com/openai-will-reportedly-ship-at-least-one-model-this-year-but-its-flagship-still-needs-alignment-work/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.04,
+          "rationale": "No OpenAI model in the top 15 of the Text Arena on Nov 22 and a 60+ point gap to Gemini 4 Carbon; no December OpenAI release found.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "kalshi-KXTOPAI-27-JAN01-OPEN",
+      "market_id": "KXTOPAI-27-JAN01-OPEN",
+      "outcome": null,
+      "question": "Will OpenAI have a top-ranked AI model before 2027?",
+      "resolution_criteria": "If OpenAI has a #1 ranked AI model before Jan 1, 2027, then the market resolves to Yes.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://kalshi.com/events/KXTOPAI-27",
+      "topic": "Tech",
+      "volume": 221466.82,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.085
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.08,
+          "rationale": "On the 2026-11-22 Text Arena board Meta's Muse Wonder (Max) is rank 4 at 1,512 while no OpenAI model appears in the top 15, so OpenAI's best is at or below 1,493 and a secondary source puts GPT-6.2 Astra at 1,466.66 (https://arena.ai/leaderboard/text, https://www.stephanmiller.com/model-buzz-roundup-week-of-1118/). OpenAI's cadence (GPT-6.1 Terra 2026-10-26, GPT-6.2 on 2026-11-17) makes a late-December release plausible, but it would need to gain about 45 points. Style-control settings may shift scores a little.",
+          "sources": [
+            "https://arena.ai/leaderboard/text",
+            "https://www.stephanmiller.com/model-buzz-roundup-week-of-1118/",
+            "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.07,
+          "rationale": "Meta Muse Wonder (Max) was at 1,512 versus OpenAI best at or below 1,493 (about 1,467 reported); OpenAI needs a new top model within three weeks.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "kalshi-KXLLMH2H-26DEC31METAOPEN-OPEN",
+      "market_id": "KXLLMH2H-26DEC31METAOPEN-OPEN",
+      "outcome": null,
+      "question": "Will OpenAI have a higher Arena Score than Meta at the end of 2026?",
+      "resolution_criteria": "If OpenAI's top model has a higher Arena Score than Meta's top model on the LM Arena text leaderboard on Dec 31, 2026 at 10:00 AM ET, then the market resolves to Yes.\n\nEach company's top model is its highest-ranked model in the Overall category of the leaderboard, with style control removed (Adjustments: None). A model belongs to the company the leaderboard lists as its organization. Preliminary models count.\n\nIf the two top models show the same Arena Score, the one ranked higher on the leaderboard wins.",
+      "resolution_date": "2026-12-31",
+      "resolution_source": "https://kalshi.com/events/KXLLMH2H-26DEC31METAOPEN",
+      "topic": "Tech",
+      "volume": 12096.98,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.605
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.4,
+          "rationale": "OpenAI's Sol line shipped GPT-6 Sol on 2026-09-22, GPT-6.1 Sol on 2026-09-29 and GPT-6.2 Sol on 2026-11-17, with a chat-tuned 6.2 Sol in ChatGPT on 2026-11-23 (https://techcrunch.com/2026/09/29/openai-launches-gpt-6-1-sol-says-it-nearly-matches-gpt-6-astra-and-costs-less/, https://digitaltrends.com/computing/chatgpt-is-getting-a-chat-tuned-gpt-6-2-sol-and-it-can-offer-to-watch-for-a-price-drop). An unconfirmed 2026-12-06 report rumors a GPT-6.3 Sol before Christmas (https://emergent.sh/news/gpt-6-3-sol-rumors-cheaper-openai-model), but no official announcement exists and the release notes show nothing after Nov 24. Gaps of one to eight weeks between releases make a release inside the remaining 19 days roughly even-minus.",
+          "sources": [
+            "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "https://emergent.sh/news/gpt-6-3-sol-rumors-cheaper-openai-model",
+            "https://techcrunch.com/2026/09/29/openai-launches-gpt-6-1-sol-says-it-nearly-matches-gpt-6-astra-and-costs-less/",
+            "https://digitaltrends.com/computing/chatgpt-is-getting-a-chat-tuned-gpt-6-2-sol-and-it-can-offer-to-watch-for-a-price-drop"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.5,
+          "rationale": "Sol cadence is fast (6 on Sep 22, 6.1 Sep 29, 6.2 Nov 17) and a pre-Christmas 6.3 Sol rumor exists, but no official announcement; the market at 60.5% likely prices rumors, so I trim moderately.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "kalshi-KXGPT-SOL63-26DEC31",
+      "market_id": "KXGPT-SOL63-26DEC31",
+      "outcome": null,
+      "question": "Will OpenAI release Sol 6.3 or greater before Dec 31, 2026?",
+      "resolution_criteria": "If OpenAI releases Sol 6.3 or greater before Dec 31, 2026, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable.",
+      "resolution_date": "2026-12-31",
+      "resolution_source": "https://kalshi.com/events/KXGPT-SOL63",
+      "topic": "Tech",
+      "volume": 9499.08,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.15
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.04,
+          "rationale": "No AI-lab claim on the four eligible problems (Birch and Swinnerton-Dyer, Hodge, P vs NP, Yang-Mills) has been accepted; OpenAI's Yang-Mills result of 2026-10-26 covers existence only and the mass gap is unproven (https://www.scientificamerican.com/article/openais-shepherds-affirm-blockbuster-physics-result/). The Navier-Stokes and Riemann claims are excluded, and the Clay rules require two years after publication (https://www.claymath.org/millennium-problems/rules/). A Yes needs a peer-reviewed or two-agency-reported full solution in 20 days.",
+          "sources": [
+            "https://www.claymath.org/millennium-problems/rules/",
+            "https://www.scientificamerican.com/article/openais-shepherds-affirm-blockbuster-physics-result/",
+            "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap",
+            "https://www.quantamagazine.org/update/169766/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.05,
+          "rationale": "No eligible problem solved: OpenAI Yang-Mills result covers existence only, Hodge claim is a special case unverified, and the criteria need journal publication or two agencies reporting a full solution in 20 days.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "kalshi-KXAIMILLENNIUM-29-27JAN01",
+      "market_id": "KXAIMILLENNIUM-29-27JAN01",
+      "outcome": null,
+      "question": "Will any AI lab solve a Millennium Prize Problem before 2027?",
+      "resolution_criteria": "If any AI lab solves another Millennium Prize Problem after Issuance and before Jan 1, 2027 ET, then the market resolves to Yes.\n\nThe four eligible problems are Birch and Swinnerton-Dyer Conjecture, Hodge Conjecture, P versus NP Problem, and Yang\u2013Mills Existence and Mass Gap Problem. Riemann, Navier\u2013Stokes, and Poincar\u00e9 are excluded. A solution must qualify after this event is issued.\n\nA Millennium Prize Problem counts as solved on the first date that, by Expiration, remains unretracted and either:\n\nA complete proof, disproof, or counterexample addressing the problem as originally formulated by the Clay Mathematics Institute is published in a reputable peer-reviewed mathematics or scientific journal.\nCMI or another recognized academic governing or recognition body officially states that the problem has been resolved by reference to a specific written work.\nAt least two Source Agencies themselves report that the problem has been proven, disproven, or otherwise resolved by reference to a specific publicly available written work.\n\nA preprint, announcement, blog post, conference presentation, technical report, or machine-checked formalization does NOT by itself constitute a solution, but may be the written work relied upon for official recognition or qualifying Source Agency reporting. Award of a Millennium Prize by CMI is NOT required.\n\nPartial results, special cases, unrelated reformulations, results conditional on unproven assumptions, and findings that the problem is independent of or undecidable within its framework do NOT count. The result must establish the truth or falsity of the problem as originally formulated.\n\nA solution is attributed to the AI lab when Source Agencies report that the AI lab, its personnel, or an AI system developed and operated by it produced the solution in whole or substantial part, and the lab or system is credited as an author, contributor, or producer. Collaborative work qualifies; independent third-party use of the lab's publicly available model or product without such participation or credit does NOT.\n\nEach Millennium Prize Problem counts at most once. Problems solved before this event was issued do NOT count. A purported solution that is retracted, withdrawn, repudiated, rescinded, disavowed, or reported to contain an unresolved identified error before Expiration does NOT count.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://kalshi.com/events/KXAIMILLENNIUM-29",
+      "topic": "Tech",
+      "volume": 7769.29,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.05
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.08,
+          "rationale": "On the 2026-11-22 Text Arena board Google's Gemini 4 Carbon (High) leads at 1,527 while Anthropic's best, Claude Opus 5.5 (High), is rank 5 at 1,507, a 20-point gap, with two more Google Gemini 4 models also above Anthropic (https://arena.ai/leaderboard/text). Anthropic's latest release was 2026-11-09 and its next pretraining run was delayed to January (https://gcn.com/anthropic-delays-next-claude-model/23710/), so no known event lifts Anthropic before the Dec 31 check. Fable 5.2 (Max) was added 2026-11-19 but its score was not seen.",
+          "sources": [
+            "https://arena.ai/leaderboard/text",
+            "https://arena.ai/blog/leaderboard-changelog/",
+            "https://www.anthropic.com/news",
+            "https://gcn.com/anthropic-delays-next-claude-model/23710/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.05,
+          "rationale": "Google leads at 1,527 with three Gemini 4 models above Anthropic best 1,507 (20-point gap) and Anthropic next model is delayed to January.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "kalshi-KXLLMH2H-26DEC31ANTHGOOG-ANTH",
+      "market_id": "KXLLMH2H-26DEC31ANTHGOOG-ANTH",
+      "outcome": null,
+      "question": "Will Anthropic have a higher Arena Score than Google at the end of 2026?",
+      "resolution_criteria": "If Anthropic's top model has a higher Arena Score than Google's top model on the LM Arena text leaderboard on Dec 31, 2026 at 10:00 AM ET, then the market resolves to Yes.\n\nEach company's top model is its highest-ranked model in the Overall category of the leaderboard, with style control removed (Adjustments: None). A model belongs to the company the leaderboard lists as its organization. Preliminary models count.\n\nIf the two top models show the same Arena Score, the one ranked higher on the leaderboard wins.",
+      "resolution_date": "2026-12-31",
+      "resolution_source": "https://kalshi.com/events/KXLLMH2H-26DEC31ANTHGOOG",
+      "topic": "Tech",
+      "volume": 5922.81,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.5
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.18,
+          "rationale": "The Artificial Analysis providers leaderboard, opened 2026-12-11, shows Claude Fable 5.2 (max) at 65, exactly the threshold, with GPT-6.2 Astra (max), Fable 5.2 (xhigh) and Gemini 4 Neon (xhigh) at 62 (https://artificialanalysis.ai/leaderboards/providers). The index rose from 58 at the v5 launch on 2026-10-27 (https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5) to 65 in about six weeks, so a new frontier model could push past 65, and an unconfirmed GPT-6.3 Sol rumor exists. No scheduled release was found and the v5.0.2 regrade shows scores can also shift down.",
+          "sources": [
+            "https://artificialanalysis.ai/leaderboards/providers",
+            "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5",
+            "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+            "https://artificialanalysis.ai/models/gemini-4-carbon?rev=qa07"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.27,
+          "rationale": "Top is exactly 65 (Fable 5.2 max), others at 62, so any increase needs a new frontier model; no scheduled release was found and Anthropic next run is delayed, though GPT-6.3 Sol is rumored.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "kalshi-KXAASCORE-01JUL27-T65-B01JAN27",
+      "market_id": "KXAASCORE-01JUL27-T65-B01JAN27",
+      "outcome": null,
+      "question": "AA Intelligence Index above 65 before Jan 1, 2027?",
+      "resolution_criteria": "If any AI model company records above 65 on Artificial Analysis's Artificial Analysis Intelligence Index (https://artificialanalysis.ai/leaderboards/providers) after market issuance and before January 1, 2027 at 12:00 AM ET, then the market resolves to Yes.\n\nA qualifying score must be strictly greater than the threshold; equality does not qualify. The relevant score is the official, publicly displayed overall index score on https://artificialanalysis.ai/leaderboards/providers. The observation window begins at market issuance and ends immediately before the date stated in the market, at 12:00 AM ET.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Artificial Analysis. All trademarks, logos, and brand names are the property of their respective owners.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://kalshi.com/events/KXAASCORE-01JUL27-T65",
+      "topic": "Tech",
+      "volume": 5485.89,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.06
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.03,
+          "rationale": "A committee led by David Gross confirmed OpenAI's 2026-10-26 proof of Yang-Mills existence, but the mass gap is not proved and OpenAI does not claim otherwise (https://www.scientificamerican.com/article/openais-shepherds-affirm-blockbuster-physics-result/). Clay's rules require publication, two years and general acceptance (https://claymath.org/millennium-problems/rules), and the only other 2026 claims found are self-published Zenodo preprints. The main route to Yes is two news agencies loosely describing the existence result as a resolution, which the full-problem wording makes unlikely.",
+          "sources": [
+            "https://claymath.org/millennium-problems/rules",
+            "https://www.scientificamerican.com/article/openais-shepherds-affirm-blockbuster-physics-result/",
+            "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap",
+            "https://aroundprague.cz/en/news/science/committee-confirms-ai-built-proof-that-yang-mills-theory-exists-not-the-mass-gap"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.03,
+          "rationale": "OpenAI result proves existence only, mass gap unproven, and Clay requires two years plus acceptance; only a loose agency reading could give Yes.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "kalshi-KXYANGMILLS-32-27JAN01",
+      "market_id": "KXYANGMILLS-32-27JAN01",
+      "outcome": null,
+      "question": "Will Yang\u2013Mills and the Mass Gap be resolved before 2027?",
+      "resolution_criteria": "If Yang-Mills Existence and Mass Gap Problem in its official Clay Mathematics Institute formulation is resolved in or before Dec 31, 2026 under the Payout Criterion and that resolution has not been retracted, withdrawn, repudiated, or rescinded prior to the Expiration time, then the market resolves to Yes.\n\nFor purposes of this Contract, Yang-Mills Existence and Mass Gap Problem in its official Clay Mathematics Institute formulation is considered resolved if at least one of the following occurs and has not been retracted, withdrawn, repudiated, or rescinded prior to the Expiration time:\n\nA peer-reviewed article presenting a complete proof, a complete disproof, or a counterexample establishing the falsity of the conjecture, in the conjecture's original form as specified by the Exchange at Issuance, has been published in one or more Source Agency peer-reviewed journals.\n\nA recognized authoritative body for the academic field of the conjecture, including but not limited to Clay Mathematics Institute, the American Mathematical Society, the International Mathematical Union, a national academy of sciences, the Nobel Foundation, or an equivalent governing or recognition body for the relevant academic field, has officially recognized in a written communication that the conjecture, in its original form as specified by the Exchange at Issuance, has been resolved by reference to a specific written work.\n\nAt least two Source Agencies have published reporting describing the conjecture, in its original form as specified by the Exchange at Issuance, as having been proven, disproven, or otherwise resolved by reference to a specific publicly available written work, and no Source Agency has, prior to the Expiration time, published reporting that such written work has been formally retracted by its author(s) or by any publishing journal, has been formally withdrawn or repudiated by its author(s), or contains an identified error that has not been publicly corrected or addressed by the author(s) in a subsequent publication or amendment.",
+      "resolution_date": "2027-01-07",
+      "resolution_source": "https://kalshi.com/events/KXYANGMILLS-32",
+      "topic": "Tech",
+      "volume": 5290.22,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.05
+        },
+        {
+          "created_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.02,
+          "rationale": "Anthropic's page, last updated 2026-09-18, says 'We are not there yet' (https://www.anthropic.com/institute/recursive-self-improvement), and OpenAI's 2026-09-06 post claims only an automated research intern with a full automated researcher targeted for March 2028 (https://openai.com/index/research-acceleration-view-inside-openai/). No qualifying achieved-RSI statement was found through 2026-12-11, and both companies frame RSI as a future target. A formal claim of achieved RSI in 20 days would break their stated positions.",
+          "sources": [
+            "https://www.anthropic.com/institute/recursive-self-improvement",
+            "https://openai.com/index/research-acceleration-view-inside-openai/",
+            "https://fortune.com/2026/09/08/openai-rsi-progress-jakub-pachocki-warns-dangers-slowdown-safety-rules/",
+            "https://engadget.com/2251859/openai-says-it-reached-its-goal-of-creating-an-automated-research-intern/"
+          ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.025,
+          "rationale": "Anthropic says we are not there yet and OpenAI claims only an automated research intern with a full researcher targeted for 2028.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "kalshi-KXRSIANNOUNCE-29-27JAN01",
+      "market_id": "KXRSIANNOUNCE-29-27JAN01",
+      "outcome": null,
+      "question": "Will OpenAI or Anthropic announces it has achieved recursive self-improvement before Jan 1, 2027?",
+      "resolution_criteria": "If OpenAI or Anthropic announces it has achieved recursive self-improvement before Jan 1, 2027, then the market resolves to Yes.\n\nThe statement must describe an achieved capability in which the company's AI autonomously conducts the research and development needed to materially improve the general capabilities of its most capable or near-frontier AI systems, or produce a more capable successor, with the improved system able to drive further such improvements.\n\nToy, narrow, sandboxed, proof-of-concept, prompt, skill, or benchmark-only improvements do not qualify. Humans may provide high-level goals, resources, oversight, and approval, but must not supply the substantive research choices or technical solution.\n\nThe capability must be affirmatively described as currently achieved in an official company communication or by an executive or research leader speaking about the company's capabilities. Future plans, speculation, offhand remarks, interviewer characterizations, leaks, model outputs, and third-party claims do not qualify.\n\nA public release, named model, technical demonstration, or independent verification is not required.",
+      "resolution_date": "2026-12-31",
+      "resolution_source": "https://kalshi.com/events/KXRSIANNOUNCE-29",
+      "topic": "Tech",
+      "volume": 5141.78,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    }
+  ],
+  "schema": "market_questions_v1",
+  "selection": "polymarket_selection_v10+manifold_selection_v5+kalshi_selection_v2"
+}

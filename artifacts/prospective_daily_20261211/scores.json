@@ -1,0 +1,35 @@
+{
+  "cells": [
+    {
+      "entry_id": "a607ec0c34800a7b",
+      "method": "statistical_baseline_v1",
+      "outcome": null,
+      "probability": 0.4326923076923077,
+      "release_event": "claims-2026-12-17",
+      "status": "forecasted"
+    }
+  ],
+  "cohort_id": "prospective_daily_20261211",
+  "interpretation": "Small, correlated sample; operational evidence only, not an accuracy or calibration claim.",
+  "manifest_hash": "cf18ccb17727c69455dbae7d47853bd9a3e7a1928834a9281b70746569587862",
+  "methods": {
+    "statistical_baseline_v1": {
+      "assigned": 1,
+      "forecasted": 1,
+      "mean_brier": null,
+      "mean_log_loss": null,
+      "resolved_forecasts": 0,
+      "uninformed_50pct_brier": null
+    }
+  },
+  "outcomes": {
+    "a607ec0c34800a7b": {
+      "reason": "fred_initial_release_not_yet_published",
+      "status": "pending"
+    }
+  },
+  "resolved_entries": 0,
+  "scored_on": "2026-12-12",
+  "scoring_version": "prospective_artifact_scoring_v1",
+  "total_entries": 1
+}
