@@ -8,29 +8,29 @@
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20648850606209004,
+      "brier": 0.20672232444540417,
       "coin_flip_brier": 0.25,
       "forecasts": 494,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-11",
       "method": "combined_median_v1",
-      "resolved": 389,
-      "right": 268,
+      "resolved": 391,
+      "right": 269,
       "toss_ups": 8,
-      "wrong": 113
+      "wrong": 114
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.20226744791666665,
+      "brier": 0.2025261658031088,
       "coin_flip_brier": 0.25,
       "forecasts": 489,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-11",
       "method": "claude_code_forecaster_v1",
-      "resolved": 384,
-      "right": 258,
+      "resolved": 386,
+      "right": 259,
       "toss_ups": 13,
-      "wrong": 113
+      "wrong": 114
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
@@ -47,14 +47,14 @@
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.1666684786963047,
+      "brier": 0.16581969690905385,
       "coin_flip_brier": 0.25,
       "forecasts": 211,
       "label": "Learned model",
       "last_forecast_on": "2026-12-11",
       "method": "learned_model_v1",
-      "resolved": 128,
-      "right": 97,
+      "resolved": 130,
+      "right": 99,
       "toss_ups": 0,
       "wrong": 31
     },
@@ -216,27 +216,27 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.19523677084572572,
+      "brier": 0.1961915595166497,
       "coin_flip_brier": 0.25,
       "forecasts": 264,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-11",
       "method": "claude_calibrated_v1",
-      "resolved": 175,
-      "right": 133,
+      "resolved": 177,
+      "right": 134,
       "toss_ups": 0,
-      "wrong": 42
+      "wrong": 43
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16800736082474227,
+      "brier": 0.16775790784982936,
       "coin_flip_brier": 0.25,
       "forecasts": 359,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-11",
       "method": "market_price_v1",
-      "resolved": 291,
-      "right": 219,
+      "resolved": 293,
+      "right": 221,
       "toss_ups": 0,
       "wrong": 72
     },
@@ -393,6 +393,127 @@
     "reviews": 7
   },
   "questions": [
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.6
+      },
+      "detail": "Barack Obama is scheduled to deliver the keynote address at the Obama Foundation's 2026 Democracy Forum at the Obama Presidential Center in Chicago on December 11, 2026 (see: https://www.obama.org/2026-democracy-forum/).\n\nThis market will resolve to \"Yes\" if Barack Obama says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Obama's keynote address at the Obama Foundation's 2026 Democracy Forum on December 11, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
+      "forecasts": [
+        {
+          "made_at": "2026-12-03T12:59:02+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.6,
+          "rationale": "The Foundation's 2026 forum is titled 'Powering Democracy with Trust' and Obama's message is to cover how people, institutions and technologies build, repair and scale trust (https://www.obama.org/press-releases/december-dates-for-2026-democracy-forum/, search summary), with a closing keynote listed for 2026-12-11 (https://ma.to/event/democracy-forum-day-3-11-dec-2026, unverified). Obama has been vocal on AI, urging Democrats to put it at the center (2026-09-13, https://techcrunch.com/2026/09/13/obama-urges-democrats-to-have-a-clear-plan-for-ai-safeguards/) and calling for regulation at Colgate on 2026-09-18 (https://www.hawaiinewsnow.com/2026/09/21/obama-says-government-should-act-fast-regulate-ai/), and he normally says 'artificial intelligence' before 'AI'. Against this, the 2024 keynote was about political division, nothing from October to early December shows new AI remarks, and the keynote date and format are unconfirmed.",
+          "sources": [
+            "https://www.obama.org/press-releases/december-dates-for-2026-democracy-forum/",
+            "https://ma.to/event/democracy-forum-day-3-11-dec-2026",
+            "https://techcrunch.com/2026/09/13/obama-urges-democrats-to-have-a-clear-plan-for-ai-safeguards/",
+            "https://www.hawaiinewsnow.com/2026/09/21/obama-says-government-should-act-fast-regulate-ai/",
+            "https://www.obama.org/press-releases/obama-foundations-democracy-forum-calls-on-leaders-to-focus-on-we-instead-of-us-and-them/"
+          ]
+        },
+        {
+          "as_of": "2026-12-03",
+          "claude": 0.6,
+          "claude_weight": -0.403612,
+          "intercept": 0.150201,
+          "market": 0.355,
+          "method": "learned_model_v1",
+          "probability": 0.298489,
+          "results": 302,
+          "slope": 1.004873
+        },
+        {
+          "as_of": "2026-12-03",
+          "intercept": 0.296979,
+          "method": "claude_calibrated_v1",
+          "probability": 0.644523,
+          "raw": 0.6,
+          "results": 330,
+          "slope": 0.735133
+        },
+        {
+          "made_at": "2026-12-03T12:39:44.994144+00:00",
+          "method": "market_price_v1",
+          "probability": 0.355
+        }
+      ],
+      "id": "polymarket-7433121",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-12",
+      "scored": true,
+      "source": "prospective_markets_20261203",
+      "source_url": "https://polymarket.com/event/what-will-obama-say-during-his-democracy-forum-keynote",
+      "status": "resolved",
+      "title": "Will Obama say \"Artificial\" during his Democracy Forum keynote?",
+      "topic": "Politics",
+      "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.62
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-08T12:43:08+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.62,
+          "rationale": "Binance ETHUSDT was 1445.8 on 2026-12-08 (https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT), 3.1% above 1400, with about 4.2 days to the noon ET 2026-12-12 candle. Using daily volatility of 4-6%, the chance of staying above 1400 is about 62-65%; 71% of historical 4-day windows ended above a 3.2% lower level, but extreme-fear sentiment, ten weeks of spot ETF outflows and the FOMC on 2026-12-09 argue for a lower figure. This is coherent with my 40% for above 1,500 on Dec 10.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
+            "https://coinmarketcap.com/cmc-ai/ethereum/price-analysis",
+            "https://www.federalreserve.gov/newsevents/2026-december.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-08",
+          "claude": 0.62,
+          "claude_weight": -0.445819,
+          "intercept": 0.037327,
+          "market": 0.63,
+          "method": "learned_model_v1",
+          "probability": 0.634077,
+          "results": 329,
+          "slope": 0.927062
+        },
+        {
+          "as_of": "2026-12-08",
+          "intercept": 0.184559,
+          "method": "claude_calibrated_v1",
+          "probability": 0.620446,
+          "raw": 0.62,
+          "results": 361,
+          "slope": 0.626865
+        },
+        {
+          "made_at": "2026-12-08T10:24:49.504947+00:00",
+          "method": "market_price_v1",
+          "probability": 0.63
+        }
+      ],
+      "id": "polymarket-7611429",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-12",
+      "scored": true,
+      "source": "prospective_markets_20261208",
+      "source_url": "https://polymarket.com/event/ethereum-above-on-december-12-2026",
+      "status": "resolved",
+      "title": "Will the price of Ethereum be above $1,400 on December 12?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
     {
       "actual": "Polymarket: Yes",
       "call": {
@@ -25595,127 +25716,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.6
-      },
-      "detail": "Barack Obama is scheduled to deliver the keynote address at the Obama Foundation's 2026 Democracy Forum at the Obama Presidential Center in Chicago on December 11, 2026 (see: https://www.obama.org/2026-democracy-forum/).\n\nThis market will resolve to \"Yes\" if Barack Obama says the listed term during the specified appearance. Otherwise, this market will resolve to \"No\".\n\nThis market is explicitly about Obama's keynote address at the Obama Foundation's 2026 Democracy Forum on December 11, 2026. Speeches, events, or comments that occur outside of the named, scheduled event will not qualify toward this market's resolution.\n\nThe resolution source will be audio/video of the event.\n\nFor full rules, see: https://polymarket-upload.s3.us-east-2.amazonaws.com/market_products/Mentions/Event+Mentions+Contract+DeFi.pdf",
-      "forecasts": [
-        {
-          "made_at": "2026-12-03T12:59:02+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.6,
-          "rationale": "The Foundation's 2026 forum is titled 'Powering Democracy with Trust' and Obama's message is to cover how people, institutions and technologies build, repair and scale trust (https://www.obama.org/press-releases/december-dates-for-2026-democracy-forum/, search summary), with a closing keynote listed for 2026-12-11 (https://ma.to/event/democracy-forum-day-3-11-dec-2026, unverified). Obama has been vocal on AI, urging Democrats to put it at the center (2026-09-13, https://techcrunch.com/2026/09/13/obama-urges-democrats-to-have-a-clear-plan-for-ai-safeguards/) and calling for regulation at Colgate on 2026-09-18 (https://www.hawaiinewsnow.com/2026/09/21/obama-says-government-should-act-fast-regulate-ai/), and he normally says 'artificial intelligence' before 'AI'. Against this, the 2024 keynote was about political division, nothing from October to early December shows new AI remarks, and the keynote date and format are unconfirmed.",
-          "sources": [
-            "https://www.obama.org/press-releases/december-dates-for-2026-democracy-forum/",
-            "https://ma.to/event/democracy-forum-day-3-11-dec-2026",
-            "https://techcrunch.com/2026/09/13/obama-urges-democrats-to-have-a-clear-plan-for-ai-safeguards/",
-            "https://www.hawaiinewsnow.com/2026/09/21/obama-says-government-should-act-fast-regulate-ai/",
-            "https://www.obama.org/press-releases/obama-foundations-democracy-forum-calls-on-leaders-to-focus-on-we-instead-of-us-and-them/"
-          ]
-        },
-        {
-          "as_of": "2026-12-03",
-          "claude": 0.6,
-          "claude_weight": -0.403612,
-          "intercept": 0.150201,
-          "market": 0.355,
-          "method": "learned_model_v1",
-          "probability": 0.298489,
-          "results": 302,
-          "slope": 1.004873
-        },
-        {
-          "as_of": "2026-12-03",
-          "intercept": 0.296979,
-          "method": "claude_calibrated_v1",
-          "probability": 0.644523,
-          "raw": 0.6,
-          "results": 330,
-          "slope": 0.735133
-        },
-        {
-          "made_at": "2026-12-03T12:39:44.994144+00:00",
-          "method": "market_price_v1",
-          "probability": 0.355
-        }
-      ],
-      "id": "polymarket-7433121",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-12",
-      "scored": true,
-      "source": "prospective_markets_20261203",
-      "source_url": "https://polymarket.com/event/what-will-obama-say-during-his-democracy-forum-keynote",
-      "status": "pending",
-      "title": "Will Obama say \"Artificial\" during his Democracy Forum keynote?",
-      "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.62
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for ETH/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the ETH/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/ETH_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance ETH/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-08T12:43:08+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.62,
-          "rationale": "Binance ETHUSDT was 1445.8 on 2026-12-08 (https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT), 3.1% above 1400, with about 4.2 days to the noon ET 2026-12-12 candle. Using daily volatility of 4-6%, the chance of staying above 1400 is about 62-65%; 71% of historical 4-day windows ended above a 3.2% lower level, but extreme-fear sentiment, ten weeks of spot ETF outflows and the FOMC on 2026-12-09 argue for a lower figure. This is coherent with my 40% for above 1,500 on Dec 10.",
-          "sources": [
-            "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT",
-            "https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=31",
-            "https://coinmarketcap.com/cmc-ai/ethereum/price-analysis",
-            "https://www.federalreserve.gov/newsevents/2026-december.htm"
-          ]
-        },
-        {
-          "as_of": "2026-12-08",
-          "claude": 0.62,
-          "claude_weight": -0.445819,
-          "intercept": 0.037327,
-          "market": 0.63,
-          "method": "learned_model_v1",
-          "probability": 0.634077,
-          "results": 329,
-          "slope": 0.927062
-        },
-        {
-          "as_of": "2026-12-08",
-          "intercept": 0.184559,
-          "method": "claude_calibrated_v1",
-          "probability": 0.620446,
-          "raw": 0.62,
-          "results": 361,
-          "slope": 0.626865
-        },
-        {
-          "made_at": "2026-12-08T10:24:49.504947+00:00",
-          "method": "market_price_v1",
-          "probability": 0.63
-        }
-      ],
-      "id": "polymarket-7611429",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-12",
-      "scored": true,
-      "source": "prospective_markets_20261208",
-      "source_url": "https://polymarket.com/event/ethereum-above-on-december-12-2026",
-      "status": "pending",
-      "title": "Will the price of Ethereum be above $1,400 on December 12?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.9
       },
       "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
@@ -31232,7 +31232,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20648850606209004,
+    "brier": 0.20672232444540417,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -31292,16 +31292,16 @@
           "rule": 0.1636197976146789
         },
         "counted": {
-          "dates": 27,
-          "difference": -0.0012528217164179123,
+          "dates": 28,
+          "difference": -0.0011792508088235287,
           "interval": [
-            -0.007042,
-            0.004181
+            -0.006482,
+            0.004409
           ],
-          "market": 0.17980314104477613,
+          "market": 0.17909224926470588,
           "meets_bar": false,
-          "questions": 134,
-          "rule": 0.17855031932835821
+          "questions": 136,
+          "rule": 0.17791299845588235
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -31346,16 +31346,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 26,
-          "difference": -7.709033546882127e-06,
+          "dates": 27,
+          "difference": -3.0670110499980696e-05,
           "interval": [
-            -0.007838,
-            0.005411
+            -0.006461,
+            0.005251
           ],
-          "market": 0.173201528515625,
+          "market": 0.1725593896153846,
           "meets_bar": false,
-          "questions": 128,
-          "rule": 0.17319381948207813
+          "questions": 130,
+          "rule": 0.17252871950488463
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -31363,7 +31363,7 @@
         "status": "testing"
       }
     ],
-    "pending": 100,
+    "pending": 98,
     "progress": {
       "changes": [
         {
@@ -31397,10 +31397,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.20154964028776978,
-          "market": 0.17490722561151079,
-          "ours": 0.19899400566646763,
-          "questions": 139
+          "claude": 0.20226808510638297,
+          "market": 0.1742909883687943,
+          "ours": 0.1997487006215532,
+          "questions": 141
         },
         "before": {
           "claude": 0.20093849765258218,
@@ -31484,27 +31484,27 @@
           "wrong": 8
         },
         {
-          "claude": 0.284671052631579,
-          "market": 0.24028404894736843,
-          "ours": 0.284671052631579,
-          "questions": 38,
+          "claude": 0.28660256410256413,
+          "market": 0.23735432974358978,
+          "ours": 0.28660256410256413,
+          "questions": 39,
           "right": 20,
           "start": "2026-11-30",
-          "wrong": 14
+          "wrong": 15
         },
         {
-          "claude": 0.009666666666666665,
-          "market": 0.011533666666666666,
-          "ours": 0.009666666666666665,
-          "questions": 3,
-          "right": 3,
+          "claude": 0.04335,
+          "market": 0.04287525,
+          "ours": 0.04335,
+          "questions": 4,
+          "right": 4,
           "start": "2026-12-07",
           "wrong": 0
         }
       ]
     },
-    "resolved": 389,
-    "right": 268,
+    "resolved": 391,
+    "right": 269,
     "second_look_check": {
       "call": null,
       "claude": null,
@@ -31516,20 +31516,20 @@
     "total": 497,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.20117982954545457,
-      "claude_questions": 352,
-      "market": 0.16168956542613636,
-      "ours": 0.2015175903057926,
-      "questions": 352,
+      "claude": 0.2014680790960452,
+      "claude_questions": 354,
+      "market": 0.16151879104519773,
+      "ours": 0.2018039316035,
+      "questions": 354,
       "since_anchored": {
-        "claude": 0.20749328358208957,
+        "claude": 0.20815073529411765,
         "date": "2026-11-10",
-        "market": 0.17980314104477613,
-        "ours": 0.2031398052238806,
-        "questions": 134
+        "market": 0.17909224926470588,
+        "ours": 0.20386127867647058,
+        "questions": 136
       }
     },
-    "wrong": 113
+    "wrong": 114
   },
   "version": "track_record_v2"
 }
