@@ -143,9 +143,10 @@ def test_an_upload_is_sent_again_after_a_server_error_and_gives_up_after_three()
 
 
 @pytest.mark.parametrize("refused", [False, True])
-def test_release_uploads_both_bundles_before_it_pauses_dispatch(refused):
+def test_release_uploads_both_bundles_before_it_pauses_dispatch(refused, monkeypatch):
     from scripts.release_cloud import release_with_clients
 
+    monkeypatch.setattr(os, "environ", {})
     order = []
 
     class Client:
@@ -157,6 +158,9 @@ def test_release_uploads_both_bundles_before_it_pauses_dispatch(refused):
             if refused and web:
                 raise RuntimeError("vercel_api_failed:POST:/v2/files:403")
             return {}
+
+        def environment(self):
+            return {"DATABASE_URL_UNPOOLED": "postgresql://test:password@localhost/release", "BLOB_READ_WRITE_TOKEN": "test"}
 
         def close(self):
             order.append(("close", self.name))
@@ -170,6 +174,132 @@ def test_release_uploads_both_bundles_before_it_pauses_dispatch(refused):
     # a refused upload ends the release with dispatch untouched
     assert order == [("prepare", "api", False), ("prepare", "web", True),
                      *([] if refused else ["/internal/release/pause"]), ("close", "api"), ("close", "web")]
+
+
+def test_production_files_lists_the_live_deployment_by_digest():
+    def handler(request):
+        if request.url.path == "/v9/projects/project":
+            return httpx.Response(200, json={"targets": {"production": {"id": "dpl_live"}}})
+        assert request.url.path == "/v6/deployments/dpl_live/files"
+        return httpx.Response(200, json=[
+            {"name": "src", "type": "directory", "children": [
+                {"name": "alembic.ini", "type": "file", "uid": "a1"},
+                {"name": "alembic", "type": "directory", "children": [
+                    {"name": "env.py", "type": "file", "uid": "b2"},
+                    {"name": "versions", "type": "directory", "children": [{"name": "0001.py", "type": "file", "uid": "c3"}]}]},
+                {"name": "data", "type": "directory", "children": [{"name": "track_record.json", "type": "file", "uid": "d4"}]}]},
+            {"name": "out", "type": "directory", "children": [{"name": "fastapi", "type": "lambda", "uid": "team-lambda"}]}])
+
+    project = _vercel(handler)
+    assert project.production_files() == {"alembic.ini": "a1", "alembic/env.py": "b2", "alembic/versions/0001.py": "c3",
+                                          "data/track_record.json": "d4"}
+    project.client.close()
+    empty = _vercel(lambda request: httpx.Response(200, json={"targets": {}}))
+    assert empty.production_files() == {}
+    empty.client.close()
+
+
+class _ReleaseClient:
+    """A stand-in for one Vercel project that records what the release asks of it."""
+
+    def __init__(self, name, order, *, bundle=None, live=None, environment=None):
+        self.name, self.order, self.client = name, order, self
+        self.bundle, self.live, self.readable = bundle or {"files": [], "config": {}}, live or {}, environment
+
+    def prepare(self, root, *, web):
+        self.order.append(("prepare", self.name))
+        return self.bundle
+
+    def environment(self):
+        self.order.append(("environment", self.name))
+        if self.readable is None:
+            raise RuntimeError("release_credential_unavailable:DATABASE_URL_UNPOOLED")
+        return self.readable
+
+    def production_files(self):
+        self.order.append(("production_files", self.name))
+        return self.live
+
+    def stage(self, root, bundle, *, web):
+        self.order.append(("stage", self.name))
+        return {"id": self.name, "url": self.name + ".vercel.app"}
+
+    def smoke(self, deployment, path, expected):
+        self.order.append(("smoke", self.name, path))
+
+    def promote(self, deployment):
+        self.order.append(("promote", self.name))
+
+    def close(self):
+        self.order.append(("close", self.name))
+
+
+def _bundle(**digests):
+    return {"config": {}, "files": [{"file": name, "sha": digest, "size": 1} for name, digest in {
+        "alembic.ini": "ini", "alembic/versions/0001.py": "one", "data/track_record.json": "today", **digests}.items()]}
+
+
+def test_a_release_with_the_migrations_production_runs_opens_no_database(monkeypatch):
+    from scripts import release_cloud
+
+    monkeypatch.setattr(os, "environ", {})
+    monkeypatch.setattr(release_cloud.subprocess, "run", lambda *args, **kwargs: pytest.fail("the database was opened"))
+    order = []
+    # only the data changed: the live deployment was built from the same migration files
+    api = _ReleaseClient("api", order, bundle=_bundle(),
+                         live={"alembic.ini": "ini", "alembic/versions/0001.py": "one", "data/track_record.json": "monday"})
+    web = _ReleaseClient("web", order)
+
+    def control(path):
+        order.append(path)
+        return {"drained": True}
+
+    release_cloud.release_with_clients(api, web, control)
+    assert not os.environ  # no credential was read into the release's environment
+    assert order == [("prepare", "api"), ("prepare", "web"), ("environment", "api"), ("production_files", "api"),
+                     "/internal/release/pause", ("stage", "api"), ("stage", "web"),
+                     ("smoke", "api", "/health"), ("smoke", "api", "/api/settings"),
+                     ("smoke", "web", "/login"), ("smoke", "web", "/api/settings"),
+                     ("promote", "api"), ("promote", "web"), "/internal/release/complete", ("close", "api"), ("close", "web")]
+
+
+@pytest.mark.parametrize("live", [
+    {"alembic.ini": "ini"},  # the release adds a migration
+    {"alembic.ini": "ini", "alembic/versions/0001.py": "edited"},  # the release changes one
+    {"alembic.ini": "ini", "alembic/versions/0001.py": "one", "alembic/versions/0002.py": "two"},  # production is ahead
+    {},  # nothing is known about production
+])
+def test_a_schema_change_without_a_readable_credential_stops_before_the_pause(live, monkeypatch):
+    from scripts.release_cloud import release_with_clients
+
+    monkeypatch.setattr(os, "environ", {})
+    order = []
+    api, web = _ReleaseClient("api", order, bundle=_bundle(), live=live), _ReleaseClient("web", order)
+    with pytest.raises(RuntimeError, match="release_credential_unavailable:DATABASE_URL_UNPOOLED"):
+        release_with_clients(api, web, lambda path: pytest.fail("dispatch was paused"))
+    assert order == [("prepare", "api"), ("prepare", "web"), ("environment", "api"), ("production_files", "api"),
+                     ("close", "api"), ("close", "web")]
+
+
+def test_a_readable_credential_still_means_snapshot_and_migrations(monkeypatch):
+    from scripts import release_cloud
+
+    monkeypatch.setattr(os, "environ", {})
+    order = []
+    monkeypatch.setattr(release_cloud, "migrate_database", lambda url: order.append(("migrate", url.database)))
+    api = _ReleaseClient("api", order, bundle=_bundle(), environment={
+        "DATABASE_URL_UNPOOLED": "postgresql://test:password@localhost/release", "BLOB_READ_WRITE_TOKEN": "test"})
+    web = _ReleaseClient("web", order)
+
+    def control(path):
+        order.append(path)
+        return {"drained": True}
+
+    release_cloud.release_with_clients(api, web, control)
+    # the credential is read before the pause, the database work is done after it, and production is not consulted
+    assert order[:5] == [("prepare", "api"), ("prepare", "web"), ("environment", "api"),
+                         "/internal/release/pause", ("migrate", "release")]
+    assert ("production_files", "api") not in order
 
 
 def test_the_committed_release_bundles_fit_the_reviewed_size():

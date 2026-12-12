@@ -3,6 +3,8 @@
 Run only after CI passes, with the owner's approval of the exact release commit.
 Database and Blob credentials are read into memory without logging their values.
 No migrations run inside request handlers or application startup.
+A release whose migration files are the ones production already runs opens no database:
+it needs no database credential, takes no snapshot and applies nothing.
 """
 from __future__ import annotations
 
@@ -46,6 +48,58 @@ def configure_release_environment(values):
     return url
 
 
+def schema_files(files):
+    """The migration files among {path: SHA-1}: what decides whether a release changes the database."""
+    return {path: digest for path, digest in files.items() if path == "alembic.ini" or path.startswith("alembic/")}
+
+
+def database_for_release(api_client, api_bundle):
+    """The database URL for the snapshot and the migrations, or None when this release changes no migration.
+
+    Runs before dispatch is paused, so a credential the release cannot read never leaves dispatch paused.
+    On 2026-12-10 the database variables were added again as sensitive ones, which Vercel never returns,
+    and the next release (2026-12-12) failed after the pause although it only carried new data files.
+    Without a readable credential the release goes on only if its migration files are, digest for digest,
+    the ones the live production deployment was built from: then there is nothing to back up before and
+    nothing to apply. A release that adds or changes a migration still stops here.
+    """
+    try:
+        return configure_release_environment(api_client.environment())
+    except RuntimeError as unreadable:
+        if not str(unreadable).startswith("release_credential_unavailable:"):
+            raise
+        ours = schema_files({entry["file"]: entry["sha"] for entry in api_bundle["files"]})
+        if not ours or ours != schema_files(api_client.production_files()):
+            raise
+        print(json.dumps({"database": "not opened", "reason": str(unreadable),
+            "schema": "same migration files as production: no snapshot, no migration"}), flush=True)
+        return None
+
+
+def migrate_database(url):
+    """Snapshot the database, check the snapshot reads back, apply the migrations and check the pause held."""
+    # pg_dump captures the OLD schema before importing the new application's
+    # metadata, so a migration adding tables cannot break the backup.
+    pg_env = {**os.environ, "PGHOST": url.host or "", "PGPORT": str(url.port or 5432),
+        "PGUSER": url.username or "", "PGPASSWORD": url.password or "", "PGDATABASE": url.database or "", "PGSSLMODE": "require"}
+    dumped = subprocess.run(["pg_dump", "--no-owner", "--no-privileges"], env=pg_env, capture_output=True)
+    if dumped.returncode:
+        raise RuntimeError("pre_release_snapshot_failed")
+    from forecastlab_api.artifact_store import get_bytes, put_bytes
+    from forecastlab_api.migrate import apply_migrations
+    archive = put_bytes(gzip.compress(dumped.stdout), prefix="release-backups", content_type="application/gzip")
+    if gzip.decompress(get_bytes(archive)) != dumped.stdout:
+        raise RuntimeError("pre_release_backup_verification_failed")
+    print("Private snapshot verified; applying additive migrations.", flush=True)
+    apply_migrations(url.render_as_string(hide_password=False))
+    engine = create_engine(url)
+    from sqlalchemy import text
+    with engine.connect() as connection:
+        if connection.execute(text("SELECT enabled FROM autopilot_state WHERE id='personal'")).scalar():
+            raise RuntimeError("release_pause_lost")
+    engine.dispose()
+
+
 def release_with_clients(api_client, web_client, control_request=request):
     """Keep the backup, migration and staged-promotion path identical for both runners."""
     try:
@@ -54,34 +108,15 @@ def release_with_clients(api_client, web_client, control_request=request):
         print("Uploading the release files.", flush=True)
         api_bundle = api_client.prepare(ROOT, web=False)
         web_bundle = web_client.prepare(ROOT, web=True)
+        url = database_for_release(api_client, api_bundle)
         print("Pausing dispatch and draining active work.", flush=True)
         deadline = time.monotonic() + 720
         while not control_request("/internal/release/pause")["drained"]:
             if time.monotonic() >= deadline:
                 raise RuntimeError("release_drain_timeout")
             time.sleep(15)
-        values = api_client.environment()
-        url = configure_release_environment(values)
-        # pg_dump captures the OLD schema before importing the new application's
-        # metadata, so a migration adding tables cannot break the backup.
-        pg_env = {**os.environ, "PGHOST": url.host or "", "PGPORT": str(url.port or 5432),
-            "PGUSER": url.username or "", "PGPASSWORD": url.password or "", "PGDATABASE": url.database or "", "PGSSLMODE": "require"}
-        dumped = subprocess.run(["pg_dump", "--no-owner", "--no-privileges"], env=pg_env, capture_output=True)
-        if dumped.returncode:
-            raise RuntimeError("pre_release_snapshot_failed")
-        from forecastlab_api.artifact_store import get_bytes, put_bytes
-        from forecastlab_api.migrate import apply_migrations
-        archive = put_bytes(gzip.compress(dumped.stdout), prefix="release-backups", content_type="application/gzip")
-        if gzip.decompress(get_bytes(archive)) != dumped.stdout:
-            raise RuntimeError("pre_release_backup_verification_failed")
-        print("Private snapshot verified; applying additive migrations.", flush=True)
-        apply_migrations(url.render_as_string(hide_password=False))
-        engine = create_engine(url)
-        from sqlalchemy import text
-        with engine.connect() as connection:
-            if connection.execute(text("SELECT enabled FROM autopilot_state WHERE id='personal'")).scalar():
-                raise RuntimeError("release_pause_lost")
-        engine.dispose()
+        if url is not None:
+            migrate_database(url)
         api = api_client.stage(ROOT, api_bundle, web=False)
         web = web_client.stage(ROOT, web_bundle, web=True)
         api_client.smoke(api, "/health", 200)

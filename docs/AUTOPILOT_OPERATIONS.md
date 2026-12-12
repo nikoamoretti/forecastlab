@@ -191,10 +191,20 @@ merged into the repository's default branch before it can be dispatched there.
 `uv run python -m scripts.release_cloud` first reads both applications' committed files and
 uploads them to Vercel one by one (`POST /v2/files`); a bundle over the reviewed size
 (`BUNDLE_LIMIT` in `scripts/vercel_release.py`) or a refused upload ends the release there,
-with production untouched. It then pauses dispatch, drains jobs, takes and read-verifies a
+with production untouched. It then reads the database credential, still before the pause, so a
+credential it cannot read never leaves dispatch paused. It then pauses dispatch, drains jobs, takes and read-verifies a
 private `pg_dump` snapshot, applies additive migrations, stages both applications from the
 uploaded files, checks their health/access boundaries, then promotes API and web. A step that
-fails after the pause leaves dispatch paused; the next successful release resumes it. A refused
+fails after the pause leaves dispatch paused; the next successful release resumes it.
+A release whose migration files (`alembic.ini` and `alembic/`) are, SHA-1 for SHA-1, the ones the
+live production deployment was built from opens no database: when the credential cannot be read
+it skips the snapshot and the migrations, says so in one JSON line (`"database": "not opened"`)
+and goes on, because there is nothing to back up before and nothing to apply (the application's
+own daily backup does not depend on a release). A release that adds or changes a migration still
+needs the credential and stops before the pause without it. Background: on 2026-12-10 the
+database variables were added again by hand as sensitive variables, which Vercel never returns,
+and the release of 2026-12-12, which only carried new forecasts, failed after the pause with
+`release_credential_unavailable:DATABASE_URL_UNPOOLED`. A refused
 Vercel call prints Vercel's error code in the failure reason. Completion resumes a previously approved policy
 only when its method/settings still qualify; a changed method stays paused.
 Dependency updates create reviewable Dependabot PRs for uv, npm and Actions.

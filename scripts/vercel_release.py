@@ -132,6 +132,29 @@ class VercelProject:
             values[variable["key"]] = decrypted["value"]
         return values
 
+    def production_files(self) -> dict[str, str]:
+        """{path: SHA-1} of the source files the live production deployment was built from.
+
+        A deployment made from named files (a release, or Vercel's command line) lists them under
+        src/ with each file's SHA-1 as its uid. Empty when the project has no production deployment.
+        """
+        target = self.project().get("targets", {}).get("production", {}).get("id")
+        if not target:
+            return {}
+        listed: dict[str, str] = {}
+
+        def walk(nodes, prefix):
+            for node in nodes:
+                path = prefix + str(node.get("name", ""))
+                if node.get("type") == "directory":
+                    walk(node.get("children") or [], path + "/")
+                elif node.get("type") == "file" and node.get("uid"):
+                    listed[path] = str(node["uid"])
+
+        tree = self.request(f"/v6/deployments/{target}/files")
+        walk(tree if isinstance(tree, list) else [], "")
+        return {path.removeprefix("src/"): uid for path, uid in listed.items() if path.startswith("src/")}
+
     def stage(self, root: Path, bundle: dict, *, web: bool):
         """Build a deployment from a bundle `prepare` uploaded, without moving the production target."""
         project = self.project()
