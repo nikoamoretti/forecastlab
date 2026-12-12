@@ -49,6 +49,13 @@
             "https://bairdmaritime.com/shipping/tankers/us-officials-ask-shipping-companies-and-oil-traders-to-ramp-up-strait-of-hormuz-traffic",
             "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.5,
+          "rationale": "Both cited PortWatch daily readings (Nov 29, Dec 6) are Sundays, so weekdays likely run higher; the 14+ weekly market at 92.5% implies many days well above 2; I trim the market a bit since no 7-13 Dec data was seen.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-7573565",
@@ -81,6 +88,13 @@
             "https://www.foxnews.com/politics/lutnick-testify-nvidia-scandal-senate-gop-subpoena-threat",
             "https://news.bgov.com/artificial-intelligence/lawmakers-vote-to-subpoena-lutnick-to-testify-if-no-appearance"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.85,
+          "rationale": "Scheduled Dec 17 Senate Banking appearance; Lutnick publicly said he would testify publicly and a committee page summary shows an open hybrid hearing at 9:00 AM, with some postponement and format risk.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-7547386",
@@ -111,6 +125,13 @@
             "https://247wallst.com/investing/2026/12/08/nvidia-just-lost-its-top-3-spot-microsoft-passed-it-in-market-cap/",
             "https://ceoworld.biz/2026/12/08/apple-vs-nvidia-the-98-billion-gap-at-the-top-of-american-business/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.14,
+          "rationale": "StockAnalysis Dec 10 has Nvidia fourth at .02T versus Alphabet .34T and Microsoft .28T, needing about 10% relative gain in three weeks; CEOWORLD second place is stale US-only Oct 30 data.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-3392719",
@@ -172,6 +193,13 @@
             "https://statisticsoftheworld.com/series/PORTWATCH.CHOKEPOINT.TRANSITS.D",
             "https://bairdmaritime.com/shipping/tankers/us-officials-ask-shipping-companies-and-oil-traders-to-ramp-up-strait-of-hormuz-traffic"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.88,
+          "rationale": "Dec 6 and Nov 29 readings were Sundays, so a 2/day weekly average of 14 looks beatable on weekdays; the market at 92.5% likely reads the PortWatch series directly, small trim for unseen data and strike risk.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-7573533",
@@ -203,6 +231,13 @@
             "https://www.aol.com/articles/melania-trump-hosts-summit-6-143854633.html",
             "https://www.whitehouse.gov/briefings-statements/2026/11/first-lady-melania-trumps-fostering-the-future-together-grows-its-international-momentum-across-the-united-states-asia-europe-and-the-caribbean/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.58,
+          "rationale": "Event title contains Future and her Aug remarks used it 8 times; she hosts the session so some remarks are likely, but format uncertainty (spouses panel, short welcome) limits 5+.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-7726258",
@@ -234,6 +269,13 @@
             "https://www.openai.com/index/gpt-6-astra/",
             "https://llm-stats.com/benchmarks/humanity's-last-exam"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.33,
+          "rationale": "Official boards are stale or below 60 (Scale 54.8 Sept 17); OpenAI own page has 57.2 with tools and GPT-6.2 Astra newer without a number, so Yes needs a new or lenient score.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-3072353",
@@ -327,6 +369,13 @@
             "https://companiesmarketcap.com/",
             "https://ceoworld.biz/2026/12/08/apple-vs-nvidia-the-98-billion-gap-at-the-top-of-american-business/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.37,
+          "rationale": "Alphabet is second at .34T vs Microsoft .28T and Nvidia .02T (Dec 10); third requires Microsoft passing it with Nvidia below, or Nvidia rebounding past it, about 35-40%.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-3392760",
@@ -359,6 +408,13 @@
             "https://artificialanalysis.ai/articles/muse-spark-1-3",
             "https://llm-stats.com/benchmarks/humanity%27s-last-exam"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.28,
+          "rationale": "Scale shows Muse Spark 40.56 and Artificial Analysis 47-49 for 1.3; only self-reported (58% Contemplating) or llm-stats 62.1 exceed 55, and the named board is stale, so Yes needs a lenient resolver.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-3072330",
@@ -390,6 +446,13 @@
             "https://gcn.com/anthropic-delays-next-claude-model/23710/",
             "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.13,
+          "rationale": "Top Text Arena score was 1,527 on Nov 22, 23 points short; no new text model added through Dec 10 and Anthropic next run delayed to January.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-1087074",
@@ -421,6 +484,13 @@
             "https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/",
             "https://www.route-fifty.com/artificial-intelligence/2026/12/bipartisan-house-proposal-looks-create-frontier-ai-safety-requirements/417595/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.04,
+          "rationale": "Only precedent is the June 2026 Commerce letter, lifted June 30; EO 14409 disclaims mandatory licensing and no pending action was found for the remaining 20 days.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-2787889",
@@ -453,6 +523,13 @@
             "https://llm-stats.com/benchmarks/humanity%27s-last-exam",
             "https://charonhub.deeplearning.ai/claudes-benchmark-problems/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.27,
+          "rationale": "Official boards are at 54.8 (Scale) or stale, but llm-stats (73.2, Dec 11) and Artificial Analysis (74.3) show Fable 5.2 above 70, so a lenient resolver could say Yes.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-3072293",
@@ -484,6 +561,13 @@
             "https://www.everycrsreport.com/files/2026-10-14_IF13217_269c895416396345b6ec66309aae2479826190bd.html",
             "https://www.route-fifty.com/artificial-intelligence/2026/12/bipartisan-house-proposal-looks-create-frontier-ai-safety-requirements/417595/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.03,
+          "rationale": "June action on Fable/Mythos was withdrawn June 30; no December BIS rule, letter or order found and bills are not enacted.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-2787891",
@@ -515,6 +599,13 @@
             "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
             "https://9to5google.com/2026/11/18/gemini-4-neon/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.9,
+          "rationale": "Gemini 4 Carbon went public Nov 10 and the API changelog through Dec 10 shows no Carbon 4.1+; a new Carbon version within about 7 weeks of launch is unlikely.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-7029497",
@@ -546,6 +637,13 @@
             "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-cowork-frontier",
             "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.2,
+          "rationale": "Microsoft only has enterprise or preview products (Windows 365 for Agents, Autopilot in Frontier, Cowork preview); a lenient reading of Cowork or Tasks is possible but market has priced it low since September.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-5430612",
@@ -576,6 +674,13 @@
             "https://stockanalysis.com/stocks/nvda/market-cap/",
             "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-8-2026/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.02,
+          "rationale": "Nvidia is about .02T, needing roughly 32% gain by Dec 31, and Huang was already reinstated as CEO on Nov 22, so both legs are unlikely.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-7134601",
@@ -607,6 +712,13 @@
             "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
             "https://openai.com/index/introducing-images-2-6/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.95,
+          "rationale": "OpenAI holds ranks 1-3 on the Dec 8 Text-to-Image board with a 14-point lead; Google Nano Banana 3 debuted at #7, 73 points back.",
+          "saw_market_price": true
         }
       ],
       "id": "polymarket-5176734",
@@ -638,6 +750,13 @@
             "https://www.stephanmiller.com/model-buzz-roundup-week-of-1118/",
             "https://the-decoder.com/openai-will-reportedly-ship-at-least-one-model-this-year-but-its-flagship-still-needs-alignment-work/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.04,
+          "rationale": "No OpenAI model in the top 15 of the Text Arena on Nov 22 and a 60+ point gap to Gemini 4 Carbon; no December OpenAI release found.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXTOPAI-27-JAN01-OPEN",
@@ -670,6 +789,13 @@
             "https://help.openai.com/en/articles/9624314-model-release-notes",
             "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.07,
+          "rationale": "Meta Muse Wonder (Max) was at 1,512 versus OpenAI best at or below 1,493 (about 1,467 reported); OpenAI needs a new top model within three weeks.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXLLMH2H-26DEC31METAOPEN-OPEN",
@@ -702,6 +828,13 @@
             "https://techcrunch.com/2026/09/29/openai-launches-gpt-6-1-sol-says-it-nearly-matches-gpt-6-astra-and-costs-less/",
             "https://digitaltrends.com/computing/chatgpt-is-getting-a-chat-tuned-gpt-6-2-sol-and-it-can-offer-to-watch-for-a-price-drop"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.5,
+          "rationale": "Sol cadence is fast (6 on Sep 22, 6.1 Sep 29, 6.2 Nov 17) and a pre-Christmas 6.3 Sol rumor exists, but no official announcement; the market at 60.5% likely prices rumors, so I trim moderately.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXGPT-SOL63-26DEC31",
@@ -734,6 +867,13 @@
             "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap",
             "https://www.quantamagazine.org/update/169766/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.05,
+          "rationale": "No eligible problem solved: OpenAI Yang-Mills result covers existence only, Hodge claim is a special case unverified, and the criteria need journal publication or two agencies reporting a full solution in 20 days.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXAIMILLENNIUM-29-27JAN01",
@@ -766,6 +906,13 @@
             "https://www.anthropic.com/news",
             "https://gcn.com/anthropic-delays-next-claude-model/23710/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.05,
+          "rationale": "Google leads at 1,527 with three Gemini 4 models above Anthropic best 1,507 (20-point gap) and Anthropic next model is delayed to January.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXLLMH2H-26DEC31ANTHGOOG-ANTH",
@@ -798,6 +945,13 @@
             "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
             "https://artificialanalysis.ai/models/gemini-4-carbon?rev=qa07"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.27,
+          "rationale": "Top is exactly 65 (Fable 5.2 max), others at 62, so any increase needs a new frontier model; no scheduled release was found and Anthropic next run is delayed, though GPT-6.3 Sol is rumored.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXAASCORE-01JUL27-T65-B01JAN27",
@@ -830,6 +984,13 @@
             "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap",
             "https://aroundprague.cz/en/news/science/committee-confirms-ai-built-proof-that-yang-mills-theory-exists-not-the-mass-gap"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.03,
+          "rationale": "OpenAI result proves existence only, mass gap unproven, and Clay requires two years plus acceptance; only a loose agency reading could give Yes.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXYANGMILLS-32-27JAN01",
@@ -862,6 +1023,13 @@
             "https://fortune.com/2026/09/08/openai-rsi-progress-jakub-pachocki-warns-dangers-slowdown-safety-rules/",
             "https://engadget.com/2251859/openai-says-it-reached-its-goal-of-creating-an-automated-research-intern/"
           ]
+        },
+        {
+          "created_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.025,
+          "rationale": "Anthropic says we are not there yet and OpenAI claims only an automated research intern with a full researcher targeted for 2028.",
+          "saw_market_price": true
         }
       ],
       "id": "kalshi-KXRSIANNOUNCE-29-27JAN01",
