@@ -239,6 +239,9 @@ CALIBRATED_FROM = date(2026, 10, 31)
 DEEPER_RESEARCH_FROM = date(2026, 11, 9)
 # From this day the market selection takes every Tech question (polymarket_selection_v10): closing in 2 to 30 days, up to 12 a day.
 MORE_TECH_FROM = date(2026, 12, 7)
+# From this day crypto price questions open with price math from a live exchange price read just before Claude
+# forecasts (scripts/live_prices.py; on 89 decided crypto price questions: 0.157 against Claude's 0.187).
+LIVE_PRICES_FROM = date(2026, 12, 14)
 # Milestones drawn on the "Are we improving?" chart, in plain words.
 CHANGES = (
     {"date": WEIGHTED_FROM, "label": "Weighted by track record"},
@@ -248,6 +251,7 @@ CHANGES = (
     {"date": OWN_CALL_FROM, "label": "Call is Claude’s own forecast"},
     {"date": SECOND_LOOK_CALL_FROM, "label": "Second look on big disagreements"},
     {"date": MORE_TECH_FROM, "label": "Every Tech question"},
+    {"date": LIVE_PRICES_FROM, "label": "Live crypto prices"},
 )
 # "Before / after" splits forecasts made on or after this day against earlier ones.
 PROGRESS_SPLIT = CORRECTED_CALL_FROM
