@@ -1,0 +1,127 @@
+{
+  "reviewed_on": "2026-12-13",
+  "summary": "Seven of twelve misses were crypto price questions: four from day-old or unverified spot levels in a falling week, the rest tail chances set too thin or plain bad luck.",
+  "misses": [
+    {
+      "id": "polymarket-7425121",
+      "cause": "overconfident",
+      "note": "2% for a 16% fall in two days, spot was a day-old unopened snippet in a falling week.",
+      "topic": "Crypto",
+      "resolves_on": "2026-12-05",
+      "probability": 0.02,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-7425145",
+      "cause": "overconfident",
+      "note": "Spot was read that day, but 97% rested on a thin 2024-26 sample and low 7-day volatility.",
+      "topic": "Crypto",
+      "resolves_on": "2026-12-05",
+      "probability": 0.97,
+      "outcome": 0
+    },
+    {
+      "id": "polymarket-7468905",
+      "cause": "unlucky",
+      "note": "Spot read that day, 27% for a 6% dip was about the base rate and it happened.",
+      "topic": "Crypto",
+      "resolves_on": "2026-12-07",
+      "probability": 0.27,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-7468960",
+      "cause": "stale_data",
+      "note": "No current SOL price; levels came from Nov 20-30 snippets, three days old on forecast day.",
+      "topic": "Crypto",
+      "resolves_on": "2026-12-07",
+      "probability": 0.05,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-7477739",
+      "cause": "stale_data",
+      "note": "ETH level was a Dec 2 evening snippet; Dec 3 morning reports already showed a lower price.",
+      "topic": "Crypto",
+      "resolves_on": "2026-12-07",
+      "probability": 0.85,
+      "outcome": 0
+    },
+    {
+      "id": "polymarket-7477757",
+      "cause": "overconfident",
+      "note": "95% above 52,000 used a Dec 2 snippet level and no verified print during a sell-off.",
+      "topic": "Crypto",
+      "resolves_on": "2026-12-07",
+      "probability": 0.95,
+      "outcome": 0
+    },
+    {
+      "id": "polymarket-7537868",
+      "cause": "unlucky",
+      "note": "41% with price at the strike after a sell-off; a rebound happened.",
+      "topic": "Crypto",
+      "resolves_on": "2026-12-09",
+      "probability": 0.41,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-7354031",
+      "cause": "overconfident",
+      "note": "80% beat from two visible quarters while the consensus behind the threshold was never confirmed.",
+      "topic": "Economy",
+      "resolves_on": "2026-12-08",
+      "probability": 0.8,
+      "outcome": 0
+    },
+    {
+      "id": "polymarket-4393420",
+      "cause": "unlucky",
+      "note": "Analysts were split between hold and hike and the 62% hold lost.",
+      "topic": "Economy",
+      "resolves_on": "2026-12-09",
+      "probability": 0.62,
+      "outcome": 0
+    },
+    {
+      "id": "polymarket-7024549",
+      "cause": "unlucky",
+      "note": "42% for the bracket from the October level and monthly volatility; it landed there.",
+      "topic": "Economy",
+      "resolves_on": "2026-12-11",
+      "probability": 0.42,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-6618898",
+      "cause": "unlucky",
+      "note": "A 338-style projection gave a narrow edge to the other side with no riding poll; 35% was fair.",
+      "topic": "Politics",
+      "resolves_on": "2026-12-07",
+      "probability": 0.35,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-7433121",
+      "cause": "unlucky",
+      "note": "A speech word question with no transcript to check; 60% on a plausible topic missed.",
+      "topic": "Politics",
+      "resolves_on": "2026-12-12",
+      "probability": 0.6,
+      "outcome": 0
+    }
+  ],
+  "checklist_items": {
+    "Crypto": [
+      "Quote the asset's latest price with its date and time from a page dated the forecast day before any other figure; if only snippets older than 12 hours exist, say so and widen the range instead of treating them as the current level."
+    ]
+  },
+  "checklist_added": {
+    "Crypto": [
+      "Quote the asset's latest price with its date and time from a page dated the forecast day before any other figure; if only snippets older than 12 hours exist, say so and widen the range instead of treating them as the current level."
+    ]
+  },
+  "checklist_dropped": {},
+  "checklist_version": 5,
+  "saved_on": "2026-12-13"
+}
