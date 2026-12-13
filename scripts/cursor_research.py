@@ -54,6 +54,7 @@ from forecastlab.cursor_research import (  # noqa: E402
     claude_agent,
     cursor_agent,
     digest,
+    live_prices,
     load_checklists,
     load_settings,
     record_notes,
@@ -383,8 +384,9 @@ def show_digest(directories: list[str]) -> None:
     for name in directories:
         directory = ROOT / name
         data: dict[str, Any] = json.loads((directory / RESEARCH_FILE).read_text())
+        live = live_prices(directory)
         for task in tasks(directory):
-            text = digest(data, task["id"], task, today)
+            text = digest(data, task["id"], task, today, live.get(task["id"]))
             related = related_forecasts(history, task, today) if task["id"] in data.get("findings", {}) else ""
             print(f"## {task['id']}: {task['question']}\n{text}\n" + (f"{related}\n" if related else ""))
 

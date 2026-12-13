@@ -870,11 +870,26 @@ def _resolution_lines(found: dict[str, Any]) -> list[str]:
     return ["Resolution rules:"] + [f"  {label}: {value}" for label, value in rows] if rows else []
 
 
-def digest(data: dict[str, Any], qid: str, task: dict[str, str] | None = None, today: str = "") -> str:
+LIVE_PRICES_FILE = "live_prices.json"
+
+
+def live_prices(directory: Path) -> dict[str, dict[str, Any]]:
+    """{question id: entry} from the day's live_prices.json (the daily run's `prices` step), {} when there is none."""
+    path = directory / LIVE_PRICES_FILE
+    try:
+        return dict(json.loads(path.read_text()).get("questions") or {}) if path.exists() else {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def digest(data: dict[str, Any], qid: str, task: dict[str, str] | None = None, today: str = "",
+           live: dict[str, Any] | None = None) -> str:
     """The evidence for one question as a short text for the forecaster: facts, base rate, what differs now, gaps, sources.
 
     With the question's ``task``, a count/total question opens with its live tally and projection (or a warning that
     none was found) and an asset-price question gets one price-math reference line, both before the facts.
+    With ``live`` (this question's entry in the day's live_prices.json) a crypto price question opens with the
+    price math from live hourly candles instead of the researcher's price read.
     """
     sources = data.get("sources", {}).get(qid, [])
     found = data.get("findings", {}).get(qid)
@@ -882,7 +897,12 @@ def digest(data: dict[str, Any], qid: str, task: dict[str, str] | None = None, t
         why = data.get("failed", {}).get(qid)
         return f"No research for this question: SKIP it ({why})." if why else "No research for this question."
     lines = []
-    if task:
+    if live:
+        try:
+            lines = [live_counts.live_price_line(live)]
+        except Exception:  # noqa: BLE001 -- the digest must always print
+            lines = []
+    if task and not lines:
         try:
             lines = live_counts.digest_head(found, task, today or f"{datetime.now(UTC):%Y-%m-%d}")
         except Exception:  # noqa: BLE001 -- the digest must always print
