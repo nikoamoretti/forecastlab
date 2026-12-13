@@ -1,34 +1,34 @@
 {
   "calibration": {
-    "as_of": "2026-12-12",
-    "intercept": 0.175944,
-    "results": 384,
-    "slope": 0.650252
+    "as_of": "2026-12-13",
+    "intercept": 0.168773,
+    "results": 387,
+    "slope": 0.651136
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20672232444540417,
+      "brier": 0.20608068748792377,
       "coin_flip_brier": 0.25,
       "forecasts": 494,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-11",
       "method": "combined_median_v1",
-      "resolved": 391,
-      "right": 269,
+      "resolved": 393,
+      "right": 271,
       "toss_ups": 8,
       "wrong": 114
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.2025261658031088,
+      "brier": 0.20166907216494848,
       "coin_flip_brier": 0.25,
       "forecasts": 489,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-11",
       "method": "claude_code_forecaster_v1",
-      "resolved": 386,
-      "right": 259,
+      "resolved": 388,
+      "right": 261,
       "toss_ups": 13,
       "wrong": 114
     },
@@ -47,14 +47,14 @@
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.16581969690905385,
+      "brier": 0.16459104942248856,
       "coin_flip_brier": 0.25,
       "forecasts": 211,
       "label": "Learned model",
       "last_forecast_on": "2026-12-11",
       "method": "learned_model_v1",
-      "resolved": 130,
-      "right": 99,
+      "resolved": 131,
+      "right": 100,
       "toss_ups": 0,
       "wrong": 31
     },
@@ -216,40 +216,40 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.1961915595166497,
+      "brier": 0.1949868230608771,
       "coin_flip_brier": 0.25,
       "forecasts": 264,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-11",
       "method": "claude_calibrated_v1",
-      "resolved": 177,
-      "right": 134,
+      "resolved": 179,
+      "right": 136,
       "toss_ups": 0,
       "wrong": 43
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16775790784982936,
+      "brier": 0.16720396938775509,
       "coin_flip_brier": 0.25,
       "forecasts": 359,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-11",
       "method": "market_price_v1",
-      "resolved": 293,
-      "right": 221,
+      "resolved": 294,
+      "right": 222,
       "toss_ups": 0,
       "wrong": 72
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
-      "brier": 0.13742517293103448,
+      "brier": 0.1360034913559322,
       "coin_flip_brier": 0.25,
       "forecasts": 64,
       "label": "Manifold (benchmark)",
       "last_forecast_on": "2026-11-30",
       "method": "manifold_price_v1",
-      "resolved": 58,
-      "right": 45,
+      "resolved": 59,
+      "right": 46,
       "toss_ups": 0,
       "wrong": 13
     },
@@ -267,25 +267,25 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-12",
+  "generated_on": "2026-12-13",
   "learned_model": {
-    "as_of": "2026-12-12",
-    "intercept": 0.008432,
-    "results": 352,
-    "slope": 0.94326,
+    "as_of": "2026-12-13",
+    "intercept": 0.004532,
+    "results": 355,
+    "slope": 0.949072,
     "weights": {
-      "Crypto": -0.416045,
-      "Economy": -0.179783,
-      "Politics": -0.258134,
-      "Tech": 0.514783,
-      "World": -0.319082
+      "Crypto": -0.418722,
+      "Economy": -0.180188,
+      "Politics": -0.277461,
+      "Tech": 0.515714,
+      "World": -0.318518
     }
   },
   "learning": {
     "causes": [
       {
         "cause": "unlucky",
-        "count": 41
+        "count": 47
       },
       {
         "cause": "wrong_base_rate",
@@ -293,11 +293,11 @@
       },
       {
         "cause": "overconfident",
-        "count": 14
+        "count": 18
       },
       {
         "cause": "stale_data",
-        "count": 11
+        "count": 13
       },
       {
         "cause": "other",
@@ -320,7 +320,8 @@
             "Give the current price's distance from the threshold in percent and in multiples of the 30-day realised daily range, the hours left in the window, and any scheduled event inside it (ETF flow data, central-bank decision, token unlock, court date).",
             "For a running total, count or status (sale commitments, tally, events so far), find the latest figure from the official page or on-chain source and quote it with its date and time before anything else; if none from the last 48 hours exists, say so and widen the range.",
             "For a touch (hit or dip) question, state the touch chance as about twice the chance of ending beyond the level, from the last 20 days' realised volatility, and do not go below it without naming a concrete reason.",
-            "For a price-above or price-below question more than one day ahead, give the chance from the last 7 days' realised daily volatility as well as the 30-day figure, and count how often a move of the needed size happened over the same number of days in the last 90 days; if the exchange's price or daily closes cannot be opened, say so first instead of taking the level from a news report."
+            "For a price-above or price-below question more than one day ahead, give the chance from the last 7 days' realised daily volatility as well as the 30-day figure, and count how often a move of the needed size happened over the same number of days in the last 90 days; if the exchange's price or daily closes cannot be opened, say so first instead of taking the level from a news report.",
+            "Quote the asset's latest price with its date and time from a page dated the forecast day before any other figure; if only snippets older than 12 hours exist, say so and widen the range instead of treating them as the current level."
           ],
           "topic": "Crypto"
         },
@@ -370,29 +371,85 @@
           "topic": "World"
         }
       ],
-      "updated": "2026-12-06"
+      "updated": "2026-12-13"
     },
     "first_review": "2026-11-01",
-    "last_review": "2026-12-06",
+    "last_review": "2026-12-13",
     "latest": {
       "added": {
-        "Politics": [
-          "For a question on whether a named person will say a phrase or meet another person, count how often it happened on the last 5 to 10 comparable occasions from transcripts or dated reports, and state the count with the occasions listed; if no transcript or dated report opens, say plainly that the rate is uncounted."
+        "Crypto": [
+          "Quote the asset's latest price with its date and time from a page dated the forecast day before any other figure; if only snippets older than 12 hours exist, say so and widen the range instead of treating them as the current level."
         ]
       },
-      "dropped": {
-        "Politics": [
-          "List the latest polls from at least three pollsters, independent and government-aligned ones included, with fieldwork dates and sample sizes, and the polling error in the country's last two elections measured against the electoral board's official results."
-        ]
-      },
-      "misses": 11,
-      "reviewed_on": "2026-12-06",
-      "summary": "Eleven misses: unlucky 4, overconfident 3, wrong_base_rate 2, other 2. Five were confident misses (75% or more on the wrong side); none clearly lacked the latest figure, though two Politics misses shared uncounted base rates, so one Politics item is added."
+      "dropped": {},
+      "misses": 12,
+      "reviewed_on": "2026-12-13",
+      "summary": "Seven of twelve misses were crypto price questions: four from day-old or unverified spot levels in a falling week, the rest tail chances set too thin or plain bad luck."
     },
-    "misses_reviewed": 102,
-    "reviews": 7
+    "misses_reviewed": 114,
+    "reviews": 8
   },
   "questions": [
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.9
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-07T12:42:33+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.9,
+          "rationale": "Binance BTCUSDT 1m candle read 47,727 at 10:40 UTC on 2026-12-07 (https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=3), about 16% above 40,000, with about 6.3 days left to the Dec 13 noon ET candle. Only 0.78% of 6-day Coinbase windows since mid-2024 fell 16% (https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400), but 30-day volatility is 4.3-5% and BTC fell from 59.6k to 43.0k in four days. Slightly below the Dec 11 threshold forecast because of the longer horizon and the FOMC (Dec 9) and CPI (Dec 10) events.",
+          "sources": [
+            "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=3",
+            "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400",
+            "https://www.theblock.co/news/markets/2026-12-04-bitcoin-falls-under-49000-first-time-february-2024-liquidations-near-1-billion-450679",
+            "https://www.federalreserve.gov/newsevents/2026-december.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-07",
+          "claude": 0.9,
+          "claude_weight": -0.293181,
+          "intercept": 0.051669,
+          "market": 0.93,
+          "method": "learned_model_v1",
+          "probability": 0.930237,
+          "results": 320,
+          "slope": 0.937289
+        },
+        {
+          "as_of": "2026-12-07",
+          "intercept": 0.193765,
+          "method": "claude_calibrated_v1",
+          "probability": 0.840457,
+          "raw": 0.9,
+          "results": 351,
+          "slope": 0.668056
+        },
+        {
+          "made_at": "2026-12-07T10:30:49.644793+00:00",
+          "method": "market_price_v1",
+          "probability": 0.93
+        }
+      ],
+      "id": "polymarket-7638286",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-13",
+      "scored": true,
+      "source": "prospective_markets_20261207",
+      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-13-2026",
+      "status": "resolved",
+      "title": "Will the price of Bitcoin be above $40,000 on December 13?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
     {
       "actual": "Polymarket: No",
       "call": {
@@ -8590,6 +8647,56 @@
       "status": "resolved",
       "title": "Will Getty Images (GETY) beat quarterly earnings?",
       "topic": "Economy",
+      "verdict": "right"
+    },
+    {
+      "actual": "Manifold: No",
+      "call": {
+        "members": 1,
+        "method": "claude_corrected_call_v1",
+        "probability": 0.388949
+      },
+      "detail": "Based on the paper and my opinion on it which I will also partially base on the discourse / other people's reaction to it, as I am not an expert.\n\nWill I find it to be true that neural networks are already clean?",
+      "forecasts": [
+        {
+          "made_at": "2026-11-06T12:40:43+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.25,
+          "rationale": "The resolver is a non-expert who will weigh the paper and the discourse. For yes: the Goodfire essay (https://already-clean.goodfire.com/, revised 2026-10-30) reports 76% held-out success, about 70% of GPT-2 XL neurons looking like one thing and a Qwen3-32B audit with 90% single-job poles, and Cammarata has MIT Technology Review's backing (2026-10-19). Against: the authors say the title overstates the evidence and put themselves at maybe 85% on a change of kind, Gorton (2026-10-20) failed to replicate the canonical cases, and Batutin (2026-10-19) found 84% of random-init neurons labelled single-job, a noise-floor problem. The companion paper is not out, and earlier papers all treated neurons as polysemantic, so a firm yes by 2026-11-15 looks less likely than not.",
+          "sources": [
+            "https://already-clean.goodfire.com/",
+            "https://livgorton.com/already-clean-thoughts/",
+            "https://andriybatutin.substack.com/p/we-tried-to-confirm-neural-networks",
+            "https://www.technologyreview.com/2026/10/19/1147149/we-were-looking-at-it-wrong-the-explosive-claim-thats-upended-the-ai-world/",
+            "https://transluce.org/neuron-circuits"
+          ]
+        },
+        {
+          "as_of": "2026-11-06",
+          "intercept": 0.348975,
+          "method": "claude_calibrated_v1",
+          "probability": 0.388949,
+          "raw": 0.25,
+          "results": 189,
+          "slope": 0.728837
+        },
+        {
+          "made_at": "2026-11-06T10:23:48.311924+00:00",
+          "method": "manifold_price_v1",
+          "probability": 0.2314
+        }
+      ],
+      "id": "manifold-RZUdPgyPN5",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-11-15",
+      "scored": true,
+      "source": "prospective_markets_20261106",
+      "source_url": "https://manifold.markets/Bayesian/are-neural-networks-already-clean",
+      "status": "resolved",
+      "title": "Are neural networks already clean?",
+      "topic": "Tech",
       "verdict": "right"
     },
     {
@@ -25510,56 +25617,6 @@
     {
       "actual": null,
       "call": {
-        "members": 1,
-        "method": "claude_corrected_call_v1",
-        "probability": 0.388949
-      },
-      "detail": "Based on the paper and my opinion on it which I will also partially base on the discourse / other people's reaction to it, as I am not an expert.\n\nWill I find it to be true that neural networks are already clean?",
-      "forecasts": [
-        {
-          "made_at": "2026-11-06T12:40:43+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.25,
-          "rationale": "The resolver is a non-expert who will weigh the paper and the discourse. For yes: the Goodfire essay (https://already-clean.goodfire.com/, revised 2026-10-30) reports 76% held-out success, about 70% of GPT-2 XL neurons looking like one thing and a Qwen3-32B audit with 90% single-job poles, and Cammarata has MIT Technology Review's backing (2026-10-19). Against: the authors say the title overstates the evidence and put themselves at maybe 85% on a change of kind, Gorton (2026-10-20) failed to replicate the canonical cases, and Batutin (2026-10-19) found 84% of random-init neurons labelled single-job, a noise-floor problem. The companion paper is not out, and earlier papers all treated neurons as polysemantic, so a firm yes by 2026-11-15 looks less likely than not.",
-          "sources": [
-            "https://already-clean.goodfire.com/",
-            "https://livgorton.com/already-clean-thoughts/",
-            "https://andriybatutin.substack.com/p/we-tried-to-confirm-neural-networks",
-            "https://www.technologyreview.com/2026/10/19/1147149/we-were-looking-at-it-wrong-the-explosive-claim-thats-upended-the-ai-world/",
-            "https://transluce.org/neuron-circuits"
-          ]
-        },
-        {
-          "as_of": "2026-11-06",
-          "intercept": 0.348975,
-          "method": "claude_calibrated_v1",
-          "probability": 0.388949,
-          "raw": 0.25,
-          "results": 189,
-          "slope": 0.728837
-        },
-        {
-          "made_at": "2026-11-06T10:23:48.311924+00:00",
-          "method": "manifold_price_v1",
-          "probability": 0.2314
-        }
-      ],
-      "id": "manifold-RZUdPgyPN5",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-11-15",
-      "scored": true,
-      "source": "prospective_markets_20261106",
-      "source_url": "https://manifold.markets/Bayesian/are-neural-networks-already-clean",
-      "status": "pending",
-      "title": "Are neural networks already clean?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
         "claude": 0.92,
         "market": 0.9474,
         "max_move": 0.0,
@@ -25709,66 +25766,6 @@
       "status": "pending",
       "title": "Will weekly U.S. jobless claims for the week ending Dec 5, 2026 come in above 181,000 claims?",
       "topic": "Jobs",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.9
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-07T12:42:33+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.9,
-          "rationale": "Binance BTCUSDT 1m candle read 47,727 at 10:40 UTC on 2026-12-07 (https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=3), about 16% above 40,000, with about 6.3 days left to the Dec 13 noon ET candle. Only 0.78% of 6-day Coinbase windows since mid-2024 fell 16% (https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400), but 30-day volatility is 4.3-5% and BTC fell from 59.6k to 43.0k in four days. Slightly below the Dec 11 threshold forecast because of the longer horizon and the FOMC (Dec 9) and CPI (Dec 10) events.",
-          "sources": [
-            "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=3",
-            "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400",
-            "https://www.theblock.co/news/markets/2026-12-04-bitcoin-falls-under-49000-first-time-february-2024-liquidations-near-1-billion-450679",
-            "https://www.federalreserve.gov/newsevents/2026-december.htm"
-          ]
-        },
-        {
-          "as_of": "2026-12-07",
-          "claude": 0.9,
-          "claude_weight": -0.293181,
-          "intercept": 0.051669,
-          "market": 0.93,
-          "method": "learned_model_v1",
-          "probability": 0.930237,
-          "results": 320,
-          "slope": 0.937289
-        },
-        {
-          "as_of": "2026-12-07",
-          "intercept": 0.193765,
-          "method": "claude_calibrated_v1",
-          "probability": 0.840457,
-          "raw": 0.9,
-          "results": 351,
-          "slope": 0.668056
-        },
-        {
-          "made_at": "2026-12-07T10:30:49.644793+00:00",
-          "method": "market_price_v1",
-          "probability": 0.93
-        }
-      ],
-      "id": "polymarket-7638286",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-13",
-      "scored": true,
-      "source": "prospective_markets_20261207",
-      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-13-2026",
-      "status": "pending",
-      "title": "Will the price of Bitcoin be above $40,000 on December 13?",
-      "topic": "Crypto",
       "verdict": null
     },
     {
@@ -31232,7 +31229,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20672232444540417,
+    "brier": 0.20608068748792377,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -31251,15 +31248,15 @@
       {
         "about": "On Tech questions, move up to 10 points from the market\u2019s price toward Claude\u2019s forecast.",
         "before": {
-          "dates": 9,
-          "difference": -0.017954022,
+          "dates": 10,
+          "difference": -0.017086020000000007,
           "interval": [
-            -0.033498,
-            0.00779
+            -0.031892,
+            0.007799
           ],
-          "market": 0.13318979766666666,
-          "questions": 30,
-          "rule": 0.11523577566666666
+          "market": 0.13062064161290324,
+          "questions": 31,
+          "rule": 0.11353462161290323
         },
         "counted": {
           "dates": 14,
@@ -31281,27 +31278,27 @@
       {
         "about": "On every question, move up to 10 points from the market\u2019s price toward Claude\u2019s forecast.",
         "before": {
-          "dates": 29,
-          "difference": 0.013064264908256906,
+          "dates": 30,
+          "difference": 0.013045496757990882,
           "interval": [
-            0.004434,
-            0.020422
+            0.004409,
+            0.020425
           ],
-          "market": 0.150555532706422,
-          "questions": 218,
-          "rule": 0.1636197976146789
+          "market": 0.15011256662100456,
+          "questions": 219,
+          "rule": 0.16315806337899544
         },
         "counted": {
-          "dates": 28,
-          "difference": -0.0011792508088235287,
+          "dates": 29,
+          "difference": -0.0011334168613138518,
           "interval": [
-            -0.006482,
-            0.004409
+            -0.006607,
+            0.004474
           ],
-          "market": 0.17909224926470588,
+          "market": 0.17782077299270072,
           "meets_bar": false,
-          "questions": 136,
-          "rule": 0.17791299845588235
+          "questions": 137,
+          "rule": 0.17668735613138686
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -31346,16 +31343,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 27,
-          "difference": -3.0670110499980696e-05,
+          "dates": 28,
+          "difference": -3.0688841190840144e-05,
           "interval": [
-            -0.006461,
-            0.005251
+            -0.00642,
+            0.005604
           ],
-          "market": 0.1725593896153846,
+          "market": 0.1712795469465649,
           "meets_bar": false,
-          "questions": 130,
-          "rule": 0.17252871950488463
+          "questions": 131,
+          "rule": 0.17124885810537405
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -31363,7 +31360,7 @@
         "status": "testing"
       }
     ],
-    "pending": 98,
+    "pending": 96,
     "progress": {
       "changes": [
         {
@@ -31393,14 +31390,18 @@
         {
           "date": "2026-12-07",
           "label": "Every Tech question"
+        },
+        {
+          "date": "2026-12-14",
+          "label": "Live crypto prices"
         }
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.20226808510638297,
-          "market": 0.1742909883687943,
-          "ours": 0.1997487006215532,
-          "questions": 141
+          "claude": 0.19994615384615386,
+          "market": 0.17226206517482517,
+          "ours": 0.19808285393174824,
+          "questions": 143
         },
         "before": {
           "claude": 0.20093849765258218,
@@ -31448,11 +31449,11 @@
           "wrong": 34
         },
         {
-          "claude": 0.16052000000000002,
-          "market": 0.12298449366666667,
-          "ours": 0.1641017036421667,
-          "questions": 30,
-          "right": 22,
+          "claude": 0.15735806451612905,
+          "market": 0.12074454096774194,
+          "ours": 0.1636881430279355,
+          "questions": 31,
+          "right": 23,
           "start": "2026-11-02",
           "wrong": 7
         },
@@ -31493,18 +31494,18 @@
           "wrong": 15
         },
         {
-          "claude": 0.04335,
-          "market": 0.04287525,
-          "ours": 0.04335,
-          "questions": 4,
-          "right": 4,
+          "claude": 0.03668,
+          "market": 0.0352802,
+          "ours": 0.03668,
+          "questions": 5,
+          "right": 5,
           "start": "2026-12-07",
           "wrong": 0
         }
       ]
     },
-    "resolved": 391,
-    "right": 269,
+    "resolved": 393,
+    "right": 271,
     "second_look_check": {
       "call": null,
       "claude": null,
@@ -31516,17 +31517,17 @@
     "total": 497,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.2014680790960452,
-      "claude_questions": 354,
-      "market": 0.16151879104519773,
-      "ours": 0.2018039316035,
-      "questions": 354,
+      "claude": 0.20053988764044944,
+      "claude_questions": 356,
+      "market": 0.16077555615168537,
+      "ours": 0.20112323907932586,
+      "questions": 356,
       "since_anchored": {
-        "claude": 0.20815073529411765,
+        "claude": 0.2067043795620438,
         "date": "2026-11-10",
-        "market": 0.17909224926470588,
-        "ours": 0.20386127867647058,
-        "questions": 136
+        "market": 0.17782077299270072,
+        "ours": 0.20244623284671534,
+        "questions": 137
       }
     },
     "wrong": 114
