@@ -1695,3 +1695,27 @@ def test_the_miss_review_export_ignores_the_second_look(tmp_path: Path) -> None:
     assert [m["rationale"] for m in packet["misses"]] == ["Why wrong.", "Why big.", "Why late."]
     assert [q["id"] for q, _ in miss_review.misses(track)] == ["wrong", "big", "late"]
     assert all(mine["method"] == CLAUDE for _, mine in miss_review.misses(track))
+
+
+def test_digest_opens_a_crypto_price_question_with_live_price_math_instead_of_the_research_price() -> None:
+    task = {"id": "p1", "question": "Will the price of Bitcoin be above $52,000 on December 7?", "criteria": "",
+            "resolves_on": "2026-12-07", "topic": "Crypto"}
+    spot = {"price": 61000.0, "read_at": "2026-12-01T09:00Z", "daily_vol": 0.03}
+    data = {"sources": {"p1": []}, "findings": {"p1": {"facts": [], "uncertainties": [], "spot": spot}}}
+    research_only = cr.digest(data, "p1", task, "2026-12-03")
+    assert research_only.startswith("Price math")
+    live = {"asset": "BTC", "kind": "above", "threshold": 52000.0, "probability": 0.31, "spot": 50900.0,
+            "spot_at": "2026-12-03T12:00Z", "daily_vol": 0.024, "settles_at": "2026-12-07T17:00Z", "already_touched": False}
+    lines = cr.digest(data, "p1", task, "2026-12-03", live).splitlines()
+    assert lines[0].startswith("LIVE PRICE MATH: 31% that this resolves yes. BTC was 50,900 at 2026-12-03T12:00Z")
+    assert not any(line.startswith("Price math") for line in lines)
+    touched = cr.digest(data, "p1", task, "2026-12-03", {**live, "probability": 1.0, "already_touched": True})
+    assert "has already traded through 52,000" in touched.splitlines()[0]
+
+
+def test_live_prices_reads_the_day_file_and_ignores_a_missing_or_broken_one(tmp_path) -> None:
+    assert cr.live_prices(tmp_path) == {}
+    (tmp_path / "live_prices.json").write_text('{"questions": {"p1": {"probability": 0.4}}}')
+    assert cr.live_prices(tmp_path) == {"p1": {"probability": 0.4}}
+    (tmp_path / "live_prices.json").write_text("not json")
+    assert cr.live_prices(tmp_path) == {}

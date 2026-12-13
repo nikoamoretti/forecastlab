@@ -14,7 +14,8 @@ Every probability is computed twice: at the moment Claude forecast, and at the m
 was captured (so the comparison with the market uses the same information time). No prediction-market
 price is an input; the market's Brier score is printed for comparison only, as totals.
 
-Decided questions only. Prints totals only. Standard library only.
+Decided questions only. Prints totals only. Standard library only. The pricing itself is forecastlab.price_model.hourly_probability, the function the
+daily run's `prices` step uses (scripts/live_prices.py).
 
     python scripts/backtest_price_model_hourly.py [--out artifacts/replay]
 """
@@ -22,11 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
-import re
 import sys
-import time
-import urllib.request
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -35,120 +32,21 @@ sys.path.insert(0, str(ROOT / "packages" / "forecasting"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import replay  # noqa: E402
+from live_prices import COINBASE, fetch_hourly  # noqa: E402
 
-from forecastlab.price_model import (  # noqa: E402
-    ABOVE,
-    CRYPTO,
-    TOUCH_DOWN,
-    TOUCH_UP,
-    ParsedQuestion,
-    barrier_hit_probability,
-    parse_question,
-    terminal_above_probability,
-)
+from forecastlab.price_model import CRYPTO, ParsedQuestion, hourly_probability, parse_question  # noqa: E402
 
-UA = {"User-Agent": "Mozilla/5.0 (forecastlab replay backtest)"}
-COINBASE = {"BTC": "BTC-USD", "ETH": "ETH-USD", "SOL": "SOL-USD", "XRP": "XRP-USD"}
 CLIP = (0.02, 0.98)
-HOUR = 3600
 OWN_CALL_FROM = date(2026, 11, 23)
 
 
-def _get(url: str, timeout: int = 60, tries: int = 4) -> bytes:
-    for i in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-                return r.read()
-        except Exception:  # noqa: BLE001
-            if i == tries - 1:
-                raise
-            time.sleep(3 * (i + 1))
-    raise AssertionError
-
-
-def fetch_hourly(product: str, start: datetime, end: datetime) -> dict[int, tuple[float, float, float]]:
-    """{hour start (unix seconds): (low, high, close)}; Coinbase returns at most 300 candles per call."""
-    bars: dict[int, tuple[float, float, float]] = {}
-    cur = start
-    while cur < end:
-        stop = min(cur + timedelta(hours=290), end)
-        url = (f"https://api.exchange.coinbase.com/products/{product}/candles?granularity=3600"
-               f"&start={cur.strftime('%Y-%m-%dT%H:%M:%SZ')}&end={stop.strftime('%Y-%m-%dT%H:%M:%SZ')}")
-        for ts, low, high, _open, close, _vol in json.loads(_get(url)):
-            bars[int(ts)] = (float(low), float(high), float(close))
-        cur = stop
-        time.sleep(0.4)
-    return bars
-
-
-def _first_sunday(year: int, month: int, nth: int) -> date:
-    d = date(year, month, 1)
-    d += timedelta(days=(6 - d.weekday()) % 7)
-    return d + timedelta(weeks=nth - 1)
-
-
-def new_york_offset(day: date) -> int:
-    """Hours New York is behind UTC on that day (4 in summer time, 5 in winter)."""
-    return 4 if _first_sunday(day.year, 3, 2) <= day < _first_sunday(day.year, 11, 1) else 5
-
-
-def ny(day: date, hour: int, minute: int = 0) -> datetime:
-    return datetime(day.year, day.month, day.day, hour, minute, tzinfo=UTC) + timedelta(hours=new_york_offset(day))
-
-
-def _days(a: datetime, b: datetime) -> float:
-    return (b - a).total_seconds() / 86400
-
-
-def daily_vol(closes: list[float]) -> float | None:
-    r = [math.log(b / a) for a, b in zip(closes, closes[1:], strict=False) if a > 0 and b > 0]
-    if len(r) < 48:
+def probability(q: ParsedQuestion, bars: dict, at: datetime, vol_days: int) -> dict | None:
+    found = hourly_probability(q, bars, at, vol_days)
+    if found is None:
         return None
-    mean = sum(r) / len(r)
-    return math.sqrt(sum((x - mean) ** 2 for x in r) / (len(r) - 1)) * math.sqrt(24)
-
-
-def probability(q: ParsedQuestion, bars: dict[int, tuple[float, float, float]], at: datetime, vol_days: int) -> dict | None:
-    """Model probability with only candles that closed before `at`."""
-    cutoff = int(at.timestamp()) - HOUR  # the candle starting here closes at `at`
-    hours = sorted(t for t in bars if t <= cutoff)
-    if not hours or cutoff - hours[-1] > 3 * HOUR:
-        return None
-    spot_t = datetime.fromtimestamp(hours[-1] + HOUR, UTC)
-    spot = bars[hours[-1]][2]
-    window = [bars[t][2] for t in hours if t > hours[-1] - vol_days * 24 * HOUR]
-    sigma = daily_vol(window)
-    if not sigma:
-        return None
-    out = {"spot": spot, "spot_age_h": round(_days(spot_t, at) * 24, 2), "daily_vol": round(sigma, 5)}
-    if q.kind in (TOUCH_UP, TOUCH_DOWN):
-        up = q.kind == TOUCH_UP
-        opens, closes = ny(q.window_start, 0), ny(q.window_end, 23, 59) + timedelta(minutes=1)
-        seen = [bars[t] for t in hours if t >= int(opens.timestamp())]
-        if (up and any(h >= q.threshold for _l, h, _c in seen)) or (not up and any(lo <= q.threshold for lo, _h, _c in seen)):
-            return {**out, "p": 1.0, "already": True}
-        if spot_t >= opens:
-            p = barrier_hit_probability(spot, q.threshold, sigma, max(_days(spot_t, closes), 1e-4), up)
-        else:  # the window opens later: average the touch probability over the price at the opening
-            t_gap, t_in = _days(spot_t, opens), max(_days(opens, closes), 1e-4)
-            s = sigma * math.sqrt(t_gap)
-            total = wsum = 0.0
-            for i in range(-20, 21):
-                z = i * 0.15
-                w = math.exp(-0.5 * z * z)
-                s0 = spot * math.exp(-0.5 * sigma * sigma * t_gap + s * z)
-                total += w * barrier_hit_probability(s0, q.threshold, sigma, t_in, up)
-                wsum += w
-            p = total / wsum
-        return {**out, "p": p}
-    settle = ny(q.window_end, 12)
-    above = terminal_above_probability(spot, q.threshold, sigma, max(_days(spot_t, settle), 1e-4))
-    return {**out, "p": above if q.kind == ABOVE else 1.0 - above}
-
-
-def normalize(title: str) -> str:
-    t = re.sub(r"\bless than\b", "below", title, flags=re.I)
-    return re.sub(r"\b(greater|more|higher) than\b", "above", t, flags=re.I)
+    spot_at = datetime.strptime(found["spot_at"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC)
+    return {**found, "p": found["probability"], "spot_age_h": round((at - spot_at).total_seconds() / 3600, 2),
+            "already": found["already_touched"]}
 
 
 def brier(pairs: list[tuple[float, int]]) -> float:
@@ -190,7 +88,7 @@ def main() -> int:
     for r in replay.load_questions():
         if r["claude"] is None or not r["forecast_day"]:
             continue
-        pq = parse_question(normalize(r["title"]), r["detail"], date.fromisoformat(r["forecast_day"]))
+        pq = parse_question(r["title"], r["detail"], date.fromisoformat(r["forecast_day"]))
         when = made.get(r["id"], {}).get(replay.CLAUDE)
         if pq is None or pq.calendar != CRYPTO or pq.asset not in COINBASE or not when:
             continue
@@ -205,7 +103,7 @@ def main() -> int:
     last = max(max(t for t in (c, m) if t) for _r, _q, c, m in todo) + timedelta(hours=1)  # nothing after a forecast is used
     history = {}
     for asset in sorted({pq.asset for _r, pq, _c, _m in todo}):
-        history[asset] = fetch_hourly(COINBASE[asset], first.replace(minute=0, second=0, microsecond=0), last)
+        history[asset] = fetch_hourly(COINBASE[asset], first, last)
         print(f"{asset}: {len(history[asset])} hourly candles", flush=True)
 
     rows, probs, skipped = [], {}, 0

@@ -59,7 +59,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "packages" / "forecasting"))
 sys.path.insert(0, str(ROOT / "apps" / "api"))
 
-from forecastlab.cursor_research import digest  # noqa: E402
+from forecastlab.cursor_research import digest, live_prices  # noqa: E402
 from forecastlab.live_counts import NO_TALLY  # noqa: E402
 from forecastlab.market_questions import (  # noqa: E402
     DAILY_LIMIT,
@@ -314,6 +314,7 @@ def second_look_export(directory: Path, out: Path, topics: set[str] | None = Non
         raise SystemExit(f"{out}: the packet contains market prices; write it outside artifacts/ and do not commit it")
     eligible, _, research = _second_look_pool(directory, topics)
     day = today or f"{utcnow():%Y-%m-%d}"
+    live = live_prices(directory)
     packet = []
     gaps = 0
     for qid, question in eligible.items():
@@ -325,7 +326,7 @@ def second_look_export(directory: Path, out: Path, topics: set[str] | None = Non
                 "resolves_on": question["resolution_date"], "topic": question["topic"]}
         packet.append({
             "id": qid, "question": question["question"], "resolution_criteria": question["resolution_criteria"],
-            "topic": question["topic"], "resolves_on": question["resolution_date"], "digest": digest(research, qid, task, day),
+            "topic": question["topic"], "resolves_on": question["resolution_date"], "digest": digest(research, qid, task, day, live.get(qid)),
             "first_forecast": {"probability": claude["probability"], "rationale": claude.get("rationale", "")},
             "market_price": price["probability"]})
     out.parent.mkdir(parents=True, exist_ok=True)

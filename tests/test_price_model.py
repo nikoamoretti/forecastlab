@@ -132,3 +132,67 @@ def test_probability_below_is_complement_and_future_window():
     pf = price_model_probability(fut, 80000, date(2026, 10, 27), 0.03)
     pn = price_model_probability(now, 80000, date(2026, 10, 27), 0.03)
     assert 0 < pf < pn < 1
+
+
+# ---- hourly pricing at the moment of the forecast (the daily run's `prices` step) ----
+
+from datetime import UTC, datetime  # noqa: E402
+
+from forecastlab.price_model import hourly_probability, new_york_offset, settles_at  # noqa: E402
+
+
+def _hourly(price_at, start: datetime, hours: int) -> dict[int, tuple[float, float, float]]:
+    """Hourly candles from a function of the hour index: {start: (low, high, close)}."""
+    t0 = int(start.timestamp())
+    return {t0 + 3600 * i: (price_at(i) * 0.999, price_at(i) * 1.001, price_at(i)) for i in range(hours)}
+
+
+def test_less_than_and_greater_than_parse_as_below_and_above():
+    below = parse_question("Will the price of Bitcoin be less than $50,000 on December 5?", "", date(2026, 12, 3))
+    above = parse_question("Will Ethereum be greater than $1,500 on December 9?", "", date(2026, 12, 3))
+    assert (below.kind, below.threshold) == (BELOW, 50000.0)
+    assert (above.kind, above.threshold) == (ABOVE, 1500.0)
+
+
+def test_settle_times_follow_new_york_time():
+    assert (new_york_offset(date(2026, 10, 30)), new_york_offset(date(2026, 11, 2))) == (4, 5)
+    on_date = parse_question("Will the price of Bitcoin be above $52,000 on December 7?", "", date(2026, 12, 3))
+    assert settles_at(on_date) == datetime(2026, 12, 7, 17, 0, tzinfo=UTC)  # noon New York
+    window = parse_question("Will Solana dip to $60 November 30-December 6?", "", date(2026, 12, 3))
+    assert settles_at(window) == datetime(2026, 12, 7, 5, 0, tzinfo=UTC)  # midnight New York ending Dec 6
+
+
+def test_hourly_probability_reads_only_candles_closed_before_the_forecast():
+    random.seed(7)
+    start = datetime(2026, 11, 1, tzinfo=UTC)
+    path = [60000.0]
+    for _ in range(24 * 40):
+        path.append(path[-1] * math.exp(random.gauss(0, 0.005)))
+    bars = _hourly(lambda i: path[i], start, len(path))
+    at = datetime(2026, 12, 3, 12, 40, tzinfo=UTC)
+    q = parse_question("Will the price of Bitcoin be above $52,000 on December 7?", "", at.date())
+    found = hourly_probability(q, bars, at)
+    last = int(datetime(2026, 12, 3, 11, 0, tzinfo=UTC).timestamp())  # the 11:00 candle closes at 12:00
+    assert found["spot"] == bars[last][2] and found["spot_at"] == "2026-12-03T12:00Z"
+    assert 0.015 < found["daily_vol"] < 0.035  # 0.5% an hour is about 2.4% a day
+    assert found["settles_at"] == "2026-12-07T17:00Z"
+    # a much lower or higher threshold is near certain either way, and later candles change nothing
+    low = parse_question("Will the price of Bitcoin be above $5,000 on December 7?", "", at.date())
+    high = parse_question("Will the price of Bitcoin be above $500,000 on December 7?", "", at.date())
+    assert hourly_probability(low, bars, at)["probability"] > 0.99
+    assert hourly_probability(high, bars, at)["probability"] < 0.01
+    later = {**bars, last + 3600: (1.0, 1e9, 1e9)}
+    assert hourly_probability(q, later, at) == found
+
+
+def test_hourly_probability_counts_a_touch_already_seen_and_gives_up_on_stale_candles():
+    start = datetime(2026, 11, 1, tzinfo=UTC)
+    bars = _hourly(lambda i: 100.0 - (5.0 if i == 24 * 30 else 0.0) + (i % 3), start, 24 * 33)  # one dip on Dec 1
+    at = datetime(2026, 12, 3, 12, 0, tzinfo=UTC)
+    dip = parse_question("Will Solana dip to $96 November 30-December 6?", "", at.date())
+    seen = hourly_probability(dip, bars, at)
+    assert seen["probability"] == 1.0 and seen["already_touched"] is True
+    deep = parse_question("Will Solana dip to $50 November 30-December 6?", "", at.date())
+    assert hourly_probability(deep, bars, at)["probability"] < 0.05
+    stale = {t: b for t, b in bars.items() if t < int(datetime(2026, 12, 2, tzinfo=UTC).timestamp())}
+    assert hourly_probability(deep, stale, at) is None
