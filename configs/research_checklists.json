@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "updated": "2026-12-06",
+  "version": 5,
+  "updated": "2026-12-13",
   "topics": {
     "Interest rates": [
       "For a yield or rate threshold, find the exact series the question resolves on (the Treasury's daily par yield curve or FRED DGS10) and list its last 10 daily values with dates from the official page; do not take the level from a news headline or a market-data summary.",
@@ -25,11 +25,12 @@
       "For a question on whether a named person will say a phrase or meet another person, count how often it happened on the last 5 to 10 comparable occasions from transcripts or dated reports, and state the count with the occasions listed; if no transcript or dated report opens, say plainly that the rate is uncounted."
     ],
     "Crypto": [
-      "For a question about touching a price, find the exact price source and timestamp convention in the rules (exchange, pair, 1-minute candle high or low, time zone) and the window's start and end, and report the lowest and highest price that source already printed inside the window.",
       "Give the current price's distance from the threshold in percent and in multiples of the 30-day realised daily range, the hours left in the window, and any scheduled event inside it (ETF flow data, central-bank decision, token unlock, court date).",
       "For a running total, count or status (sale commitments, tally, events so far), find the latest figure from the official page or on-chain source and quote it with its date and time before anything else; if none from the last 48 hours exists, say so and widen the range.",
       "For a touch (hit or dip) question, state the touch chance as about twice the chance of ending beyond the level, from the last 20 days' realised volatility, and do not go below it without naming a concrete reason.",
-      "For a price-above or price-below question more than one day ahead, give the chance from the last 7 days' realised daily volatility as well as the 30-day figure, and count how often a move of the needed size happened over the same number of days in the last 90 days; if the exchange's price or daily closes cannot be opened, say so first instead of taking the level from a news report."
+      "For a price-above or price-below question more than one day ahead, give the chance from the last 7 days' realised daily volatility as well as the 30-day figure, and count how often a move of the needed size happened over the same number of days in the last 90 days; if the exchange's price or daily closes cannot be opened, say so first instead of taking the level from a news report.",
+      "Quote the asset's latest price with its date and time from a page dated the forecast day before any other figure; if only snippets older than 12 hours exist, say so and widen the range instead of treating them as the current level.",
+      "If the price fell more than 5% over the last 3 days, treat the move as ongoing: size the chance of a further drop from the largest 3-day fall in the last 60 days, not from 30-day or 7-day volatility alone."
     ],
     "Jobs": [
       "Find the first-published (advance) values for the last 8 weekly releases from the Labor Department's own release, not later revisions, and count how many were strictly above the question's threshold; the question resolves on the first print for its week.",
