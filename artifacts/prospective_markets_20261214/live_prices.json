@@ -1,0 +1,41 @@
+{
+  "method": "forecastlab.price_model.hourly_probability (30-day volatility)",
+  "questions": {
+    "polymarket-7747373": {
+      "already_touched": false,
+      "asset": "BTC",
+      "daily_vol": 0.04278,
+      "kind": "above",
+      "probability": 0.8856,
+      "settles_at": "2026-12-18T17:00Z",
+      "spot": 46859.23,
+      "spot_at": "2026-12-14T12:00Z",
+      "threshold": 42000.0
+    },
+    "polymarket-7775521": {
+      "already_touched": false,
+      "asset": "BTC",
+      "daily_vol": 0.04278,
+      "kind": "above",
+      "probability": 0.8582,
+      "settles_at": "2026-12-19T17:00Z",
+      "spot": 46859.23,
+      "spot_at": "2026-12-14T12:00Z",
+      "threshold": 42000.0
+    },
+    "polymarket-7807924": {
+      "already_touched": false,
+      "asset": "BTC",
+      "daily_vol": 0.04278,
+      "kind": "touch_down",
+      "probability": 0.5878,
+      "settles_at": "2026-12-21T05:00Z",
+      "spot": 46859.23,
+      "spot_at": "2026-12-14T12:00Z",
+      "threshold": 44000.0
+    }
+  },
+  "read_at": "2026-12-14T12:39Z",
+  "skipped": {},
+  "source": "Coinbase hourly candles"
+}
