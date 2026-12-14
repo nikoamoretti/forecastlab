@@ -9,7 +9,7 @@ type Request = { id: string; text: string; asked_at: string; status: "waiting" |
 const EXAMPLES = [
   "Will NVIDIA announce an RTX 50 Super graphics card before March 31, 2027?",
   "Will the Fed cut interest rates at its December 2026 meeting?",
-  "Will Bitcoin trade above $150,000 on December 31, 2026?",
+  "Will the ceasefire between Israel and Iran still hold on March 31, 2027?",
 ];
 
 // The daily Claude run starts at 12:37 UTC on weekdays and its answers are on the site about 40 minutes later,

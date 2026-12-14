@@ -9,6 +9,8 @@ coverage matters; so does never posting a malformed forecast.
 Anything else (date, conditional, group of questions, malformed) is skipped and counted in the run log under
 `unsupported` with its type string, so we notice if one ever appears. The listing request sends `forecast_type` once
 per supported type. Questions are taken soonest closing first.
+Questions on crypto, or on which words someone will say, are skipped too (2026-12-14, owner's call) and listed in the
+run log under `skipped_not_wanted`.
 
 **Per run:** list open questions, skip those this account already forecast (and those that failed three times, see
 State), take up to 15 (and no more than 60 per rolling 24 hours, counted from our own forecast timestamps), process

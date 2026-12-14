@@ -847,6 +847,15 @@ def test_state_file_skips_after_three_failures(tmp_path: Path) -> None:
     assert not list(state.parent.glob("*.tmp"))
 
 
+def test_crypto_and_spoken_word_questions_are_never_researched() -> None:
+    crypto, speech, wanted = post(1), post(2), post(3)
+    crypto["question"]["title"] = "What will the price of Bitcoin be on December 31?"
+    speech["question"]["title"] = 'Will Trump say "tariff" in his address?'
+    fake = Fake([crypto, speech, wanted])
+    log = go(fake, RunConfig(question_workers=1))
+    assert [r["post_id"] for r in log["results"]] == [3] and log["skipped_not_wanted"] == [1, 2]
+
+
 def test_state_file_forgets_failures_of_questions_that_are_no_longer_open(tmp_path: Path) -> None:
     state = tmp_path / "state.json"
     state.write_text(json.dumps({"failures": {"1001": 2, "999999": 3}, "spend": []}))

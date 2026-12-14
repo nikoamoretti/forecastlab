@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "updated": "2026-12-13",
+  "version": 6,
+  "updated": "2026-12-14",
   "topics": {
     "Interest rates": [
       "For a yield or rate threshold, find the exact series the question resolves on (the Treasury's daily par yield curve or FRED DGS10) and list its last 10 daily values with dates from the official page; do not take the level from a news headline or a market-data summary.",
@@ -21,16 +21,7 @@
       "For a race, nomination or control question, report the latest polling average (RealClearPolling, 538-style or Silver Bulletin average, or the best equivalent) with the date it was last updated, the margin it shows and the number of pollsters in it; if there is no average, list the latest polls with their dates.",
       "Find the published model forecasts or race ratings for the contest (for example Cook Political Report, Sabato's Crystal Ball, Inside Elections, Silver Bulletin, The Economist, Split Ticket) with the date of each, and the rating or win chance each one gives.",
       "For a seat-count, vote-share or margin question, report the distribution or range the models give (median, the 80% interval or the low-high range of seats or points) and the gap between that range and the threshold in the question.",
-      "Before leaning on a state's party record, quote the latest generic-ballot average and the swing in recent special elections against the last presidential margin, with dates, and say how much weight the record deserves against those and the state's polls.",
-      "For a question on whether a named person will say a phrase or meet another person, count how often it happened on the last 5 to 10 comparable occasions from transcripts or dated reports, and state the count with the occasions listed; if no transcript or dated report opens, say plainly that the rate is uncounted."
-    ],
-    "Crypto": [
-      "For a question about touching a price, find the exact price source and timestamp convention in the rules (exchange, pair, 1-minute candle high or low, time zone) and the window's start and end, and report the lowest and highest price that source already printed inside the window.",
-      "Give the current price's distance from the threshold in percent and in multiples of the 30-day realised daily range, the hours left in the window, and any scheduled event inside it (ETF flow data, central-bank decision, token unlock, court date).",
-      "For a running total, count or status (sale commitments, tally, events so far), find the latest figure from the official page or on-chain source and quote it with its date and time before anything else; if none from the last 48 hours exists, say so and widen the range.",
-      "For a touch (hit or dip) question, state the touch chance as about twice the chance of ending beyond the level, from the last 20 days' realised volatility, and do not go below it without naming a concrete reason.",
-      "For a price-above or price-below question more than one day ahead, give the chance from the last 7 days' realised daily volatility as well as the 30-day figure, and count how often a move of the needed size happened over the same number of days in the last 90 days; if the exchange's price or daily closes cannot be opened, say so first instead of taking the level from a news report.",
-      "Quote the asset's latest price with its date and time from a page dated the forecast day before any other figure; if only snippets older than 12 hours exist, say so and widen the range instead of treating them as the current level."
+      "Before leaning on a state's party record, quote the latest generic-ballot average and the swing in recent special elections against the last presidential margin, with dates, and say how much weight the record deserves against those and the state's polls."
     ],
     "Jobs": [
       "Find the first-published (advance) values for the last 8 weekly releases from the Labor Department's own release, not later revisions, and count how many were strictly above the question's threshold; the question resolves on the first print for its week.",
@@ -38,7 +29,13 @@
       "For a monthly jobs-report question, find the published economists' consensus for the headline payroll change and the unemployment rate, the unrounded latest unemployment rate, and the ADP and claims readings for the survey week, each with its date."
     ],
     "World": [
-      "For a count or position kept by a published tracker or map (daily ship transits, a frontline map layer), open the tracker itself and quote its latest value or layer status with its date; a secondhand report or an older assessment does not count."
+      "For a count or position kept by a published tracker or map (daily ship transits, a frontline map layer), open the tracker itself and quote its latest value or layer status with its date; a secondhand report or an older assessment does not count.",
+      "For a will-it-happen-by-a-date question (strike, ceasefire, leader leaving, official visit), count how often it happened over comparable past periods, scale that to the days left, and then list only dated developments from the last 14 days that move the chance up or down.",
+      "Quote the exact act the rules require (who must do it, what counts, which sources confirm it) and name the near misses that would not count."
+    ],
+    "Science": [
+      "For a count that builds over the year (disease cases, launches, earthquakes), open the official tracker, quote its latest total with its date, work out the recent weekly pace, and project it to the deadline including any reporting delay.",
+      "For a regulatory or launch milestone, find the agency's or company's own dated schedule, and count how many comparable milestones slipped past their announced date."
     ]
   }
 }
