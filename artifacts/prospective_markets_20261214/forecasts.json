@@ -1,0 +1,845 @@
+{
+  "note": "Questions borrowed from a prediction market (Polymarket, Manifold or Kalshi) and resolved by it. The market price at selection is a benchmark, not part of our call; our forecasters did not look at it.",
+  "questions": [
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.91
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.88,
+          "rationale": "Binance BTCUSDT was about 46,900 on 2026-12-14 (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT), roughly 11.7% above 42,000, and the live price math gives 89%. No scheduled macro event remains before the 2026-12-18 17:00 UTC candle since the FOMC met 2026-12-09 (https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm). The early-December drop to 43,078 on 2026-12-05 (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31) shows tail risk, so I stay slightly under the live figure.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
+            "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          ]
+        }
+      ],
+      "id": "polymarket-7747373",
+      "market_id": "7747373",
+      "outcome": null,
+      "question": "Will the price of Bitcoin be above $42,000 on December 18?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-18",
+      "resolution_source": "https://polymarket.com/event/bitcoin-above-on-december-18-2026",
+      "topic": "Crypto",
+      "volume": 7258.203,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.61
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.36,
+          "rationale": "Core PCE ran 0.3% in October and in September (https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026), and the Cleveland Fed row for November shows about 0.25 (https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting, updated 2026-12-11, column mapping inferred). November core CPI was 0.2% with an unrounded value near 0.245 (https://investinglive.com/news/us-november-core-cpi-vs-0-2-expected/, 2026-12-10). A 0.25 estimate sits on the rounding line, so 0.2 and 0.3 are close, with 0.3 slightly favoured given the 2023-2026 base rate of 30% for 0.2 and none in 2026.",
+          "sources": [
+            "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+            "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+            "https://investinglive.com/news/us-november-core-cpi-vs-0-2-expected/",
+            "https://fred.stlouisfed.org/data/PCEPILFE.txt"
+          ]
+        }
+      ],
+      "id": "polymarket-7359595",
+      "market_id": "7359595",
+      "outcome": null,
+      "question": "Will Core PCE MoM be 0.2% in November?",
+      "resolution_criteria": "This is a market about core inflation (excluding food and energy) over the 1-month period ending November 2026, seasonally adjusted, as reported by the Bureau of Economic Analysis.\n\nThis market will resolve to the percentage change in the Personal Consumption Expenditures Price Index excluding food and energy (Core PCE) over the 1-month period ending in November 2026 according to the monthly Bureau of Economic Analysis (BEA) report.\n\nThe resolution source for this market will be the BEA Personal Income and Outlays report for November 2026 (https://www.bea.gov/data/personal-consumption-expenditures-price-index), currently scheduled to be released on December 23, 2026, at 8:30 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly BEA Personal Income and Outlays news release, which reports core inflation (all items less food and energy) over 1-month periods to only one decimal point (e.g., 0.2%). Thus, this is the level of precision that will be used when resolving the market. For the avoidance of doubt, this market resolves on the core PCE figure \u2014 the PCE price index excluding food and energy \u2014 not the headline all-items (total) PCE price index figure.\n\nIf the BEA does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next Personal Income and Outlays report (https://www.bea.gov/news/schedule). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "resolution_date": "2026-12-23",
+      "resolution_source": "https://polymarket.com/event/core-pce-mom-november-2026",
+      "topic": "Economy",
+      "volume": 8554.455801,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.755
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.22,
+          "rationale": "The digest has no price or poll level that locates the 66-68% bracket, so I use a generic chance that a value lands in a 2-point bracket four days out. The only new item is Ocasio-Cortez ruling out a 2028 presidential run on 2026-12-08 (https://pbs.org/newshour/politics/ocasio-cortez-announces-2028-senate-campaign-to-replace-schumer), and no scheduled 2028 event falls between 2026-12-14 and 2026-12-18 (https://www.cfr.org/articles/the-first-2028-democratic-presidential-primary-debate-is-six-months-away).",
+          "sources": [
+            "https://pbs.org/newshour/politics/ocasio-cortez-announces-2028-senate-campaign-to-replace-schumer",
+            "https://www.cfr.org/articles/the-first-2028-democratic-presidential-primary-debate-is-six-months-away"
+          ]
+        }
+      ],
+      "id": "polymarket-7741673",
+      "market_id": "7741673",
+      "outcome": null,
+      "question": "Democratic 2028 presidential odds 66-68% on December 18?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Democratic Party's hourly odds value in the \"2028 Presidential Winner by Party\" listing on PredictionMarketOdds.com for the \"Time Window (ET)\" ending at 12:00 PM ET on December 18, 2026 is 66% or higher and below 68%. Otherwise, this market will resolve to \"No\".\n\nAn hourly odds value is the value in the \"Odds of Happening\" column that PredictionMarketOdds.com publishes for an option for a one-hour \"Time Window (ET)\", as shown on the listing page and in the \"Odds History\" graph on that option's detail page. Hourly odds values are compared at the precision published by PredictionMarketOdds.com (one tenth of a percent).\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nIf PredictionMarketOdds.com publishes \"NO_PRINT\" for the Democratic Party for the specified window, the Democratic Party's most recent published hourly odds value before the specified window will be used. If PredictionMarketOdds.com has not published anything for the specified window (neither an hourly odds value nor \"NO_PRINT\"), this market will remain open until a value or \"NO_PRINT\" for that window is published, and may remain open until December 25, 2026, 11:59 PM ET for that purpose. If nothing has been published for the specified window by that time, the Democratic Party's most recent published hourly odds value before the specified window will be used. If PredictionMarketOdds.com permanently ceases publishing hourly odds values for the Democratic Party in the \"2028 Presidential Winner by Party\" listing before the specified window, including by removing the Democratic Party from the listing, this market will resolve based on the most recent hourly odds value published for the Democratic Party before that point.\n\nIf no hourly odds value has been published for the Democratic Party between market creation and the end of the specified window, this market may remain open until December 25, 2026, 11:59 PM ET, and will resolve according to the first window after the specified window for which an hourly odds value is published for the Democratic Party. If no such value is published by that time, this market will resolve to the lowest listed range.\n\nIf the underlying market is officially decided before the listed end date, this market will resolve to the highest listed range if the Democratic Party is the outcome of the underlying market, and otherwise to the lowest listed range.\n\nIf a published hourly odds value is clearly erroneous as a result of a technical or operational error, this market may remain open for up to an additional 48 hours after that value is first published to allow for a correction. A corrected value will be used in place of the original. If no correction is published within that period, the original value will stand, and revisions published after that period will not be considered.\n\nThe resolution source for this market is PredictionMarketOdds.com, specifically the hourly odds values for the Democratic Party in the \"2028 Presidential Winner by Party\" listing at https://predictionmarketodds.com/president-2028-party.html and on the Democratic Party's detail page, reached by clicking the option's name in the listing. Prices shown on any individual prediction market will not be considered.",
+      "resolution_date": "2026-12-18",
+      "resolution_source": "https://polymarket.com/event/democratic-2028-presidential-odds-on-december-18",
+      "topic": "Politics",
+      "volume": 5413.688521,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.75
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.88,
+          "rationale": "The top no-style-control Text Arena score on the 2026-11-22 page was 1,539 for Gemini 4 Carbon (High), 11 points short of 1550 (https://arena.ai/leaderboard/text/overall-no-style-control), and other reads of the same page show 1,527. The top score was flat from 1,528 on 2026-10-28 (https://officechai.com/ai/gemini-4-carbon-tops-text-arena-places-2nd-on-agent-arena/), and the changelog shows no Text additions after 2026-11-22 (https://arena.ai/company/leaderboard-changelog/). GPT-6.3 Astra (2026-12-11) is the main upside risk; this stays consistent with my 10% on any model reaching 1550.",
+          "sources": [
+            "https://arena.ai/leaderboard/text/overall-no-style-control",
+            "https://officechai.com/ai/gemini-4-carbon-tops-text-arena-places-2nd-on-agent-arena/",
+            "https://arena.ai/company/leaderboard-changelog/"
+          ]
+        }
+      ],
+      "id": "polymarket-1370614",
+      "market_id": "1370614",
+      "outcome": null,
+      "question": "Will no company have an AI model hit 1550 on Chatbot Arena in 2026?",
+      "resolution_criteria": "This market will resolve according to the listed entity, which is the first to reach an Arena Score of 1550+ on the Chatbot Arena LLM Leaderboard (https://lmarena.ai/) by December 31, 2026, 11:59 PM ET. \n\nResults from the \"Text Arena\" section on the leaderboard/text tab of https://lmarena.ai/ with the style control unchecked (https://arena.ai/leaderboard/text/overall-no-style-control) will be used to resolve this market.\n\nIf no company's model reaches 1550+ Arena Score by the specified time, this market will resolve to \"None in 2026\".\n\nIf the first model to reach a 1550+ Arena Score belongs to any company other than the listed ones, this market will be resolved to \"Other\".\n\nThe resolution source for this market is the Chatbot Arena LLM Leaderboard found at https://lmarena.ai/. If this resolution source becomes unavailable, the market will remain open until it is accessible again. If it becomes permanently unavailable, resolution will be based on another credible source.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/which-companys-ai-will-first-hit-1550-on-chatbot-arena-in-2026",
+      "topic": "Tech",
+      "volume": 35936.781199000005,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.91
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.86,
+          "rationale": "The live price math gives 86% from a spot near 46,900 on Binance (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT, 2026-12-14), about 10.4% above 42,000 with 102 hours left. Only 2.7% to 6.3% of historical 5-day windows fell more than 10.46% (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31). No FOMC decision falls before 2026-12-19, and I keep the live figure because no dated scheduled event contradicts it.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31"
+          ]
+        }
+      ],
+      "id": "polymarket-7775521",
+      "market_id": "7775521",
+      "outcome": null,
+      "question": "Will the price of Bitcoin be above $42,000 on December 19?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "resolution_date": "2026-12-19",
+      "resolution_source": "https://polymarket.com/event/bitcoin-above-on-december-19-2026",
+      "topic": "Crypto",
+      "volume": 5414.773031,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.345
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.42,
+          "rationale": "October core PCE was 3.3% year over year (https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026). The Cleveland Fed page updated 2026-12-11 shows 3.36 for November, 0.01 above the 3.35 rounding line (https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting), while snippets give 3.32 and 3.38, and the column mapping is inferred. A monthly core near 0.25 leaves the year-over-year print between 3.3 and 3.4, so I stay below even odds and keep it coherent with my 36% on a 0.2% monthly print.",
+          "sources": [
+            "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+            "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+            "https://fred.stlouisfed.org/series/PCEPILFE"
+          ]
+        }
+      ],
+      "id": "polymarket-7359670",
+      "market_id": "7359670",
+      "outcome": null,
+      "question": "Will Core PCE YoY be 3.4% in November?",
+      "resolution_criteria": "This is a market about percentage change in the Personal Consumption Expenditures Price Index excluding food and energy (Core PCE) over the 12-month period ending November 2026, seasonally adjusted, as reported by the Bureau of Economic Analysis.\n\nThis market will resolve to the percentage change in the Personal Consumption Expenditures Price Index excluding food and energy (Core PCE) over the 12-month period ending in November 2026 according to the monthly Bureau of Economic Analysis (BEA) report.\n\nThe resolution source for this market will be the BEA Personal Income and Outlays report for November 2026 (https://www.bea.gov/data/personal-consumption-expenditures-price-index), currently scheduled to be released on December 23, 2026, at 8:30 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly BEA Personal Income and Outlays news release, which reports core inflation (all items less food and energy) over 12-month periods to only one decimal point (e.g., 3.7%). Thus, this is the level of precision that will be used when resolving the market. For the avoidance of doubt, this market resolves on the core PCE figure \u2014 the PCE price index excluding food and energy \u2014 not the headline all-items (total) PCE price index figure.\n\nIf the BEA does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next Personal Income and Outlays report (https://www.bea.gov/news/schedule). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "resolution_date": "2026-12-23",
+      "resolution_source": "https://polymarket.com/event/core-pce-yoy-november-2026",
+      "topic": "Economy",
+      "volume": 3517.09807,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.795
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.42,
+          "rationale": "The last RCP figure found was 38.3% approve as of 2026-12-03 (https://www.ibtimes.co.uk/trump-positive-net-approval-only-10-states-civiqs-1836750), and an undated Newsweek item gave 38.1% (https://newsweek.com/trumps-approval-rating-changed-4-weeks-historic-midterm-loss-12783991). Newer polls are low: Reuters/Ipsos 32% (https://www.ipsos.com/en-us/node/1089371, 2026-12-07) and Economist/YouGov 35% (https://yougov.com/en-us/articles/56140-support-for-an-assault-weapons-ban-ai-regulation-and-more-december-4-7-2026-economist-yougov-poll, 2026-12-09). The average sits within a few tenths of 38.0 with a downward drift, and the settling page was never read.",
+          "sources": [
+            "https://www.ibtimes.co.uk/trump-positive-net-approval-only-10-states-civiqs-1836750",
+            "https://newsweek.com/trumps-approval-rating-changed-4-weeks-historic-midterm-loss-12783991",
+            "https://www.ipsos.com/en-us/node/1089371",
+            "https://yougov.com/en-us/articles/56140-support-for-an-assault-weapons-ban-ai-regulation-and-more-december-4-7-2026-economist-yougov-poll"
+          ]
+        }
+      ],
+      "id": "polymarket-7741712",
+      "market_id": "7741712",
+      "outcome": null,
+      "question": "Will Trump's approval rating be at least 38.0 on December 18, 2026?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if Donald Trump's approval rating according to RealClearPolling is equal to or higher than the listed value at 5:00 PM ET on December 18, 2026. Otherwise, this market will resolve to \"No\".\n\nThis market's resolution source will be RealClearPolling's presidential job approval poll average, https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating, specifically the value in the \"Approve\" column of the \"RCP Average\" row of the table titled \"President Trump Job Approval\" as displayed at 5:00 PM ET on the resolution date. Any updates or revisions to the RCP Average published after this time will not be considered, except for corrections of data integrity issues as described below. Changes in the methodology by which RealClearPolling calculates its average will have no bearing on the resolution of this market.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after the date on which such data is first released to allow for corrections. Data integrity issues refer only to clerical or other similar errors in the underlying data, and do not include cases where RealClearPolling differs from alternative sources.\n\nIf the RCP Average is unavailable at 5:00 PM ET on the resolution date, this market may remain open until the end of the third calendar day (ET) after the resolution date. If the RCP Average has not been updated by then, the most recent RCP Average published prior to 5:00 PM ET on the resolution date will be used.\n\nThe resolution source reports the rating value to only one decimal point (e.g., 42.8%, 33.9%, etc.). Thus, this is the level of precision that will be used when resolving the market.",
+      "resolution_date": "2026-12-19",
+      "resolution_source": "https://polymarket.com/event/trump-approval-rating-at-least-on-december-18",
+      "topic": "Politics",
+      "volume": 5184.216899,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.475
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.55,
+          "rationale": "The live price math gives 59% for a Binance 1-minute low at or below 44,000 between 2026-12-14 and 2026-12-20, from a spot near 46,850 (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT). The historical 7-day base rate for a 6.2% dip is 29.6% (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000), but recent volatility is much higher, with a daily low of 40,832 on 2026-12-05. Spot ETF flows are net negative for December (https://www.tftc.io/bitcoin-etf-flows/december-2026), and no scheduled catalyst exists, so I shade slightly below the live figure.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000",
+            "https://www.tftc.io/bitcoin-etf-flows/december-2026"
+          ]
+        }
+      ],
+      "id": "polymarket-7807924",
+      "market_id": "7807924",
+      "outcome": null,
+      "question": "Will Bitcoin dip to $44,000 December 14-20?",
+      "resolution_criteria": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Bitcoin (BTC/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Low\" prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "resolution_date": "2026-12-21",
+      "resolution_source": "https://polymarket.com/event/what-price-will-bitcoin-hit-december-14-20-2026",
+      "topic": "Crypto",
+      "volume": 4423.600648,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.49
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.17,
+          "rationale": "INEGI put October 2026 unemployment at 3.0%, against 2.6% a year earlier (https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf, 2026-11-26), and the Q3 rate was 2.9% (https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf). Reaching 2.8% or lower needs a drop of 0.2 points in one month, whereas November 2025 was 2.7% versus 2.6% in October 2025 (https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/iooe/IOE2025_12.pdf). Strong formal hiring reported by IMSS is unverified, so a fall is possible but not expected.",
+          "sources": [
+            "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
+            "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf",
+            "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/iooe/IOE2025_12.pdf"
+          ]
+        }
+      ],
+      "id": "polymarket-7751769",
+      "market_id": "7751769",
+      "outcome": null,
+      "question": "Will Mexico\u2019s November unemployment rate be less than or equal to 2.8%?",
+      "resolution_criteria": "This market will resolve according to the unemployment rate (not seasonally adjusted, 15 years and over, total) reported by the Mexican National Institute of Statistics and Geography (INEGI) for November 2026. The seasonally adjusted rate published in the same release will not count.\n\nThe resolution source for this market is the National Survey of Occupation and Employment, published by INEGI every month at https://en.www.inegi.org.mx/programas/enoe/15ymas/\n\nThe next data release is scheduled for December 24, 2026. This market will resolve as soon as the relevant data is issued. Any revisions to the data after the first release will not count toward this market's resolution.\n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports unemployment to one decimal point. Thus, this is the level of precision that will be used when resolving the market.",
+      "resolution_date": "2026-12-24",
+      "resolution_source": "https://polymarket.com/event/november-unemployment-rate-mexico",
+      "topic": "Economy",
+      "volume": 2884.104393,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.265
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.4,
+          "rationale": "The main Scale HLE board, last updated 2026-09-17, has Gemini 3.1 Pro at 46.44 (https://labs.scale.com/leaderboard/humanitys_last_exam), far below 60, so a plain reading of that board favours No. Google reported Gemini 4 Neon at 71.3% on HLE-Diamond on 2026-11-18 (https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/), and the Scale Diamond board shows Neon at 65.30 (https://labs.scale.com/leaderboard/humanitys_last_exam_diamond). Whether Diamond results or a refreshed main-board entry for a Gemini 4 model count is unclear, which keeps the answer well short of confident.",
+          "sources": [
+            "https://labs.scale.com/leaderboard/humanitys_last_exam",
+            "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+            "https://labs.scale.com/leaderboard/humanitys_last_exam_diamond",
+            "https://lastexam.ai/blog/hle-diamond"
+          ]
+        }
+      ],
+      "id": "polymarket-3072358",
+      "market_id": "3072358",
+      "outcome": null,
+      "question": "Will the highest score achieved by a Google Gemini model on Humanity\u2019s Last Exam in 2026 be 60% or higher?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if any Google Gemini model achieves at least the specified accuracy on Humanity\u2019s Last Exam by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor resolution, \u201caccuracy\u201d refers solely to the value labeled \u201cHLE Accuracy\u201d or a clear equivalent metric if the data\u2019s presentation or terminology is restructured, regardless of the model\u2019s Calibration Error or any other displayed metric.\n\nThe resolution source will be the official Humanity\u2019s Last Exam leaderboard at https://agi.safe.ai/. If the resolution source becomes unavailable during the listed timeframe, this market will remain open to allow the relevant data to become available again. If the source remains unavailable after the end of the listed timeframe or is otherwise confirmed to be permanently unavailable, official Humanity\u2019s Last Exam results published elsewhere may be used. If no official alternative source is available, this market will resolve to \"No\".",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/highest-google-gemini-score-on-humanitys-last-exam-in-2026-20260723192605545",
+      "topic": "Tech",
+      "volume": 29786.176278,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.4905
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.5,
+          "rationale": "The OCPI-H100 settled at 2.85 on 2026-12-13, down 5.6% in a day and 13.4% in 30 days, with a 30-day range of 2.78 to 3.29 and a three-month range of 2.46 to 3.53 (https://data.ornn.com/markets/h100-sxm). Of 30 daily settles from 2026-11-14, 17 fell in the 2.50-3.00 bracket and 13 were above 3.00. The 2.85 print is inside the bracket with 0.15 of room above, and daily moves of about 5% make a 17-day drift out of either side likely, so the chance is close to even.",
+          "sources": [
+            "https://data.ornn.com/markets/h100-sxm",
+            "https://api.ornnai.com/api/daily-index?gpu=H100%20SXM",
+            "https://dashboard.ornnai.com/docs"
+          ]
+        }
+      ],
+      "id": "polymarket-2870572",
+      "market_id": "2870572",
+      "outcome": null,
+      "question": "Will the Ornn H100 Index be between $2.50 and $3.00 on December 31, 2026?",
+      "resolution_criteria": "This market will resolve according to the finalized Ornn H100 Index price for December 31, 2026. \n\nIf the recorded data falls exactly between two brackets, this market will resolve to the higher bracket.\n\nThe resolution source for this market is Ornnai.com (ornnai.com), specifically, the H100 Index chart data available at https://dashboard.ornnai.com. The specified finalized daily value shown on the chart will be used for resolution. Daily data will be considered finalized once the following day\u2019s data point is published.\n\nResolution will occur once the specified data point is finalized. If the relevant data is not finalized by the end of the 7th calendar day after the specified date (ET), this market will resolve according to the latest data available at that time. Revisions made after the relevant figure has been finalized will not be considered.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/gpu-rental-prices-h100-end-of-2026-20260709164334623",
+      "topic": "Tech",
+      "volume": 26364.965409999993,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.765
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.58,
+          "rationale": "On the 2026-11-22 Text Arena board with style control off, Google held ranks 1-3 and Anthropic's Claude Opus 5.5 (1,514) and Fable 5.1 (1,512) held ranks 4-5, ahead of Meta's Muse Wonder at 1,504 (https://arena.ai/leaderboard/text/overall-no-style-control?rankBy=labs). The lab-level table was never read, and OpenAI released GPT-6.3 Astra on 2026-12-11 (https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/) with only a Code Arena listing so far (https://arena.ai/company/leaderboard-changelog?date=2026-12-08). Anthropic stays second unless OpenAI or Meta lands a Text entry above about 1,514 before the 2026-12-31 check.",
+          "sources": [
+            "https://arena.ai/leaderboard/text/overall-no-style-control?rankBy=labs",
+            "https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/",
+            "https://arena.ai/company/leaderboard-changelog?date=2026-12-08"
+          ]
+        }
+      ],
+      "id": "polymarket-5176985",
+      "market_id": "5176985",
+      "outcome": null,
+      "question": "Will Anthropic be the second-best AI lab at the end of December 2026?",
+      "resolution_criteria": "This market will resolve according to the second-highest ranked Company based on the arena.ai Text Arena (Overall) when the table under the \"Leaderboard\" tab filtered for \"Labs\" is checked on December 31, 2026, 12:00 PM ET.\n\nResults from the \"Lab Rank\" column under the \"Text Arena | Overall\" Leaderboard tab at https://arena.ai/leaderboard/text/overall-no-style-control?rankBy=labs with style control off (Adjustments: None) and filtered for \"Labs\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nAI companies will be ordered primarily by their Lab Rank at the market\u2019s check time. If the results based on the lab ranking are ambiguous or unavailable, the relevant AI companies will be ordered according to their highest-ranking AI model in the leaderboard\u2019s \u201cModels\u201d view. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie still remains, alphabetical order of AI lab/company names as listed in this market group will be used as a final tiebreaker (e.g., if the two models are tied by exact arena score, \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies second place under this ranking.\n\nThe resolution source for this market is the arena.ai Text Arena (Overall). If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/second-best-ai-lab-end-of-december-2026",
+      "topic": "Tech",
+      "volume": 24990.818401,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.47
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.15,
+          "rationale": "Muse Spark releases ran 2026-04-08, 1.1 on 2026-07-09, 1.2 on 2026-08-05 and 1.3 on 2026-09-02 (https://research.meta.ai/blog/introducing-muse-spark-1-3), but nothing newer is on Meta's pages 103 days later (https://dev.meta.ai/models/). The only 1.4 signal is a model ID in a public pull request reported 2026-11-13, which Meta has not confirmed (https://www.testingcatalog.com/meta-muse-spark-1-4-surfaces-in-rocksdb-pull-request.md). Meta has since shipped differently named models such as Muse Wonder, and a public 1.4 launch in the remaining 17 days would need no dated sign so far.",
+          "sources": [
+            "https://research.meta.ai/blog/introducing-muse-spark-1-3",
+            "https://dev.meta.ai/models/",
+            "https://www.testingcatalog.com/meta-muse-spark-1-4-surfaces-in-rocksdb-pull-request.md",
+            "https://ai.meta.com/blog/"
+          ]
+        }
+      ],
+      "id": "polymarket-6328829",
+      "market_id": "6328829",
+      "outcome": null,
+      "question": "Next Muse Spark (1.4+) released by December 31, 2026?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if Meta's next Muse Spark model (1.4+) is made available to the general public between market creation and the specified date (ET). Otherwise, this market will resolve to \"No\".\n\nA qualifying model must have a name or model identifier that includes \"Muse Spark\" and be designated as version 1.4 or higher, regardless of capitalization, hyphenation, spacing, or surrounding prefixes, suffixes, dates, or descriptors. For example, a version 1.4 or higher named in the same manner as Muse Spark 1.2 or Muse Spark 1.3 would qualify, including a new whole-number generation such as Muse Spark 2, while models whose name does not include \"Muse Spark\" or which retain a version designation below 1.4, such as Muse Spark 1.3 (released September 2, 2026, including any of its reasoning modes, open-weight re-releases, rollouts, promotions, or snapshots), Muse Glimmer, or Muse Image, will not qualify.\n\nA qualifying model must be launched and publicly accessible, including via open beta or open rolling waitlist signups. A closed beta or any form of private access will not suffice. The release must either be clearly defined and publicly announced by Meta as accessible to the general public, or otherwise be made publicly accessible and explicitly labeled on the company's official website. Labeling errors, placeholder text, or version names displayed on the website that do not correspond to a model that is actually accessible to the general public will not qualify.\n\nThe primary resolution source for this market will be official information from Meta, with additional verification from a consensus of credible reporting.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/next-muse-spark-1pt4-released-byptptpt",
+      "topic": "Tech",
+      "volume": 24731.939555,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.1195
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.92,
+          "rationale": "Waymo's blog says it began welcoming first public riders in Denver on 2026-09-01 (https://waymo.com/blog/2026/09/ride-in-denver-san-diego-tampa/), Engadget reported rides open to the public that day (https://engadget.com/2248696/waymo-robotaxi-rides-are-now-open-to-the-public-in-denver-san-diego-and-tampa/), and the Denver page says Waymo is fully operational with riders able to download the app and ride (https://waymo.com/lp/denver/). Residual risk is a strict reading that the 2026-09-01 start predates the window, or that rolling waitlist access counts as invite-only. This matches my earlier 90% on Waymo operating ride-hailing in Denver.",
+          "sources": [
+            "https://waymo.com/blog/2026/09/ride-in-denver-san-diego-tampa/",
+            "https://waymo.com/lp/denver/",
+            "https://engadget.com/2248696/waymo-robotaxi-rides-are-now-open-to-the-public-in-denver-san-diego-and-tampa/"
+          ]
+        }
+      ],
+      "id": "polymarket-2698455",
+      "market_id": "2698455",
+      "outcome": null,
+      "question": "Will Waymo launch in Denver, CO by December 31 2026?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if Waymo begins offering its ride-hailing service to the general public within the listed city by December 31, 2026, 11:59 PM ET. Otherwise this market will resolve to \"No\".\n\nAny taxi service available to the general public which operates without a human driver actively controlling the vehicle will count, regardless of membership or other financial restrictions.\n\nA qualifying launch requires the general public be able to hail a Waymo vehicle within the listed city \\ through the Waymo One app or another official Waymo platform (such as a dedicated website or integrated partner app like Uber). \n\nLimited pilot programs, internal employee testing, or invite-only service will not qualify.\n\nThe primary resolution source is official information from Waymo, however a consensus of credible reporting may also be used.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/which-cities-will-waymo-launch-in-by-december-31-20260626201631463",
+      "topic": "Tech",
+      "volume": 24669.913684999992,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.625
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.48,
+          "rationale": "On the 2026-11-22 no-style-control board Meta's best model, Muse Wonder (Max), was 7th at 1,504, behind three Gemini 4 models and two Anthropic models, with no OpenAI or SpaceXAI entry in the top 12 (https://arena.ai/leaderboard/text/overall-no-style-control?rankBy=labs). Meta is third among labs if that order holds, but GPT-6.3 Astra launched 2026-12-11 (https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/) and is not yet on the Text board, and Muse Ember 1.1 was added only to Code and Agent boards (https://arena.ai/blog/leaderboard-changelog/). The lab table was never read, so I stay just under even.",
+          "sources": [
+            "https://arena.ai/leaderboard/text/overall-no-style-control?rankBy=labs",
+            "https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/",
+            "https://arena.ai/blog/leaderboard-changelog/"
+          ]
+        }
+      ],
+      "id": "polymarket-5176941",
+      "market_id": "5176941",
+      "outcome": null,
+      "question": "Will Meta be the third-best AI lab at the end of December 2026?",
+      "resolution_criteria": "This market will resolve according to the third-highest ranked Company based on the arena.ai Text Arena (Overall) when the table under the \"Leaderboard\" tab filtered for \"Labs\" is checked on December 31, 2026, 12:00 PM ET.\n\nResults from the \"Lab Rank\" column under the \"Text Arena | Overall\" Leaderboard tab at https://arena.ai/leaderboard/text/overall-no-style-control?rankBy=labs with style control off (Adjustments: None) and filtered for \"Labs\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nAI companies will be ordered primarily by their Lab Rank at the market\u2019s check time. If the results based on the lab ranking are ambiguous or unavailable, the relevant AI companies will be ordered according to their highest-ranking AI model in the leaderboard\u2019s \u201cModels\u201d view. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie still remains, alphabetical order of AI lab/company names as listed in this market group will be used as a final tiebreaker (e.g., if the two models are tied by exact arena score, \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies third place under this ranking.\n\nThe resolution source for this market is the arena.ai Text Arena (Overall). If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/third-best-ai-lab-end-of-december-2026",
+      "topic": "Tech",
+      "volume": 24365.564913,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.355
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.2,
+          "rationale": "The OCPI-H200 settled at 5.73 on 2026-12-13, down 14.9% over 30 days, with the 2026-12-12 value at 5.61 and only 2026-12-10 (6.55) at or above 6.50 since 2026-12-04 (https://data.ornn.com/markets/h200). Reaching 6.50 needs about a 13% rise in 18 days, which the three-month range of 4.66 to 7.75 makes possible. The trend is down and no catalyst is dated, so I stay near one in five, in line with my earlier 24% on a December average above 6.25.",
+          "sources": [
+            "https://data.ornn.com/markets/h200",
+            "https://data.ornn.com/methodology",
+            "https://cryptobriefing.com/nvidia-h200-rental-costs-rise-160-percent/"
+          ]
+        }
+      ],
+      "id": "polymarket-6656724",
+      "market_id": "6656724",
+      "outcome": null,
+      "question": "Will the Ornn H200 Index be at least $6.50 on December 31, 2026?",
+      "resolution_criteria": "This market will resolve according to the finalized Ornn H200 Index price for December 31, 2026.\n\nIf the recorded data falls exactly between two brackets, this market will resolve to the higher bracket.\n\nThe resolution source for this market is Ornn (data.ornn.com), specifically, the H200 Price Index (OCPI-H200) data available at https://data.ornn.com/markets/h200. The specified finalized daily value shown will be used for resolution. Daily data will be considered finalized once the following day\u2019s data point is published.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nResolution will occur once the specified data point is finalized. If the relevant data is not finalized by the end of the 7th calendar day after the specified date (ET), this market will resolve according to the latest data available at that time. Revisions made after the relevant figure has been finalized will not be considered.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/gpu-rental-prices-h200-end-of-december-2026",
+      "topic": "Tech",
+      "volume": 24261.663074000004,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.93
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.86,
+          "rationale": "Gemini 4 Carbon (High) ranked first on the style-control Text Arena board on 2026-11-22 at 1,527, 7 points above rank 2 (https://arena.ai/leaderboard/text/overall), and Google lists Carbon as available from 2026-11-10 (https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/). The main threat is OpenAI's GPT-6.3 Astra from 2026-12-11 (https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/), which the changelog lists only on Code Arena (https://arena.ai/company/leaderboard-changelog?date=2026-12-08). This fits my 4% that OpenAI has a top-ranked model by year-end.",
+          "sources": [
+            "https://arena.ai/leaderboard/text/overall",
+            "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+            "https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/",
+            "https://arena.ai/company/leaderboard-changelog?date=2026-12-08"
+          ]
+        }
+      ],
+      "id": "polymarket-5176795",
+      "market_id": "5176795",
+      "outcome": null,
+      "question": "Will Google have the #1 AI model at the end of December 2026?",
+      "resolution_criteria": "This market will resolve according to the company which owns the model which has the highest arena rank based on the arena.ai Text Arena (Overall) (Style Control On) when the table under the \"Leaderboard\" tab is checked on December 31, 2026, 12:00 PM ET.\n\nResults from the \"Rank\" column under the \"Text Arena | Overall\" Leaderboard tab at https://arena.ai/leaderboard/text/overall with style control on (Adjustments: Style Control) and filtered for \"Models\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nModels will be ordered primarily by their leaderboard rank at the market\u2019s check time. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie still remains, alphabetical order of company names as listed in this market group will be used as a final tiebreaker (e.g., if the two models are tied by exact arena score, \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies first place under this ranking.\n\nThe resolution source for this market is the arena.ai Text Arena (Overall). If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/which-company-has-1-ai-model-end-of-december-2026-style-control-on",
+      "topic": "Tech",
+      "volume": 23585.285945000003,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.32
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.17,
+          "rationale": "The livebench.ai board did not render, so I rely on a mirror labelled data through November 2026 that has GPT 6.2 Astra first on Coding at 91.9, Gemini 4 Carbon at 91.0 and Claude Fable 5.1 at 89.7 (https://llmrun.dev/benchmark/livebench2-coding?show=all). Anthropic would need to pass two labs, with OpenAI's newer GPT-6.3 Astra on top of that, and Fable 5.2 and Mythos 5.2 appear not to be reflected in the mirror (https://www.anthropic.com/claude-fable-and-mythos-5-2). A second aggregator listing a Claude model at 98.3 conflicts and was only a snippet.",
+          "sources": [
+            "https://llmrun.dev/benchmark/livebench2-coding?show=all",
+            "https://livebench.ai/",
+            "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+          ]
+        }
+      ],
+      "id": "polymarket-6530720",
+      "market_id": "6530720",
+      "outcome": null,
+      "question": "Will Anthropic have the best AI model on LiveBench (Coding) at the end of December 2026?",
+      "resolution_criteria": "This market will resolve according to the company which owns the model with the highest Coding score on LiveBench.ai when the leaderboard is checked on December 31, 2026, at 12:00 PM ET.\n\nResults from the \u201cCoding\u201d column of the leaderboard at https://livebench.ai/#/?cats=Coding, with the latest available LiveBench release selected and the category set to \u201cCoding,\u201d will be used to resolve this market.\n\nModels will be ranked according to the specified score, with higher scores ranked ahead of lower scores. If two or more models have exactly the same score as displayed on the leaderboard, the model with the lower listed \"cost per successful task\" will be ranked ahead. If a tie still remains, alphabetical order of company names as listed in this market group will be used as a final tiebreaker (e.g., if the two models are tied by exact score and cost per successful task, \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies first place under this ranking.\n\nThe resolution source for this market is the LiveBench leaderboard. If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \u201cOther.\u201d",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/which-company-has-the-best-ai-model-on-livebench-coding-end-of-december-2026",
+      "topic": "Tech",
+      "volume": 22380.369415,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.06
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.06,
+          "rationale": "The 2026-11-22 Text Arena board has Gemini 4 Carbon (High) first, with Anthropic's best entry, Claude Opus 5.5 (High), at 1,507 on one read and 1,514 on the no-style-control read, about 13 to 25 points back (https://arena.ai/leaderboard/text). Anthropic last led on 2026-09-26 and 2026-09-28 (https://cryptobriefing.com/claude-opus-5-5-text-arena-number-one/), and its next frontier model was delayed (https://www.aljazeera.com/news/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology). A small residual covers the unknown market creation date, since the rule counts any point from creation, and a surprise December release.",
+          "sources": [
+            "https://arena.ai/leaderboard/text",
+            "https://cryptobriefing.com/claude-opus-5-5-text-arena-number-one/",
+            "https://www.aljazeera.com/news/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology",
+            "https://arena.ai/leaderboard/chat/text/models/claude-fable-5.2-max-n8f7"
+          ]
+        }
+      ],
+      "id": "polymarket-5374008",
+      "market_id": "5374008",
+      "outcome": null,
+      "question": "Will Anthropic have a #1 AI model by December 31, 2026?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the listed company has the highest arena rank based on the Chatbot Arena LLM Leaderboard (https://lmarena.ai/) between market creation and December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No.\"\n\nResults from the \"Rank\" column under the \"Text Arena | Overall\" Leaderboard tab at https://lmarena.ai/leaderboard/text with style control off will be used to resolve this market.\n\nIf a listed model ties for #1 Arena rank, it will suffice to resolve this market to \"Yes.\"\n\nThe resolution source for this market is the Chatbot Arena LLM Leaderboard found at https://lmarena.ai/. If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve based on another resolution source.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://polymarket.com/event/which-companies-will-have-a-1-ai-model-by-december-31",
+      "topic": "Tech",
+      "volume": 22142.913786999998,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.055
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.02,
+          "rationale": "No peer-reviewed or officially recognized resolution of the Collatz conjecture was found as of 2026-12-14; the 2026 claims are unreviewed preprints (https://zenodo.org/records/18502752, https://www.cambridge.org/engage/coe/article-details/69876e97d1922e37d571d925). The 2026 Lean-related episode was a kernel bug rather than a proof (https://gigazine.net/gsc_news/en/20260803-collatz-lean-kernel-bug), and the only rigorous 2026 work is finite verification (https://arxiv.org/abs/2602.10466). Journal acceptance and recognition within 17 days is extremely unlikely.",
+          "sources": [
+            "https://arxiv.org/abs/2111.02635",
+            "https://arxiv.org/abs/2602.10466",
+            "https://gigazine.net/gsc_news/en/20260803-collatz-lean-kernel-bug",
+            "https://zenodo.org/records/18502752"
+          ]
+        }
+      ],
+      "id": "kalshi-KXCOLLATZ-35-27JAN01",
+      "market_id": "KXCOLLATZ-35-27JAN01",
+      "outcome": null,
+      "question": "Will the Collatz conjecture be resolved before 2027?",
+      "resolution_criteria": "If the Collatz conjecture is resolved in or before Dec 31, 2026 and that resolution has not been retracted, withdrawn, repudiated, or rescinded prior to the Expiration time, then the market resolves to Yes.\n\nFor purposes of this Contract, the Collatz conjecture is the statement that every positive integer eventually reaches 1 when even integers are halved and each odd integer n is replaced by 3n + 1, as given in Section 1 of Jeffrey C. Lagarias's The 3x + 1 Problem: An Overview (American Mathematical Society, 2010). It is considered resolved if at least one of the following occurs and has not been retracted, withdrawn, repudiated, or rescinded prior to the Expiration time:\n\nA peer-reviewed article presenting a complete proof, a complete disproof, or a counterexample establishing the falsity of the conjecture, in the conjecture's original form as specified by the Exchange at Issuance, has been published in one or more Source Agency peer-reviewed journals, including Annals of Mathematics.\n\nA recognized authoritative body for the academic field of the conjecture, including but not limited to the Clay Mathematics Institute, the American Mathematical Society, the International Mathematical Union, a national academy of sciences, the Nobel Foundation, or an equivalent governing or recognition body for the relevant academic field, has officially recognized in a written communication that the conjecture, in its original form as specified by the Exchange at Issuance, has been resolved by reference to a specific written work.\n\nAt least two Source Agencies have published reporting describing the conjecture, in its original form as specified by the Exchange at Issuance, as having been proven, disproven, or otherwise resolved by reference to a specific publicly available written work, and no Source Agency has, prior to the Expiration time, published reporting that such written work has been formally retracted by its author(s) or by any publishing journal, has been formally withdrawn or repudiated by its author(s), or contains an identified error that has not been publicly corrected or addressed by the author(s) in a subsequent publication or amendment.",
+      "resolution_date": "2027-01-07",
+      "resolution_source": "https://kalshi.com/events/KXCOLLATZ-35",
+      "topic": "Tech",
+      "volume": 27572.21,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.625
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.1,
+          "rationale": "The newest Opus is 5.5 from 2026-09-22 (https://anthropic.com/news/claude-opus-5-5), and Anthropic's news index through 2026-12-10 shows no Opus 5.6 and no Opus announcement (https://www.anthropic.com/news). Testers reported possible Opus 5.6 outputs on 2026-11-25 (https://testingcatalog.com/testers-share-early-results-possible-claude-opus-5-6), but Anthropic said on 2026-12-10 it delayed pretraining of its next frontier model to January 2027 (https://anthropic.com/news/risk-report-updates) and a six-week model delay was reported on 2026-11-30 (https://www.aljazeera.com/news/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology). That leaves a short holiday window with no dated release.",
+          "sources": [
+            "https://anthropic.com/news/claude-opus-5-5",
+            "https://www.anthropic.com/news",
+            "https://testingcatalog.com/testers-share-early-results-possible-claude-opus-5-6",
+            "https://anthropic.com/news/risk-report-updates",
+            "https://www.aljazeera.com/news/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology"
+          ]
+        }
+      ],
+      "id": "kalshi-KXCLAUDE-OPUS56-27JAN01",
+      "market_id": "KXCLAUDE-OPUS56-27JAN01",
+      "outcome": null,
+      "question": "Will Anthropic release Opus 5.6 before Jan 1, 2027?",
+      "resolution_criteria": "If Anthropic releases Opus 5.6 before Jan 1, 2027, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable. A qualifying model is an Anthropic Claude model whose official name or model identifier includes \u201cOpus\u201d and designates version 5.6 or higher, including later generations such as Opus 6.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://kalshi.com/events/KXCLAUDE-OPUS56",
+      "topic": "Tech",
+      "volume": 16830.81,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.095
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.02,
+          "rationale": "As of 2026-12-14 no accepted resolution exists: OpenAI's preprint covers only CM abelian varieties and is not peer reviewed (https://officechai.com/ai/hodge-conjecture-abelian-varieties/, 2026-10-07), and the Clay page shows no status (https://www.claymath.org/millennium-problems/hodge-conjecture/). Clay's rules require publication plus a waiting period before recognition (https://www.claymath.org/millennium-problems/rules/), and the 2026-09-17 reports of an OpenAI claim under Clay review do not clearly refer to Hodge (https://decrypt.co/378551/openai-progress-second-millennium-prize-math-problem). The question could also resolve through two agencies reporting a specific work, which is unlikely in 17 days.",
+          "sources": [
+            "https://officechai.com/ai/hodge-conjecture-abelian-varieties/",
+            "https://www.claymath.org/millennium-problems/hodge-conjecture/",
+            "https://www.claymath.org/millennium-problems/rules/",
+            "https://decrypt.co/378551/openai-progress-second-millennium-prize-math-problem"
+          ]
+        }
+      ],
+      "id": "kalshi-KXHODGE-32-27JAN01",
+      "market_id": "KXHODGE-32-27JAN01",
+      "outcome": null,
+      "question": "Will the Hodge Conjecture be resolved before 2027?",
+      "resolution_criteria": "If Hodge Conjecture in its official Clay Mathematics Institute formulation is resolved in or before Dec 31, 2026 under the Payout Criterion and that resolution has not been retracted, withdrawn, repudiated, or rescinded prior to the Expiration time, then the market resolves to Yes.\n\nFor purposes of this Contract, Hodge Conjecture in its official Clay Mathematics Institute formulation is considered resolved if at least one of the following occurs and has not been retracted, withdrawn, repudiated, or rescinded prior to the Expiration time:\n\nA peer-reviewed article presenting a complete proof, a complete disproof, or a counterexample establishing the falsity of the conjecture, in the conjecture's original form as specified by the Exchange at Issuance, has been published in one or more Source Agency peer-reviewed journals.\n\nA recognized authoritative body for the academic field of the conjecture, including but not limited to Clay Mathematics Institute, the American Mathematical Society, the International Mathematical Union, a national academy of sciences, the Nobel Foundation, or an equivalent governing or recognition body for the relevant academic field, has officially recognized in a written communication that the conjecture, in its original form as specified by the Exchange at Issuance, has been resolved by reference to a specific written work.\n\nAt least two Source Agencies have published reporting describing the conjecture, in its original form as specified by the Exchange at Issuance, as having been proven, disproven, or otherwise resolved by reference to a specific publicly available written work, and no Source Agency has, prior to the Expiration time, published reporting that such written work has been formally retracted by its author(s) or by any publishing journal, has been formally withdrawn or repudiated by its author(s), or contains an identified error that has not been publicly corrected or addressed by the author(s) in a subsequent publication or amendment.",
+      "resolution_date": "2027-01-07",
+      "resolution_source": "https://kalshi.com/events/KXHODGE-32",
+      "topic": "Tech",
+      "volume": 4563.98,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.915
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.62,
+          "rationale": "Novo submitted the CagriSema NDA on 2025-12-18 (https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916470), which puts a standard 12-month review goal date around mid-December 2026, and its 2026-11-15 release expects a US decision in Q4 2026 (https://www.novonordisk.com/content/nncorp/global/en/news-and-media/news-and-ir-materials/news-details.html?id=920645). The CEO was preparing an early-2027 launch on a positive decision before year-end (https://www.pharmaphorum.com/news/oral-wegovy-bolsters-novo-q3). Risks are a complete response letter or a review extension after REDEFINE 4 missed non-inferiority to tirzepatide (https://www.statnews.com/2026/02/23/novo-nordisk-cagrisema-fail-comparison-trial-zepbound-eli-lilly-obesity/), plus FDA action slipping past 2026-12-31.",
+          "sources": [
+            "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=916470",
+            "https://www.novonordisk.com/content/nncorp/global/en/news-and-media/news-and-ir-materials/news-details.html?id=920645",
+            "https://www.pharmaphorum.com/news/oral-wegovy-bolsters-novo-q3",
+            "https://www.statnews.com/2026/02/23/novo-nordisk-cagrisema-fail-comparison-trial-zepbound-eli-lilly-obesity/",
+            "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026"
+          ]
+        }
+      ],
+      "id": "kalshi-KXFDAAPPROVE-CAG-27JAN01",
+      "market_id": "KXFDAAPPROVE-CAG-27JAN01",
+      "outcome": null,
+      "question": "Will the FDA approve CagriSema before Jan 1, 2027?",
+      "resolution_criteria": "If the FDA approves CagriSema for marketing before Jan 1, 2027, then the market resolves to Yes.\n\nAn approval is defined as:\n\nFor new drugs: FDA issuance of an approval letter for a New Drug Application (NDA) or Biologics License Application (BLA)\nFor already-marketed drugs seeking new indications: FDA approval of a supplemental NDA (sNDA) or supplemental BLA (sBLA) for the specific indication referenced\nFor generic drugs: FDA approval of an Abbreviated New Drug Application (ANDA)\nFor biosimilars: FDA approval of a 351(k) application\n\nThe following constitute approvals that trigger the Payout Criterion:\n\nStandard approval (traditional approval based on clinical benefit)\nAccelerated approval (based on surrogate endpoints)\nApproval with Risk Evaluation and Mitigation Strategy (REMS)\nApproval with restricted distribution or indication limitations, except compassionate use/expanded access programs\n\nThe following do NOT constitute approvals:\n\nComplete Response Letters (CRLs) indicating the application cannot be approved in its current form\nApprovable letters that require additional actions before approval\nTentative approvals pending patent or exclusivity expiration\nFDA requests for additional information or studies\nExtension of Prescription Drug User Fee Amendments dates\nApproval for compassionate use or expanded access programs only\nEmergency Use Authorization (EUA) without full approval\nApproval only for export or for use outside the United States\n\nIf the FDA issues a Complete Response Letter before Jan 1, 2027, the market will resolve to No unless the FDA subsequently approves CagriSema after addressing the CRL concerns and before Jan 1, 2027.\n\nIf the FDA convenes an Advisory Committee that votes against approval but the FDA approves CagriSema anyway before Jan 1, 2027, the market will resolve to Yes.\n\nIf CagriSema receives accelerated approval that is later withdrawn before Jan 1, 2027, the market will resolve based on whether the initial accelerated approval occurred after Issuance (Yes), regardless of the subsequent withdrawal.\n\nIf the drug sponsor withdraws the application before FDA action and before Jan 1, 2027, the market will resolve to No immediately.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://kalshi.com/events/KXFDAAPPROVE-CAG",
+      "topic": "Tech",
+      "volume": 3237.9,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.35
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.3,
+          "rationale": "Beam has guided to a risto-cel BLA 'as early as year-end 2026' since January and repeated it on 2026-11-03 and 2026-11-10 after the BEACON topline (https://finviz.com/news/419856/beam-therapeutics-announces-positive-topline-pivotal-data-from-beacon-phase-12-trial-of-risto-cel-in-patients-with-sickle-cell-disease), saying FDA interactions on the package were complete (https://www.sec.gov/Archives/edgar/data/1745999/000119312526009722/beam-ex99_1.htm). 'As early as' marks the earliest date, no December release or 8-K shows a submission (https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001745999&type=8-K&dateb=&owner=include&count=40), and a late-December submission might not be disclosed until January. A slip into 2027 fits the wording.",
+          "sources": [
+            "https://finviz.com/news/419856/beam-therapeutics-announces-positive-topline-pivotal-data-from-beacon-phase-12-trial-of-risto-cel-in-patients-with-sickle-cell-disease",
+            "https://www.sec.gov/Archives/edgar/data/1745999/000119312526009722/beam-ex99_1.htm",
+            "https://finviz.com/news/415472/beam-therapeutics-to-present-updated-clinical-data-from-beacon-phase-12-trial-of-risto-cel-in-sickle-cell-disease-in-an-oral-presentation-at-american-society-of-hematology-ash-annual-meeting"
+          ]
+        }
+      ],
+      "id": "kalshi-KXNEWDRUGAPPBEAM-RIST-27JAN01",
+      "market_id": "KXNEWDRUGAPPBEAM-RIST-27JAN01",
+      "outcome": null,
+      "question": "When will Beam Therapeutics Inc. submit a BLA for Ristoglogene autogetemcel (risto-cel) to the FDA: before 2027?",
+      "resolution_criteria": "If Beam Therapeutics Inc. submits a BLA for Ristoglogene autogetemcel (risto-cel) to the FDA before Jan 1, 2027, then the market resolves to Yes.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://kalshi.com/events/KXNEWDRUGAPPBEAM-RIST",
+      "topic": "Tech",
+      "volume": 2813.97,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.395
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "Sonnet 5.5 (2026-09-28) is the newest Sonnet and the models overview lists nothing newer (https://platform.claude.com/docs/en/about-claude/models/overview.md); the news index through 2026-12-10 has no Sonnet entry (https://www.anthropic.com/news). Past Sonnet gaps of 87 to 141 days (https://www.anthropic.com/news/claude-sonnet-4-6, https://www.anthropic.com/news/claude-sonnet-5) put a 90-day repeat near 2026-12-27, and leak reports of a Sonnet 5.6 are unconfirmed (https://kie.ai/blog/what-is-claude-sonnet-5-6). A delay to the next frontier model was reported (https://www.aljazeera.com/news/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology), so a release in the last 17 days is possible but not signalled.",
+          "sources": [
+            "https://platform.claude.com/docs/en/about-claude/models/overview.md",
+            "https://www.anthropic.com/news",
+            "https://www.anthropic.com/claude-sonnet-5-5",
+            "https://kie.ai/blog/what-is-claude-sonnet-5-6",
+            "https://www.aljazeera.com/news/2026/11/30/anthropic-delays-ai-model-release-to-focus-on-safer-technology"
+          ]
+        }
+      ],
+      "id": "kalshi-KXCLAUDE-SONNET56-27JAN01",
+      "market_id": "KXCLAUDE-SONNET56-27JAN01",
+      "outcome": null,
+      "question": "Will Anthropic release Sonnet 5.6 or higher before Jan 1, 2027?",
+      "resolution_criteria": "If Anthropic releases Sonnet 5.6 or higher before Jan 1, 2027, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable. A qualifying model is an Anthropic Claude model whose official name or model identifier includes \u201cSonnet\u201d and designates version 5.6 or higher, including later generations such as Sonnet 6.",
+      "resolution_date": "2027-01-01",
+      "resolution_source": "https://kalshi.com/events/KXCLAUDE-SONNET56",
+      "topic": "Tech",
+      "volume": 2607.62,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.26
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.35,
+          "rationale": "On the 2026-11-22 Chinese view, Moonshot's Kimi K3 (Max) was 15th at 1,542 and Alibaba's Qwen3.8-Max 16th at 1,541 (https://arena.ai/leaderboard/text/chinese), while the general Text board's top 15 held no Chinese model (https://arena.ai/leaderboard/text). Alibaba announced Qwen4-Max on 2026-11-16 with a 6th place on Code Arena only (https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max), and no style-control-off company ranking was read. Alibaba is level with Moonshot and ships often, but the evidence does not separate them and other Chinese labs are not covered.",
+          "sources": [
+            "https://arena.ai/leaderboard/text/chinese",
+            "https://arena.ai/leaderboard/text",
+            "https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max",
+            "https://arena.ai/leaderboard/chat/text/chinese/models/qwen3.8-max-0sei"
+          ]
+        }
+      ],
+      "id": "kalshi-KXCHINAAI-26DEC31-ALIB",
+      "market_id": "KXCHINAAI-26DEC31-ALIB",
+      "outcome": null,
+      "question": "Top Chinese AI company on December 31st: Alibaba?",
+      "resolution_criteria": "If Alibaba is the Highest Ranked Chinese AI Company model on Arena AI Text Score (Remove Style Control) on Dec 31, 2026 at 10:00am ET, then the market resolves to Yes.\n\nQualifying Chinese AI companies are defined as a company whose global or primary operational headquarters is located in mainland China.\n\nTied rankings shall be resolved using the publisher's official tie-breaking methodology; if none exists, all tied entities share the highest rank among them.\n\nIf multiple candidates are tied for a given rank, then their Contracts will resolve to $1/(the number of candidates tied), rounded down.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+      "resolution_date": "2026-12-31",
+      "resolution_source": "https://kalshi.com/events/KXCHINAAI-26DEC31",
+      "topic": "Tech",
+      "volume": 1997.63,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.05
+        },
+        {
+          "created_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.07,
+          "rationale": "Artificial Analysis lists Tencent Hy4 at Intelligence Index 35 and $1.03 per task, and Hy4 Flash at 24 and $0.0562 (https://artificialanalysis.ai/leaderboards/models), but the Pareto chart itself was not read. Other labs sit at or above those scores for less: the v4.3 summary names GLM-5.3-Flash at 42 and MiMo-V2.5-Pro at 26 on the frontier (https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3), and OpenAI's GPT-6.3 Astra is cheap per task (https://artificialanalysis.ai/). No new Tencent model is dated after the 2026-11-03 Hy4 release (https://artificialanalysis.ai/models/releases/tencent-hy4), so a Tencent point on the line is unlikely.",
+          "sources": [
+            "https://artificialanalysis.ai/leaderboards/models",
+            "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3",
+            "https://artificialanalysis.ai/models/releases/tencent-hy4",
+            "https://artificialanalysis.ai/models/creators/tencent"
+          ]
+        }
+      ],
+      "id": "kalshi-KXAIPARETO-26DEC31-TENC",
+      "market_id": "KXAIPARETO-26DEC31-TENC",
+      "outcome": null,
+      "question": "Which AI companies will have a Pareto efficient model at the end of 2026: Tencent?",
+      "resolution_criteria": "If Tencent has a model on the Pareto frontier of Artificial Analysis's Intelligence Index vs. Cost per Intelligence Index Task chart on Dec 31, 2026, then the market resolves to Yes.\n\nResolves at 10:00 AM ET on Dec 31, 2026, using the chart on artificialanalysis.ai with the Pareto line shown. A model counts for the creator Artificial Analysis lists for it. A model is on the frontier if the chart's Pareto line passes through it: no other plotted model has an Intelligence Index at least as high and a Cost per Task at least as low, both unrounded, with one of the two strictly better; models with identical values are both on it. A model without a positive Cost per Task is not plotted and cannot be on the frontier.",
+      "resolution_date": "2026-12-31",
+      "resolution_source": "https://kalshi.com/events/KXAIPARETO-26DEC31",
+      "topic": "Tech",
+      "volume": 1758.0,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    }
+  ],
+  "schema": "market_questions_v1",
+  "selection": "polymarket_selection_v10+manifold_selection_v5+kalshi_selection_v2",
+  "skipped": [
+    {
+      "id": "polymarket-2745584",
+      "reason": "research failed or timed out"
+    }
+  ]
+}
