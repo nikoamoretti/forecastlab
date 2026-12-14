@@ -19,7 +19,6 @@ from forecastlab.market_questions import (
     MANIFOLD_DAILY_LIMIT,
     MAX_DAYS,
     MAX_EVENT_PAGES,
-    TOPIC_LIMIT,
     asset_of,
     candidates,
     cluster_limit,
@@ -109,8 +108,8 @@ def test_markets_on_how_many_posts_someone_makes_are_never_selected() -> None:
             _market("t3", "Will Donald Trump post 200+ Truth Social posts from October 9 to October 16, 2026?", 0.4, 700_000)]},
         {"id": "p3", "slug": "budget", "markets": [_market("t4", "Will the Knesset pass the 2027 budget?", 0.36, 6_000)]},
         {"id": "p4", "slug": "post-office", "markets": [_market("t5", "Will the Senate confirm a new Postmaster General?", 0.5, 5_000)]},
-    ], "crypto": [
-        {"id": "c1", "slug": "btc", "markets": [_market("t6", "Will Bitcoin be above $100,000 on October 15?", 0.5, 50_000)]},
+    ], "economy": [
+        {"id": "c1", "slug": "gold", "markets": [_market("t6", "Will gold be above $5,000 on October 15?", 0.5, 50_000)]},
     ]}
     stats: dict[str, int] = {}
     pool = candidates(NOW, lambda url: events.get(url.split("tag_slug=")[1].split("&")[0], []), stats)
@@ -322,7 +321,7 @@ def test_manifold_is_not_read_while_its_daily_limit_is_zero(tmp_path: Path) -> N
     directory = script.prepare(NOW, artifacts, no_manifold)
     assert directory is not None
     selected = json.loads((directory / "questions.json").read_text())
-    assert selected["selection"] == "polymarket_selection_v10+manifold_selection_v5+kalshi_selection_v2"
+    assert selected["selection"] == "polymarket_selection_v11+manifold_selection_v6+kalshi_selection_v3"
     ids = [q["id"] for q in selected["questions"]]
     assert "polymarket-m1" in ids and any(i.startswith("kalshi-") for i in ids)
     assert not [i for i in ids if i.startswith("manifold-")]
@@ -337,7 +336,7 @@ def test_manifold_questions_join_the_daily_set_with_their_own_benchmark(tmp_path
     assert directory is not None
     selected = json.loads((directory / "questions.json").read_text())
     by_id = {q["id"]: q for q in selected["questions"]}
-    assert selected["selection"] == "polymarket_selection_v10+manifold_selection_v5+kalshi_selection_v2"
+    assert selected["selection"] == "polymarket_selection_v11+manifold_selection_v6+kalshi_selection_v3"
     assert {"polymarket-m1", "manifold-f1", "manifold-f7"} <= set(by_id)
     assert by_id["manifold-f1"]["resolution_criteria"] == "Rules for f1."
     assert "market_price" not in json.dumps(selected)
@@ -491,7 +490,7 @@ def test_kalshi_questions_join_the_daily_set_after_manifold_with_their_own_bench
     assert directory is not None
     selected = json.loads((directory / "questions.json").read_text())
     ids = [q["id"] for q in selected["questions"]]
-    assert selected["selection"] == "polymarket_selection_v10+manifold_selection_v5+kalshi_selection_v2"
+    assert selected["selection"] == "polymarket_selection_v11+manifold_selection_v6+kalshi_selection_v3"
     assert ids[-3:] == ["kalshi-KXGPT-ASTRA61", "kalshi-KXLLM1-26OCT15-CLAUDE", "kalshi-KX-HY-26OCT15-A"]  # most traded first
     assert "manifold-f1" in ids[:-3]
     assert "market_price" not in json.dumps(selected)
@@ -627,11 +626,11 @@ def test_record_skips_questions_without_research(tmp_path: Path, capsys: pytest.
         script.record(directory, answers, skip={ids[0], ids[2]})
 
 
-def _cand(i: str, day: str, topic: str = "Politics", question: str | None = None, volume: float = 1000) -> dict:
+def _cand(i: str, day: str, topic: str = "Economy", question: str | None = None, volume: float = 1000) -> dict:
     return {"id": i, "topic": topic, "question": question or f"Race {i}?", "closes_at": f"{day}T12:00:00Z", "volume": volume}
 
 
-def _pend(i: str, day: str, topic: str = "Politics", question: str | None = None) -> dict:
+def _pend(i: str, day: str, topic: str = "Economy", question: str | None = None) -> dict:
     return {"id": i, "topic": topic, "question": question or f"Race {i}?", "resolution_date": day}
 
 
@@ -639,7 +638,7 @@ def test_cluster_cap_counts_pending_questions_within_a_day_in_the_same_topic() -
     pending = [_pend(f"p{i}", "2026-11-03") for i in range(4)] + [_pend("far", "2026-11-09"), _pend("w", "2026-11-03", "World")]
     pool = [_cand("a", "2026-11-04"), _cand("b", "2026-11-04"), _cand("c", "2026-11-05"), _cand("w2", "2026-11-04", "World")]
     chosen = [c["id"] for c in select(pool, set(), pending=pending)]
-    # one slot left in Politics (4 near + a = 5), so b is skipped; c is 2 days from the pending ones, so only a is near it
+    # one slot left in Economy (4 near + a = 5), so b is skipped; c is 2 days from the pending ones, so only a is near it
     assert chosen == ["a", "w2", "c"]
     # without pending questions nothing is capped below the topic limit
     assert len(select(pool, set())) == 4  # nothing pending: only the daily topic limit applies
@@ -667,7 +666,7 @@ def test_an_event_with_an_open_question_from_an_earlier_day_is_not_selected_agai
                {**_pend("old", "2026-11-12"), "resolution_source": "https://polymarket.com/event/gdp"}]  # recorded question
     stats: dict[str, int] = {}
     assert [c["id"] for c in select(pool, set(), pending=pending, stats=stats)] == ["b"]
-    assert stats["select:event_already_open:Politics"] == 2 and stats["select:chosen:Politics"] == 1
+    assert stats["select:event_already_open:Economy"] == 2 and stats["select:chosen:Economy"] == 1
     assert [c["id"] for c in select(pool, set())] == ["a2", "b", "c"]  # nothing open: all three, as before
     assert [c["id"] for c in select(pool, set(), pending=[_pend("x", "2026-11-12")])] == ["a2", "b", "c"]  # no event on it
 
@@ -729,7 +728,7 @@ def test_pool_counts_each_rule_and_changes_nothing(tmp_path: Path, capsys: pytes
     chosen_stats: dict[str, int] = {}
     chosen = select(found, {"polymarket-m8"}, pending=[], stats=chosen_stats)
     assert len(chosen) == 2 and chosen_stats["select:pool"] == 3 and chosen_stats["select:already_seen"] == 1
-    assert chosen_stats["select:chosen:Economy"] == 1 and chosen_stats["select:chosen:Politics"] == 1
+    assert chosen_stats["select:chosen:Economy"] == 1 and chosen_stats["select:chosen:World"] == 1  # the world tag is read before politics
 
     crowded = [{"id": f"c{i}", "topic": "Crypto", "volume": 100 - i, "question": "Will it rain?", "closes_at": "2026-10-15T00:00:00Z"}
                for i in range(7)]
@@ -748,7 +747,7 @@ def test_pool_counts_each_rule_and_changes_nothing(tmp_path: Path, capsys: pytes
 def test_volume_floor_is_two_thousand_five_hundred_and_kept_per_question(tmp_path: Path) -> None:
     from forecastlab.market_questions import MIN_VOLUME, SELECTION_VERSION
 
-    assert (MIN_VOLUME, SELECTION_VERSION) == (2_500, "polymarket_selection_v10")
+    assert (MIN_VOLUME, SELECTION_VERSION) == (2_500, "polymarket_selection_v11")
     events = {"economy": [
         {"id": "a", "slug": "a", "markets": [_market("ma", "Will A happen?", 0.5, 2_600)]},
         {"id": "b", "slug": "b", "markets": [_market("mb", "Will B happen?", 0.5, 2_400)]}]}
@@ -781,7 +780,7 @@ def test_tech_has_a_lower_volume_floor_than_every_other_topic() -> None:
 
 
 def test_funnel_counts_volume_bands_and_fetch_window_position() -> None:
-    events = {"crypto": [
+    events = {"economy": [
         {"id": "a", "slug": "a", "markets": [_market("a1", "Q a1?", 0.5, 500), _market("a2", "Q a2?", 0.5, 1_500)]},
         {"id": "b", "slug": "b", "markets": [_market("b1", "Q b1?", 0.5, 3_000), _market("b2", "Q b2?", 0.99, 3_000)]},  # b2: price band
         {"id": "c", "slug": "c", "markets": [_market("c1", "Q c1?", 0.5, 7_000)]},
@@ -1006,11 +1005,11 @@ def _tag_of(url: str) -> str:
     return url.split("tag_slug=")[1].split("&")[0]
 
 
-def test_tech_closes_up_to_thirty_days_out_and_every_other_topic_still_ten() -> None:
-    assert (max_days("Tech"), max_days("Politics"), max_days("Crypto"), MAX_DAYS) == (30, 10, 10, 10)
+def test_tech_closes_up_to_thirty_days_out_and_economy_still_ten() -> None:
+    assert (max_days("Tech"), max_days("World"), max_days("Politics"), max_days("Science"), max_days("Economy"), MAX_DAYS) == (30, 30, 30, 30, 10, 10)
     day25 = "2026-11-01T12:00:00Z"  # 25 days after NOW
     events = {"tech": [{"id": "t", "slug": "t", "markets": [_market("mt", "Will T happen?", 0.5, 5_000, ends=day25)]}],
-              "politics": [{"id": "p", "slug": "p", "markets": [_market("mp", "Will P happen?", 0.5, 5_000, ends=day25)]}]}
+              "economy": [{"id": "p", "slug": "p", "markets": [_market("mp", "Will P happen?", 0.5, 5_000, ends=day25)]}]}
     stats: dict[str, int] = {}
     seen_urls: list[str] = []
 
@@ -1023,30 +1022,30 @@ def test_tech_closes_up_to_thirty_days_out_and_every_other_topic_still_ten() -> 
     assert stats["fetched:ends_in_window"] == 1 and stats["fetched:ends_too_late"] == 1  # judged per topic
     by_tag = {_tag_of(u): u for u in seen_urls}
     assert "end_date_max=2026-11-06T12%3A00%3A00Z" in by_tag["tech"]  # 30 days
-    assert "end_date_max=2026-10-17T12%3A00%3A00Z" in by_tag["politics"]  # 10 days
-    assert "end_date_max=2026-10-17T12%3A00%3A00Z" in by_tag["crypto"]
+    assert "end_date_max=2026-10-17T12%3A00%3A00Z" in by_tag["economy"]  # 10 days
+    assert "crypto" not in by_tag
 
 
 def test_select_takes_twelve_tech_but_four_of_another_topic_in_one_call() -> None:
-    assert (topic_limit("Tech"), topic_limit("Politics"), TOPIC_LIMIT, DAILY_LIMIT) == (12, 4, 4, 28)
+    assert (topic_limit("Tech"), topic_limit("World"), topic_limit("Politics"), topic_limit("Economy"), DAILY_LIMIT) == (12, 8, 6, 4, 28)
     pool = ([_cand(f"t{i}", "2026-12-31", "Tech", volume=1000 - i) for i in range(20)]
-            + [_cand(f"p{i}", "2026-10-12", "Politics", volume=500 - i) for i in range(10)])
+            + [_cand(f"p{i}", "2026-10-12", "Economy", volume=500 - i) for i in range(10)])
     stats: dict[str, int] = {}
     chosen = select(pool, set(), stats=stats)
-    assert sum(c["topic"] == "Tech" for c in chosen) == 12 and sum(c["topic"] == "Politics" for c in chosen) == 4
-    assert stats["select:left_at_topic_limit:Tech"] == 8 and stats["select:left_at_topic_limit:Politics"] == 6
+    assert sum(c["topic"] == "Tech" for c in chosen) == 12 and sum(c["topic"] == "Economy" for c in chosen) == 4
+    assert stats["select:left_at_topic_limit:Tech"] == 8 and stats["select:left_at_topic_limit:Economy"] == 6
 
 
 def test_the_cluster_cap_is_sixty_for_tech_and_five_for_another_topic() -> None:
-    assert (cluster_limit("Tech"), cluster_limit("Politics"), CLUSTER_LIMIT) == (100, 5, 5)
+    assert (cluster_limit("Tech"), cluster_limit("World"), cluster_limit("Politics"), cluster_limit("Economy"), CLUSTER_LIMIT) == (100, 15, 10, 5, 5)
     tech = [_pend(f"p{i}", "2026-12-31", "Tech", question=f"Tech item {i}?") for i in range(99)]
     assert [c["id"] for c in select([_cand("t", "2026-12-31", "Tech")], set(), pending=tech)] == ["t"]  # the 100th
     tech.append(_pend("p99", "2026-12-31", "Tech", question="Tech item 99?"))
     stats: dict[str, int] = {}
     assert select([_cand("t", "2026-12-31", "Tech")], set(), pending=tech, stats=stats) == []
     assert stats["select:cluster_cap:Tech"] == 1
-    other = [_pend(f"o{i}", "2026-12-31") for i in range(5)]
-    assert select([_cand("o", "2026-12-31")], set(), pending=other) == []
+    other = [_pend(f"o{i}", "2026-12-31", "Economy") for i in range(5)]
+    assert select([_cand("o", "2026-12-31", "Economy")], set(), pending=other) == []
 
 
 def test_kalshi_takes_a_thirty_day_window_and_eight_questions_a_day() -> None:
@@ -1107,3 +1106,45 @@ def test_the_events_fetch_stops_after_the_page_limit_and_after_an_exact_hundred(
     full_then_empty = lambda url: ([_event(i) for i in range(EVENT_PAGE_SIZE)] if "offset=" not in url else []) if _tag_of(url) == "economy" else []  # noqa: E731
     stats = {}
     assert len(candidates(NOW, full_then_empty, stats)) == 100 and stats["events:economy"] == 100
+
+
+# --- selection v11: subjects the owner does not want ------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(("title", "tags", "why"), [
+    ("Will the price of Bitcoin be above $52,000 on December 7?", (), "crypto"),
+    ("Will Solana dip to $60 November 30-December 6?", (), "crypto"),
+    ("Clarity Act (H.R.3633) signed into law in 2026?", ("politics", "crypto"), "crypto"),
+    ('Will Trump say "Golden Dome" during his Reagan National Defense Forum keynote?', (), "spoken_words"),
+    ('Will Melania say "Future" 5+ times during the G20 Fostering the Future Together event?', (), "spoken_words"),
+    ("How many times will Powell mention inflation?", (), "spoken_words"),
+    ("Will the hearing be a short one?", ("mention-markets",), "spoken_words"),
+    ("Will 4 Jensen Huang affairs be reported by December 31?", (), "gossip"),
+    ("Will Polymarket mindshare hit 75% by December 31?", (), "market_meta"),
+    ("Democratic 2028 presidential odds 66-68% on December 18?", (), "market_meta"),
+    ("Will OpenAI release Sol 6.3 or greater before Dec 31, 2026?", ("tech", "ai"), None),  # a model, not Solana
+    ("Will Abdul El Sayed win the 2026 Michigan Election by 3% or more?", ("politics",), None),
+    ("Will the Secretary of Veterans Affairs resign before 2027?", ("politics",), None),
+    ("US strike on Cuba by December 31?", ("geopolitics",), None),
+])
+def test_crypto_spoken_words_gossip_and_market_meta_are_unwanted(title: str, tags: tuple[str, ...], why: str | None) -> None:
+    from forecastlab.question_interest import unwanted
+
+    assert unwanted(title, tags) == why
+
+
+def test_unwanted_markets_are_dropped_under_any_topic_and_from_kalshi() -> None:
+    events = {"politics": [
+        {"id": "a", "slug": "a", "tags": [{"slug": "politics"}], "markets": [_market("ma", 'Will Trump say "tariff"?', 0.5, 9_000)]},
+        {"id": "b", "slug": "b", "tags": [{"slug": "crypto"}], "markets": [_market("mb", "Clarity Act signed?", 0.5, 9_000)]},
+        {"id": "c", "slug": "c", "markets": [_market("mc", "Will the budget pass?", 0.5, 9_000)]}]}
+    stats: dict[str, int] = {}
+    assert [c["market_id"] for c in candidates(NOW, lambda url: events.get(_tag_of(url), []), stats)] == ["mc"]
+    assert stats["drop:spoken_words"] == 1 and stats["drop:crypto"] == 1
+
+    def kalshi(url: str) -> dict:
+        if "/series?" in url:
+            return {"series": [{"ticker": "KXT", "category": "Science and Technology"}]}
+        return {"markets": [_kalshi("KXT-1", "KXT-1", title="Will Bitcoin hit a record?"), _kalshi("KXT-2", "KXT-2")]}
+
+    assert [c["market_id"] for c in kalshi_candidates(NOW, kalshi)] == ["KXT-2"]

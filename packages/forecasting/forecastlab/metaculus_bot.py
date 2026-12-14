@@ -46,6 +46,7 @@ from forecastlab.metaculus_cdf import (
     validate_cdf,
 )
 from forecastlab.providers.openai_compatible import DEFAULT_OPENROUTER_BASE
+from forecastlab.question_interest import unwanted
 
 METACULUS_BASE = "https://www.metaculus.com/api"
 TAVILY_URL = "https://api.tavily.com/search"
@@ -1440,7 +1441,10 @@ def run(
         skipped_after_failures = [
             q.post_id for q in eligible if failures.get(str(q.question_id), 0) >= MAX_FAILURES_PER_QUESTION
         ]
-        todo = [q for q in eligible if q.post_id not in skipped_after_failures]
+        # The owner wants no research on crypto or on words people will say (question_interest); other subjects stay,
+        # since the tournament ranks on coverage. An unanswered question scores zero.
+        not_wanted = [q.post_id for q in eligible if unwanted(q.title) in ("crypto", "spoken_words")]
+        todo = [q for q in eligible if q.post_id not in skipped_after_failures and q.post_id not in not_wanted]
         allowance = max(0, min(config.max_questions, config.max_per_24h - recent))
         open_by_type = {t: sum(1 for q in candidates.values() if q.qtype == t) for t in SUPPORTED_TYPES}
         log.update(
@@ -1452,6 +1456,7 @@ def run(
             spent_last_24h_usd=round(spent_24h, 4),
             allowance=allowance,
             skipped_after_failures=skipped_after_failures,
+            skipped_not_wanted=not_wanted,
         )
         listing_only = config.dry_run and not (openrouter_key and tavily_key)
         if listing_only:

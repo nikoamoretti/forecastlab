@@ -41,6 +41,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "packages" / "forecasting"))
 
 from forecastlab.cursor_research import CHECKLIST_FILE, MAX_CHECKLIST_ITEMS  # noqa: E402
+from forecastlab.question_interest import unwanted  # noqa: E402
 from forecastlab.research import MARKET_WORDS, RESEARCH_FILE, clean  # noqa: E402
 
 UTC = timezone.utc  # noqa: UP017 -- matches the research job, which may run on Python 3.9
@@ -82,6 +83,8 @@ def misses(track: dict[str, Any]) -> list[tuple[dict[str, Any], dict[str, Any]]]
     """Resolved, scored questions the forecaster got wrong or missed by squared error BIG_ERROR or more, with its forecast."""
     found = []
     for question in track.get("questions", []):
+        if question.get("topic") == "Crypto" or unwanted(question.get("title") or "") in ("crypto", "spoken_words"):
+            continue  # no longer asked (question_interest), so there is nothing to learn for the next run
         if question.get("status") != "resolved" or question.get("scored") is False or question.get("outcome") not in (0, 1):
             continue
         mine = next((f for f in question.get("forecasts", []) if f.get("method") == FORECASTER), None)

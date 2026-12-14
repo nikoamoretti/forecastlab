@@ -1,7 +1,8 @@
 """Questions borrowed from Polymarket, Manifold and Kalshi, resolved by the market they come from.
 
 Selection is a fixed rule (``SELECTION_VERSION``): yes/no markets on economics, finance,
-politics, geopolitics, world affairs, technology and crypto; closing in 2 to 10 days (Tech: 2 to 30, since v10); at
+politics, geopolitics, world affairs, technology, science and health (no crypto, since v11); closing in 2 to 10 days
+(Tech: 2 to 30, since v10; World, Politics and Science too, since v11); at
 least ``MIN_VOLUME`` ($2,500, since v7; $1,000 for Tech, since v8) traded; a price between 5% and 95% (near-certain questions say nothing
 about skill); one market per Polymarket event, so siblings such as "who will be prime
 minister" do not crowd the sample; topics taken in turn, at most ``TOPIC_LIMIT`` per topic
@@ -73,6 +74,17 @@ unchanged: 2 to 10 days, 4 a day, clusters of 5. Most of these Tech questions se
 results arrive together and a bootstrap by result day will stay wide; the aim is about 130 Tech results by early
 January instead of 38.
 
+v11 (2026-12-14, owner's call) drops what the owner has no interest in and makes room for bigger questions. Crypto is no
+longer a topic, and a market on crypto or on which words someone will say is never selected under any topic, nor is
+celebrity gossip or a market about prediction markets (``question_interest.unwanted``, read from the title and the
+event's tags). From 2026-11-16 to 2026-12-14 crypto took 52 of 238 places and World only 6. World was starved by the
+10 day window: on 2026-12-14 the most traded world events (a US strike on Cuba, Maduro still in power, the
+Israel-Iran ceasefire) all closed on December 31. So World, Politics and the new Science topic (science, health,
+climate) now take markets closing in 2 to 30 days; World may take 8 a day and Politics 6, with clusters of 15 and 10
+because independent events share that year-end date. Tags are read geopolitics and world before politics, so a question on
+another country is filed under World. ``DAILY_LIMIT`` stays at 28, so research costs do not rise: Tech, taken in turn
+with the rest, gets fewer places on days the other topics have enough.
+
 Manifold (``MANIFOLD_SELECTION_VERSION``, added 2026-10-07; v2 on 2026-10-25 raised the limit
 from 4 to 10 under the v3 window and topic cap; v3 on 2026-11-04 adds the v5 cluster and asset caps; v4 on 2026-11-18 adds the v9 post-count rule) adds up to ``MANIFOLD_DAILY_LIMIT``
 more questions a day from Manifold's economics, politics, technology and world topics, under
@@ -119,8 +131,9 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 from forecastlab import live_counts
+from forecastlab.question_interest import unwanted
 
-SELECTION_VERSION = "polymarket_selection_v10"
+SELECTION_VERSION = "polymarket_selection_v11"
 MARKET_METHOD = "market_price_v1"
 GAMMA = "https://gamma-api.polymarket.com"
 USER_AGENT = "ForecastLab/0.3 (+https://github.com/nikoamoretti/forecastlab)"
@@ -129,16 +142,17 @@ USER_AGENT = "ForecastLab/0.3 (+https://github.com/nikoamoretti/forecastlab)"
 REQUEST_HEADERS = {"User-Agent": USER_AGENT, "Accept": "application/json", "Accept-Encoding": "gzip"}
 FETCH_TRIES = 3  # a request that times out, cannot connect or gets one of RETRY_STATUSES is sent again
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
-TOPICS = {"economy": "Economy", "finance": "Economy", "politics": "Politics", "geopolitics": "World",
-          "world": "World", "tech": "Tech", "crypto": "Crypto"}
+# Read in this order; an event belongs to the first tag that has an eligible market for it.
+TOPICS = {"economy": "Economy", "finance": "Economy", "geopolitics": "World", "world": "World", "politics": "Politics",
+          "tech": "Tech", "science": "Science", "health": "Science", "climate": "Science"}
 MIN_DAYS, MAX_DAYS = 2, 10
-# Topics whose markets may close further out than MAX_DAYS (v10): Tech takes every question closing in 2 to 30 days.
-TOPIC_MAX_DAYS: dict[str, int] = {"Tech": 30}
+# Topics whose markets may close further out than MAX_DAYS (v10 for Tech, v11 for the others): 2 to 30 days.
+TOPIC_MAX_DAYS: dict[str, int] = {"Tech": 30, "World": 30, "Politics": 30, "Science": 30}
 MIN_VOLUME = 2_500
 # Topics that take their markets at a lower traded-volume floor (v8): Tech has the edges under test and too few results.
 TOPIC_MIN_VOLUME: dict[str, int] = {"Tech": 1_000}
 MIN_PRICE, MAX_PRICE = 0.05, 0.95
-DAILY_LIMIT = 28  # v10: 12 Tech plus up to TOPIC_LIMIT for each of the other four topics
+DAILY_LIMIT = 28  # unchanged in v11 although the topic limits add up to more: it caps what a day's research costs
 EVENT_PAGE_SIZE = 100  # events asked for per request
 MAX_EVENT_PAGES = 5  # pages per tag (v10): a full page is followed by the next one, up to this many
 # Markets that settle when someone takes office, not when trading closes.
@@ -148,12 +162,12 @@ LATE_SETTLING = timedelta(days=30)
 RULES_DATE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)"
                         r" (\d{1,2}),? (\d{4})\b")
 TOPIC_LIMIT = 4
-# Topics that take more questions a day than TOPIC_LIMIT (v10).
-TOPIC_LIMITS: dict[str, int] = {"Tech": 12}
+# Topics that take more questions a day than TOPIC_LIMIT (v10, v11).
+TOPIC_LIMITS: dict[str, int] = {"Tech": 12, "World": 8, "Politics": 6}
 # Pending questions in one topic resolving within CLUSTER_DAYS of each other hinge on much the same news.
 CLUSTER_LIMIT = 5
-# Tech questions mostly settle together on one day (December 31), so its cluster may hold more (v10).
-TOPIC_CLUSTER_LIMITS: dict[str, int] = {"Tech": 100}
+# Year-end questions settle together on one day (December 31) without being one bet, so these may hold more (v10, v11).
+TOPIC_CLUSTER_LIMITS: dict[str, int] = {"Tech": 100, "World": 15, "Politics": 10, "Science": 10}
 CLUSTER_DAYS = 1
 # Several price thresholds or windows on one asset are one bet.
 ASSET_LIMIT = 2
@@ -167,7 +181,7 @@ ASSET_PATTERNS = {name: re.compile(pattern, re.IGNORECASE) for name, pattern in 
 # Fallback: a ticker written as "(NVDA)" or "$NVDA".
 TICKER = re.compile(r"\(([A-Z]{1,5})\)|\$([A-Z]{1,5})\b")
 
-MANIFOLD_SELECTION_VERSION = "manifold_selection_v5"
+MANIFOLD_SELECTION_VERSION = "manifold_selection_v6"  # v6: no crypto, spoken-word, gossip or market-meta questions
 MANIFOLD_METHOD = "manifold_price_v1"
 MANIFOLD = "https://api.manifold.markets/v0"
 MANIFOLD_TOPICS = {"economics-default": "Economy", "politics-default": "Politics", "technology-default": "Tech",
@@ -254,12 +268,12 @@ def volume_floor(topic: str) -> int:
 
 
 def max_days(topic: str) -> int:
-    """How many days ahead a market of ``topic`` may close (v10: 30 for Tech, ``MAX_DAYS`` for the rest)."""
+    """How many days ahead a market of ``topic`` may close (``TOPIC_MAX_DAYS``, else ``MAX_DAYS``)."""
     return TOPIC_MAX_DAYS.get(topic, MAX_DAYS)
 
 
 def topic_limit(topic: str) -> int:
-    """The most questions of ``topic`` one ``select`` call takes (v10: 12 for Tech, ``TOPIC_LIMIT`` for the rest)."""
+    """The most questions of ``topic`` one ``select`` call takes (``TOPIC_LIMITS``, else ``TOPIC_LIMIT``)."""
     return TOPIC_LIMITS.get(topic, TOPIC_LIMIT)
 
 
@@ -289,7 +303,8 @@ def is_post_count(question: str, rules: str, now: datetime) -> bool:
 
 
 def _polymarket_reject(market: dict[str, Any], price: float | None, volume: float, now: datetime,
-                       floor: int = MIN_VOLUME, days: int = MAX_DAYS) -> str | None:
+                       floor: int = MIN_VOLUME, days: int = MAX_DAYS,
+                       tags: tuple[str, ...] = ()) -> str | None:
     """The first rule a market fails (None if it passes), in the order the rule has always been applied."""
     closes = market.get("endDate")
     if market.get("closed"):
@@ -310,7 +325,7 @@ def _polymarket_reject(market: dict[str, Any], price: float | None, volume: floa
         return "settles_late"
     if is_post_count(market.get("question") or "", market.get("description") or "", now):
         return "post_count"
-    return None
+    return unwanted(market.get("question") or "", tags)
 
 
 # Traded-volume bands (USD) for the pool funnel: how many markets that pass every rule except the volume floor sit in each.
@@ -360,16 +375,17 @@ def candidates(now: datetime, fetch: Fetch = fetch_json, stats: Stats | None = N
                 _count(stats, "drop:event_already_taken_from_other_tag")
                 continue
             eligible = []
+            labels = tuple(str(label.get("slug")) for label in event.get("tags") or [])
             for market in event.get("markets", []):
                 _count(stats, f"markets:{tag}")
                 _count(stats, f"fetched:{_window_side(market.get('endDate'), now, days)}")
                 price = _yes_price(market)
                 volume = float(market.get("volumeNum") or 0)
-                if stats is not None and _polymarket_reject(market, price, float("inf"), now, days=days) is None:
+                if stats is not None and _polymarket_reject(market, price, float("inf"), now, days=days, tags=labels) is None:
                     band = _volume_band(volume)
                     _count(stats, f"volume_band:markets:{band}")
                     band_events.setdefault(band, set()).add(str(event["id"]))
-                reason = _polymarket_reject(market, price, volume, now, floor, days)
+                reason = _polymarket_reject(market, price, volume, now, floor, days, labels)
                 if reason:
                     _count(stats, f"drop:{reason}")
                     continue
@@ -576,6 +592,8 @@ def manifold_candidates(now: datetime, fetch: Fetch = fetch_json, stats: Stats |
                 _count(stats, "drop:next_leader")
             elif is_post_count(question, "", now):
                 _count(stats, "drop:post_count")
+            elif why := unwanted(question):
+                _count(stats, f"drop:{why}")
             else:
                 _count(stats, f"candidates:{slug}")
                 found[market["id"]] = {
@@ -606,7 +624,7 @@ def manifold_resolution(market_id: str, fetch: Fetch = fetch_json) -> dict[str, 
     return {"status": "cancelled"}
 
 
-KALSHI_SELECTION_VERSION = "kalshi_selection_v2"
+KALSHI_SELECTION_VERSION = "kalshi_selection_v3"  # v3: no crypto, spoken-word, gossip or market-meta questions
 KALSHI_METHOD = "kalshi_price_v1"
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 KALSHI_CATEGORY = "Science and Technology"
@@ -663,6 +681,8 @@ def _kalshi_reject(market: dict[str, Any], now: datetime) -> tuple[str, float | 
         return "volume", price
     if SLOW_SETTLING.search(market.get("title") or ""):
         return "next_leader", price
+    if why := unwanted(kalshi_question(market)):
+        return why, price
     return None
 
 

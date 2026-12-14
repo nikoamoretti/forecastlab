@@ -733,7 +733,7 @@ def test_cohort_questions_take_their_topic_from_the_series_and_the_checklists_fi
     assert [t["topic"] for t in cr.tasks(directory)] == ["Interest rates", "US economic data"]
 
     checklists = cr.load_checklists(ROOT / cr.CHECKLIST_FILE)
-    known = {"Economy", "Jobs", "Inflation", "Interest rates", "Politics", "Crypto", "Tech", "World"}
+    known = {"Economy", "Jobs", "Inflation", "Interest rates", "Politics", "Science", "Tech", "World"}
     assert checklists["Interest rates"] and set(checklists) <= known
     assert all(1 <= len(items) <= cr.MAX_CHECKLIST_ITEMS for items in checklists.values())
     assert all(not cr.MARKET_WORDS.search(i) for items in checklists.values() for i in items)
@@ -815,7 +815,8 @@ def review_root(tmp_path: Path) -> Path:
         tr_question("toss", 0.5, 1, "Jobs", "2026-10-23"),                        # a toss-up is not a miss
         tr_question("right", 0.8, 1, "Jobs", "2026-10-24"),
         tr_question("unscored", 0.9, 0, "Jobs", "2026-10-25", scored=False),
-        tr_question("late", 0.2, 1, "Crypto", "2026-10-28"),
+        tr_question("late", 0.2, 1, "Economy", "2026-10-28"),
+        tr_question("dropped", 0.2, 1, "Crypto", "2026-10-28"),  # no longer asked, so never reviewed
         {**tr_question("open", 0.9, 0, "Jobs", "2026-11-05"), "status": "pending", "outcome": None},
         {"id": "nomine", "status": "resolved", "outcome": 1, "topic": "Jobs", "resolves_on": "2026-10-26", "title": "T",
          "forecasts": [{"method": "market_price_v1", "probability": 0.1}]}]}))
@@ -863,9 +864,9 @@ def test_export_gives_the_forecast_day_from_the_forecast_timestamp_and_the_days_
     root = review_root(tmp_path)
     path = root / "data" / "track_record.json"
     track = json.loads(path.read_text())
-    ahead = tr_question("ahead", 0.94, 0, "Crypto", "2026-10-29", source="prospective_markets_20261024")
+    ahead = tr_question("ahead", 0.94, 0, "Economy", "2026-10-29", source="prospective_markets_20261024")
     ahead["forecasts"][1]["made_at"] = "2026-10-24T12:40:50+00:00"  # the timestamp wins over the directory name
-    nameless = tr_question("nameless", 0.9, 0, "Crypto", "2026-10-30", source="imported")
+    nameless = tr_question("nameless", 0.9, 0, "Economy", "2026-10-30", source="imported")
     track["questions"] += [ahead, nameless]
     path.write_text(json.dumps(track))
     rows = {m["id"]: m for m in miss_review.export(root, today="2026-10-31")["misses"]}
