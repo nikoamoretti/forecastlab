@@ -1,0 +1,265 @@
+{
+  "cost_usd": {
+    "ad550bbe2713ef96": 0.2739
+  },
+  "failed": {},
+  "findings": {
+    "ad550bbe2713ef96": {
+      "against": "For yields to stay at or below 4.88 on 2026-12-18, the latest official print is already at the threshold: FRED shows 4.88 for 2026-12-11, and a tie resolves no.\nA Trading Economics snapshot dated 2026-12-15 shows 4.86%, which would be below the threshold, though it is a secondary, unverified figure and rose only 0.01 points from the prior session.\nThe BLS calendar places the November PPI on 2026-12-15 at 8:30 AM Eastern, a scheduled inflation-related release before the 12-18 observation date.\nIts effect on yields is not measured here.",
+      "base_rate": "Not computed.\nI could not read the full DGS10 daily history from FRED in this session: the data table stopped being readable at 1968, so I made no counts over 1962 to 2026 and no count of how often the next-release value landed above a given threshold.\nThe only recent evidence is the FRED series page: 4.88 on 2026-12-11, with the prior four trading days at 4.92 to 5.01, which places the 4.88 threshold right at the latest observed value.\nThe first-published value for 2026-12-18 is not yet available as of 2026-12-15.",
+      "different_now": "The threshold of 4.88 equals the latest published print, and the last four published values fell from 5.01 to 4.88 (sources in search summaries, not official pages opened here).\nWithin the window, the BEA schedule shows the Q3 international transactions release and state consumer spending data on December 18 and the November PCE (Personal Income and Outlays) and Q3 GDP third estimate on December 23, which falls after the question's December 21 release date and so does not count as a scheduled rate mover before resolution.\nNo CPI, payroll, Treasury auction or Fed event dated between December 15",
+      "facts": [
+        {
+          "fact": "FRED's latest DGS10 observation as of 2026-12-14 is 4.88 percent for 2026-12-11; the prior values were 4.93 (12-10), 4.92 (12-09), 5.01 (12-08) and 5.01 (12-07).",
+          "source": 0
+        },
+        {
+          "fact": "FRED lists the next DGS10 release as Dec 15, 2026, and the page was updated Dec 14, 2026 at 3:16 PM CST.",
+          "source": 0
+        },
+        {
+          "fact": "The Fed's H.15 release is posted daily Monday through Friday at 4:15pm and is not posted on holidays or when the Board is closed; its Treasury constant maturity series is sourced from U.S.\nTreasury.",
+          "source": 1
+        },
+        {
+          "fact": "Treasury's yield curve rates are usually available by 6:00 PM Eastern Time each trading day, may be delayed by system problems, and the methodology page was revised February 18, 2025.",
+          "source": 2
+        },
+        {
+          "fact": "FRED's DGS10 series page shows the latest observation as 4.88 percent for 2026-12-11, with the series last updated 2026-12-14 at 3:16 PM CST.",
+          "source": 0
+        },
+        {
+          "fact": "FRED's DGS10 series page shows recent daily values of 5.01 (2026-12-07), 5.01 (2026-12-08), 4.92 (2026-12-09) and 4.93 (2026-12-10); 4.88 on 2026-12-11 is the only value at or below the 4.88 threshold in that stretch.",
+          "source": 0
+        },
+        {
+          "fact": "The FRED data-table page for DGS10 lists a date range of 1962-01-02 to 2026-12-11, but the fetched text was cut off after about 1968 and was malformed, so it could not be used to count history.",
+          "source": 3
+        },
+        {
+          "fact": "The BEA schedule lists the Personal Income and Outlays report for November 2026 on December 23 at 8:30 AM, the same day as the GDP Third Estimate for Q3 2026.",
+          "source": 4
+        },
+        {
+          "fact": "The BEA schedule lists the U.S.\nInternational Transactions and Investment Position for Q3 2026 on December 18 at 8:30 AM, and Experimental Quarterly Consumer Spending by State on December 18 at 10:00 AM.",
+          "source": 4
+        },
+        {
+          "fact": "The BEA schedule page was last modified on 12/15/26, so its listing is current as of the question date.",
+          "source": 4
+        },
+        {
+          "fact": "The Treasury XML feed header carries an updated timestamp of 2026-12-14 20:52 UTC, but the 2026-12-10 and 2026-12-11 BC_10YEAR entries could not be read in this session, so no official Treasury value for those dates is verified here.",
+          "source": 5
+        },
+        {
+          "fact": "The Treasury text view for December 2026 loaded without any rate rows; the only table text was placeholder dates for Monday Dec 14, 2026, so it gave no official 10-year values.",
+          "source": 6
+        },
+        {
+          "fact": "A search summary of an Advisor Perspectives Treasury Yields Snapshot dated December 11, 2026 reports the 10-year at 4.88 on December 11 and 5.01 on December 8; this page was not opened, so the figures are unverified against the official series.",
+          "source": 7
+        },
+        {
+          "fact": "Search summaries report the 10-year yield at 4.93 on December 10 and an intraday 4.87 on December 11, and say no reading for December 15 was found.",
+          "source": 7
+        },
+        {
+          "fact": "FRED's DGS10 page gives the latest observation as 4.88 percent for 2026-12-11, with the series updated December 14, 2026 at 3:16 PM CST.",
+          "source": 0
+        },
+        {
+          "fact": "A Trading Economics snapshot dated December 15, 2026 reports the US 10-year yield at 4.86% on that day, up 0.01 points from the prior session.",
+          "source": 8
+        },
+        {
+          "fact": "The BLS December 2026 calendar lists the November 2026 Producer Price Index on Tuesday, December 15, 2026 at 8:30 AM Eastern, one day before the 2026-12-18 observation date.",
+          "source": 9
+        },
+        {
+          "fact": "The BLS December 2026 calendar lists the November 2026 State Employment and Unemployment release on Friday, December 18, 2026 at 10:00 AM Eastern, the observation date itself.",
+          "source": 9
+        },
+        {
+          "fact": "The Federal Reserve's December 9, 2026 FOMC directive sets the federal funds target range at 4 to 4-1/4 percent, and the Board raised the interest rate on reserve balances to 4.15 percent effective December 10, 2026.",
+          "source": 10
+        },
+        {
+          "fact": "The Treasury's December 2026 daily par yield curve text view, as fetched on 2026-12-15, returned no rate rows, so no official Treasury 10-year value for 2026-12-14 or 2026-12-15 could be read from it.",
+          "source": 6
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 7,
+      "resolution": {
+        "criteria": "The value for observation date 2026-12-18 in FRED DGS10 (10-year Treasury constant maturity, percent, daily), first published around 2026-12-21; strictly above 4.88 resolves yes.",
+        "current_status": "Latest published observation as of 2026-12-15: 4.88 percent for 2026-12-11 (FRED, updated 2026-12-14).\nThe 2026-12-15 value was not yet in the sources I could open.\nThe 12-18 value is not yet published.",
+        "edge_cases": [
+          "The threshold equals the latest print (4.88).\nA value of exactly 4.88 does not count as above, so ties resolve no.",
+          "Only the first published value counts; later revisions to 2026-12-18 do not change the answer.",
+          "Treasury posts yield curve rates by 6:00 PM Eastern on trading days, and H.15 posts at 4:15pm; a same-day FRED value for 12-18 may appear after the release date and the question's release date is about 2026-12-21.",
+          "No H.15 or Treasury posting on holidays or days the Board is closed; if 12-18 has no observation, the question's wording on the 12-18 value is unresolved in these sources."
+        ],
+        "settling_source": "FRED series DGS10 (St.\nLouis Fed), https://fred.stlouisfed.org/series/DGS10, sourced from the Federal Reserve H.15 release (https://www.federalreserve.gov/releases/h15/) and the U.S.\nTreasury yield curve (https://home.treasury.gov/policy-issues/finan"
+      },
+      "uncertainties": [
+        "No official Treasury or FRED value for 2026-12-15 or later was readable in this session; the Treasury XML feed and text view did not yield the December rows.",
+        "The full DGS10 daily history was not readable, so the 20-day standard deviation of daily changes, trading days left, and the count of 12-month windows that ended higher were not computed.",
+        "The December 2026 FOMC outcome is unverified: search summaries conflict (one reports a 25bp hike on December 9, others are about 2025 or April 2026 meetings), and no Federal Reserve statement or vote record was opened.",
+        "No CPI, payroll, PCE, or Treasury auction date between December 15 and December 18 was confirmed from a primary page, and no consensus forecast was taken from an opened page.",
+        "No economists' survey or central-bank expectations survey was opened, so the survey-match record for the last six meetings is not available.",
+        "The Trading Economics 4.86% figure for 2026-12-15 is not verified against FRED or Treasury, and its quoted sentence is cut off after the date."
+      ]
+    }
+  },
+  "mode": "live",
+  "model": "haiku",
+  "model_family": "claude",
+  "passes": 5,
+  "provider": "cursor",
+  "researched_at": "2026-12-15T11:05:46+00:00",
+  "researched_by": {
+    "ad550bbe2713ef96": "claude-haiku"
+  },
+  "runs": 5,
+  "seconds": {
+    "ad550bbe2713ef96": 236.2
+  },
+  "sources": {
+    "ad550bbe2713ef96": [
+      {
+        "primary": true,
+        "published": "2026-12-14",
+        "quotes": [
+          "2026-12-11: 4.88 | Percent, Not Seasonally Adjusted | Daily",
+          "Next Release Date: Dec 15, 2026",
+          "Updated: Dec 14, 2026 3:16 PM CST",
+          "For further information regarding treasury constant maturity data, please refer to the"
+        ],
+        "text": "2026-12-11: 4.88 | Percent, Not Seasonally Adjusted | Daily\nNext Release Date: Dec 15, 2026\nUpdated: Dec 14, 2026 3:16 PM CST\nFor further information regarding treasury constant maturity data, please refer to the",
+        "title": "Market Yield on U.S.\nTreasury Securities at 10-Year Constant Maturity (DGS10), FRED",
+        "url": "https://fred.stlouisfed.org/series/DGS10",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-14",
+        "quotes": [
+          "The release is posted daily Monday through Friday at 4:15pm.",
+          "The release is not posted on holidays or in the event that the Board is closed.",
+          "Yields on Treasury nominal securities at \u201cconstant maturity\u201d are interpolated by the U.S.\nTreasury"
+        ],
+        "text": "The release is posted daily Monday through Friday at 4:15pm.\nThe release is not posted on holidays or in the event that the Board is closed.\nYields on Treasury nominal securities at \u201cconstant maturity\u201d are interpolated by the U.S.\nTreasury",
+        "title": "H.15 Selected Interest Rates, Board of Governors of the Federal Reserve System",
+        "url": "https://www.federalreserve.gov/releases/h15/",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2025-02-18",
+        "quotes": [
+          "Yield curve rates are usually available at Treasury's interest rate website by 6:00 PM Eastern Time each trading day, but may be delayed due to system problems or other issues.",
+          "Treasury reserves the option to make changes to the yield curve as appropriate and in its sole discretion."
+        ],
+        "text": "Yield curve rates are usually available at Treasury's interest rate website by 6:00 PM Eastern Time each trading day, but may be delayed due to system problems or other issues.\nTreasury reserves the option to make changes to the yield curve as appropriate and in its sole discretion.",
+        "title": "Treasury Yield Curve Methodology, U.S.\nDepartment of the Treasury",
+        "url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-14",
+        "quotes": [],
+        "text": "",
+        "title": "Table Data - Market Yield on U.S.\nTreasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis (DGS10)",
+        "url": "https://fred.stlouisfed.org/data/DGS10",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-15",
+        "quotes": [
+          "Personal Income and Outlays, November 2026",
+          "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+          "U.S.\nInternational Transactions and Investment Position, 3rd Quarter 2026"
+        ],
+        "text": "Personal Income and Outlays, November 2026\nGDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026\nU.S.\nInternational Transactions and Investment Position, 3rd Quarter 2026",
+        "title": "BEA Release Schedule, Upcoming Releases, Year 2026",
+        "url": "https://www.bea.gov/news/schedule",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-14",
+        "quotes": [],
+        "text": "",
+        "title": "Treasury Daily Par Yield Curve XML feed, 2026",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Loading selected Treasury rates,"
+        ],
+        "text": "Loading selected Treasury rates,",
+        "title": "Treasury Daily Par Yield Curve text view, December 2026",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-11",
+        "quotes": [],
+        "text": "",
+        "title": "Treasury Yields Snapshot: December 11, 2026 (search summary only, not opened)",
+        "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/11/treasury-yields-snapshot-december-11-2026",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-15",
+        "quotes": [
+          "The yield on US 10 Year Note Bond Yield rose to 4.86% on December 15, 2026,"
+        ],
+        "text": "The yield on US 10 Year Note Bond Yield rose to 4.86% on December 15, 2026,",
+        "title": "Trading Economics: United States 10-Year Government Bond Yield",
+        "url": "http://tradingeconomics.com/united-states/government-bond-yield",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-07",
+        "quotes": [
+          "| Tuesday, December 15, 2026 | 08:30 AM | **Producer Price Index** for November 2026 |",
+          "| Friday, December 18, 2026 | 10:00 AM | **State Employment and Unemployment (Monthly)** for November 2026 |",
+          "NOTE: All times on calendar are Eastern Time."
+        ],
+        "text": "| Tuesday, December 15, 2026 | 08:30 AM | **Producer Price Index** for November 2026 |\n| Friday, December 18, 2026 | 10:00 AM | **State Employment and Unemployment (Monthly)** for November 2026 |\nNOTE: All times on calendar are Eastern Time.",
+        "title": "BLS: Release Schedule, December 2026",
+        "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-09",
+        "quotes": [
+          "Undertake open market operations as necessary to maintain the federal funds rate in a target range of 4 to 4-1/4 percent.",
+          "voted unanimously to raise the interest rate paid on reserve balances to 4.15 percent"
+        ],
+        "text": "Undertake open market operations as necessary to maintain the federal funds rate in a target range of 4 to 4-1/4 percent.\nvoted unanimously to raise the interest rate paid on reserve balances to 4.15 percent",
+        "title": "Federal Reserve Board - Implementation Note issued December 9, 2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+        "verified": null
+      }
+    ]
+  }
+}
