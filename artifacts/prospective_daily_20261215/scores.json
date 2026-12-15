@@ -1,0 +1,51 @@
+{
+  "cells": [
+    {
+      "entry_id": "ad550bbe2713ef96",
+      "method": "statistical_baseline_v1",
+      "outcome": null,
+      "probability": 0.5095338983050848,
+      "release_event": "dgs10-2026-12-18",
+      "status": "forecasted"
+    },
+    {
+      "entry_id": "ad550bbe2713ef96",
+      "method": "claude_code_forecaster_v1 (post-freeze supplement)",
+      "outcome": null,
+      "probability": 0.4,
+      "release_event": "dgs10-2026-12-18",
+      "status": "forecasted"
+    }
+  ],
+  "cohort_id": "prospective_daily_20261215",
+  "interpretation": "Small, correlated sample; operational evidence only, not an accuracy or calibration claim.",
+  "manifest_hash": "34c0c9e7afd8fb12a29d1171532379304691b816a50bc69175f8734a859a02fb",
+  "methods": {
+    "claude_code_forecaster_v1 (post-freeze supplement)": {
+      "assigned": 1,
+      "forecasted": 1,
+      "mean_brier": null,
+      "mean_log_loss": null,
+      "resolved_forecasts": 0,
+      "uninformed_50pct_brier": null
+    },
+    "statistical_baseline_v1": {
+      "assigned": 1,
+      "forecasted": 1,
+      "mean_brier": null,
+      "mean_log_loss": null,
+      "resolved_forecasts": 0,
+      "uninformed_50pct_brier": null
+    }
+  },
+  "outcomes": {
+    "ad550bbe2713ef96": {
+      "reason": "fred_initial_release_not_yet_published",
+      "status": "pending"
+    }
+  },
+  "resolved_entries": 0,
+  "scored_on": "2026-12-15",
+  "scoring_version": "prospective_artifact_scoring_v1",
+  "total_entries": 1
+}

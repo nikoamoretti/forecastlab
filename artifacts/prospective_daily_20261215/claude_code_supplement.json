@@ -1,0 +1,22 @@
+{
+  "cells": [
+    {
+      "computed_at": "2026-12-15T12:44:40+00:00",
+      "entry_id": "ad550bbe2713ef96",
+      "probability": 0.4,
+      "rationale": "FRED DGS10 shows 4.88 for 2026-12-11 after 4.93 (12-10) and 5.01 (12-07/08) (https://fred.stlouisfed.org/series/DGS10); the Treasury feed has 4.86 for 12-14 and Trading Economics shows 4.86 on 12-15, so the latest level sits about 2 bp below the threshold. A tie at 4.88 resolves No, so the 12-18 value must be 4.89 or higher, about +3 bp over three trading days with a standard deviation near 10 bp, giving roughly 40 percent. No FOMC decision or major scheduled release falls before 12-18 beyond November PPI on 12-15 (https://www.bls.gov/schedule/2026/12_sched_list.htm), and the recent drift has been down from 5.08 on 12-03.",
+      "release_event": "dgs10-2026-12-18",
+      "sources": [
+        "https://fred.stlouisfed.org/series/DGS10",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+        "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+      ],
+      "status": "forecasted"
+    }
+  ],
+  "cohort_id": "prospective_daily_20261215",
+  "generated_at": "2026-12-15T12:44:40+00:00",
+  "manifest_hash": "34c0c9e7afd8fb12a29d1171532379304691b816a50bc69175f8734a859a02fb",
+  "method": "claude_code_forecaster_v1",
+  "note": "Recorded before every entry's cutoff; scored as a separate method."
+}
