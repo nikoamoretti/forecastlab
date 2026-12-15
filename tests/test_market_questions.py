@@ -1164,6 +1164,8 @@ def test_unwanted_markets_are_dropped_under_any_topic_and_from_kalshi() -> None:
     ("Top coding AI this month (Arena.ai): Claude?", True),
     ("Top Text to Speech AI this week: SpaceXAI?", True),
     ("Will OpenAI launch a new consumer hardware product by December 31, 2026?", False),
+    ("Will a top AI startup launch a new product?", False),
+    ("Will the best AI startup of 2026 go public?", False),
     ("Will the FDA approve Any psychedelic substance for medical use this year?", False),
     ("Will OpenAI have the third highest OpenRouter market share the week of November 30?", True),
     ("Will Anthropic release Opus 6 before Dec 16, 2026?", False),

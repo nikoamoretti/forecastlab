@@ -187,11 +187,13 @@ ASSETS = {
 ASSET_PATTERNS = {name: re.compile(pattern, re.IGNORECASE) for name, pattern in ASSETS.items()}
 # AI leaderboard questions (v12): rankings of labs and models, arena and benchmark scores, weekly usage rankings.
 AI_LEADERBOARD = re.compile(
-    r"best ai|#\d+ ai|top.ranked ai|best-ranked|\bai (lab|model|company)\b.*\b(best|top|#\d|second|third)\b|"
+    r"best ai\b(?!\s+(startups?|founders?|investors?|companies|company\b(?! (on|at|this))))|#\d+ ai|top.ranked ai|best-ranked|\bai (lab|model|company)\b.*\b(best|top|#\d|second|third)\b|"
     r"\b(best|second-best|third-best|top|#\d) .*\bai (labs?|models?|agents?|company|companies)\b|arena score|chatbot arena|"
     r"(text|code|math|webdev|vision) arena|humanity.s last exam|livebench|pareto efficient|intelligence index|lmarena|"
     r"best (coding|math|text-to-image|text-to-video|ai agent|agent)|top (\d )?chinese ai|top \d ai|best chinese ai|"
-    r"\b(top|best|most popular)\b[\w\s-]{0,30}?\bai\b|openrouter market share", re.IGNORECASE)
+    # a ranking only: "Top coding AI this month (Arena.ai): Claude?", not "a top AI startup launch"
+    r"\b(top|best|most popular)\b[\w\s-]{0,30}?\bai\b(?=\s+(this|on|at the end|by the end)\b|\s*[:(])|"
+    r"openrouter market share", re.IGNORECASE)
 LEADERBOARD_LIMIT = 3  # pending at once, whatever their dates
 # Fallback: a ticker written as "(NVDA)" or "$NVDA".
 TICKER = re.compile(r"\(([A-Z]{1,5})\)|\$([A-Z]{1,5})\b")
