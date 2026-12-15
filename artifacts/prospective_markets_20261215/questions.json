@@ -1,4 +1,5 @@
 {
+  "note_2026_12_15": "13 AI leaderboard questions removed before research (owner's call; polymarket_selection_v12 was released minutes after this set was prepared under v11).",
   "questions": [
     {
       "closes_at": "2027-01-01T04:59:00Z",
@@ -15,14 +16,6 @@
       "question": "Will there be at least 10000 measles cases in the U.S. in 2026?",
       "resolution_criteria": "This market will resolve to \"Yes\" if there have been the specified amount or more confirmed cases of Measles (Rubeola) in humans in the territory of the United States of America in 2026 according to the CDC case counter between January 1, 2026, 12:00 AM ET and December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market will be the CDC Measles (Rubeola) counter (see: https://www.cdc.gov/measles/data-research/index.html) at the resolution time. If the counter becomes unavailable, another credible source will be used.\n\nNote: Only cases reported by the CDC Measles (Rubeola) counter will qualify, regardless of reports from U.S. State agencies or other sources.",
       "topic": "Science"
-    },
-    {
-      "closes_at": "2027-01-01T04:59:00Z",
-      "id": "polymarket-5176871",
-      "market_url": "https://polymarket.com/event/best-chinese-ai-company-end-of-december-2026",
-      "question": "Will Xiaomi have the best Chinese AI model at the end of December 2026?",
-      "resolution_criteria": "This market will resolve according to the company that owns the model that has the highest arena rank among primarily Chinese companies, based on the arena.ai Text Arena (Overall) when the table under the \"Leaderboard\" tab is checked on December 31, 2026, 12:00 PM ET.\n\nChinese Companies include but are not limited to Alibaba, Moonshot, Baidu, Z.ai, Xiaomi, DeepSeek, ByteDance, MiniMax, Meituan, Tencent, and StepFun. Companies not headquartered in China or not primarily owned or operating within the Chinese technology ecosystem are not considered primarily Chinese.\n\nResults from the \"Rank\" column under the \"Text Arena | Overall\" Leaderboard tab at https://arena.ai/leaderboard/text/overall-no-style-control with style control off (Adjustments: None) and filtered for \"Models\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nQualifying Chinese Models will be ordered primarily by their leaderboard rank at the market\u2019s check time. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie still remains, alphabetical order of company names as listed in this market group will be used as a final tiebreaker (e.g., if the two models are tied by exact arena score, \u201cMeituan\u201d would be ranked ahead of \u201cXiaomi\u201d). This market will resolve based on the company that occupies first place under this ranking.\n\nThe resolution source for this market is the arena.ai Text Arena (Overall). If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
-      "topic": "Tech"
     },
     {
       "closes_at": "2027-01-01T04:59:00Z",
@@ -50,14 +43,6 @@
     },
     {
       "closes_at": "2027-01-01T04:59:00Z",
-      "id": "polymarket-5176973",
-      "market_url": "https://polymarket.com/event/second-best-text-arena-math-ai-lab-end-of-december-2026",
-      "question": "Will Anthropic be the second-best Math AI lab at the end of December 2026?",
-      "resolution_criteria": "This market will resolve according to the second-highest ranked Company based on the arena.ai Text Arena (Math) when the table under the \"Leaderboard\" tab filtered for \"Labs\" is checked on December 31, 2026, 12:00 PM ET.\n\nResults from the \"Lab Rank\" column under the \"Text Arena | Math\" Leaderboard tab at https://arena.ai/leaderboard/text/math-no-style-control?rankBy=labs with style control off (Adjustments: None) and filtered for \"Labs\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nAI companies will be ordered primarily by their Lab Rank at the market\u2019s check time. If the results based on the lab ranking are ambiguous or unavailable, the relevant AI companies will be ordered according to their highest-ranking AI model in the leaderboard\u2019s \u201cModels\u201d view. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie still remains, alphabetical order of AI lab/company names as listed in this market group will be used as a final tiebreaker (e.g., if the two models are tied by exact arena score, \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies second place under this ranking.\n\nThe resolution source for this market is the arena.ai Text Arena (Math). If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
-      "topic": "Tech"
-    },
-    {
-      "closes_at": "2027-01-01T04:59:00Z",
       "id": "polymarket-1107582",
       "market_url": "https://polymarket.com/event/us-strike-on-cuba-by",
       "question": "US strike on Cuba by December 31?",
@@ -82,14 +67,6 @@
     },
     {
       "closes_at": "2027-01-01T04:59:00Z",
-      "id": "polymarket-3072311",
-      "market_url": "https://polymarket.com/event/highest-claude-score-on-humanitys-last-exam-in-2026-20260723190836285",
-      "question": "Will the highest score achieved by an Anthropic Claude model on Humanity\u2019s Last Exam in 2026 be 70% or higher?",
-      "resolution_criteria": "This market will resolve to \"Yes\" if any Anthropic Claude model achieves at least the specified accuracy on Humanity\u2019s Last Exam by December 31, 2026, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nFor resolution, \u201caccuracy\u201d refers solely to the value labeled \u201cHLE Accuracy\u201d or a clear equivalent metric if the data\u2019s presentation or terminology is restructured, regardless of the model\u2019s Calibration Error or any other displayed metric.\n\nThe resolution source will be the official Humanity\u2019s Last Exam leaderboard at https://agi.safe.ai/. If the resolution source becomes unavailable during the listed timeframe, this market will remain open to allow the relevant data to become available again. If the source remains unavailable after the end of the listed timeframe or is otherwise confirmed to be permanently unavailable, official Humanity\u2019s Last Exam results published elsewhere may be used. If no official alternative source is available, this market will resolve to \"No\".",
-      "topic": "Tech"
-    },
-    {
-      "closes_at": "2027-01-01T04:59:00Z",
       "id": "polymarket-3399468",
       "market_url": "https://polymarket.com/event/israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
       "question": "Israel x Iran ceasefire continues through December 31?",
@@ -111,14 +88,6 @@
       "question": "Will a 6.0+ magnitude earthquake occur in Indonesia this month?",
       "resolution_criteria": "This market resolves to \"Yes\" if the United States Geological Survey (USGS) reports an earthquake with a preferred magnitude of 6.0+ attributed to the listed country, with an origin time between December 1, 2026, 12:00 AM UTC and December 31, 2026, 11:59 PM UTC, by January 4, 2027, 12:00 AM UTC. Otherwise, that market resolves \"No\".\n\nA qualifying earthquake must be counted for a country's market only if USGS attributes its location to that country in the event's location description, lists the earthquake with a preferred magnitude of 6.0 or higher, and lists it as occurring within the specified timeframe. Earthquakes without a preferred magnitude classification will not qualify.\n\nRevisions to a reported earthquake's underlying data, such as preferred magnitude and country attribution, will be considered until the end of the third calendar day after that earthquake's origin time (UTC); revisions made after that time will not be considered. If a reported earthquake still qualifies at the end of its revision period, this market will resolve to \"Yes\" at that time, without remaining open until January 4, 2027, 12:00 AM UTC. If it no longer qualifies at that time, this market will remain open until another qualifying earthquake is reported or the market's end date is reached, whichever comes first.\n\nIf an earthquake with an origin time within a market's window has not yet appeared on the resolution source by January 4, 2027, 12:00 AM UTC, this market end date may be extended for up to one week after January 4, 2027 and will resolve based on the preferred magnitude, country attribution, and timestamp of the event as of the end of its revision period (per the revision rules above), provided that revision period falls within the extension window. If the revision period would extend beyond the extension window, this market will resolve based on the data available at the end of the extension period. If the relevant data is not released by the end of the extension period, this market will resolve based on the data released up until that point.\n\nThe resolution source for this event is the United States Geological Survey (USGS) Earthquake Hazards Program earthquake catalog (https://earthquake.usgs.gov/earthquakes/search/), and only data released by USGS will be considered, regardless of other sources.\n\nIf the resolution source becomes temporarily unavailable, the market will remain open until it resumes; if it remains unavailable through January 4, 2027, 12:00 AM UTC, this market will resolve to \"No\".",
       "topic": "Science"
-    },
-    {
-      "closes_at": "2027-01-01T04:59:00Z",
-      "id": "polymarket-5177258",
-      "market_url": "https://polymarket.com/event/which-company-has-the-best-ai-agent-end-of-december-2026",
-      "question": "Will Anthropic have the best AI Agent at the end of December 2026?",
-      "resolution_criteria": "This market will resolve according to the company that owns the model that has the highest rank based on the Agent Arena Leaderboard (https://arena.ai/leaderboard/agent) when the table under \"Agent Arena\" filtered for \"Models\" is checked on December 31, 2026, 12:00 PM ET.\n\nResults from the \"Rank\" column under the \"Agent Arena\" Leaderboard tab at https://arena.ai/leaderboard/agent filtered for \"Models\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nModels will be ordered primarily by their leaderboard rank at the market\u2019s check time. If two or more models are tied on rank, they will be ordered by which model is listed higher on the leaderboard. If a tie still remains, alphabetical order of company names as listed in this market group will be used as a final tiebreaker (e.g., \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies first place under this ranking.\n\nThe resolution source for this market is the Agent Arena Leaderboard found at https://arena.ai/leaderboard/agent. If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve based on another resolution source.",
-      "topic": "Tech"
     },
     {
       "closes_at": "2027-01-01T04:59:00Z",
@@ -162,27 +131,11 @@
     },
     {
       "closes_at": "2027-01-01T04:59:00Z",
-      "id": "polymarket-5176790",
-      "market_url": "https://polymarket.com/event/2-ai-lab-end-of-december-2026-style-control-on",
-      "question": "Will Anthropic be the #2 AI lab at the end of December 2026?",
-      "resolution_criteria": "This market will resolve according to the second-highest ranked Company based on the arena.ai Text Arena (Overall) (Style Control On) when the table under the \"Leaderboard\" tab filtered for \"Labs\" is checked on December 31, 2026, 12:00 PM ET.\n\nResults from the \"Lab Rank\" column under the \"Text Arena | Overall\" Leaderboard tab at https://arena.ai/leaderboard/text/overall?rankBy=labs with style control on (Adjustments: Style Control) and filtered for \"Labs\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nAI companies will be ordered primarily by their Lab Rank at the market\u2019s check time. If the results based on the lab ranking are ambiguous or unavailable, the relevant AI companies will be ordered according to their highest-ranking AI model in the leaderboard\u2019s \u201cModels\u201d view. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie still remains, alphabetical order of AI lab/company names as listed in this market group will be used as a final tiebreaker (e.g., if the two models are tied by exact arena score, \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies second place under this ranking.\n\nThe resolution source for this market is the arena.ai Text Arena (Overall). If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
-      "topic": "Tech"
-    },
-    {
-      "closes_at": "2027-01-01T04:59:00Z",
       "id": "polymarket-1117222",
       "market_url": "https://polymarket.com/event/miguel-daz-canel-out-as-leader-of-cuba-by-june-30",
       "question": "Miguel D\u00edaz-Canel out as leader of Cuba by December 31?",
       "resolution_criteria": "This market will resolve to \u201cYes\u201d if Miguel D\u00edaz-Canel ceases to be President of Cuba for any period of time between market creation and the specified date (ET). Otherwise, this market will resolve to \u201cNo\u201d.\n\nAn announcement of Miguel D\u00edaz-Canel's resignation/removal before this market's end date will immediately resolve this market to \"Yes\", regardless of when the announced resignation/removal goes into effect.\n\nIf the specified individual is detained, effectively removed from the specified position, or otherwise permanently prevented from fulfilling the duties of the specified position within this market\u2019s timeframe, it will qualify for a \u201cYes\u201d resolution.\n\nThe resolution source for this market will be official information from Miguel D\u00edaz-Canel and the government of Cuba; however, a consensus of credible reporting may also be used.",
       "topic": "World"
-    },
-    {
-      "closes_at": "2027-01-01T04:59:00Z",
-      "id": "polymarket-5176955",
-      "market_url": "https://polymarket.com/event/second-best-ai-agent-lab-end-of-december-2026",
-      "question": "Will Google be the second-best AI Agent Lab at the end of December 2026?",
-      "resolution_criteria": "This market will resolve according to the second-highest ranked Company based on the arena.ai Agent Arena Leaderboard when the table under \"Agent Arena\" filtered for \"Labs\" is checked on December 31, 2026, 12:00 PM ET.\n\nResults from the \"Rank\" column under the \"Agent Arena\" Leaderboard tab at https://arena.ai/leaderboard/agent filtered for \"Labs\" will be used to resolve this market.\n\nModels marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nAI companies will be ordered primarily by their Lab Rank at the market\u2019s check time. If the results based on the lab ranking are ambiguous or unavailable, the relevant AI companies will be ordered according to their highest-ranking AI model in the leaderboard\u2019s \u201cModels\u201d view. If two or more models are tied on rank, they will be ordered by which model is listed higher on the leaderboard. If a tie still remains, alphabetical order of AI lab/company names as listed in this market group will be used as a final tiebreaker (e.g., \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies second place under this ranking.\n\nThe resolution source for this market is the arena.ai Agent Arena Leaderboard. If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
-      "topic": "Tech"
     },
     {
       "closes_at": "2027-01-01T04:59:00Z",
@@ -194,14 +147,6 @@
     },
     {
       "closes_at": "2027-01-01T04:59:00Z",
-      "id": "polymarket-5176936",
-      "market_url": "https://polymarket.com/event/third-best-ai-agent-lab-end-of-december-2026",
-      "question": "Will Google be the third-best AI Agent Lab at the end of December 2026?",
-      "resolution_criteria": "This market will resolve according to the third-highest ranked Company based on the arena.ai Agent Arena Leaderboard when the table under \"Agent Arena\" filtered for \"Labs\" is checked on December 31, 2026, 12:00 PM ET.\n\nResults from the \"Rank\" column under the \"Agent Arena\" Leaderboard tab at https://arena.ai/leaderboard/agent filtered for \"Labs\" will be used to resolve this market.\n\nModels marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nAI companies will be ordered primarily by their Lab Rank at the market\u2019s check time. If the results based on the lab ranking are ambiguous or unavailable, the relevant AI companies will be ordered according to their highest-ranking AI model in the leaderboard\u2019s \u201cModels\u201d view. If two or more models are tied on rank, they will be ordered by which model is listed higher on the leaderboard. If a tie still remains, alphabetical order of AI lab/company names as listed in this market group will be used as a final tiebreaker (e.g., \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies third place under this ranking.\n\nThe resolution source for this market is the arena.ai Agent Arena Leaderboard. If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
-      "topic": "Tech"
-    },
-    {
-      "closes_at": "2027-01-01T04:59:00Z",
       "id": "polymarket-5238391",
       "market_url": "https://polymarket.com/event/saudi-houthi-ceasefire-agreement-announced-by",
       "question": "Saudi-Houthi ceasefire agreement announced by December 31?",
@@ -210,58 +155,10 @@
     },
     {
       "closes_at": "2027-01-01T04:59:00Z",
-      "id": "polymarket-6531030",
-      "market_url": "https://polymarket.com/event/which-company-has-the-best-code-arena-webdev-ai-model-end-of-december-2026",
-      "question": "Will Anthropic have the best Code Arena | WebDev AI at the end of December 2026?",
-      "resolution_criteria": "This market will resolve according to the company that owns the model that has the highest rank based on the arena.ai Code Arena | WebDev Leaderboard when the table under \"Code Arena | WebDev\" filtered for \"Models\" is checked on December 31, 2026, 12:00 PM ET.\n\nResults from the \"Rank\" column under the \"Code Arena | WebDev\" Leaderboard tab at https://arena.ai/leaderboard/code/webdev (Overall) filtered for \"Models\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nModels will be ordered primarily by their leaderboard rank at the market\u2019s check time. If two or more models are tied on rank, they will be ordered by which model is listed higher on the leaderboard. If a tie still remains, alphabetical order of company names as listed in this market group will be used as a final tiebreaker (e.g., \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies first place under this ranking.\n\nThe resolution source for this market is the arena.ai Code Arena | WebDev Leaderboard. If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
-      "topic": "Tech"
-    },
-    {
-      "closes_at": "2027-01-01T04:59:00Z",
-      "id": "polymarket-5177254",
-      "market_url": "https://polymarket.com/event/3-ai-lab-end-of-december-2026-style-control-on",
-      "question": "Will Anthropic be the #3 AI Lab at the end of December 2026 (Style Control On)?",
-      "resolution_criteria": "This market will resolve according to the third-highest ranked Company based on the arena.ai Text Arena (Overall) (Style Control On) when the table under the \"Leaderboard\" tab filtered for \"Labs\" is checked on December 31, 2026, 12:00 PM ET.\n\nResults from the \"Lab Rank\" column under the \"Text Arena | Overall\" Leaderboard tab at https://arena.ai/leaderboard/text/overall?rankBy=labs with style control on (Adjustments: Style Control) and filtered for \"Labs\" will be used to resolve this market.\n\nNote: Models marked \u201cAutoEval\u201d at the applicable check time will not be considered, regardless of whether they display a rank or score.\n\nAI companies will be ordered primarily by their Lab Rank at the market\u2019s check time. If the results based on the lab ranking are ambiguous or unavailable, the relevant AI companies will be ordered according to their highest-ranking AI model in the leaderboard\u2019s \u201cModels\u201d view. If two or more models are tied on rank, they will be ordered by their Arena score, including any underlying, unrounded, granular values reflected in the data below the leaderboard. If a tie still remains, alphabetical order of AI lab/company names as listed in this market group will be used as a final tiebreaker (e.g., if the two models are tied by exact arena score, \u201cGoogle\u201d would be ranked ahead of \u201cSpaceXAI\u201d). This market will resolve based on the company that occupies third place under this ranking.\n\nThe resolution source for this market is the arena.ai Text Arena (Overall). If this resolution source is unavailable at check time, this market will remain open until the leaderboard comes back online and will resolve based on the first check after it becomes available. If it becomes permanently unavailable, this market will resolve to \"Other\".",
-      "topic": "Tech"
-    },
-    {
-      "closes_at": "2026-12-31T15:00:00Z",
-      "id": "kalshi-KXLLMH2H-26DEC31ALIBXIAO-ALIB",
-      "market_url": "https://kalshi.com/events/KXLLMH2H-26DEC31ALIBXIAO",
-      "question": "Will Alibaba have a higher Arena Score than Xiaomi at the end of 2026?",
-      "resolution_criteria": "If Alibaba's top model has a higher Arena Score than Xiaomi's top model on the LM Arena text leaderboard on Dec 31, 2026 at 10:00 AM ET, then the market resolves to Yes.\n\nEach company's top model is its highest-ranked model in the Overall category of the leaderboard, with style control removed (Adjustments: None). A model belongs to the company the leaderboard lists as its organization. Preliminary models count.\n\nIf the two top models show the same Arena Score, the one ranked higher on the leaderboard wins.",
-      "topic": "Tech"
-    },
-    {
-      "closes_at": "2027-01-01T04:59:00Z",
       "id": "kalshi-KXCLAUDE-FABLE53-27JAN01",
       "market_url": "https://kalshi.com/events/KXCLAUDE-FABLE53",
       "question": "Will Anthropic release Fable 5.3 or higher before Jan 1, 2027?",
       "resolution_criteria": "If Anthropic releases Fable 5.3 or higher before Jan 1, 2027, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable.",
-      "topic": "Tech"
-    },
-    {
-      "closes_at": "2026-12-31T15:00:00Z",
-      "id": "kalshi-KXTECHRANKLISTAICODE-26DEC31-CLAU",
-      "market_url": "https://kalshi.com/events/KXTECHRANKLISTAICODE-26DEC31",
-      "question": "Top coding AI this month (Arena.ai): Claude?",
-      "resolution_criteria": "If Claude is the #1 model on Arena Code Leaderboard (WebDev) on Dec 31, 2026 at 10:00am ET, then the market resolves to Yes.\n\nTied rankings shall be resolved using the publisher's official tie-breaking methodology; if none exists, all tied entities share the highest rank among them.\n\nIf multiple candidates are tied for a given rank, then their Contracts will resolve to $1/(the number of candidates tied), rounded down.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
-      "topic": "Tech"
-    },
-    {
-      "closes_at": "2026-12-31T15:00:00Z",
-      "id": "kalshi-KXMATHAI-26DEC31-GEMI",
-      "market_url": "https://kalshi.com/events/KXMATHAI-26DEC31",
-      "question": "Top Math AI this month: Gemini?",
-      "resolution_criteria": "If Gemini is the #1 model on Arena AI Text Leaderboard (Math, no style control) on Dec 31, 2026 at 10:00am ET, then the market resolves to Yes.\n\nTied rankings shall be resolved using the publisher's official tie-breaking methodology; if none exists, all tied entities share the highest rank among them.\n\nIf multiple candidates are tied for a given rank, then their Contracts will resolve to $1/(the number of candidates tied), rounded down.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
-      "topic": "Tech"
-    },
-    {
-      "closes_at": "2026-12-18T15:00:00Z",
-      "id": "kalshi-KXSPEECHAI-26DEC18-SPAC",
-      "market_url": "https://kalshi.com/events/KXSPEECHAI-26DEC18",
-      "question": "Top Text to Speech AI this week: SpaceXAI?",
-      "resolution_criteria": "If SpaceXAI is the #1 model on Artificial Analysis Speech Arena Leaderboard on Dec 18, 2026 at 10:00am ET, then the market resolves to Yes.\n\nTied rankings shall be resolved using the publisher's official tie-breaking methodology; if none exists, all tied entities share the highest rank among them.\n\nIf multiple candidates are tied for a given rank, then their Contracts will resolve to $1/(the number of candidates tied), rounded down.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
       "topic": "Tech"
     }
   ],
