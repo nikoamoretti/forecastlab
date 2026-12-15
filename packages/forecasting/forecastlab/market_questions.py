@@ -85,6 +85,13 @@ because independent events share that year-end date. Tags are read geopolitics a
 another country is filed under World. ``DAILY_LIMIT`` stays at 28, so research costs do not rise: Tech, taken in turn
 with the rest, gets fewer places on days the other topics have enough.
 
+v12 (2026-12-15, owner's call: "cut down the best AI model tech questions") treats every AI leaderboard question as one
+bet: which lab or model ranks first, second or third, a score on an arena or benchmark leaderboard (Chatbot Arena,
+Humanity's Last Exam, LiveBench, intelligence indexes), or which AI is most used this week (``is_ai_leaderboard``).
+At most ``LEADERBOARD_LIMIT`` (3) may be pending at once, whatever their dates. They had taken 27 of the 86 Tech
+places from 2026-12-02 to 2026-12-14, and they rise and fall together on the next model release. Release, launch,
+company and science questions under Tech are unchanged.
+
 Manifold (``MANIFOLD_SELECTION_VERSION``, added 2026-10-07; v2 on 2026-10-25 raised the limit
 from 4 to 10 under the v3 window and topic cap; v3 on 2026-11-04 adds the v5 cluster and asset caps; v4 on 2026-11-18 adds the v9 post-count rule) adds up to ``MANIFOLD_DAILY_LIMIT``
 more questions a day from Manifold's economics, politics, technology and world topics, under
@@ -133,7 +140,7 @@ from typing import Any
 from forecastlab import live_counts
 from forecastlab.question_interest import unwanted
 
-SELECTION_VERSION = "polymarket_selection_v11"
+SELECTION_VERSION = "polymarket_selection_v12"
 MARKET_METHOD = "market_price_v1"
 GAMMA = "https://gamma-api.polymarket.com"
 USER_AGENT = "ForecastLab/0.3 (+https://github.com/nikoamoretti/forecastlab)"
@@ -178,6 +185,14 @@ ASSETS = {
     "s&p 500": r"s&p|\bspx\b|\bsp500\b", "nasdaq": r"nasdaq|\bndx\b", "dow": r"\bdow jones\b|\bdjia\b",
 }
 ASSET_PATTERNS = {name: re.compile(pattern, re.IGNORECASE) for name, pattern in ASSETS.items()}
+# AI leaderboard questions (v12): rankings of labs and models, arena and benchmark scores, weekly usage rankings.
+AI_LEADERBOARD = re.compile(
+    r"best ai|#\d+ ai|top.ranked ai|best-ranked|\bai (lab|model|company)\b.*\b(best|top|#\d|second|third)\b|"
+    r"\b(best|second-best|third-best|top|#\d) .*\bai (labs?|models?|agents?|company|companies)\b|arena score|chatbot arena|"
+    r"(text|code|math|webdev|vision) arena|humanity.s last exam|livebench|pareto efficient|intelligence index|lmarena|"
+    r"best (coding|math|text-to-image|text-to-video|ai agent|agent)|top (\d )?chinese ai|top \d ai|best chinese ai|"
+    r"\b(top|best|most popular)\b[\w\s-]{0,30}?\bai\b|openrouter market share", re.IGNORECASE)
+LEADERBOARD_LIMIT = 3  # pending at once, whatever their dates
 # Fallback: a ticker written as "(NVDA)" or "$NVDA".
 TICKER = re.compile(r"\(([A-Z]{1,5})\)|\$([A-Z]{1,5})\b")
 
@@ -429,8 +444,16 @@ def _near(a: dict[str, Any], b: dict[str, Any]) -> bool:
     return first is not None and second is not None and abs((first - second).days) <= CLUSTER_DAYS
 
 
+def is_ai_leaderboard(title: str) -> bool:
+    """Whether a question is about an AI leaderboard: who ranks where, a score on one, or the week's most used AI (v12)."""
+    return bool(AI_LEADERBOARD.search(title))
+
+
 def _crowd(item: dict[str, Any], held: list[dict[str, Any]]) -> str | None:
-    """Which cap ("cluster" or "asset") the pending questions in ``held`` already fill around ``item``, else None."""
+    """Which cap ("leaderboard", "cluster" or "asset") the pending questions in ``held`` already fill, else None."""
+    if is_ai_leaderboard(item.get("question") or "") and sum(
+            is_ai_leaderboard(other.get("question") or "") for other in held) >= LEADERBOARD_LIMIT:
+        return "leaderboard"
     near = [other for other in held if _near(item, other)]
     if sum(other.get("topic") == item["topic"] for other in near) >= cluster_limit(item["topic"]):
         return "cluster"
@@ -624,7 +647,7 @@ def manifold_resolution(market_id: str, fetch: Fetch = fetch_json) -> dict[str, 
     return {"status": "cancelled"}
 
 
-KALSHI_SELECTION_VERSION = "kalshi_selection_v3"  # v3: no crypto, spoken-word, gossip or market-meta questions
+KALSHI_SELECTION_VERSION = "kalshi_selection_v4"  # v3: no crypto, spoken-word, gossip or market-meta questions; v4: the leaderboard cap
 KALSHI_METHOD = "kalshi_price_v1"
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
 KALSHI_CATEGORY = "Science and Technology"
