@@ -321,7 +321,7 @@ def test_manifold_is_not_read_while_its_daily_limit_is_zero(tmp_path: Path) -> N
     directory = script.prepare(NOW, artifacts, no_manifold)
     assert directory is not None
     selected = json.loads((directory / "questions.json").read_text())
-    assert selected["selection"] == "polymarket_selection_v11+manifold_selection_v6+kalshi_selection_v3"
+    assert selected["selection"] == "polymarket_selection_v12+manifold_selection_v6+kalshi_selection_v4"
     ids = [q["id"] for q in selected["questions"]]
     assert "polymarket-m1" in ids and any(i.startswith("kalshi-") for i in ids)
     assert not [i for i in ids if i.startswith("manifold-")]
@@ -336,7 +336,7 @@ def test_manifold_questions_join_the_daily_set_with_their_own_benchmark(tmp_path
     assert directory is not None
     selected = json.loads((directory / "questions.json").read_text())
     by_id = {q["id"]: q for q in selected["questions"]}
-    assert selected["selection"] == "polymarket_selection_v11+manifold_selection_v6+kalshi_selection_v3"
+    assert selected["selection"] == "polymarket_selection_v12+manifold_selection_v6+kalshi_selection_v4"
     assert {"polymarket-m1", "manifold-f1", "manifold-f7"} <= set(by_id)
     assert by_id["manifold-f1"]["resolution_criteria"] == "Rules for f1."
     assert "market_price" not in json.dumps(selected)
@@ -490,7 +490,7 @@ def test_kalshi_questions_join_the_daily_set_after_manifold_with_their_own_bench
     assert directory is not None
     selected = json.loads((directory / "questions.json").read_text())
     ids = [q["id"] for q in selected["questions"]]
-    assert selected["selection"] == "polymarket_selection_v11+manifold_selection_v6+kalshi_selection_v3"
+    assert selected["selection"] == "polymarket_selection_v12+manifold_selection_v6+kalshi_selection_v4"
     assert ids[-3:] == ["kalshi-KXGPT-ASTRA61", "kalshi-KXLLM1-26OCT15-CLAUDE", "kalshi-KX-HY-26OCT15-A"]  # most traded first
     assert "manifold-f1" in ids[:-3]
     assert "market_price" not in json.dumps(selected)
@@ -747,7 +747,7 @@ def test_pool_counts_each_rule_and_changes_nothing(tmp_path: Path, capsys: pytes
 def test_volume_floor_is_two_thousand_five_hundred_and_kept_per_question(tmp_path: Path) -> None:
     from forecastlab.market_questions import MIN_VOLUME, SELECTION_VERSION
 
-    assert (MIN_VOLUME, SELECTION_VERSION) == (2_500, "polymarket_selection_v11")
+    assert (MIN_VOLUME, SELECTION_VERSION) == (2_500, "polymarket_selection_v12")
     events = {"economy": [
         {"id": "a", "slug": "a", "markets": [_market("ma", "Will A happen?", 0.5, 2_600)]},
         {"id": "b", "slug": "b", "markets": [_market("mb", "Will B happen?", 0.5, 2_400)]}]}
@@ -1148,3 +1148,46 @@ def test_unwanted_markets_are_dropped_under_any_topic_and_from_kalshi() -> None:
         return {"markets": [_kalshi("KXT-1", "KXT-1", title="Will Bitcoin hit a record?"), _kalshi("KXT-2", "KXT-2")]}
 
     assert [c["market_id"] for c in kalshi_candidates(NOW, kalshi)] == ["KXT-2"]
+
+
+# --- selection v12: at most three AI leaderboard questions pending ------------------------------------------------------
+
+
+@pytest.mark.parametrize(("title", "leaderboard"), [
+    ("Will Google have the best AI model at the end of December 2026?", True),
+    ("Best AI on Dec 31, 2026: Claude?", True),
+    ("Will Anthropic be the second-best AI lab at the end of December 2026?", True),
+    ("Will the highest score achieved on Humanity’s Last Exam in 2026 be 70% or higher?", True),
+    ("Will any AI model reach a Chatbot Arena score of at least 1550 by December 31?", True),
+    ("Top Chinese AI company on December 31st: Alibaba?", True),
+    ("Most popular AI this week: DeepSeek?", True),
+    ("Top coding AI this month (Arena.ai): Claude?", True),
+    ("Top Text to Speech AI this week: SpaceXAI?", True),
+    ("Will OpenAI launch a new consumer hardware product by December 31, 2026?", False),
+    ("Will a top AI startup launch a new product?", False),
+    ("Will the best AI startup of 2026 go public?", False),
+    ("Will the FDA approve Any psychedelic substance for medical use this year?", False),
+    ("Will OpenAI have the third highest OpenRouter market share the week of November 30?", True),
+    ("Will Anthropic release Opus 6 before Dec 16, 2026?", False),
+    ("Will Waymo launch in Denver, CO by December 31 2026?", False),
+    ("Will NVIDIA be the second-largest company in the world by market cap on December 31?", False),
+    ("Will any AI lab solve a Millennium Prize Problem before 2027?", False),
+])
+def test_ai_leaderboard_questions_are_recognised(title: str, leaderboard: bool) -> None:
+    from forecastlab.market_questions import is_ai_leaderboard
+
+    assert is_ai_leaderboard(title) is leaderboard
+
+
+def test_at_most_three_ai_leaderboard_questions_are_pending_whatever_their_dates() -> None:
+    from forecastlab.market_questions import LEADERBOARD_LIMIT
+
+    assert LEADERBOARD_LIMIT == 3
+    board = [_cand(f"b{i}", f"2026-12-{10 + 5 * i}", "Tech", question=f"Will lab {i} have the best AI model?", volume=900 - i)
+             for i in range(5)]
+    launch = _cand("launch", "2026-12-31", "Tech", question="Will Anthropic release Opus 6 before 2027?", volume=1)
+    stats: dict[str, int] = {}
+    assert [c["id"] for c in select([*board, launch], set(), stats=stats)] == ["b0", "b1", "b2", "launch"]
+    assert stats["select:leaderboard_cap:Tech"] == 2
+    held = [_pend("old", "2026-11-20", "Tech", question="Best AI this week: Claude?")]
+    assert [c["id"] for c in select(board, set(), pending=held)] == ["b0", "b1"]
