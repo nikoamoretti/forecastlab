@@ -8,29 +8,29 @@
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.2037906067389534,
+      "brier": 0.20400582584008342,
       "coin_flip_brier": 0.25,
       "forecasts": 592,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-17",
       "method": "combined_median_v1",
-      "resolved": 407,
+      "resolved": 408,
       "right": 281,
       "toss_ups": 9,
-      "wrong": 117
+      "wrong": 118
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.201068407960199,
+      "brier": 0.20129305210918114,
       "coin_flip_brier": 0.25,
       "forecasts": 587,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-17",
       "method": "claude_code_forecaster_v1",
-      "resolved": 402,
+      "resolved": 403,
       "right": 272,
       "toss_ups": 13,
-      "wrong": 117
+      "wrong": 118
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
@@ -47,16 +47,16 @@
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.16037528618970345,
+      "brier": 0.16179219020234933,
       "coin_flip_brier": 0.25,
       "forecasts": 308,
       "label": "Learned model",
       "last_forecast_on": "2026-12-17",
       "method": "learned_model_v1",
-      "resolved": 145,
+      "resolved": 146,
       "right": 110,
       "toss_ups": 0,
-      "wrong": 35
+      "wrong": 36
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -216,29 +216,29 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.19350578257576684,
+      "brier": 0.19417943690868042,
       "coin_flip_brier": 0.25,
       "forecasts": 362,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-17",
       "method": "claude_calibrated_v1",
-      "resolved": 193,
+      "resolved": 194,
       "right": 146,
       "toss_ups": 0,
-      "wrong": 47
+      "wrong": 48
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16631353594771242,
+      "brier": 0.16690567426710098,
       "coin_flip_brier": 0.25,
       "forecasts": 445,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-17",
       "method": "market_price_v1",
-      "resolved": 306,
+      "resolved": 307,
       "right": 231,
       "toss_ups": 0,
-      "wrong": 75
+      "wrong": 76
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
@@ -387,6 +387,66 @@
     "reviews": 8
   },
   "questions": [
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.54
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.54,
+          "rationale": "Binance BTCUSDT read 46,930.60 at 2026-12-11 12:00 UTC (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT), only 2.0% above 46,000 with six days to the 12:00 ET Dec 17 candle. With about 4.5% daily volatility the distance is under 0.2 standard deviations, so this is near a coin flip with a slight edge to Yes. The Dec 9 Fed hike and a falling 30-day regime lean down while renewed ETF inflows and a soft November CPI (-0.1%, https://www.bls.gov/news.release/cpi.nr0.htm) lean up.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
+            "https://theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-cuts-452807",
+            "https://www.bls.gov/news.release/cpi.nr0.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-11",
+          "claude": 0.54,
+          "claude_weight": -0.417391,
+          "intercept": 0.005794,
+          "market": 0.59,
+          "method": "learned_model_v1",
+          "probability": 0.606006,
+          "results": 347,
+          "slope": 0.933526
+        },
+        {
+          "as_of": "2026-12-11",
+          "intercept": 0.176461,
+          "method": "claude_calibrated_v1",
+          "probability": 0.569381,
+          "raw": 0.54,
+          "results": 379,
+          "slope": 0.641527
+        },
+        {
+          "made_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.59
+        }
+      ],
+      "id": "polymarket-7727043",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-17",
+      "scored": true,
+      "source": "prospective_markets_20261211",
+      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-17-2026",
+      "status": "resolved",
+      "title": "Will the price of Bitcoin be above $46,000 on December 17?",
+      "topic": "Crypto",
+      "verdict": "wrong"
+    },
     {
       "actual": "Polymarket: No",
       "call": {
@@ -26790,66 +26850,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.54
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-12T07:11:19+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.54,
-          "rationale": "Binance BTCUSDT read 46,930.60 at 2026-12-11 12:00 UTC (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT), only 2.0% above 46,000 with six days to the 12:00 ET Dec 17 candle. With about 4.5% daily volatility the distance is under 0.2 standard deviations, so this is near a coin flip with a slight edge to Yes. The Dec 9 Fed hike and a falling 30-day regime lean down while renewed ETF inflows and a soft November CPI (-0.1%, https://www.bls.gov/news.release/cpi.nr0.htm) lean up.",
-          "sources": [
-            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
-            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
-            "https://theblock.co/news/markets/2026-12-09-bitcoin-ether-walk-back-gains-fed-raises-rates-despite-trump-demands-cuts-452807",
-            "https://www.bls.gov/news.release/cpi.nr0.htm"
-          ]
-        },
-        {
-          "as_of": "2026-12-11",
-          "claude": 0.54,
-          "claude_weight": -0.417391,
-          "intercept": 0.005794,
-          "market": 0.59,
-          "method": "learned_model_v1",
-          "probability": 0.606006,
-          "results": 347,
-          "slope": 0.933526
-        },
-        {
-          "as_of": "2026-12-11",
-          "intercept": 0.176461,
-          "method": "claude_calibrated_v1",
-          "probability": 0.569381,
-          "raw": 0.54,
-          "results": 379,
-          "slope": 0.641527
-        },
-        {
-          "made_at": "2026-12-11T11:48:10.659380+00:00",
-          "method": "market_price_v1",
-          "probability": 0.59
-        }
-      ],
-      "id": "polymarket-7727043",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-17",
-      "scored": true,
-      "source": "prospective_markets_20261211",
-      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-17-2026",
-      "status": "pending",
-      "title": "Will the price of Bitcoin be above $46,000 on December 17?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.53
       },
       "detail": "This market will resolve according to the change in basis points in the monetary policy interest rate resulting from the December 2026 meeting of the Central Bank of Colombia (Banco de la Republica), relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Central Bank of Colombia, including the statement or release from its December 2026 meeting, scheduled for December 18, 2026, as listed on the official Central Bank of Colombia calendar (https://www.banrep.gov.co/es/calendario-eventos). This market may resolve as soon as the statement or release of the Central Bank of Colombia's December 2026 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
@@ -37470,7 +37470,7 @@
     }
   ],
   "summary": {
-    "brier": 0.2037906067389534,
+    "brier": 0.20400582584008342,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -37530,16 +37530,16 @@
           "rule": 0.16315806337899544
         },
         "counted": {
-          "dates": 32,
-          "difference": -0.0013002971523178586,
+          "dates": 33,
+          "difference": -0.001663453092105277,
           "interval": [
-            -0.006261,
-            0.003819
+            -0.006927,
+            0.003365
           ],
-          "market": 0.17297491827814568,
+          "market": 0.17412705697368422,
           "meets_bar": false,
-          "questions": 151,
-          "rule": 0.17167462112582782
+          "questions": 152,
+          "rule": 0.17246360388157894
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -37584,16 +37584,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 31,
-          "difference": 0.00031480612733794655,
+          "dates": 32,
+          "difference": 0.00044376822260275284,
           "interval": [
-            -0.005553,
-            0.005043
+            -0.005194,
+            0.005214
           ],
-          "market": 0.16686474075862068,
+          "market": 0.16810607815068493,
           "meets_bar": false,
-          "questions": 145,
-          "rule": 0.16717954688595862
+          "questions": 146,
+          "rule": 0.16854984637328768
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -37601,7 +37601,7 @@
         "status": "testing"
       }
     ],
-    "pending": 180,
+    "pending": 179,
     "progress": {
       "changes": [
         {
@@ -37639,10 +37639,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.19856178343949044,
-          "market": 0.1680970833121019,
-          "ours": 0.19285933039643313,
-          "questions": 157
+          "claude": 0.19915063291139243,
+          "market": 0.169236342278481,
+          "ours": 0.19348427134329113,
+          "questions": 158
         },
         "before": {
           "claude": 0.20093849765258218,
@@ -37735,17 +37735,17 @@
           "wrong": 15
         },
         {
-          "claude": 0.1532722222222222,
-          "market": 0.10730005555555555,
-          "ours": 0.11853888888888887,
-          "questions": 18,
+          "claude": 0.16055263157894736,
+          "market": 0.11997373684210526,
+          "ours": 0.12764736842105262,
+          "questions": 19,
           "right": 14,
           "start": "2026-12-07",
-          "wrong": 3
+          "wrong": 4
         }
       ]
     },
-    "resolved": 407,
+    "resolved": 408,
     "right": 281,
     "second_look_check": {
       "call": 0.298425,
@@ -37758,20 +37758,20 @@
     "total": 595,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.19993000000000002,
-      "claude_questions": 370,
-      "market": 0.1594428777027027,
-      "ours": 0.19879172938443243,
-      "questions": 370,
+      "claude": 0.20017708894878705,
+      "claude_questions": 371,
+      "market": 0.15995138746630727,
+      "ours": 0.19904188644808626,
+      "questions": 371,
       "since_anchored": {
-        "claude": 0.2046384105960265,
+        "claude": 0.20521052631578948,
         "date": "2026-11-10",
-        "market": 0.17297491827814568,
-        "ours": 0.19661060039735098,
-        "questions": 151
+        "market": 0.17412705697368422,
+        "ours": 0.19723553065789473,
+        "questions": 152
       }
     },
-    "wrong": 117
+    "wrong": 118
   },
   "version": "track_record_v2"
 }
