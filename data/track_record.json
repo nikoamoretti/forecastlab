@@ -8,55 +8,55 @@
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20369872113142798,
+      "brier": 0.20354982310594197,
       "coin_flip_brier": 0.25,
       "forecasts": 596,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-18",
       "method": "combined_median_v1",
-      "resolved": 409,
-      "right": 282,
+      "resolved": 413,
+      "right": 284,
       "toss_ups": 9,
-      "wrong": 118
+      "wrong": 120
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.2009888613861386,
+      "brier": 0.2020019607843137,
       "coin_flip_brier": 0.25,
       "forecasts": 591,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-18",
       "method": "claude_code_forecaster_v1",
-      "resolved": 404,
-      "right": 273,
+      "resolved": 408,
+      "right": 274,
       "toss_ups": 13,
-      "wrong": 118
+      "wrong": 121
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
-      "brier": 0.15156969696969697,
+      "brier": 0.15135882352941177,
       "coin_flip_brier": 0.25,
       "forecasts": 157,
       "label": "Claude, second look",
       "last_forecast_on": "2026-12-18",
       "method": "claude_second_look_v1",
-      "resolved": 33,
-      "right": 24,
+      "resolved": 34,
+      "right": 25,
       "toss_ups": 2,
       "wrong": 7
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.1607824513965102,
+      "brier": 0.16170564090744372,
       "coin_flip_brier": 0.25,
       "forecasts": 312,
       "label": "Learned model",
       "last_forecast_on": "2026-12-18",
       "method": "learned_model_v1",
-      "resolved": 147,
-      "right": 111,
+      "resolved": 151,
+      "right": 113,
       "toss_ups": 0,
-      "wrong": 36
+      "wrong": 38
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -216,29 +216,29 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.19369265586094872,
+      "brier": 0.1954621329320151,
       "coin_flip_brier": 0.25,
       "forecasts": 366,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-18",
       "method": "claude_calibrated_v1",
-      "resolved": 195,
-      "right": 147,
+      "resolved": 199,
+      "right": 148,
       "toss_ups": 0,
-      "wrong": 48
+      "wrong": 51
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16641450324675325,
+      "brier": 0.1668148782051282,
       "coin_flip_brier": 0.25,
       "forecasts": 449,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-18",
       "method": "market_price_v1",
-      "resolved": 308,
-      "right": 232,
+      "resolved": 312,
+      "right": 234,
       "toss_ups": 0,
-      "wrong": 76
+      "wrong": 78
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
@@ -387,6 +387,251 @@
     "reviews": 8
   },
   "questions": [
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.53
+      },
+      "detail": "This market will resolve according to the change in basis points in the monetary policy interest rate resulting from the December 2026 meeting of the Central Bank of Colombia (Banco de la Republica), relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Central Bank of Colombia, including the statement or release from its December 2026 meeting, scheduled for December 18, 2026, as listed on the official Central Bank of Colombia calendar (https://www.banrep.gov.co/es/calendario-eventos). This market may resolve as soon as the statement or release of the Central Bank of Colombia's December 2026 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-08T12:43:08+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.53,
+          "rationale": "Banrep held at 12.25% on 2026-10-30 by a 4-3 vote with three directors wanting a 25 bp hike (https://www.portafolio.co/economia/crecimiento/banco-de-la-republica-decidio-mantener-estable-la-tasa-de-interes-en-12-505448), and holds were about 64% of decisions since April 2025. Inflation is drifting up, with October at 6.30% and November forecast near 6.5-6.55% (https://www.larepublica.co/economia/el-mercado-financiero-preve-que-la-inflacion-llegara-a-6-55-en-noviembre-4541554, 2026-12-07), so only one director must switch for a hike. The majority called for a pause and the central bank guides to disinflation in 2027, so a hold is still slightly more likely.",
+          "sources": [
+            "https://www.portafolio.co/economia/crecimiento/banco-de-la-republica-decidio-mantener-estable-la-tasa-de-interes-en-12-505448",
+            "https://www.larepublica.co/economia/el-mercado-financiero-preve-que-la-inflacion-llegara-a-6-55-en-noviembre-4541554",
+            "https://www.portafolio.co/economia/inflacion-de-noviembre-expertos-anticipan-un-nuevo-incremento-del-costo-de-vida-antes-del-dato-del-dane-507750",
+            "https://www.banrep.gov.co/es/noticias/calendario-actividades-junta-directiva/reunion-diciembre-2026"
+          ]
+        },
+        {
+          "as_of": "2026-12-08",
+          "claude": 0.53,
+          "claude_weight": -0.193302,
+          "intercept": 0.037327,
+          "market": 0.635,
+          "method": "learned_model_v1",
+          "probability": 0.653504,
+          "results": 329,
+          "slope": 0.927062
+        },
+        {
+          "as_of": "2026-12-08",
+          "intercept": 0.184559,
+          "method": "claude_calibrated_v1",
+          "probability": 0.564605,
+          "raw": 0.53,
+          "results": 361,
+          "slope": 0.626865
+        },
+        {
+          "made_at": "2026-12-08T10:24:49.504947+00:00",
+          "method": "market_price_v1",
+          "probability": 0.635
+        }
+      ],
+      "id": "polymarket-5785091",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-18",
+      "scored": true,
+      "source": "prospective_markets_20261208",
+      "source_url": "https://polymarket.com/event/central-bank-of-colombia-decision-in-december-2026",
+      "status": "resolved",
+      "title": "Will the Central Bank of Colombia make no change to the monetary policy interest rate at the December meeting?",
+      "topic": "Economy",
+      "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.56
+      },
+      "detail": "This is a market about the University of Michigan Index of Consumer Sentiment (ICS) for December 2026, as reported by the University of Michigan Surveys of Consumers.\n\nThis market will resolve to the bracket containing the final University of Michigan Index of Consumer Sentiment for December 2026, as reported in the University of Michigan Surveys of Consumers final release.\n\nThe resolution source for this market will be the University of Michigan Surveys of Consumers home page (https://www.sca.isr.umich.edu/), which, upon the final release, displays a \"Final Results for December 2026\" table. The relevant figure is the December 2026 value in the \"Index of Consumer Sentiment\" row of that table. The final release is currently scheduled for December 18, 2026, at 10:00 AM ET. Resolution of this market will take place upon release of the aforementioned data. If the home page is unavailable, the December 2026 value in \"Table 1: The Index of Consumer Sentiment\" (https://data.sca.isr.umich.edu/data-archive/mine.php) may be used.\n\nNote: This market resolves based only on the final results for the specified month; preliminary results will not be considered.\n\nNote: The University of Michigan Index of Consumer Sentiment is reported to one decimal point (e.g., 44.8). Thus, this is the level of precision that will be used when resolving the market. A value displayed as a whole number (e.g., \"48\") will be treated as that number with a zero decimal (e.g., 48.0).\n\nIf the University of Michigan does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next Surveys of Consumers report. If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-08T12:43:08+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.56,
+          "rationale": "Preliminary December sentiment was 55.7 (https://www.sca.isr.umich.edu/, 2026-12-04), inside the 53.0-55.9 bracket; only the final of 2026-12-18 counts. The lower edge is 2.7 points away and rarely breached by a revision (May 2026 fell 3.4), but the upper edge is only 0.2 above, so any upward revision of 0.3 or more resolves No; November's final was +0.5 above its preliminary and October's was -0.1. Revisions are roughly symmetric and mostly under 1 point, which leaves a bit more than half the probability in the bracket.",
+          "sources": [
+            "https://www.sca.isr.umich.edu/",
+            "https://bankingjournal.aba.com/2026/11/final-consumer-sentiment-rose-in-november/",
+            "https://www.thestar.com.my/news/world/2026/12/05/us-consumer-sentiment-rises-for-second-straight-month-in-december",
+            "https://investinglive.com/news/umich-final-october-final-consumer-sentiment-48-0-vs-46-3-expected/"
+          ]
+        },
+        {
+          "as_of": "2026-12-08",
+          "claude": 0.56,
+          "claude_weight": -0.193302,
+          "intercept": 0.037327,
+          "market": 0.565,
+          "method": "learned_model_v1",
+          "probability": 0.570444,
+          "results": 329,
+          "slope": 0.927062
+        },
+        {
+          "as_of": "2026-12-08",
+          "intercept": 0.184559,
+          "method": "claude_calibrated_v1",
+          "probability": 0.583154,
+          "raw": 0.56,
+          "results": 361,
+          "slope": 0.626865
+        },
+        {
+          "made_at": "2026-12-08T10:24:49.504947+00:00",
+          "method": "market_price_v1",
+          "probability": 0.565
+        }
+      ],
+      "id": "polymarket-7359730",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-18",
+      "scored": true,
+      "source": "prospective_markets_20261208",
+      "source_url": "https://polymarket.com/event/university-of-michigan-consumer-sentiment-december-2026",
+      "status": "resolved",
+      "title": "Will UMich Consumer Sentiment be between 53.0 and 55.9 in December?",
+      "topic": "Economy",
+      "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.88
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.88,
+          "rationale": "Binance BTCUSDT was about 46,900 on 2026-12-14 (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT), roughly 11.7% above 42,000, and the live price math gives 89%. No scheduled macro event remains before the 2026-12-18 17:00 UTC candle since the FOMC met 2026-12-09 (https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm). The early-December drop to 43,078 on 2026-12-05 (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31) shows tail risk, so I stay slightly under the live figure.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
+            "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-14",
+          "claude": 0.88,
+          "claude_weight": -0.420224,
+          "intercept": 0.006036,
+          "market": 0.91,
+          "method": "learned_model_v1",
+          "probability": 0.912229,
+          "results": 356,
+          "slope": 0.950948
+        },
+        {
+          "as_of": "2026-12-14",
+          "intercept": 0.171675,
+          "method": "claude_calibrated_v1",
+          "probability": 0.813669,
+          "raw": 0.88,
+          "results": 388,
+          "slope": 0.65365
+        },
+        {
+          "made_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.91
+        }
+      ],
+      "id": "polymarket-7747373",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-18",
+      "scored": true,
+      "source": "prospective_markets_20261214",
+      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-18-2026",
+      "status": "resolved",
+      "title": "Will the price of Bitcoin be above $42,000 on December 18?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "claude": 0.22,
+        "market": 0.755,
+        "members": 1,
+        "method": "claude_second_look_call_v1",
+        "probability": 0.62
+      },
+      "detail": "This market will resolve to \"Yes\" if the Democratic Party's hourly odds value in the \"2028 Presidential Winner by Party\" listing on PredictionMarketOdds.com for the \"Time Window (ET)\" ending at 12:00 PM ET on December 18, 2026 is 66% or higher and below 68%. Otherwise, this market will resolve to \"No\".\n\nAn hourly odds value is the value in the \"Odds of Happening\" column that PredictionMarketOdds.com publishes for an option for a one-hour \"Time Window (ET)\", as shown on the listing page and in the \"Odds History\" graph on that option's detail page. Hourly odds values are compared at the precision published by PredictionMarketOdds.com (one tenth of a percent).\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nIf PredictionMarketOdds.com publishes \"NO_PRINT\" for the Democratic Party for the specified window, the Democratic Party's most recent published hourly odds value before the specified window will be used. If PredictionMarketOdds.com has not published anything for the specified window (neither an hourly odds value nor \"NO_PRINT\"), this market will remain open until a value or \"NO_PRINT\" for that window is published, and may remain open until December 25, 2026, 11:59 PM ET for that purpose. If nothing has been published for the specified window by that time, the Democratic Party's most recent published hourly odds value before the specified window will be used. If PredictionMarketOdds.com permanently ceases publishing hourly odds values for the Democratic Party in the \"2028 Presidential Winner by Party\" listing before the specified window, including by removing the Democratic Party from the listing, this market will resolve based on the most recent hourly odds value published for the Democratic Party before that point.\n\nIf no hourly odds value has been published for the Democratic Party between market creation and the end of the specified window, this market may remain open until December 25, 2026, 11:59 PM ET, and will resolve according to the first window after the specified window for which an hourly odds value is published for the Democratic Party. If no such value is published by that time, this market will resolve to the lowest listed range.\n\nIf the underlying market is officially decided before the listed end date, this market will resolve to the highest listed range if the Democratic Party is the outcome of the underlying market, and otherwise to the lowest listed range.\n\nIf a published hourly odds value is clearly erroneous as a result of a technical or operational error, this market may remain open for up to an additional 48 hours after that value is first published to allow for a correction. A corrected value will be used in place of the original. If no correction is published within that period, the original value will stand, and revisions published after that period will not be considered.\n\nThe resolution source for this market is PredictionMarketOdds.com, specifically the hourly odds values for the Democratic Party in the \"2028 Presidential Winner by Party\" listing at https://predictionmarketodds.com/president-2028-party.html and on the Democratic Party's detail page, reached by clicking the option's name in the listing. Prices shown on any individual prediction market will not be considered.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.22,
+          "rationale": "The digest has no price or poll level that locates the 66-68% bracket, so I use a generic chance that a value lands in a 2-point bracket four days out. The only new item is Ocasio-Cortez ruling out a 2028 presidential run on 2026-12-08 (https://pbs.org/newshour/politics/ocasio-cortez-announces-2028-senate-campaign-to-replace-schumer), and no scheduled 2028 event falls between 2026-12-14 and 2026-12-18 (https://www.cfr.org/articles/the-first-2028-democratic-presidential-primary-debate-is-six-months-away).",
+          "sources": [
+            "https://pbs.org/newshour/politics/ocasio-cortez-announces-2028-senate-campaign-to-replace-schumer",
+            "https://www.cfr.org/articles/the-first-2028-democratic-presidential-primary-debate-is-six-months-away"
+          ]
+        },
+        {
+          "made_at": "2026-12-14T12:48:15.621149+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.62,
+          "rationale": "Four days out a 2-point bracket is narrow, but the 75% market price implies the value currently sits inside 66-68; no scheduled catalyst, so I shade modestly below market for drift."
+        },
+        {
+          "as_of": "2026-12-14",
+          "claude": 0.22,
+          "claude_weight": -0.276916,
+          "intercept": 0.006036,
+          "market": 0.755,
+          "method": "learned_model_v1",
+          "probability": 0.850488,
+          "results": 356,
+          "slope": 0.950948
+        },
+        {
+          "as_of": "2026-12-14",
+          "intercept": 0.171675,
+          "method": "claude_calibrated_v1",
+          "probability": 0.341722,
+          "raw": 0.22,
+          "results": 388,
+          "slope": 0.65365
+        },
+        {
+          "made_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.755
+        }
+      ],
+      "id": "polymarket-7741673",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-18",
+      "scored": true,
+      "source": "prospective_markets_20261214",
+      "source_url": "https://polymarket.com/event/democratic-2028-presidential-odds-on-december-18",
+      "status": "resolved",
+      "title": "Democratic 2028 presidential odds 66-68% on December 18?",
+      "topic": "Politics",
+      "verdict": "right"
+    },
     {
       "actual": "Polymarket: No",
       "call": {
@@ -26850,251 +27095,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.53
-      },
-      "detail": "This market will resolve according to the change in basis points in the monetary policy interest rate resulting from the December 2026 meeting of the Central Bank of Colombia (Banco de la Republica), relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Central Bank of Colombia, including the statement or release from its December 2026 meeting, scheduled for December 18, 2026, as listed on the official Central Bank of Colombia calendar (https://www.banrep.gov.co/es/calendario-eventos). This market may resolve as soon as the statement or release of the Central Bank of Colombia's December 2026 meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-08T12:43:08+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.53,
-          "rationale": "Banrep held at 12.25% on 2026-10-30 by a 4-3 vote with three directors wanting a 25 bp hike (https://www.portafolio.co/economia/crecimiento/banco-de-la-republica-decidio-mantener-estable-la-tasa-de-interes-en-12-505448), and holds were about 64% of decisions since April 2025. Inflation is drifting up, with October at 6.30% and November forecast near 6.5-6.55% (https://www.larepublica.co/economia/el-mercado-financiero-preve-que-la-inflacion-llegara-a-6-55-en-noviembre-4541554, 2026-12-07), so only one director must switch for a hike. The majority called for a pause and the central bank guides to disinflation in 2027, so a hold is still slightly more likely.",
-          "sources": [
-            "https://www.portafolio.co/economia/crecimiento/banco-de-la-republica-decidio-mantener-estable-la-tasa-de-interes-en-12-505448",
-            "https://www.larepublica.co/economia/el-mercado-financiero-preve-que-la-inflacion-llegara-a-6-55-en-noviembre-4541554",
-            "https://www.portafolio.co/economia/inflacion-de-noviembre-expertos-anticipan-un-nuevo-incremento-del-costo-de-vida-antes-del-dato-del-dane-507750",
-            "https://www.banrep.gov.co/es/noticias/calendario-actividades-junta-directiva/reunion-diciembre-2026"
-          ]
-        },
-        {
-          "as_of": "2026-12-08",
-          "claude": 0.53,
-          "claude_weight": -0.193302,
-          "intercept": 0.037327,
-          "market": 0.635,
-          "method": "learned_model_v1",
-          "probability": 0.653504,
-          "results": 329,
-          "slope": 0.927062
-        },
-        {
-          "as_of": "2026-12-08",
-          "intercept": 0.184559,
-          "method": "claude_calibrated_v1",
-          "probability": 0.564605,
-          "raw": 0.53,
-          "results": 361,
-          "slope": 0.626865
-        },
-        {
-          "made_at": "2026-12-08T10:24:49.504947+00:00",
-          "method": "market_price_v1",
-          "probability": 0.635
-        }
-      ],
-      "id": "polymarket-5785091",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-18",
-      "scored": true,
-      "source": "prospective_markets_20261208",
-      "source_url": "https://polymarket.com/event/central-bank-of-colombia-decision-in-december-2026",
-      "status": "pending",
-      "title": "Will the Central Bank of Colombia make no change to the monetary policy interest rate at the December meeting?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.56
-      },
-      "detail": "This is a market about the University of Michigan Index of Consumer Sentiment (ICS) for December 2026, as reported by the University of Michigan Surveys of Consumers.\n\nThis market will resolve to the bracket containing the final University of Michigan Index of Consumer Sentiment for December 2026, as reported in the University of Michigan Surveys of Consumers final release.\n\nThe resolution source for this market will be the University of Michigan Surveys of Consumers home page (https://www.sca.isr.umich.edu/), which, upon the final release, displays a \"Final Results for December 2026\" table. The relevant figure is the December 2026 value in the \"Index of Consumer Sentiment\" row of that table. The final release is currently scheduled for December 18, 2026, at 10:00 AM ET. Resolution of this market will take place upon release of the aforementioned data. If the home page is unavailable, the December 2026 value in \"Table 1: The Index of Consumer Sentiment\" (https://data.sca.isr.umich.edu/data-archive/mine.php) may be used.\n\nNote: This market resolves based only on the final results for the specified month; preliminary results will not be considered.\n\nNote: The University of Michigan Index of Consumer Sentiment is reported to one decimal point (e.g., 44.8). Thus, this is the level of precision that will be used when resolving the market. A value displayed as a whole number (e.g., \"48\") will be treated as that number with a zero decimal (e.g., 48.0).\n\nIf the University of Michigan does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next Surveys of Consumers report. If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-08T12:43:08+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.56,
-          "rationale": "Preliminary December sentiment was 55.7 (https://www.sca.isr.umich.edu/, 2026-12-04), inside the 53.0-55.9 bracket; only the final of 2026-12-18 counts. The lower edge is 2.7 points away and rarely breached by a revision (May 2026 fell 3.4), but the upper edge is only 0.2 above, so any upward revision of 0.3 or more resolves No; November's final was +0.5 above its preliminary and October's was -0.1. Revisions are roughly symmetric and mostly under 1 point, which leaves a bit more than half the probability in the bracket.",
-          "sources": [
-            "https://www.sca.isr.umich.edu/",
-            "https://bankingjournal.aba.com/2026/11/final-consumer-sentiment-rose-in-november/",
-            "https://www.thestar.com.my/news/world/2026/12/05/us-consumer-sentiment-rises-for-second-straight-month-in-december",
-            "https://investinglive.com/news/umich-final-october-final-consumer-sentiment-48-0-vs-46-3-expected/"
-          ]
-        },
-        {
-          "as_of": "2026-12-08",
-          "claude": 0.56,
-          "claude_weight": -0.193302,
-          "intercept": 0.037327,
-          "market": 0.565,
-          "method": "learned_model_v1",
-          "probability": 0.570444,
-          "results": 329,
-          "slope": 0.927062
-        },
-        {
-          "as_of": "2026-12-08",
-          "intercept": 0.184559,
-          "method": "claude_calibrated_v1",
-          "probability": 0.583154,
-          "raw": 0.56,
-          "results": 361,
-          "slope": 0.626865
-        },
-        {
-          "made_at": "2026-12-08T10:24:49.504947+00:00",
-          "method": "market_price_v1",
-          "probability": 0.565
-        }
-      ],
-      "id": "polymarket-7359730",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-18",
-      "scored": true,
-      "source": "prospective_markets_20261208",
-      "source_url": "https://polymarket.com/event/university-of-michigan-consumer-sentiment-december-2026",
-      "status": "pending",
-      "title": "Will UMich Consumer Sentiment be between 53.0 and 55.9 in December?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.88
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-14T12:42:17+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.88,
-          "rationale": "Binance BTCUSDT was about 46,900 on 2026-12-14 (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT), roughly 11.7% above 42,000, and the live price math gives 89%. No scheduled macro event remains before the 2026-12-18 17:00 UTC candle since the FOMC met 2026-12-09 (https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm). The early-December drop to 43,078 on 2026-12-05 (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31) shows tail risk, so I stay slightly under the live figure.",
-          "sources": [
-            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
-            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31",
-            "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
-          ]
-        },
-        {
-          "as_of": "2026-12-14",
-          "claude": 0.88,
-          "claude_weight": -0.420224,
-          "intercept": 0.006036,
-          "market": 0.91,
-          "method": "learned_model_v1",
-          "probability": 0.912229,
-          "results": 356,
-          "slope": 0.950948
-        },
-        {
-          "as_of": "2026-12-14",
-          "intercept": 0.171675,
-          "method": "claude_calibrated_v1",
-          "probability": 0.813669,
-          "raw": 0.88,
-          "results": 388,
-          "slope": 0.65365
-        },
-        {
-          "made_at": "2026-12-14T10:09:51.974125+00:00",
-          "method": "market_price_v1",
-          "probability": 0.91
-        }
-      ],
-      "id": "polymarket-7747373",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-18",
-      "scored": true,
-      "source": "prospective_markets_20261214",
-      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-18-2026",
-      "status": "pending",
-      "title": "Will the price of Bitcoin be above $42,000 on December 18?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "claude": 0.22,
-        "market": 0.755,
-        "members": 1,
-        "method": "claude_second_look_call_v1",
-        "probability": 0.62
-      },
-      "detail": "This market will resolve to \"Yes\" if the Democratic Party's hourly odds value in the \"2028 Presidential Winner by Party\" listing on PredictionMarketOdds.com for the \"Time Window (ET)\" ending at 12:00 PM ET on December 18, 2026 is 66% or higher and below 68%. Otherwise, this market will resolve to \"No\".\n\nAn hourly odds value is the value in the \"Odds of Happening\" column that PredictionMarketOdds.com publishes for an option for a one-hour \"Time Window (ET)\", as shown on the listing page and in the \"Odds History\" graph on that option's detail page. Hourly odds values are compared at the precision published by PredictionMarketOdds.com (one tenth of a percent).\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket.\n\nIf PredictionMarketOdds.com publishes \"NO_PRINT\" for the Democratic Party for the specified window, the Democratic Party's most recent published hourly odds value before the specified window will be used. If PredictionMarketOdds.com has not published anything for the specified window (neither an hourly odds value nor \"NO_PRINT\"), this market will remain open until a value or \"NO_PRINT\" for that window is published, and may remain open until December 25, 2026, 11:59 PM ET for that purpose. If nothing has been published for the specified window by that time, the Democratic Party's most recent published hourly odds value before the specified window will be used. If PredictionMarketOdds.com permanently ceases publishing hourly odds values for the Democratic Party in the \"2028 Presidential Winner by Party\" listing before the specified window, including by removing the Democratic Party from the listing, this market will resolve based on the most recent hourly odds value published for the Democratic Party before that point.\n\nIf no hourly odds value has been published for the Democratic Party between market creation and the end of the specified window, this market may remain open until December 25, 2026, 11:59 PM ET, and will resolve according to the first window after the specified window for which an hourly odds value is published for the Democratic Party. If no such value is published by that time, this market will resolve to the lowest listed range.\n\nIf the underlying market is officially decided before the listed end date, this market will resolve to the highest listed range if the Democratic Party is the outcome of the underlying market, and otherwise to the lowest listed range.\n\nIf a published hourly odds value is clearly erroneous as a result of a technical or operational error, this market may remain open for up to an additional 48 hours after that value is first published to allow for a correction. A corrected value will be used in place of the original. If no correction is published within that period, the original value will stand, and revisions published after that period will not be considered.\n\nThe resolution source for this market is PredictionMarketOdds.com, specifically the hourly odds values for the Democratic Party in the \"2028 Presidential Winner by Party\" listing at https://predictionmarketodds.com/president-2028-party.html and on the Democratic Party's detail page, reached by clicking the option's name in the listing. Prices shown on any individual prediction market will not be considered.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-14T12:42:17+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.22,
-          "rationale": "The digest has no price or poll level that locates the 66-68% bracket, so I use a generic chance that a value lands in a 2-point bracket four days out. The only new item is Ocasio-Cortez ruling out a 2028 presidential run on 2026-12-08 (https://pbs.org/newshour/politics/ocasio-cortez-announces-2028-senate-campaign-to-replace-schumer), and no scheduled 2028 event falls between 2026-12-14 and 2026-12-18 (https://www.cfr.org/articles/the-first-2028-democratic-presidential-primary-debate-is-six-months-away).",
-          "sources": [
-            "https://pbs.org/newshour/politics/ocasio-cortez-announces-2028-senate-campaign-to-replace-schumer",
-            "https://www.cfr.org/articles/the-first-2028-democratic-presidential-primary-debate-is-six-months-away"
-          ]
-        },
-        {
-          "made_at": "2026-12-14T12:48:15.621149+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.62,
-          "rationale": "Four days out a 2-point bracket is narrow, but the 75% market price implies the value currently sits inside 66-68; no scheduled catalyst, so I shade modestly below market for drift."
-        },
-        {
-          "as_of": "2026-12-14",
-          "claude": 0.22,
-          "claude_weight": -0.276916,
-          "intercept": 0.006036,
-          "market": 0.755,
-          "method": "learned_model_v1",
-          "probability": 0.850488,
-          "results": 356,
-          "slope": 0.950948
-        },
-        {
-          "as_of": "2026-12-14",
-          "intercept": 0.171675,
-          "method": "claude_calibrated_v1",
-          "probability": 0.341722,
-          "raw": 0.22,
-          "results": 388,
-          "slope": 0.65365
-        },
-        {
-          "made_at": "2026-12-14T10:09:51.974125+00:00",
-          "method": "market_price_v1",
-          "probability": 0.755
-        }
-      ],
-      "id": "polymarket-7741673",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-18",
-      "scored": true,
-      "source": "prospective_markets_20261214",
-      "source_url": "https://polymarket.com/event/democratic-2028-presidential-odds-on-december-18",
-      "status": "pending",
-      "title": "Democratic 2028 presidential odds 66-68% on December 18?",
-      "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.62
       },
       "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of December 14 2026, any 1-minute candle for Micron Technology, Inc. (MU) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Micron Technology, Inc. (MU) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.MU%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.MU%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
@@ -37744,7 +37744,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20369872113142798,
+    "brier": 0.20354982310594197,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -37804,16 +37804,16 @@
           "rule": 0.16315806337899544
         },
         "counted": {
-          "dates": 33,
-          "difference": -0.0014238226797385622,
+          "dates": 34,
+          "difference": -0.0017526743312102078,
           "interval": [
-            -0.006545,
-            0.003557
+            -0.006644,
+            0.003184
           ],
-          "market": 0.17309109581699347,
+          "market": 0.17371664114649682,
           "meets_bar": false,
-          "questions": 153,
-          "rule": 0.1716672731372549
+          "questions": 157,
+          "rule": 0.1719639668152866
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -37858,16 +37858,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 32,
-          "difference": 0.00042534521254422586,
+          "dates": 33,
+          "difference": 0.00036080905947682984,
           "interval": [
-            -0.005167,
-            0.005149
+            -0.004815,
+            0.004911
           ],
-          "market": 0.1670687919047619,
+          "market": 0.16787872456953642,
           "meets_bar": false,
-          "questions": 147,
-          "rule": 0.16749413711730612
+          "questions": 151,
+          "rule": 0.16823953362901325
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -37875,7 +37875,7 @@
         "status": "testing"
       }
     ],
-    "pending": 182,
+    "pending": 178,
     "progress": {
       "changes": [
         {
@@ -37913,10 +37913,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.19839119496855345,
-          "market": 0.16827023320754717,
-          "ours": 0.1927604708945912,
-          "questions": 159
+          "claude": 0.20099079754601226,
+          "market": 0.16899105570552148,
+          "ours": 0.1926516249830675,
+          "questions": 163
         },
         "before": {
           "claude": 0.20093849765258218,
@@ -38009,43 +38009,52 @@
           "wrong": 15
         },
         {
-          "claude": 0.156445,
-          "market": 0.11475629999999999,
-          "ours": 0.125185,
-          "questions": 20,
+          "claude": 0.16924545454545453,
+          "market": 0.13716254545454545,
+          "ours": 0.14082727272727272,
+          "questions": 22,
           "right": 15,
           "start": "2026-12-07",
-          "wrong": 4
+          "wrong": 6
+        },
+        {
+          "claude": 0.3114,
+          "market": 0.034062499999999996,
+          "ours": 0.0794,
+          "questions": 2,
+          "right": 2,
+          "start": "2026-12-14",
+          "wrong": 0
         }
       ]
     },
-    "resolved": 409,
-    "right": 282,
+    "resolved": 413,
+    "right": 284,
     "second_look_check": {
-      "call": 0.298425,
-      "claude": 0.454725,
-      "dates": 3,
-      "market": 0.26326875000000005,
-      "questions": 4
+      "call": 0.26762,
+      "claude": 0.48545999999999995,
+      "dates": 4,
+      "market": 0.22262000000000004,
+      "questions": 5
     },
     "toss_ups": 9,
     "total": 600,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.1998497311827957,
-      "claude_questions": 372,
-      "market": 0.15956341330645163,
-      "ours": 0.19871758030172046,
-      "questions": 372,
+      "claude": 0.20096117021276597,
+      "claude_questions": 376,
+      "market": 0.15996852327127659,
+      "ours": 0.19860702093680851,
+      "questions": 376,
       "since_anchored": {
-        "claude": 0.2043816993464052,
+        "claude": 0.20692802547770703,
         "date": "2026-11-10",
-        "market": 0.17309109581699347,
-        "ours": 0.19645882784313726,
-        "questions": 153
+        "market": 0.17371664114649682,
+        "ours": 0.19625159656050956,
+        "questions": 157
       }
     },
-    "wrong": 118
+    "wrong": 120
   },
   "version": "track_record_v2"
 }
