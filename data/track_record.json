@@ -1,34 +1,34 @@
 {
   "calibration": {
-    "as_of": "2026-12-17",
-    "intercept": 0.178045,
-    "results": 402,
-    "slope": 0.658457
+    "as_of": "2026-12-18",
+    "intercept": 0.175126,
+    "results": 404,
+    "slope": 0.659138
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20400582584008342,
+      "brier": 0.20369872113142798,
       "coin_flip_brier": 0.25,
-      "forecasts": 592,
+      "forecasts": 596,
       "label": "Combined forecast",
-      "last_forecast_on": "2026-12-17",
+      "last_forecast_on": "2026-12-18",
       "method": "combined_median_v1",
-      "resolved": 408,
-      "right": 281,
+      "resolved": 409,
+      "right": 282,
       "toss_ups": 9,
       "wrong": 118
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.20129305210918114,
+      "brier": 0.2009888613861386,
       "coin_flip_brier": 0.25,
-      "forecasts": 587,
+      "forecasts": 591,
       "label": "Claude alone",
-      "last_forecast_on": "2026-12-17",
+      "last_forecast_on": "2026-12-18",
       "method": "claude_code_forecaster_v1",
-      "resolved": 403,
-      "right": 272,
+      "resolved": 404,
+      "right": 273,
       "toss_ups": 13,
       "wrong": 118
     },
@@ -36,9 +36,9 @@
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
       "brier": 0.15156969696969697,
       "coin_flip_brier": 0.25,
-      "forecasts": 156,
+      "forecasts": 157,
       "label": "Claude, second look",
-      "last_forecast_on": "2026-12-17",
+      "last_forecast_on": "2026-12-18",
       "method": "claude_second_look_v1",
       "resolved": 33,
       "right": 24,
@@ -47,14 +47,14 @@
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.16179219020234933,
+      "brier": 0.1607824513965102,
       "coin_flip_brier": 0.25,
-      "forecasts": 308,
+      "forecasts": 312,
       "label": "Learned model",
-      "last_forecast_on": "2026-12-17",
+      "last_forecast_on": "2026-12-18",
       "method": "learned_model_v1",
-      "resolved": 146,
-      "right": 110,
+      "resolved": 147,
+      "right": 111,
       "toss_ups": 0,
       "wrong": 36
     },
@@ -205,9 +205,9 @@
       "about": "A fixed rule based on past data, with no AI. The bar to beat.",
       "brier": 0.24352177852714033,
       "coin_flip_brier": 0.25,
-      "forecasts": 39,
+      "forecasts": 40,
       "label": "Statistical baseline",
-      "last_forecast_on": "2026-12-15",
+      "last_forecast_on": "2026-12-18",
       "method": "statistical_baseline_v1",
       "resolved": 33,
       "right": 16,
@@ -216,27 +216,27 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.19417943690868042,
+      "brier": 0.19369265586094872,
       "coin_flip_brier": 0.25,
-      "forecasts": 362,
+      "forecasts": 366,
       "label": "Claude, confidence-corrected",
-      "last_forecast_on": "2026-12-17",
+      "last_forecast_on": "2026-12-18",
       "method": "claude_calibrated_v1",
-      "resolved": 194,
-      "right": 146,
+      "resolved": 195,
+      "right": 147,
       "toss_ups": 0,
       "wrong": 48
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16690567426710098,
+      "brier": 0.16641450324675325,
       "coin_flip_brier": 0.25,
-      "forecasts": 445,
+      "forecasts": 449,
       "label": "Prediction market (benchmark)",
-      "last_forecast_on": "2026-12-17",
+      "last_forecast_on": "2026-12-18",
       "method": "market_price_v1",
-      "resolved": 307,
-      "right": 231,
+      "resolved": 308,
+      "right": 232,
       "toss_ups": 0,
       "wrong": 76
     },
@@ -267,18 +267,18 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-17",
+  "generated_on": "2026-12-18",
   "learned_model": {
-    "as_of": "2026-12-17",
-    "intercept": -0.003581,
-    "results": 370,
-    "slope": 0.960804,
+    "as_of": "2026-12-18",
+    "intercept": -0.013021,
+    "results": 372,
+    "slope": 0.959551,
     "weights": {
-      "Crypto": -0.416854,
-      "Economy": -0.28304,
-      "Politics": -0.240282,
-      "Tech": 0.521541,
-      "World": -0.317409
+      "Crypto": -0.411463,
+      "Economy": -0.293077,
+      "Politics": -0.242509,
+      "Tech": 0.518782,
+      "World": -0.318337
     }
   },
   "learning": {
@@ -387,6 +387,136 @@
     "reviews": 8
   },
   "questions": [
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "claude": 0.55,
+        "market": 0.835,
+        "members": 1,
+        "method": "claude_second_look_call_v1",
+        "probability": 0.79
+      },
+      "detail": "This market will resolve according to the change in basis points in the Bank Rate resulting from the December 2026 meeting of the Bank of England\u2019s Monetary Policy Committee, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Bank of England, including the statement or release from its December 2026 Monetary Policy Committee meeting, scheduled for December 17, 2026, as listed on the official Bank of England calendar (https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates). This market may resolve as soon as the statement or release of the Bank of England's December 2026 Monetary Policy Committee meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-08T12:43:08+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.55,
+          "rationale": "The MPC raised Bank Rate 25 bp to 4% on 2026-11-05 by 8-1, with the lone dissenter wanting 50 bp, and the minutes say pipeline pressure is 'sufficient to warrant an increase' and Bank Rate is expected to rise to about 5% by mid-2027 (https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026). CPI rose to 3.6% in October (https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026), well above the 6% historical December-hike base rate that applies to a non-hiking-cycle setting. Offsetting this, policy is 'not on a pre-set path', unemployment is flat at 4.7%, and a 2026-11-19 headline said softer services inflation trimmed December hike bets (no price was used).",
+          "sources": [
+            "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
+            "https://www.bankofengland.co.uk/monetary-policy-report/2026/November-2026",
+            "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
+            "https://www.bankofengland.co.uk/boeapps/database/Bank-Rate",
+            "https://www.ons.gov.uk/releases/gdpmonthlyestimateukoctober2026"
+          ]
+        },
+        {
+          "made_at": "2026-12-08T12:49:13.150208+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.79,
+          "rationale": "Committee hiked 25bp on 5 Nov with a 50bp dissenter, minutes guided to about 5% by mid-2027, CPI rose to 3.6%; market near 0.84 reflects this momentum, trimmed slightly for 'not pre-set path'."
+        },
+        {
+          "as_of": "2026-12-08",
+          "claude": 0.55,
+          "claude_weight": -0.193302,
+          "intercept": 0.037327,
+          "market": 0.835,
+          "method": "learned_model_v1",
+          "probability": 0.859988,
+          "results": 329,
+          "slope": 0.927062
+        },
+        {
+          "as_of": "2026-12-08",
+          "intercept": 0.184559,
+          "method": "claude_calibrated_v1",
+          "probability": 0.576971,
+          "raw": 0.55,
+          "results": 361,
+          "slope": 0.626865
+        },
+        {
+          "made_at": "2026-12-08T10:24:49.504947+00:00",
+          "method": "market_price_v1",
+          "probability": 0.835
+        }
+      ],
+      "id": "polymarket-5727014",
+      "note": "A source headline (Fixed Income News Australia, 2026-11-19) refers to market bets on a December hike, and the digest notes secondary reports of market pricing; no price or odds figure was shown or used in this forecast.",
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-17",
+      "scored": false,
+      "source": "prospective_markets_20261208",
+      "source_url": "https://polymarket.com/event/bank-of-england-decision-in-december-2026",
+      "status": "resolved",
+      "title": "Bank of England increases interest rates by 25 bps after December 2026 meeting?",
+      "topic": "Economy",
+      "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.72
+      },
+      "detail": "As of market creation, Micron is estimated to release earnings on December 17, 2026. The Street consensus estimate for Micron\u2019s non-GAAP EPS for the relevant quarter is $39.37 as of market creation. This market will resolve to \"Yes\" if Micron reports non-GAAP EPS greater than $39.37 for the relevant quarter in its next quarterly earnings release. Otherwise, it will resolve to \"No.\" The resolution source will be the non-GAAP EPS listed in the company\u2019s official earnings documents.\n\nIf Micron releases earnings without non-GAAP EPS, then the market will resolve according to the non-GAAP EPS figure reported by SeekingAlpha. If no such figure is published within 96h of market close (4:00:00pm ET) on the day earnings are announced, the market will resolve according to the GAAP EPS listed in the company\u2019s official earnings documents; or, if not published there, according to the GAAP EPS provided by SeekingAlpha. If no GAAP EPS number is available from either source at that time, the market will resolve to \u201cNo.\u201d (For the purposes of this market, GAAP EPS refers to diluted GAAP EPS, unless it is not published, in which case it refers to basic GAAP EPS.)\n\nIf the company does not release earnings within 45 calendar days of the estimated earnings date, this market will resolve to \u201cNo.\u201d\n\nNote: Subsequent restatements, corrections, or revisions made to the initially announced non-GAAP EPS figure will not qualify for resolution, except in the case of obvious and immediate mistakes (e.g., fat finger errors, as with Lyft's (LYFT) earnings release in February 2024).\nNote: The strike prices used in these markets reflect the selected street consensus estimate for non-GAAP EPS as of market creation.\nNote: All figures will be rounded to the nearest cent using standard rounding.\nNote: For the purposes of this market, IFRS EPS will be treated as GAAP EPS.\nNote: If multiple versions of non-GAAP EPS are published, the market will resolve according to the primary headline non-GAAP EPS number, which is typically presented on a diluted basis. If diluted is not published, then basic non-GAAP EPS will qualify.\nNote: All figures are expressed in USD, unless otherwise indicated.\nNote: For primarily internationally listed companies, this market refers specifically to the shares traded in the United States on U.S. stock exchanges such as the NYSE or Nasdaq. In cases where the company trades in the U.S. through an American Depositary Receipt (ADR) or American Depositary Share (ADS), this market will refer to the ADR/ADS.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-08T12:43:08+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.72,
+          "rationale": "Micron reports on 2026-12-17 (https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026). Its fiscal Q1 guidance is non-GAAP EPS of $38.15 +/- $1.00 (https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/), so the $39.37 threshold is just above the guided range, but Micron beat consensus in every quarter found, by 6% to 30% in fiscal 2026 (e.g. $33.42 vs about $31.5 in Q4, $25.11 vs $20.28 in Q3). Beating the guidance midpoint by more than 3.2% is the norm in this up-cycle, though the TrendForce note of narrowing DRAM price gains and about $1B of start-up and incentive costs (https://fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch) cap the upside.",
+          "sources": [
+            "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/",
+            "https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026",
+            "https://247wallst.com/companies/mu/earnings/2026/Q3",
+            "https://fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch",
+            "https://trendforce.com/presscenter/news/20261127-13327.html"
+          ]
+        },
+        {
+          "as_of": "2026-12-08",
+          "claude": 0.72,
+          "claude_weight": -0.193302,
+          "intercept": 0.037327,
+          "market": 0.875,
+          "method": "learned_model_v1",
+          "probability": 0.884412,
+          "results": 329,
+          "slope": 0.927062
+        },
+        {
+          "as_of": "2026-12-08",
+          "intercept": 0.184559,
+          "method": "claude_calibrated_v1",
+          "probability": 0.684949,
+          "raw": 0.72,
+          "results": 361,
+          "slope": 0.626865
+        },
+        {
+          "made_at": "2026-12-08T10:24:49.504947+00:00",
+          "method": "market_price_v1",
+          "probability": 0.875
+        }
+      ],
+      "id": "polymarket-7354235",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-17",
+      "scored": true,
+      "source": "prospective_markets_20261208",
+      "source_url": "https://polymarket.com/event/mu-quarterly-earnings-nongaap-eps-12-17-2026-39pt37",
+      "status": "resolved",
+      "title": "Will Micron (MU) beat quarterly earnings?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
     {
       "actual": "Polymarket: No",
       "call": {
@@ -26718,136 +26848,6 @@
     {
       "actual": null,
       "call": {
-        "claude": 0.55,
-        "market": 0.835,
-        "members": 1,
-        "method": "claude_second_look_call_v1",
-        "probability": 0.79
-      },
-      "detail": "This market will resolve according to the change in basis points in the Bank Rate resulting from the December 2026 meeting of the Bank of England\u2019s Monetary Policy Committee, relative to the level it was prior to this meeting.\n\nThe resolution source will be official information from the Bank of England, including the statement or release from its December 2026 Monetary Policy Committee meeting, scheduled for December 17, 2026, as listed on the official Bank of England calendar (https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates). This market may resolve as soon as the statement or release of the Bank of England's December 2026 Monetary Policy Committee meeting with relevant data is issued.\n\nIf the specified rate is defined by an upper and lower bound, the relevant change will be the change to the upper bound.\n\nIf the specified rate is changed to a level not expressed in the displayed options, the change will be rounded according to the following guidelines. Increases or decreases of less than 25 bps will be rounded to 25 bps (e.g. an increase or decrease of 10 bps would be considered to be an increase or decrease of 25 bps). Increases or decreases of greater than 25 bps will be rounded to the nearest 25 bps and will be rounded away from 0 in cases of equidistance (e.g., an increase or decrease of 37.5 bps would be considered to be an increase or decrease of 50 bps). Displayed options of \u201cIncrease\u201d or \u201cDecrease\u201d will include policy rate increases or decreases of any size.\n\nIf the specified meeting is postponed to a date and time before the start of the next scheduled meeting, this market will resolve based on the outcome of that postponed meeting. If the specified meeting is cancelled, or postponed such that no decision is announced by the start of the next scheduled meeting, this market will resolve to the \u201cNo Change\u201d bracket. Emergency changes to the specified rate not resulting from the specified meeting will not be considered.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-08T12:43:08+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.55,
-          "rationale": "The MPC raised Bank Rate 25 bp to 4% on 2026-11-05 by 8-1, with the lone dissenter wanting 50 bp, and the minutes say pipeline pressure is 'sufficient to warrant an increase' and Bank Rate is expected to rise to about 5% by mid-2027 (https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026). CPI rose to 3.6% in October (https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026), well above the 6% historical December-hike base rate that applies to a non-hiking-cycle setting. Offsetting this, policy is 'not on a pre-set path', unemployment is flat at 4.7%, and a 2026-11-19 headline said softer services inflation trimmed December hike bets (no price was used).",
-          "sources": [
-            "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
-            "https://www.bankofengland.co.uk/monetary-policy-report/2026/November-2026",
-            "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/october2026",
-            "https://www.bankofengland.co.uk/boeapps/database/Bank-Rate",
-            "https://www.ons.gov.uk/releases/gdpmonthlyestimateukoctober2026"
-          ]
-        },
-        {
-          "made_at": "2026-12-08T12:49:13.150208+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.79,
-          "rationale": "Committee hiked 25bp on 5 Nov with a 50bp dissenter, minutes guided to about 5% by mid-2027, CPI rose to 3.6%; market near 0.84 reflects this momentum, trimmed slightly for 'not pre-set path'."
-        },
-        {
-          "as_of": "2026-12-08",
-          "claude": 0.55,
-          "claude_weight": -0.193302,
-          "intercept": 0.037327,
-          "market": 0.835,
-          "method": "learned_model_v1",
-          "probability": 0.859988,
-          "results": 329,
-          "slope": 0.927062
-        },
-        {
-          "as_of": "2026-12-08",
-          "intercept": 0.184559,
-          "method": "claude_calibrated_v1",
-          "probability": 0.576971,
-          "raw": 0.55,
-          "results": 361,
-          "slope": 0.626865
-        },
-        {
-          "made_at": "2026-12-08T10:24:49.504947+00:00",
-          "method": "market_price_v1",
-          "probability": 0.835
-        }
-      ],
-      "id": "polymarket-5727014",
-      "note": "A source headline (Fixed Income News Australia, 2026-11-19) refers to market bets on a December hike, and the digest notes secondary reports of market pricing; no price or odds figure was shown or used in this forecast.",
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-17",
-      "scored": false,
-      "source": "prospective_markets_20261208",
-      "source_url": "https://polymarket.com/event/bank-of-england-decision-in-december-2026",
-      "status": "pending",
-      "title": "Bank of England increases interest rates by 25 bps after December 2026 meeting?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.72
-      },
-      "detail": "As of market creation, Micron is estimated to release earnings on December 17, 2026. The Street consensus estimate for Micron\u2019s non-GAAP EPS for the relevant quarter is $39.37 as of market creation. This market will resolve to \"Yes\" if Micron reports non-GAAP EPS greater than $39.37 for the relevant quarter in its next quarterly earnings release. Otherwise, it will resolve to \"No.\" The resolution source will be the non-GAAP EPS listed in the company\u2019s official earnings documents.\n\nIf Micron releases earnings without non-GAAP EPS, then the market will resolve according to the non-GAAP EPS figure reported by SeekingAlpha. If no such figure is published within 96h of market close (4:00:00pm ET) on the day earnings are announced, the market will resolve according to the GAAP EPS listed in the company\u2019s official earnings documents; or, if not published there, according to the GAAP EPS provided by SeekingAlpha. If no GAAP EPS number is available from either source at that time, the market will resolve to \u201cNo.\u201d (For the purposes of this market, GAAP EPS refers to diluted GAAP EPS, unless it is not published, in which case it refers to basic GAAP EPS.)\n\nIf the company does not release earnings within 45 calendar days of the estimated earnings date, this market will resolve to \u201cNo.\u201d\n\nNote: Subsequent restatements, corrections, or revisions made to the initially announced non-GAAP EPS figure will not qualify for resolution, except in the case of obvious and immediate mistakes (e.g., fat finger errors, as with Lyft's (LYFT) earnings release in February 2024).\nNote: The strike prices used in these markets reflect the selected street consensus estimate for non-GAAP EPS as of market creation.\nNote: All figures will be rounded to the nearest cent using standard rounding.\nNote: For the purposes of this market, IFRS EPS will be treated as GAAP EPS.\nNote: If multiple versions of non-GAAP EPS are published, the market will resolve according to the primary headline non-GAAP EPS number, which is typically presented on a diluted basis. If diluted is not published, then basic non-GAAP EPS will qualify.\nNote: All figures are expressed in USD, unless otherwise indicated.\nNote: For primarily internationally listed companies, this market refers specifically to the shares traded in the United States on U.S. stock exchanges such as the NYSE or Nasdaq. In cases where the company trades in the U.S. through an American Depositary Receipt (ADR) or American Depositary Share (ADS), this market will refer to the ADR/ADS.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-08T12:43:08+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.72,
-          "rationale": "Micron reports on 2026-12-17 (https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026). Its fiscal Q1 guidance is non-GAAP EPS of $38.15 +/- $1.00 (https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/), so the $39.37 threshold is just above the guided range, but Micron beat consensus in every quarter found, by 6% to 30% in fiscal 2026 (e.g. $33.42 vs about $31.5 in Q4, $25.11 vs $20.28 in Q3). Beating the guidance midpoint by more than 3.2% is the norm in this up-cycle, though the TrendForce note of narrowing DRAM price gains and about $1B of start-up and incentive costs (https://fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch) cap the upside.",
-          "sources": [
-            "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Fiscal-Fourth-Quarter-and-Full-Year-2026-Results/",
-            "https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026",
-            "https://247wallst.com/companies/mu/earnings/2026/Q3",
-            "https://fool.com/investing/2026/12/04/micron-reports-dec-17-the-memory-cycle-number-to-watch",
-            "https://trendforce.com/presscenter/news/20261127-13327.html"
-          ]
-        },
-        {
-          "as_of": "2026-12-08",
-          "claude": 0.72,
-          "claude_weight": -0.193302,
-          "intercept": 0.037327,
-          "market": 0.875,
-          "method": "learned_model_v1",
-          "probability": 0.884412,
-          "results": 329,
-          "slope": 0.927062
-        },
-        {
-          "as_of": "2026-12-08",
-          "intercept": 0.184559,
-          "method": "claude_calibrated_v1",
-          "probability": 0.684949,
-          "raw": 0.72,
-          "results": 361,
-          "slope": 0.626865
-        },
-        {
-          "made_at": "2026-12-08T10:24:49.504947+00:00",
-          "method": "market_price_v1",
-          "probability": 0.875
-        }
-      ],
-      "id": "polymarket-7354235",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-17",
-      "scored": true,
-      "source": "prospective_markets_20261208",
-      "source_url": "https://polymarket.com/event/mu-quarterly-earnings-nongaap-eps-12-17-2026-39pt37",
-      "status": "pending",
-      "title": "Will Micron (MU) beat quarterly earnings?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
         "members": 1,
         "method": "claude_call_v1",
         "probability": 0.53
@@ -27573,6 +27573,127 @@
     {
       "actual": null,
       "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.5
+      },
+      "detail": "This market will resolve to \u201cYes\u201d if the total number of transit calls through the Strait of Hormuz from December 14, 2026 to December 20, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe total is the sum of the daily figures for every date in the period. Daily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Strait of Hormuz at https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-18T12:41:21+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.5,
+          "rationale": "The PortWatch page could not be read, so the weekly sum for 14-20 Dec is unknown; threshold 22 is about 3.1 a day. PortWatch-labelled figures quoted for Sundays (1 on 13 Dec, 2 on 6 Dec, 3 on 29 Nov; https://straits.live/briefs/2026-12-17) are low, but 7+ and 14+ questions for the week of Dec 7 and 4+ for Nov 30 all resolved yes, implying weekly sums near or above the threshold. Other trackers show far more traffic (UKMTO ~23/day, https://www.tehrantimes.com/news/533048/; hormuz.now 11.2/day, https://hormuz.now/traffic/2026-12), but their definitions differ from PortWatch.",
+          "sources": [
+            "https://straits.live/briefs/2026-12-17",
+            "https://www.tehrantimes.com/news/533048/",
+            "https://hormuz.now/traffic/2026-12",
+            "https://thehormuzstrait.com/strait-of-hormuz-sitrep-16-dec-2026/"
+          ]
+        },
+        {
+          "as_of": "2026-12-18",
+          "claude": 0.5,
+          "claude_weight": -0.293077,
+          "intercept": -0.013021,
+          "market": 0.605,
+          "method": "learned_model_v1",
+          "probability": 0.627388,
+          "results": 372,
+          "slope": 0.959551
+        },
+        {
+          "as_of": "2026-12-18",
+          "intercept": 0.175126,
+          "method": "claude_calibrated_v1",
+          "probability": 0.54367,
+          "raw": 0.5,
+          "results": 404,
+          "slope": 0.659138
+        },
+        {
+          "made_at": "2026-12-18T10:25:52.028227+00:00",
+          "method": "market_price_v1",
+          "probability": 0.605
+        }
+      ],
+      "id": "polymarket-7741650",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-21",
+      "scored": true,
+      "source": "prospective_markets_20261218",
+      "source_url": "https://polymarket.com/event/ship-traffic-through-the-strait-of-hormuz-week-of-december-14",
+      "status": "pending",
+      "title": "Will 22+ ships transit the Strait of Hormuz week of December 14?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.7
+      },
+      "detail": "This market will resolve to \u201cYes\u201d if the number of transit calls through the Strait of Hormuz on any single date from December 14, 2026 to December 20, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nDaily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Strait of Hormuz at https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-18T12:41:21+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.7,
+          "rationale": "Only one day of seven needs 7+ PortWatch transit calls. The quoted PortWatch-labelled prints (1 on 13 Dec, 2 on 6 Dec; https://straits.live/briefs/2026-12-17, https://straits.live/briefs/2026-12-07) are low, but the same 7+ question for the week of Dec 7 resolved yes, and other trackers show 11-23 a day (https://www.tehrantimes.com/news/533048/, https://hormuz.now/traffic/2026-12). Unverified PortWatch data and a possible definition gap keep this from being high; I placed it above my 22+ weekly forecast since a single peak day is easier than a weekly sum.",
+          "sources": [
+            "https://straits.live/briefs/2026-12-17",
+            "https://straits.live/briefs/2026-12-07",
+            "https://www.tehrantimes.com/news/533048/",
+            "https://hormuz.now/traffic/2026-12",
+            "https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026"
+          ]
+        },
+        {
+          "as_of": "2026-12-18",
+          "claude": 0.7,
+          "claude_weight": -0.293077,
+          "intercept": -0.013021,
+          "market": 0.53,
+          "method": "learned_model_v1",
+          "probability": 0.472316,
+          "results": 372,
+          "slope": 0.959551
+        },
+        {
+          "as_of": "2026-12-18",
+          "intercept": 0.175126,
+          "method": "claude_calibrated_v1",
+          "probability": 0.675597,
+          "raw": 0.7,
+          "results": 404,
+          "slope": 0.659138
+        },
+        {
+          "made_at": "2026-12-18T10:25:52.028227+00:00",
+          "method": "market_price_v1",
+          "probability": 0.53
+        }
+      ],
+      "id": "polymarket-7741702",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-21",
+      "scored": true,
+      "source": "prospective_markets_20261218",
+      "source_url": "https://polymarket.com/event/peak-daily-ship-traffic-through-the-strait-of-hormuz-week-of-december-14",
+      "status": "pending",
+      "title": "Will 7+ ships transit the Strait of Hormuz on any day week of December 14?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
         "claude": 0.36,
         "market": 0.61,
         "members": 1,
@@ -27758,6 +27879,31 @@
     },
     {
       "actual": null,
+      "call": null,
+      "detail": "Will the first published U.S. initial jobless claims (FRED ICSA) for the week ending 2026-12-19 be above 181,000 claims?",
+      "forecasts": [
+        {
+          "method": "statistical_baseline_v1",
+          "probability": 0.42628205128205127
+        }
+      ],
+      "id": "9312311b9fb6add6",
+      "note": "Claude made no forecast on this question, so we have no call on it and it counts in no score.",
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-24",
+      "scored": true,
+      "series": "jobless_claims",
+      "series_label": "Weekly U.S. jobless claims",
+      "source": "prospective_daily_20261218",
+      "source_url": "https://fred.stlouisfed.org/series/ICSA",
+      "status": "pending",
+      "title": "Will weekly U.S. jobless claims for the week ending Dec 19, 2026 come in above 181,000 claims?",
+      "topic": "Jobs",
+      "verdict": null
+    },
+    {
+      "actual": null,
       "call": {
         "claude": 0.17,
         "market": 0.49,
@@ -27888,6 +28034,66 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
+        "probability": 0.13
+      },
+      "detail": "This market will resolve according to the seasonally adjusted unemployment rate reported in the Statistics Bureau of Japan's Labour Force Survey for November 2026.\n\nThe resolution source for this market is the Labour Force Survey for November 2026. Upon release, the survey will be made available at: https://www.stat.go.jp/data/roudou/index.html.\n\nThe next data release is scheduled for December 25, 2026, according to the official calendar (https://www.stat.go.jp/english/data/roudou/1543.html). This market will resolve as soon as the relevant data is issued. Any revisions to the data after the first release will not count toward this market's resolution.\n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports unemployment to one decimal point. Thus, this is the level of precision that will be used when resolving the market.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-18T12:41:21+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "Japan's seasonally adjusted rate was 2.4% in both September and October 2026 (https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html, 2026-12-01; https://www.jil.go.jp/english/estatis/esaikin/2026/e202610.html), and the OECD series at 2.47% in October (https://fred.stlouisfed.org/series/LRUN74TTJPM156S, 2026-12-15) has not been at or below 2.3 since 2019. A YES needs a 0.1-point drop in one month; release is scheduled 2026-12-25 (https://www.stat.go.jp/english/data/roudou/1543.html). Single-month 0.1 drops happen occasionally, so not negligible.",
+          "sources": [
+            "https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html",
+            "https://www.jil.go.jp/english/estatis/esaikin/2026/e202610.html",
+            "https://fred.stlouisfed.org/series/LRUN74TTJPM156S",
+            "https://www.stat.go.jp/english/data/roudou/1543.html"
+          ]
+        },
+        {
+          "as_of": "2026-12-18",
+          "claude": 0.13,
+          "claude_weight": -0.293077,
+          "intercept": -0.013021,
+          "market": 0.15,
+          "method": "learned_model_v1",
+          "probability": 0.164008,
+          "results": 372,
+          "slope": 0.959551
+        },
+        {
+          "as_of": "2026-12-18",
+          "intercept": 0.175126,
+          "method": "claude_calibrated_v1",
+          "probability": 0.25391,
+          "raw": 0.13,
+          "results": 404,
+          "slope": 0.659138
+        },
+        {
+          "made_at": "2026-12-18T10:25:52.028227+00:00",
+          "method": "market_price_v1",
+          "probability": 0.15
+        }
+      ],
+      "id": "polymarket-7735652",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-25",
+      "scored": true,
+      "source": "prospective_markets_20261218",
+      "source_url": "https://polymarket.com/event/november-unemployment-rate-japan",
+      "status": "pending",
+      "title": "Will Japan\u2019s November 2026 unemployment rate be \u22642.3%?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
         "probability": 0.42
       },
       "detail": "This market will resolve according to the total number of tokens processed on OpenRouter for the four weeks of November 30 to December 27, 2026.\n\nThe total number of tokens is the sum of the weekly totals displayed in the Top Models chart on OpenRouter's AI Model Rankings page (https://openrouter.ai/rankings#top-models) for the weeks of November 30, December 7, December 14 and December 21, 2026. OpenRouter's weeks run from 12:00 AM UTC on Monday to 11:59 PM UTC on Sunday, and a week's figures continue to update until the following week's figures are first displayed.\n\nThis market will resolve according to the totals displayed for those four weeks once the figures for the week of December 28, 2026 are first displayed. If the figures for the week of December 28, 2026 have not been displayed by 11:59 PM ET on January 1, 2027, this market will resolve according to the totals displayed for those four weeks at that time.\n\nThis market will resolve based on the totals as displayed on the chart, including any rounding applied by OpenRouter. If the total falls exactly on the boundary between two brackets, this market will resolve to the higher bracket.\n\nThe resolution source for this market is https://openrouter.ai/rankings.",
@@ -27945,6 +28151,74 @@
       "source_url": "https://polymarket.com/event/openrouter-ai-token-usage-nov-30-to-dec-27-2026",
       "status": "pending",
       "title": "Will OpenRouter process at least 1075T tokens Nov 30 to Dec 27, 2026?",
+      "topic": "Tech",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "claude": 0.92,
+        "market": 0.53,
+        "members": 1,
+        "method": "claude_second_look_call_v1",
+        "probability": 0.8
+      },
+      "detail": "This market will resolve according to the calendar date (ET) on which Anthropic's next Claude Opus model (5.6+) is made available to the general public.\n\nA qualifying model must have a name or model identifier that includes \"Opus\" and be designated as version 5.6 or higher, regardless of capitalization or surrounding prefixes, suffixes, dates, or descriptors. For example, a version 5.6 or higher named in the same manner as Claude Opus 5 or Claude Opus 5.5 would qualify, including a new whole-number generation such as Claude Opus 6, while models whose name does not include \"Opus\" or which retain a version designation below 5.6, such as Claude Opus 5.5, including any rollout, promotion, or snapshot of it, will not qualify.\n\nA qualifying model must be launched and publicly accessible, including via open beta or open rolling waitlist signups. A closed beta or any form of private access will not suffice. The release must either be clearly defined and publicly announced by Anthropic as accessible to the general public, or otherwise be made publicly accessible and explicitly labeled on the company's official website. Labeling errors, placeholder text, or version names displayed on the website that do not correspond to a model that is actually accessible to the general public will not qualify.\n\nThe primary resolution source for this market will be official information from Anthropic, with additional verification from a consensus of credible reporting.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-18T12:41:21+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.92,
+          "rationale": "Opus 5.5 (2026-09-22, https://www.anthropic.com/news/claude-opus-5-5) is still the newest Opus on Anthropic's pages, and the news index through 2026-12-17 (https://www.anthropic.com/news) shows no Opus teaser; the latest frontier launch was Fable/Mythos 5.2 on 2026-11-09. Reports (unverified, https://gcn.com/anthropic-delays-next-claude-model/23710/) say pretraining of the next frontier model was pushed to January, and Opus 5.6 appears only in leaks/limited testing, which would not count. The 87-day gap already exceeds past Opus gaps, but only 9 days remain, so a public Opus 5.6+ release is unlikely.",
+          "sources": [
+            "https://www.anthropic.com/news/claude-opus-5-5",
+            "https://www.anthropic.com/news",
+            "https://www.anthropic.com/claude/opus",
+            "https://gcn.com/anthropic-delays-next-claude-model/23710/"
+          ]
+        },
+        {
+          "made_at": "2026-12-18T12:42:48.338044+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.8,
+          "rationale": "Yes means no Opus 5.6+ by Dec 27. Anthropic's news index through Dec 18 shows no Opus launch or teaser, only 9 days remain over the holidays, and the latest frontier launch was Fable/Mythos 5.2 on Nov 9. I stay below the first forecast because the 87-day gap is already past every earlier Opus gap, Opus 5.6 leaks and testing were reported in late November, and the market price is far lower (0.53). I did not use any memory of the outcome."
+        },
+        {
+          "as_of": "2026-12-18",
+          "claude": 0.92,
+          "claude_weight": 0.518782,
+          "intercept": -0.013021,
+          "market": 0.53,
+          "method": "learned_model_v1",
+          "probability": 0.787007,
+          "results": 372,
+          "slope": 0.959551
+        },
+        {
+          "as_of": "2026-12-18",
+          "intercept": 0.175126,
+          "method": "claude_calibrated_v1",
+          "probability": 0.856309,
+          "raw": 0.92,
+          "results": 404,
+          "slope": 0.659138
+        },
+        {
+          "made_at": "2026-12-18T10:25:52.028227+00:00",
+          "method": "market_price_v1",
+          "probability": 0.53
+        }
+      ],
+      "id": "polymarket-7404160",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-28",
+      "scored": true,
+      "source": "prospective_markets_20261218",
+      "source_url": "https://polymarket.com/event/when-will-the-next-claude-opus-model-5pt6-be-released-20261127",
+      "status": "pending",
+      "title": "Will there be no next Claude Opus model (5.6+) release by December 27, 2026?",
       "topic": "Tech",
       "verdict": null
     },
@@ -37470,7 +37744,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20400582584008342,
+    "brier": 0.20369872113142798,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -37531,15 +37805,15 @@
         },
         "counted": {
           "dates": 33,
-          "difference": -0.001663453092105277,
+          "difference": -0.0014238226797385622,
           "interval": [
-            -0.006927,
-            0.003365
+            -0.006545,
+            0.003557
           ],
-          "market": 0.17412705697368422,
+          "market": 0.17309109581699347,
           "meets_bar": false,
-          "questions": 152,
-          "rule": 0.17246360388157894
+          "questions": 153,
+          "rule": 0.1716672731372549
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -37585,15 +37859,15 @@
         },
         "counted": {
           "dates": 32,
-          "difference": 0.00044376822260275284,
+          "difference": 0.00042534521254422586,
           "interval": [
-            -0.005194,
-            0.005214
+            -0.005167,
+            0.005149
           ],
-          "market": 0.16810607815068493,
+          "market": 0.1670687919047619,
           "meets_bar": false,
-          "questions": 146,
-          "rule": 0.16854984637328768
+          "questions": 147,
+          "rule": 0.16749413711730612
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -37601,7 +37875,7 @@
         "status": "testing"
       }
     ],
-    "pending": 179,
+    "pending": 182,
     "progress": {
       "changes": [
         {
@@ -37639,10 +37913,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.19915063291139243,
-          "market": 0.169236342278481,
-          "ours": 0.19348427134329113,
-          "questions": 158
+          "claude": 0.19839119496855345,
+          "market": 0.16827023320754717,
+          "ours": 0.1927604708945912,
+          "questions": 159
         },
         "before": {
           "claude": 0.20093849765258218,
@@ -37735,18 +38009,18 @@
           "wrong": 15
         },
         {
-          "claude": 0.16055263157894736,
-          "market": 0.11997373684210526,
-          "ours": 0.12764736842105262,
-          "questions": 19,
-          "right": 14,
+          "claude": 0.156445,
+          "market": 0.11475629999999999,
+          "ours": 0.125185,
+          "questions": 20,
+          "right": 15,
           "start": "2026-12-07",
           "wrong": 4
         }
       ]
     },
-    "resolved": 408,
-    "right": 281,
+    "resolved": 409,
+    "right": 282,
     "second_look_check": {
       "call": 0.298425,
       "claude": 0.454725,
@@ -37755,20 +38029,20 @@
       "questions": 4
     },
     "toss_ups": 9,
-    "total": 595,
+    "total": 600,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.20017708894878705,
-      "claude_questions": 371,
-      "market": 0.15995138746630727,
-      "ours": 0.19904188644808626,
-      "questions": 371,
+      "claude": 0.1998497311827957,
+      "claude_questions": 372,
+      "market": 0.15956341330645163,
+      "ours": 0.19871758030172046,
+      "questions": 372,
       "since_anchored": {
-        "claude": 0.20521052631578948,
+        "claude": 0.2043816993464052,
         "date": "2026-11-10",
-        "market": 0.17412705697368422,
-        "ours": 0.19723553065789473,
-        "questions": 152
+        "market": 0.17309109581699347,
+        "ours": 0.19645882784313726,
+        "questions": 153
       }
     },
     "wrong": 118
