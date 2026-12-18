@@ -1,0 +1,138 @@
+{
+  "note": "Questions borrowed from a prediction market (Polymarket, Manifold or Kalshi) and resolved by it. The market price at selection is a benchmark, not part of our call; our forecasters did not look at it.",
+  "questions": [
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-18T10:25:52.028227+00:00",
+          "method": "market_price_v1",
+          "probability": 0.53
+        },
+        {
+          "created_at": "2026-12-18T12:41:21+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.92,
+          "rationale": "Opus 5.5 (2026-09-22, https://www.anthropic.com/news/claude-opus-5-5) is still the newest Opus on Anthropic's pages, and the news index through 2026-12-17 (https://www.anthropic.com/news) shows no Opus teaser; the latest frontier launch was Fable/Mythos 5.2 on 2026-11-09. Reports (unverified, https://gcn.com/anthropic-delays-next-claude-model/23710/) say pretraining of the next frontier model was pushed to January, and Opus 5.6 appears only in leaks/limited testing, which would not count. The 87-day gap already exceeds past Opus gaps, but only 9 days remain, so a public Opus 5.6+ release is unlikely.",
+          "sources": [
+            "https://www.anthropic.com/news/claude-opus-5-5",
+            "https://www.anthropic.com/news",
+            "https://www.anthropic.com/claude/opus",
+            "https://gcn.com/anthropic-delays-next-claude-model/23710/"
+          ]
+        }
+      ],
+      "id": "polymarket-7404160",
+      "market_id": "7404160",
+      "outcome": null,
+      "question": "Will there be no next Claude Opus model (5.6+) release by December 27, 2026?",
+      "resolution_criteria": "This market will resolve according to the calendar date (ET) on which Anthropic's next Claude Opus model (5.6+) is made available to the general public.\n\nA qualifying model must have a name or model identifier that includes \"Opus\" and be designated as version 5.6 or higher, regardless of capitalization or surrounding prefixes, suffixes, dates, or descriptors. For example, a version 5.6 or higher named in the same manner as Claude Opus 5 or Claude Opus 5.5 would qualify, including a new whole-number generation such as Claude Opus 6, while models whose name does not include \"Opus\" or which retain a version designation below 5.6, such as Claude Opus 5.5, including any rollout, promotion, or snapshot of it, will not qualify.\n\nA qualifying model must be launched and publicly accessible, including via open beta or open rolling waitlist signups. A closed beta or any form of private access will not suffice. The release must either be clearly defined and publicly announced by Anthropic as accessible to the general public, or otherwise be made publicly accessible and explicitly labeled on the company's official website. Labeling errors, placeholder text, or version names displayed on the website that do not correspond to a model that is actually accessible to the general public will not qualify.\n\nThe primary resolution source for this market will be official information from Anthropic, with additional verification from a consensus of credible reporting.",
+      "resolution_date": "2026-12-28",
+      "resolution_source": "https://polymarket.com/event/when-will-the-next-claude-opus-model-5pt6-be-released-20261127",
+      "topic": "Tech",
+      "volume": 3469.803642,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-18T10:25:52.028227+00:00",
+          "method": "market_price_v1",
+          "probability": 0.605
+        },
+        {
+          "created_at": "2026-12-18T12:41:21+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.5,
+          "rationale": "The PortWatch page could not be read, so the weekly sum for 14-20 Dec is unknown; threshold 22 is about 3.1 a day. PortWatch-labelled figures quoted for Sundays (1 on 13 Dec, 2 on 6 Dec, 3 on 29 Nov; https://straits.live/briefs/2026-12-17) are low, but 7+ and 14+ questions for the week of Dec 7 and 4+ for Nov 30 all resolved yes, implying weekly sums near or above the threshold. Other trackers show far more traffic (UKMTO ~23/day, https://www.tehrantimes.com/news/533048/; hormuz.now 11.2/day, https://hormuz.now/traffic/2026-12), but their definitions differ from PortWatch.",
+          "sources": [
+            "https://straits.live/briefs/2026-12-17",
+            "https://www.tehrantimes.com/news/533048/",
+            "https://hormuz.now/traffic/2026-12",
+            "https://thehormuzstrait.com/strait-of-hormuz-sitrep-16-dec-2026/"
+          ]
+        }
+      ],
+      "id": "polymarket-7741650",
+      "market_id": "7741650",
+      "outcome": null,
+      "question": "Will 22+ ships transit the Strait of Hormuz week of December 14?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if the total number of transit calls through the Strait of Hormuz from December 14, 2026 to December 20, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe total is the sum of the daily figures for every date in the period. Daily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Strait of Hormuz at https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730.",
+      "resolution_date": "2026-12-21",
+      "resolution_source": "https://polymarket.com/event/ship-traffic-through-the-strait-of-hormuz-week-of-december-14",
+      "topic": "Economy",
+      "volume": 4890.17423,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-18T10:25:52.028227+00:00",
+          "method": "market_price_v1",
+          "probability": 0.53
+        },
+        {
+          "created_at": "2026-12-18T12:41:21+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.7,
+          "rationale": "Only one day of seven needs 7+ PortWatch transit calls. The quoted PortWatch-labelled prints (1 on 13 Dec, 2 on 6 Dec; https://straits.live/briefs/2026-12-17, https://straits.live/briefs/2026-12-07) are low, but the same 7+ question for the week of Dec 7 resolved yes, and other trackers show 11-23 a day (https://www.tehrantimes.com/news/533048/, https://hormuz.now/traffic/2026-12). Unverified PortWatch data and a possible definition gap keep this from being high; I placed it above my 22+ weekly forecast since a single peak day is easier than a weekly sum.",
+          "sources": [
+            "https://straits.live/briefs/2026-12-17",
+            "https://straits.live/briefs/2026-12-07",
+            "https://www.tehrantimes.com/news/533048/",
+            "https://hormuz.now/traffic/2026-12",
+            "https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026"
+          ]
+        }
+      ],
+      "id": "polymarket-7741702",
+      "market_id": "7741702",
+      "outcome": null,
+      "question": "Will 7+ ships transit the Strait of Hormuz on any day week of December 14?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if the number of transit calls through the Strait of Hormuz on any single date from December 14, 2026 to December 20, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nDaily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Strait of Hormuz at https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730.",
+      "resolution_date": "2026-12-21",
+      "resolution_source": "https://polymarket.com/event/peak-daily-ship-traffic-through-the-strait-of-hormuz-week-of-december-14",
+      "topic": "Economy",
+      "volume": 2858.76735,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-18T10:25:52.028227+00:00",
+          "method": "market_price_v1",
+          "probability": 0.15
+        },
+        {
+          "created_at": "2026-12-18T12:41:21+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "Japan's seasonally adjusted rate was 2.4% in both September and October 2026 (https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html, 2026-12-01; https://www.jil.go.jp/english/estatis/esaikin/2026/e202610.html), and the OECD series at 2.47% in October (https://fred.stlouisfed.org/series/LRUN74TTJPM156S, 2026-12-15) has not been at or below 2.3 since 2019. A YES needs a 0.1-point drop in one month; release is scheduled 2026-12-25 (https://www.stat.go.jp/english/data/roudou/1543.html). Single-month 0.1 drops happen occasionally, so not negligible.",
+          "sources": [
+            "https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html",
+            "https://www.jil.go.jp/english/estatis/esaikin/2026/e202610.html",
+            "https://fred.stlouisfed.org/series/LRUN74TTJPM156S",
+            "https://www.stat.go.jp/english/data/roudou/1543.html"
+          ]
+        }
+      ],
+      "id": "polymarket-7735652",
+      "market_id": "7735652",
+      "outcome": null,
+      "question": "Will Japan\u2019s November 2026 unemployment rate be \u22642.3%?",
+      "resolution_criteria": "This market will resolve according to the seasonally adjusted unemployment rate reported in the Statistics Bureau of Japan's Labour Force Survey for November 2026.\n\nThe resolution source for this market is the Labour Force Survey for November 2026. Upon release, the survey will be made available at: https://www.stat.go.jp/data/roudou/index.html.\n\nThe next data release is scheduled for December 25, 2026, according to the official calendar (https://www.stat.go.jp/english/data/roudou/1543.html). This market will resolve as soon as the relevant data is issued. Any revisions to the data after the first release will not count toward this market's resolution.\n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports unemployment to one decimal point. Thus, this is the level of precision that will be used when resolving the market.",
+      "resolution_date": "2026-12-25",
+      "resolution_source": "https://polymarket.com/event/november-unemployment-rate-japan",
+      "topic": "Economy",
+      "volume": 2756.777759,
+      "volume_floor": 2500
+    }
+  ],
+  "schema": "market_questions_v1",
+  "selection": "polymarket_selection_v12+manifold_selection_v6+kalshi_selection_v4",
+  "skipped": [
+    {
+      "id": "polymarket-7330443",
+      "reason": "no live tally for a count/total question"
+    }
+  ]
+}
