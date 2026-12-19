@@ -1,62 +1,62 @@
 {
   "calibration": {
-    "as_of": "2026-12-18",
-    "intercept": 0.175126,
-    "results": 404,
-    "slope": 0.659138
+    "as_of": "2026-12-19",
+    "intercept": 0.161927,
+    "results": 409,
+    "slope": 0.65193
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20354982310594197,
+      "brier": 0.20379514854377467,
       "coin_flip_brier": 0.25,
       "forecasts": 596,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-18",
       "method": "combined_median_v1",
-      "resolved": 413,
-      "right": 284,
+      "resolved": 417,
+      "right": 286,
       "toss_ups": 9,
-      "wrong": 120
+      "wrong": 122
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.2020019607843137,
+      "brier": 0.2018378640776699,
       "coin_flip_brier": 0.25,
       "forecasts": 591,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-18",
       "method": "claude_code_forecaster_v1",
-      "resolved": 408,
-      "right": 274,
+      "resolved": 412,
+      "right": 277,
       "toss_ups": 13,
-      "wrong": 121
+      "wrong": 122
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
-      "brier": 0.15135882352941177,
+      "brier": 0.15718611111111114,
       "coin_flip_brier": 0.25,
       "forecasts": 157,
       "label": "Claude, second look",
       "last_forecast_on": "2026-12-18",
       "method": "claude_second_look_v1",
-      "resolved": 34,
-      "right": 25,
+      "resolved": 36,
+      "right": 26,
       "toss_ups": 2,
-      "wrong": 7
+      "wrong": 8
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.16170564090744372,
+      "brier": 0.16366257666948386,
       "coin_flip_brier": 0.25,
       "forecasts": 312,
       "label": "Learned model",
       "last_forecast_on": "2026-12-18",
       "method": "learned_model_v1",
-      "resolved": 151,
-      "right": 113,
+      "resolved": 155,
+      "right": 116,
       "toss_ups": 0,
-      "wrong": 38
+      "wrong": 39
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -216,29 +216,29 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.1954621329320151,
+      "brier": 0.19567171592352217,
       "coin_flip_brier": 0.25,
       "forecasts": 366,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-18",
       "method": "claude_calibrated_v1",
-      "resolved": 199,
-      "right": 148,
+      "resolved": 203,
+      "right": 151,
       "toss_ups": 0,
-      "wrong": 51
+      "wrong": 52
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.1668148782051282,
+      "brier": 0.16753992721518987,
       "coin_flip_brier": 0.25,
       "forecasts": 449,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-18",
       "method": "market_price_v1",
-      "resolved": 312,
-      "right": 234,
+      "resolved": 316,
+      "right": 237,
       "toss_ups": 0,
-      "wrong": 78
+      "wrong": 79
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
@@ -267,18 +267,18 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-18",
+  "generated_on": "2026-12-19",
   "learned_model": {
-    "as_of": "2026-12-18",
-    "intercept": -0.013021,
-    "results": 372,
-    "slope": 0.959551,
+    "as_of": "2026-12-19",
+    "intercept": -0.040487,
+    "results": 377,
+    "slope": 0.955993,
     "weights": {
-      "Crypto": -0.411463,
-      "Economy": -0.293077,
-      "Politics": -0.242509,
-      "Tech": 0.518782,
-      "World": -0.318337
+      "Crypto": -0.420421,
+      "Economy": -0.299207,
+      "Politics": -0.272311,
+      "Tech": 0.510784,
+      "World": -0.321096
     }
   },
   "learning": {
@@ -387,6 +387,201 @@
     "reviews": 8
   },
   "questions": [
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "claude": 0.6,
+        "market": 0.855,
+        "members": 1,
+        "method": "claude_second_look_call_v1",
+        "probability": 0.85
+      },
+      "detail": "This market will resolve to \"Yes\" if Howard Lutnick provides public testimony before either chamber of the United States Congress (House of Representatives or Senate), or any of their official committees or subcommittees, between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\n\"Public testimony\" refers to any testimony that is publicly accessible live (in-person or remote) via official livestream, television broadcast, or other live audio/video distribution. Any testimony or deposition that is closed-door or otherwise not publicly accessible will not qualify, even if recordings or transcripts are later released.\n\nThe resolution source for this market will be live video or audio of the testimony; however, a consensus of credible reporting may also be used.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.6,
+          "rationale": "Lutnick is scheduled for the Senate Banking Committee on 2026-12-17 and said publicly he would appear after a request for a public hearing (https://komonews.com/news/nation-world/howard-lutnick-to-sit-for-closed-door-sworn-senate-banking-interview-on-nvidia-oversight-department-of-commerce-chairman-tim-scott-megaspeed-jensen-huang-congress-republicans-democrats-subpoena). Reports of 2026-12-02 conflict (Commerce said sworn transcribed interview, The Next Web said closed-door, Briefs and Fox said public hearing) and a 3 Dec subpoena vote shows the date was contingent (https://news.bgov.com/artificial-intelligence/lawmakers-vote-to-subpoena-lutnick-to-testify-if-no-appearance). A search summary of the committee page describes an open hybrid export-controls hearing at 9:00 AM on Dec 17, which tips this modestly toward a public session.",
+          "sources": [
+            "https://www.aljazeera.com/news/2026/12/2/white-house-lutnick-to-testify-at-rescheduled-us-senate-panel-hearing",
+            "https://thenextweb.com/news/lutnick-nvidia-senate-banking-17-december-sworn-interview",
+            "https://www.briefs.co/news/lutnick-plans-dec-17-public-testimony-after-agreeing-to-clos/",
+            "https://www.foxnews.com/politics/lutnick-testify-nvidia-scandal-senate-gop-subpoena-threat",
+            "https://news.bgov.com/artificial-intelligence/lawmakers-vote-to-subpoena-lutnick-to-testify-if-no-appearance"
+          ]
+        },
+        {
+          "made_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.85,
+          "rationale": "Scheduled Dec 17 Senate Banking appearance; Lutnick publicly said he would testify publicly and a committee page summary shows an open hybrid hearing at 9:00 AM, with some postponement and format risk."
+        },
+        {
+          "as_of": "2026-12-11",
+          "claude": 0.6,
+          "claude_weight": -0.25995,
+          "intercept": 0.005794,
+          "market": 0.855,
+          "method": "learned_model_v1",
+          "probability": 0.88268,
+          "results": 347,
+          "slope": 0.933526
+        },
+        {
+          "as_of": "2026-12-11",
+          "intercept": 0.176461,
+          "method": "claude_calibrated_v1",
+          "probability": 0.607443,
+          "raw": 0.6,
+          "results": 379,
+          "slope": 0.641527
+        },
+        {
+          "made_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "market_price_v1",
+          "probability": 0.855
+        }
+      ],
+      "id": "polymarket-7547386",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-19",
+      "scored": true,
+      "source": "prospective_markets_20261211",
+      "source_url": "https://polymarket.com/event/howard-lutnick-publicly-testifies-before-congress-by-december-17",
+      "status": "resolved",
+      "title": "Howard Lutnick publicly testifies before Congress by December 17?",
+      "topic": "Politics",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.86
+      },
+      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.86,
+          "rationale": "The live price math gives 86% from a spot near 46,900 on Binance (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT, 2026-12-14), about 10.4% above 42,000 with 102 hours left. Only 2.7% to 6.3% of historical 5-day windows fell more than 10.46% (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31). No FOMC decision falls before 2026-12-19, and I keep the live figure because no dated scheduled event contradicts it.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31"
+          ]
+        },
+        {
+          "as_of": "2026-12-14",
+          "claude": 0.86,
+          "claude_weight": -0.420224,
+          "intercept": 0.006036,
+          "market": 0.91,
+          "method": "learned_model_v1",
+          "probability": 0.918009,
+          "results": 356,
+          "slope": 0.950948
+        },
+        {
+          "as_of": "2026-12-14",
+          "intercept": 0.171675,
+          "method": "claude_calibrated_v1",
+          "probability": 0.795473,
+          "raw": 0.86,
+          "results": 388,
+          "slope": 0.65365
+        },
+        {
+          "made_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.91
+        }
+      ],
+      "id": "polymarket-7775521",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-19",
+      "scored": true,
+      "source": "prospective_markets_20261214",
+      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-19-2026",
+      "status": "resolved",
+      "title": "Will the price of Bitcoin be above $42,000 on December 19?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "claude": 0.42,
+        "market": 0.795,
+        "members": 1,
+        "method": "claude_second_look_call_v1",
+        "probability": 0.7
+      },
+      "detail": "This market will resolve to \"Yes\" if Donald Trump's approval rating according to RealClearPolling is equal to or higher than the listed value at 5:00 PM ET on December 18, 2026. Otherwise, this market will resolve to \"No\".\n\nThis market's resolution source will be RealClearPolling's presidential job approval poll average, https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating, specifically the value in the \"Approve\" column of the \"RCP Average\" row of the table titled \"President Trump Job Approval\" as displayed at 5:00 PM ET on the resolution date. Any updates or revisions to the RCP Average published after this time will not be considered, except for corrections of data integrity issues as described below. Changes in the methodology by which RealClearPolling calculates its average will have no bearing on the resolution of this market.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after the date on which such data is first released to allow for corrections. Data integrity issues refer only to clerical or other similar errors in the underlying data, and do not include cases where RealClearPolling differs from alternative sources.\n\nIf the RCP Average is unavailable at 5:00 PM ET on the resolution date, this market may remain open until the end of the third calendar day (ET) after the resolution date. If the RCP Average has not been updated by then, the most recent RCP Average published prior to 5:00 PM ET on the resolution date will be used.\n\nThe resolution source reports the rating value to only one decimal point (e.g., 42.8%, 33.9%, etc.). Thus, this is the level of precision that will be used when resolving the market.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.42,
+          "rationale": "The last RCP figure found was 38.3% approve as of 2026-12-03 (https://www.ibtimes.co.uk/trump-positive-net-approval-only-10-states-civiqs-1836750), and an undated Newsweek item gave 38.1% (https://newsweek.com/trumps-approval-rating-changed-4-weeks-historic-midterm-loss-12783991). Newer polls are low: Reuters/Ipsos 32% (https://www.ipsos.com/en-us/node/1089371, 2026-12-07) and Economist/YouGov 35% (https://yougov.com/en-us/articles/56140-support-for-an-assault-weapons-ban-ai-regulation-and-more-december-4-7-2026-economist-yougov-poll, 2026-12-09). The average sits within a few tenths of 38.0 with a downward drift, and the settling page was never read.",
+          "sources": [
+            "https://www.ibtimes.co.uk/trump-positive-net-approval-only-10-states-civiqs-1836750",
+            "https://newsweek.com/trumps-approval-rating-changed-4-weeks-historic-midterm-loss-12783991",
+            "https://www.ipsos.com/en-us/node/1089371",
+            "https://yougov.com/en-us/articles/56140-support-for-an-assault-weapons-ban-ai-regulation-and-more-december-4-7-2026-economist-yougov-poll"
+          ]
+        },
+        {
+          "made_at": "2026-12-14T12:48:15.621149+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.7,
+          "rationale": "Last RCP readings 38.3 (Dec 3) and 38.1 sit just above the 38.0 line; newer individual polls (Reuters 32, YouGov 35) are not far from usual, and market at 0.795 likely sees the live RCP value; slight shading for drift."
+        },
+        {
+          "as_of": "2026-12-14",
+          "claude": 0.42,
+          "claude_weight": -0.276916,
+          "intercept": 0.006036,
+          "market": 0.795,
+          "method": "learned_model_v1",
+          "probability": 0.853157,
+          "results": 356,
+          "slope": 0.950948
+        },
+        {
+          "as_of": "2026-12-14",
+          "intercept": 0.171675,
+          "method": "claude_calibrated_v1",
+          "probability": 0.490175,
+          "raw": 0.42,
+          "results": 388,
+          "slope": 0.65365
+        },
+        {
+          "made_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.795
+        }
+      ],
+      "id": "polymarket-7741712",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-19",
+      "scored": true,
+      "source": "prospective_markets_20261214",
+      "source_url": "https://polymarket.com/event/trump-approval-rating-at-least-on-december-18",
+      "status": "resolved",
+      "title": "Will Trump's approval rating be at least 38.0 on December 18, 2026?",
+      "topic": "Politics",
+      "verdict": "wrong"
+    },
     {
       "actual": "Polymarket: No",
       "call": {
@@ -631,6 +826,66 @@
       "title": "Democratic 2028 presidential odds 66-68% on December 18?",
       "topic": "Politics",
       "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.62
+      },
+      "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of December 14 2026, any 1-minute candle for Micron Technology, Inc. (MU) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Micron Technology, Inc. (MU) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.MU%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.MU%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-16T12:42:18+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.62,
+          "rationale": "Yahoo 1-minute bars put the Dec 14 low at 738.38 and the Dec 15 low at 742.01, with a Dec 15 close of 743.26, about 3.1% above 720 (https://query1.finance.yahoo.com/v8/finance/chart/MU?range=5d&interval=1m, 2026-12-15). Three sessions remain (Dec 16-18), the stock has been swinging 4-8% inside a day (Dec 14 range 738.27-806.34, https://finance.yahoo.com/quote/MU/history/, 2026-12-14), and it printed 719.57 on Dec 11. Earnings come after the close on Dec 17 (https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026, 2026-11-19), so the Dec 18 open can gap through 720.",
+          "sources": [
+            "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=5d&interval=1m",
+            "https://finance.yahoo.com/quote/MU/history/",
+            "https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026",
+            "https://finviz.com/news/432785/micron-stock-on-the-move-ahead-of-pivotal-week"
+          ]
+        },
+        {
+          "as_of": "2026-12-16",
+          "claude": 0.62,
+          "claude_weight": -0.270391,
+          "intercept": 0.002495,
+          "market": 0.485,
+          "method": "learned_model_v1",
+          "probability": 0.449204,
+          "results": 366,
+          "slope": 0.962766
+        },
+        {
+          "as_of": "2026-12-16",
+          "intercept": 0.18151,
+          "method": "claude_calibrated_v1",
+          "probability": 0.623049,
+          "raw": 0.62,
+          "results": 398,
+          "slope": 0.655708
+        },
+        {
+          "made_at": "2026-12-16T10:26:57.746646+00:00",
+          "method": "market_price_v1",
+          "probability": 0.485
+        }
+      ],
+      "id": "polymarket-7756773",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-18",
+      "scored": true,
+      "source": "prospective_markets_20261216",
+      "source_url": "https://polymarket.com/event/will-mu-hit-week-of-december-14-2026",
+      "status": "resolved",
+      "title": "Will Micron Technology, Inc. (MU) hit (LOW) $720 Week of December 14 2026?",
+      "topic": "Economy",
+      "verdict": "wrong"
     },
     {
       "actual": "Polymarket: No",
@@ -27095,261 +27350,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.62
-      },
-      "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of December 14 2026, any 1-minute candle for Micron Technology, Inc. (MU) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the Micron Technology, Inc. (MU) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.MU%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.MU%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-16T12:42:18+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.62,
-          "rationale": "Yahoo 1-minute bars put the Dec 14 low at 738.38 and the Dec 15 low at 742.01, with a Dec 15 close of 743.26, about 3.1% above 720 (https://query1.finance.yahoo.com/v8/finance/chart/MU?range=5d&interval=1m, 2026-12-15). Three sessions remain (Dec 16-18), the stock has been swinging 4-8% inside a day (Dec 14 range 738.27-806.34, https://finance.yahoo.com/quote/MU/history/, 2026-12-14), and it printed 719.57 on Dec 11. Earnings come after the close on Dec 17 (https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026, 2026-11-19), so the Dec 18 open can gap through 720.",
-          "sources": [
-            "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=5d&interval=1m",
-            "https://finance.yahoo.com/quote/MU/history/",
-            "https://finviz.com/news/425476/micron-technology-to-report-fiscal-first-quarter-results-on-december-17-2026",
-            "https://finviz.com/news/432785/micron-stock-on-the-move-ahead-of-pivotal-week"
-          ]
-        },
-        {
-          "as_of": "2026-12-16",
-          "claude": 0.62,
-          "claude_weight": -0.270391,
-          "intercept": 0.002495,
-          "market": 0.485,
-          "method": "learned_model_v1",
-          "probability": 0.449204,
-          "results": 366,
-          "slope": 0.962766
-        },
-        {
-          "as_of": "2026-12-16",
-          "intercept": 0.18151,
-          "method": "claude_calibrated_v1",
-          "probability": 0.623049,
-          "raw": 0.62,
-          "results": 398,
-          "slope": 0.655708
-        },
-        {
-          "made_at": "2026-12-16T10:26:57.746646+00:00",
-          "method": "market_price_v1",
-          "probability": 0.485
-        }
-      ],
-      "id": "polymarket-7756773",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-18",
-      "scored": true,
-      "source": "prospective_markets_20261216",
-      "source_url": "https://polymarket.com/event/will-mu-hit-week-of-december-14-2026",
-      "status": "pending",
-      "title": "Will Micron Technology, Inc. (MU) hit (LOW) $720 Week of December 14 2026?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "claude": 0.6,
-        "market": 0.855,
-        "members": 1,
-        "method": "claude_second_look_call_v1",
-        "probability": 0.85
-      },
-      "detail": "This market will resolve to \"Yes\" if Howard Lutnick provides public testimony before either chamber of the United States Congress (House of Representatives or Senate), or any of their official committees or subcommittees, between market creation and the specified date, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\n\"Public testimony\" refers to any testimony that is publicly accessible live (in-person or remote) via official livestream, television broadcast, or other live audio/video distribution. Any testimony or deposition that is closed-door or otherwise not publicly accessible will not qualify, even if recordings or transcripts are later released.\n\nThe resolution source for this market will be live video or audio of the testimony; however, a consensus of credible reporting may also be used.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-12T07:11:19+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.6,
-          "rationale": "Lutnick is scheduled for the Senate Banking Committee on 2026-12-17 and said publicly he would appear after a request for a public hearing (https://komonews.com/news/nation-world/howard-lutnick-to-sit-for-closed-door-sworn-senate-banking-interview-on-nvidia-oversight-department-of-commerce-chairman-tim-scott-megaspeed-jensen-huang-congress-republicans-democrats-subpoena). Reports of 2026-12-02 conflict (Commerce said sworn transcribed interview, The Next Web said closed-door, Briefs and Fox said public hearing) and a 3 Dec subpoena vote shows the date was contingent (https://news.bgov.com/artificial-intelligence/lawmakers-vote-to-subpoena-lutnick-to-testify-if-no-appearance). A search summary of the committee page describes an open hybrid export-controls hearing at 9:00 AM on Dec 17, which tips this modestly toward a public session.",
-          "sources": [
-            "https://www.aljazeera.com/news/2026/12/2/white-house-lutnick-to-testify-at-rescheduled-us-senate-panel-hearing",
-            "https://thenextweb.com/news/lutnick-nvidia-senate-banking-17-december-sworn-interview",
-            "https://www.briefs.co/news/lutnick-plans-dec-17-public-testimony-after-agreeing-to-clos/",
-            "https://www.foxnews.com/politics/lutnick-testify-nvidia-scandal-senate-gop-subpoena-threat",
-            "https://news.bgov.com/artificial-intelligence/lawmakers-vote-to-subpoena-lutnick-to-testify-if-no-appearance"
-          ]
-        },
-        {
-          "made_at": "2026-12-12T07:17:07.502956+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.85,
-          "rationale": "Scheduled Dec 17 Senate Banking appearance; Lutnick publicly said he would testify publicly and a committee page summary shows an open hybrid hearing at 9:00 AM, with some postponement and format risk."
-        },
-        {
-          "as_of": "2026-12-11",
-          "claude": 0.6,
-          "claude_weight": -0.25995,
-          "intercept": 0.005794,
-          "market": 0.855,
-          "method": "learned_model_v1",
-          "probability": 0.88268,
-          "results": 347,
-          "slope": 0.933526
-        },
-        {
-          "as_of": "2026-12-11",
-          "intercept": 0.176461,
-          "method": "claude_calibrated_v1",
-          "probability": 0.607443,
-          "raw": 0.6,
-          "results": 379,
-          "slope": 0.641527
-        },
-        {
-          "made_at": "2026-12-11T11:48:10.659380+00:00",
-          "method": "market_price_v1",
-          "probability": 0.855
-        }
-      ],
-      "id": "polymarket-7547386",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-19",
-      "scored": true,
-      "source": "prospective_markets_20261211",
-      "source_url": "https://polymarket.com/event/howard-lutnick-publicly-testifies-before-congress-by-december-17",
-      "status": "pending",
-      "title": "Howard Lutnick publicly testifies before Congress by December 17?",
-      "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.86
-      },
-      "detail": "This market will resolve to \"Yes\" if the Binance 1 minute candle for BTC/USDT closing at 12:00 in the ET timezone (noon) on the date specified in the title has a final \"Close\" price higher than the price specified in the title. Otherwise, this market will resolve to \"No\".\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Close\" prices currently available at https://www.binance.com/en/trade/BTC_USDT with \"1m\" and \"Candles\" selected on the top bar.\n\nPlease note that this market is about the price according to Binance BTC/USDT, not according to other exchanges or trading pairs.\n\nPrice precision is determined by the number of decimal places in the source.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-14T12:42:17+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.86,
-          "rationale": "The live price math gives 86% from a spot near 46,900 on Binance (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT, 2026-12-14), about 10.4% above 42,000 with 102 hours left. Only 2.7% to 6.3% of historical 5-day windows fell more than 10.46% (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31). No FOMC decision falls before 2026-12-19, and I keep the live figure because no dated scheduled event contradicts it.",
-          "sources": [
-            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
-            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=31"
-          ]
-        },
-        {
-          "as_of": "2026-12-14",
-          "claude": 0.86,
-          "claude_weight": -0.420224,
-          "intercept": 0.006036,
-          "market": 0.91,
-          "method": "learned_model_v1",
-          "probability": 0.918009,
-          "results": 356,
-          "slope": 0.950948
-        },
-        {
-          "as_of": "2026-12-14",
-          "intercept": 0.171675,
-          "method": "claude_calibrated_v1",
-          "probability": 0.795473,
-          "raw": 0.86,
-          "results": 388,
-          "slope": 0.65365
-        },
-        {
-          "made_at": "2026-12-14T10:09:51.974125+00:00",
-          "method": "market_price_v1",
-          "probability": 0.91
-        }
-      ],
-      "id": "polymarket-7775521",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-19",
-      "scored": true,
-      "source": "prospective_markets_20261214",
-      "source_url": "https://polymarket.com/event/bitcoin-above-on-december-19-2026",
-      "status": "pending",
-      "title": "Will the price of Bitcoin be above $42,000 on December 19?",
-      "topic": "Crypto",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "claude": 0.42,
-        "market": 0.795,
-        "members": 1,
-        "method": "claude_second_look_call_v1",
-        "probability": 0.7
-      },
-      "detail": "This market will resolve to \"Yes\" if Donald Trump's approval rating according to RealClearPolling is equal to or higher than the listed value at 5:00 PM ET on December 18, 2026. Otherwise, this market will resolve to \"No\".\n\nThis market's resolution source will be RealClearPolling's presidential job approval poll average, https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating, specifically the value in the \"Approve\" column of the \"RCP Average\" row of the table titled \"President Trump Job Approval\" as displayed at 5:00 PM ET on the resolution date. Any updates or revisions to the RCP Average published after this time will not be considered, except for corrections of data integrity issues as described below. Changes in the methodology by which RealClearPolling calculates its average will have no bearing on the resolution of this market.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after the date on which such data is first released to allow for corrections. Data integrity issues refer only to clerical or other similar errors in the underlying data, and do not include cases where RealClearPolling differs from alternative sources.\n\nIf the RCP Average is unavailable at 5:00 PM ET on the resolution date, this market may remain open until the end of the third calendar day (ET) after the resolution date. If the RCP Average has not been updated by then, the most recent RCP Average published prior to 5:00 PM ET on the resolution date will be used.\n\nThe resolution source reports the rating value to only one decimal point (e.g., 42.8%, 33.9%, etc.). Thus, this is the level of precision that will be used when resolving the market.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-14T12:42:17+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.42,
-          "rationale": "The last RCP figure found was 38.3% approve as of 2026-12-03 (https://www.ibtimes.co.uk/trump-positive-net-approval-only-10-states-civiqs-1836750), and an undated Newsweek item gave 38.1% (https://newsweek.com/trumps-approval-rating-changed-4-weeks-historic-midterm-loss-12783991). Newer polls are low: Reuters/Ipsos 32% (https://www.ipsos.com/en-us/node/1089371, 2026-12-07) and Economist/YouGov 35% (https://yougov.com/en-us/articles/56140-support-for-an-assault-weapons-ban-ai-regulation-and-more-december-4-7-2026-economist-yougov-poll, 2026-12-09). The average sits within a few tenths of 38.0 with a downward drift, and the settling page was never read.",
-          "sources": [
-            "https://www.ibtimes.co.uk/trump-positive-net-approval-only-10-states-civiqs-1836750",
-            "https://newsweek.com/trumps-approval-rating-changed-4-weeks-historic-midterm-loss-12783991",
-            "https://www.ipsos.com/en-us/node/1089371",
-            "https://yougov.com/en-us/articles/56140-support-for-an-assault-weapons-ban-ai-regulation-and-more-december-4-7-2026-economist-yougov-poll"
-          ]
-        },
-        {
-          "made_at": "2026-12-14T12:48:15.621149+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.7,
-          "rationale": "Last RCP readings 38.3 (Dec 3) and 38.1 sit just above the 38.0 line; newer individual polls (Reuters 32, YouGov 35) are not far from usual, and market at 0.795 likely sees the live RCP value; slight shading for drift."
-        },
-        {
-          "as_of": "2026-12-14",
-          "claude": 0.42,
-          "claude_weight": -0.276916,
-          "intercept": 0.006036,
-          "market": 0.795,
-          "method": "learned_model_v1",
-          "probability": 0.853157,
-          "results": 356,
-          "slope": 0.950948
-        },
-        {
-          "as_of": "2026-12-14",
-          "intercept": 0.171675,
-          "method": "claude_calibrated_v1",
-          "probability": 0.490175,
-          "raw": 0.42,
-          "results": 388,
-          "slope": 0.65365
-        },
-        {
-          "made_at": "2026-12-14T10:09:51.974125+00:00",
-          "method": "market_price_v1",
-          "probability": 0.795
-        }
-      ],
-      "id": "polymarket-7741712",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-19",
-      "scored": true,
-      "source": "prospective_markets_20261214",
-      "source_url": "https://polymarket.com/event/trump-approval-rating-at-least-on-december-18",
-      "status": "pending",
-      "title": "Will Trump's approval rating be at least 38.0 on December 18, 2026?",
-      "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.47
       },
       "detail": "This market will resolve according to the total number of earthquakes with a magnitude of 5.5 or higher that occur anywhere on Earth between December 14, 2026, 12:00 AM UTC and December 20, 2026, 11:59 PM UTC.\n\nThe resolution source for this market is the United States Geological Survey (USGS) Earthquake Hazards Program, with the minimum magnitude set to 5.5 and the date parameters set to the relevant dates for this market's timeframe (https://earthquake.usgs.gov/earthquakes/search/).\n\nIf an earthquake of substantial size has occurred within this market's timeframe but not yet appeared on the resolution source, this market may remain open until 48 hours after the market's closing time, or until the earthquake in question otherwise appears on the resolution source. If such an earthquake has not appeared on the resolution source by that time, another credible resolution source will be used.\n\nThis market may not resolve until the timeframe of this market has concluded. If a qualifying earthquake has been recorded on the final day, this market may remain open for 24 hours to allow for revisions to the recorded magnitude. After 24 hours, this market will resolve according to the latest provided data.\n\nIf no earthquake data for this market's timeframe has been published on the resolution source by 48 hours after the market's closing time, this market will resolve to the lowest bracket.",
@@ -37744,7 +37744,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20354982310594197,
+    "brier": 0.20379514854377467,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -37804,16 +37804,16 @@
           "rule": 0.16315806337899544
         },
         "counted": {
-          "dates": 34,
-          "difference": -0.0017526743312102078,
+          "dates": 35,
+          "difference": -0.0018985706211180065,
           "interval": [
-            -0.006644,
-            0.003184
+            -0.006621,
+            0.003123
           ],
-          "market": 0.17371664114649682,
+          "market": 0.17496824633540373,
           "meets_bar": false,
-          "questions": 157,
-          "rule": 0.1719639668152866
+          "questions": 161,
+          "rule": 0.17306967571428572
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -37858,16 +37858,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 33,
-          "difference": 0.00036080905947682984,
+          "dates": 34,
+          "difference": 0.000745263176303218,
           "interval": [
-            -0.004815,
-            0.004911
+            -0.004851,
+            0.005177
           ],
-          "market": 0.16787872456953642,
+          "market": 0.1693294349032258,
           "meets_bar": false,
-          "questions": 151,
-          "rule": 0.16823953362901325
+          "questions": 155,
+          "rule": 0.17007469807952902
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -37875,7 +37875,7 @@
         "status": "testing"
       }
     ],
-    "pending": 178,
+    "pending": 174,
     "progress": {
       "changes": [
         {
@@ -37913,10 +37913,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.20099079754601226,
-          "market": 0.16899105570552148,
-          "ours": 0.1926516249830675,
-          "questions": 163
+          "claude": 0.20061017964071856,
+          "market": 0.17031088071856287,
+          "ours": 0.19352523875592814,
+          "questions": 167
         },
         "before": {
           "claude": 0.20093849765258218,
@@ -38009,52 +38009,52 @@
           "wrong": 15
         },
         {
-          "claude": 0.16924545454545453,
-          "market": 0.13716254545454545,
-          "ours": 0.14082727272727272,
-          "questions": 22,
-          "right": 15,
+          "claude": 0.16884347826086957,
+          "market": 0.13211308695652174,
+          "ours": 0.13568260869565218,
+          "questions": 23,
+          "right": 16,
           "start": "2026-12-07",
           "wrong": 6
         },
         {
-          "claude": 0.3114,
-          "market": 0.034062499999999996,
-          "ours": 0.0794,
-          "questions": 2,
-          "right": 2,
+          "claude": 0.24064000000000002,
+          "market": 0.188695,
+          "ours": 0.21056,
+          "questions": 5,
+          "right": 3,
           "start": "2026-12-14",
-          "wrong": 0
+          "wrong": 2
         }
       ]
     },
-    "resolved": 413,
-    "right": 284,
+    "resolved": 417,
+    "right": 286,
     "second_look_check": {
-      "call": 0.26762,
-      "claude": 0.48545999999999995,
-      "dates": 4,
-      "market": 0.22262000000000004,
-      "questions": 5
+      "call": 0.26437142857142854,
+      "claude": 0.39481428571428573,
+      "dates": 5,
+      "market": 0.2523071428571429,
+      "questions": 7
     },
     "toss_ups": 9,
     "total": 600,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.20096117021276597,
-      "claude_questions": 376,
-      "market": 0.15996852327127659,
-      "ours": 0.19860702093680851,
-      "questions": 376,
+      "claude": 0.2007942105263158,
+      "claude_questions": 380,
+      "market": 0.16064352565789472,
+      "ours": 0.19892826282168422,
+      "questions": 380,
       "since_anchored": {
-        "claude": 0.20692802547770703,
+        "claude": 0.20638571428571428,
         "date": "2026-11-10",
-        "market": 0.17371664114649682,
-        "ours": 0.19625159656050956,
-        "questions": 157
+        "market": 0.17496824633540373,
+        "ours": 0.19706832708074534,
+        "questions": 161
       }
     },
-    "wrong": 120
+    "wrong": 122
   },
   "version": "track_record_v2"
 }
