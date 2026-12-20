@@ -139,3 +139,5 @@ estimate, plus search fees; questions already running finish). If OpenRouter rej
 `--full-per-24h 30`, `--daily-full-budget 4.0`, `--question-workers 3`, `--include-forecasted` (practice only), `--types`, `--state-file`,
 `--reasoning-effort` (`none` switches it off), `--followup-search-depth`, `--print-details`, `--model`, `--out-dir`.
 The summary line is `open binary=N forecast=N posted=N errors=N cost=$X stopped=... open=N lean=N log=PATH`.
+Each question that failed adds a line `failed: [type] post N mode=M error=...` (redacted, cut short), so the cause is in
+the job log even where the run-log artifact cannot be downloaded.
