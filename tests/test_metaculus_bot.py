@@ -1074,5 +1074,6 @@ def test_script_flags_summary_and_details(
     assert "dry run: open binary=3 forecast=1 posted=0 errors=1 cost=$0.3500 stopped=no" in out
     assert "open=5 lean=1" in out
     assert "search credits left=640 searches per question=5" in out
+    assert "failed: [binary] post 8 mode=full error=boom" in out
     assert "[numeric] post 7 'A title'" in out and "mode=lean" in out and "error: boom" in out and "member 1:" in out
     assert "secret" not in out

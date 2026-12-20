@@ -146,6 +146,10 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"search credits left={log.get('search_credits_left')} searches per question={log['searches_per_question']}"
         )
+    for r in errors:
+        # One line per failed question, so the cause shows in the job log itself: the run-log artifact cannot be
+        # downloaded from every place the weekly health check runs. Errors are already redacted and cut short.
+        print(f"failed: [{r['qtype']}] post {r['post_id']} mode={r['mode']} error={r['error']}")
     if args.print_details:
         print_details(log)
     if log.get("skipped"):
