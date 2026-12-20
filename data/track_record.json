@@ -1,9 +1,9 @@
 {
   "calibration": {
-    "as_of": "2026-12-19",
-    "intercept": 0.161927,
-    "results": 409,
-    "slope": 0.65193
+    "as_of": "2026-12-20",
+    "intercept": 0.1645,
+    "results": 412,
+    "slope": 0.656042
   },
   "forecasters": [
     {
@@ -267,33 +267,33 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-19",
+  "generated_on": "2026-12-20",
   "learned_model": {
-    "as_of": "2026-12-19",
-    "intercept": -0.040487,
-    "results": 377,
-    "slope": 0.955993,
+    "as_of": "2026-12-20",
+    "intercept": -0.047466,
+    "results": 380,
+    "slope": 0.950889,
     "weights": {
-      "Crypto": -0.420421,
-      "Economy": -0.299207,
-      "Politics": -0.272311,
-      "Tech": 0.510784,
-      "World": -0.321096
+      "Crypto": -0.424528,
+      "Economy": -0.302174,
+      "Politics": -0.203244,
+      "Tech": 0.506901,
+      "World": -0.322456
     }
   },
   "learning": {
     "causes": [
       {
         "cause": "unlucky",
-        "count": 47
+        "count": 50
       },
       {
         "cause": "wrong_base_rate",
-        "count": 26
+        "count": 28
       },
       {
         "cause": "overconfident",
-        "count": 18
+        "count": 19
       },
       {
         "cause": "stale_data",
@@ -301,7 +301,7 @@
       },
       {
         "cause": "other",
-        "count": 6
+        "count": 7
       },
       {
         "cause": "misread_rules",
@@ -316,12 +316,12 @@
       "topics": [
         {
           "items": [
-            "For a statistics-office release (GDP, trade, production), find the office's release calendar date, its advance estimate or nowcast for the period, and how each of the last 6 first official figures differed from the advance estimate (direction and size).",
             "For quarterly or annual growth, work out the base effect (growth in the same period a year earlier) and calendar effects such as holidays and working days from official data, and find the central bank's or government's own forecast for the period.",
             "For a range or bucket question, state how the statistics office rounds and words its headline (for example, 'essentially unchanged' counts as 0.0) and how many of the last 8 first releases landed in a band of the same width around the latest advance estimate or consensus.",
             "For a touch (hit or dip) question on a stock, commodity or index, state the touch chance as about twice the chance of ending beyond the level, from the last 20 days' realised volatility, and do not go below it without naming a concrete reason.",
-            "For a central-bank decision, list the last two inflation prints and the bank's latest minutes or statement wording on the next move, each with its date, and say whether the data since the last meeting moved toward or away from the path it was on.",
-            "For an earnings-beat question, find the exact per-share threshold and the consensus it is based on from a page you opened, with its date and the release time, and count the last 8 results against that same measure; if the threshold cannot be confirmed, say so and stay near the base rate."
+            "For a central-bank decision, quote the latest minutes or statement with its date (the vote split, any member who wanted a hike or cut, and the stated bias) and the last two inflation prints with dates, say whether the data since the last meeting moved toward or away from that path, and only then use how often past meetings held.",
+            "For an earnings-beat question, find the exact per-share threshold and the consensus it is based on from a page you opened, with its date and the release time, and count the last 8 results against that same measure; if the threshold cannot be confirmed, say so and stay near the base rate.",
+            "When a question resolves on a published series (a daily count, or a final figure revised from a preliminary one), count that series' own last 12 or more values or revisions from its official page and say how often the threshold or bracket was crossed."
           ],
           "topic": "Economy"
         },
@@ -368,23 +368,29 @@
           "topic": "World"
         }
       ],
-      "updated": "2026-12-14"
+      "updated": "2026-12-20"
     },
     "first_review": "2026-11-01",
-    "last_review": "2026-12-13",
+    "last_review": "2026-12-20",
     "latest": {
       "added": {
-        "Crypto": [
-          "Quote the asset's latest price with its date and time from a page dated the forecast day before any other figure; if only snippets older than 12 hours exist, say so and widen the range instead of treating them as the current level."
+        "Economy": [
+          "For a central-bank decision, quote the latest minutes or statement with its date (the vote split, any member who wanted a hike or cut, and the stated bias) and the last two inflation prints with dates, say whether the data since the last meeting moved toward or away from that path, and only then use how often past meetings held.",
+          "When a question resolves on a published series (a daily count, or a final figure revised from a preliminary one), count that series' own last 12 or more values or revisions from its official page and say how often the threshold or bracket was crossed."
         ]
       },
-      "dropped": {},
-      "misses": 12,
-      "reviewed_on": "2026-12-13",
-      "summary": "Seven of twelve misses were crypto price questions: four from day-old or unverified spot levels in a falling week, the rest tail chances set too thin or plain bad luck."
+      "dropped": {
+        "Economy": [
+          "For a statistics-office release (GDP, trade, production), find the office's release calendar date, its advance estimate or nowcast for the period, and how each of the last 6 first official figures differed from the advance estimate (direction and size).",
+          "For a central-bank decision, list the last two inflation prints and the bank's latest minutes or statement wording on the next move, each with its date, and say whether the data since the last meeting moved toward or away from the path it was on."
+        ]
+      },
+      "misses": 7,
+      "reviewed_on": "2026-12-20",
+      "summary": "Seven misses, six in Economy: two used a base rate for the wrong quantity, one was overconfident on a hold while a hike was debated, one bracket question could not be located without the price, three were close calls. Two of three confident misses had the latest figure; the third asked about a market-odds level the researcher may not look up."
     },
-    "misses_reviewed": 114,
-    "reviews": 8
+    "misses_reviewed": 121,
+    "reviews": 9
   },
   "questions": [
     {
