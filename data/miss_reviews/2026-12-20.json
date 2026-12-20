@@ -1,0 +1,89 @@
+{
+  "reviewed_on": "2026-12-20",
+  "summary": "Seven misses, six in Economy: two used a base rate for the wrong quantity, one was overconfident on a hold while a hike was debated, one bracket question could not be located without the price, three were close calls. Two of three confident misses had the latest figure; the third asked about a market-odds level the researcher may not look up.",
+  "misses": [
+    {
+      "id": "polymarket-7573565",
+      "cause": "wrong_base_rate",
+      "note": "Put 17% on two sampled daily PortWatch counts (2 and 3) and never counted the daily series, so one-day spikes to 7 were not weighed.",
+      "topic": "Economy",
+      "resolves_on": "2026-12-14",
+      "probability": 0.17,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-5673503",
+      "cause": "overconfident",
+      "note": "86% on a hold while a 25 bp hike had been debated in October, the minutes were unread and the only expectations survey was four weeks old.",
+      "topic": "Economy",
+      "resolves_on": "2026-12-15",
+      "probability": 0.86,
+      "outcome": 0
+    },
+    {
+      "id": "polymarket-7001733",
+      "cause": "unlucky",
+      "note": "38% for a rise from a multi-year low was fair against a 36% base rate; the rate ticked up.",
+      "topic": "Economy",
+      "resolves_on": "2026-12-16",
+      "probability": 0.38,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-5785091",
+      "cause": "unlucky",
+      "note": "A 4-3 split with three directors wanting a hike made 53% for a hold a near coin flip; the board moved.",
+      "topic": "Economy",
+      "resolves_on": "2026-12-18",
+      "probability": 0.53,
+      "outcome": 0
+    },
+    {
+      "id": "polymarket-7359730",
+      "cause": "wrong_base_rate",
+      "note": "Base rate counted month-on-month moves, not preliminary-to-final revisions, so the 0.2-point headroom under the bracket top was not sized.",
+      "topic": "Economy",
+      "resolves_on": "2026-12-18",
+      "probability": 0.56,
+      "outcome": 0
+    },
+    {
+      "id": "polymarket-7741673",
+      "cause": "other",
+      "note": "A two-point bracket on a listed odds value cannot be located without the level itself, which the researcher may not read; a generic 22% was the honest answer.",
+      "topic": "Politics",
+      "resolves_on": "2026-12-18",
+      "probability": 0.22,
+      "outcome": 1
+    },
+    {
+      "id": "polymarket-7756773",
+      "cause": "unlucky",
+      "note": "Last close 3.1% above the barrier with three sessions and earnings left; 62% was fair and the low stayed above 720.",
+      "topic": "Economy",
+      "resolves_on": "2026-12-18",
+      "probability": 0.62,
+      "outcome": 0
+    }
+  ],
+  "checklist_items": {
+    "Economy": [
+      "For a central bank rate decision, quote the latest minutes or statement with its date: the vote split, any member who wanted a hike or cut, and the stated bias, plus the newest inflation print with its date, before using how often past meetings held.",
+      "When a question resolves on a published series (a daily count, or a final figure revised from a preliminary one), count that series' own last 12 or more values or revisions from its official page and say how often the threshold or bracket was crossed."
+    ]
+  },
+  "checklist_added": {
+    "Economy": [
+      "For a central bank rate decision, quote the latest minutes or statement with its date: the vote split, any member who wanted a hike or cut, and the stated bias, plus the newest inflation print with its date, before using how often past meetings held.",
+      "When a question resolves on a published series (a daily count, or a final figure revised from a preliminary one), count that series' own last 12 or more values or revisions from its official page and say how often the threshold or bracket was crossed."
+    ]
+  },
+  "checklist_dropped": {
+    "Economy": [
+      "For a statistics-office release (GDP, trade, production), find the office's release calendar date, its advance estimate or nowcast for the period, and how each of the last 6 first official figures differed from the advance estimate (direction and size).",
+      "For quarterly or annual growth, work out the base effect (growth in the same period a year earlier) and calendar effects such as holidays and working days from official data, and find the central bank's or government's own forecast for the period."
+    ]
+  },
+  "checklist_version": 7,
+  "saved_on": "2026-12-20"
+}
