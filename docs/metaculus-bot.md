@@ -150,6 +150,18 @@ spend is counted from `OPENAI_RATES_PER_MTOK` (list prices read 2026-12-20: Astr
 tokens, Sol 6.2 $2 and $10); an unlisted OpenAI model counts at the dearest rate. `scripts/openai_models.py`
 (workflow `openai-models.yml`, push to `claude/openai-models-**`) lists the models the key can use.
 
+**Research backend** (`--research-backend`, env `METACULUS_BOT_RESEARCH_BACKEND`; the workflows choose
+`openai-web` since 2026-12-20, the script's default is `tavily`). With `openai-web` and an OpenAI research model, the
+research model searches the web itself in one Responses API call with the `web_search` tool, at most 10 searches in
+FULL mode and 4 in LEAN (`--web-searches`, `--web-searches-lean`), with `filters.blocked_domains` set to
+`EXCLUDED_DOMAINS` (accepted by the API on 2026-12-20). It writes notes (facts with dates and URLs, at most 900 or 500
+words, no forecast), and the usual digest step makes the digest from them, dropping any market or forecasting-site
+odds. A cited URL on a blocked site adds a run-log warning. If the call fails, the question falls back to the Tavily
+passes with a warning. Tavily credits then no longer limit how many questions a run starts. Spend counts the call's
+tokens at list price plus `OPENAI_WEB_SEARCH_FEE_USD` ($0.025, an estimate on the high side) a search; one search
+brought about 8,500 input tokens on 2026-12-20. The repo's two search secrets are the same Tavily key
+(`openai-models.yml` prints both keys' credits).
+
 **Costs:** before 2026-12-20, model `anthropic/claude-sonnet-5.5` on OpenRouter (Sonnet 5.5 lists at $2 in and $10
 out per million tokens). Measured in the practice run of 2026-12-08 (6 FULL
 questions, every type): $0.093 of model calls per FULL question (3 research and 3 panel calls, about 24,000 prompt

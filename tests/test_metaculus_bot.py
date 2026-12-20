@@ -107,7 +107,11 @@ class Fake:
         reject_reasoning: bool = False,
         forecast_post_statuses: list[int] | None = None,
         usage: dict | None = None,
+        web_status: int = 200,
+        web_urls: list[str] | None = None,
     ) -> None:
+        self.web_status = web_status  # status of OpenAI's Responses endpoint (web research)
+        self.web_urls = web_urls if web_urls is not None else ["https://example.org/cpi"]
         self.posts = posts
         self.usage = usage  # reply of the search key's usage endpoint; None = HTTP 404 (credits unknown)
         self.calls: list[tuple[str, str, Any]] = []
@@ -161,6 +165,21 @@ class Fake:
                     ]
                 },
             )
+        if url.endswith("/v1/responses"):
+            if self.web_status != 200:
+                return httpx.Response(self.web_status, json={"error": {"message": "down"}})
+            notes = {
+                "type": "message",
+                "content": [
+                    {
+                        "type": "output_text",
+                        "text": "Web notes: the index rose 0.3% (example.org/cpi, Dec 10).",
+                        "annotations": [{"type": "url_citation", "url": u} for u in self.web_urls],
+                    }
+                ],
+            }
+            output = [{"type": "web_search_call"}, {"type": "web_search_call"}, notes]
+            return httpx.Response(200, json={"output": output, "usage": {"input_tokens": 1000, "output_tokens": 200}})
         if "openrouter.ai" in url or "api.openai.com" in url:
             prompt = body["messages"][0]["content"]
             if "research notes for a forecaster" in prompt:
@@ -1223,3 +1242,61 @@ def test_script_can_switch_off_angles_and_critic(monkeypatch: pytest.MonkeyPatch
     assert script.main(args) == 0
     config = captured["config"]
     assert not config.panel_lenses and not config.critic and config.critic_reasoning_effort is None
+
+
+WEB_CONFIG = {"model": "gpt-6.3-astra", "research_model": "gpt-6.2-sol", "lean_model": "gpt-6.2-sol"}
+
+
+def go_web(fake: Fake, **overrides: Any) -> dict:
+    config = RunConfig(question_workers=1, research_backend="openai-web", **{**WEB_CONFIG, **overrides})
+    return run(config, metaculus_token="tok", openrouter_key="", openai_key="oa", tavily_key="tv", client=fake.client())
+
+
+def test_web_research_replaces_tavily_searches() -> None:
+    fake = Fake([post(1)])
+    log = go_web(fake)
+    web = fake.of("POST", "/v1/responses")
+    assert len(web) == 1
+    body = web[0]
+    assert body["model"] == "gpt-6.2-sol" and body["max_tool_calls"] == 10
+    assert body["tools"] == [{"type": "web_search", "filters": {"blocked_domains": list(EXCLUDED_DOMAINS)}}]
+    assert "0.7731" not in body["input"] and "4217" not in body["input"]  # blind to the community prediction
+    assert [c for c in fake.calls if "api.tavily.com/search" in c[1]] == []
+    result = log["results"][0]
+    assert result["posted"] and not result["error"] and result["searches"] == 2 and result["warnings"] == []
+    digests = [
+        b
+        for b in fake.of("POST", "api.openai.com/v1/chat")
+        if "You write the research digest" in b["messages"][0]["content"]
+    ]
+    assert len(digests) == 1 and "Web notes: the index rose 0.3%" in digests[0]["messages"][0]["content"]
+    assert log["usage"]["searches"] == 2 and log["usage"]["search_usd"] == pytest.approx(0.05)
+    assert log["research_backend"] == "openai-web"
+
+
+def test_web_research_lean_uses_fewer_searches() -> None:
+    fake = Fake([post(1)])
+    log = go_web(fake, full_per_24h=0)
+    assert log["results"][0]["mode"] == "lean" and fake.of("POST", "/v1/responses")[0]["max_tool_calls"] == 4
+
+
+def test_failed_web_research_falls_back_to_tavily() -> None:
+    fake = Fake([post(1)], web_status=500)
+    log = go_web(fake)
+    result = log["results"][0]
+    assert result["posted"] and not result["error"]
+    assert any("web research failed, Tavily used" in w for w in result["warnings"])
+    assert [c for c in fake.calls if "api.tavily.com/search" in c[1]]
+
+
+def test_web_research_flags_cited_blocked_sites() -> None:
+    fake = Fake([post(1)], web_urls=["https://example.org/a", "https://www.polymarket.com/event/x"])
+    result = go_web(fake)["results"][0]
+    assert any("cited blocked sites" in w and "www.polymarket.com" in w for w in result["warnings"])
+
+
+def test_web_research_needs_an_openai_research_model() -> None:
+    fake = Fake([post(1)])
+    config = RunConfig(question_workers=1, research_backend="openai-web")  # an OpenRouter model: Tavily as before
+    log = run(config, metaculus_token="tok", openrouter_key="or", tavily_key="tv", client=fake.client())
+    assert fake.of("POST", "/v1/responses") == [] and log["results"][0]["posted"]

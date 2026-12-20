@@ -30,6 +30,8 @@ jobs:
       METACULUS_BOT_MODEL: ${{ vars.METACULUS_BOT_MODEL || 'gpt-6.3-astra' }}
       METACULUS_BOT_RESEARCH_MODEL: ${{ vars.METACULUS_BOT_RESEARCH_MODEL || 'gpt-6.2-sol' }}
       METACULUS_BOT_LEAN_MODEL: ${{ vars.METACULUS_BOT_LEAN_MODEL || 'gpt-6.2-sol' }}
+      # openai-web: the research model searches the web itself (prediction-market sites blocked); Tavily is the fallback.
+      METACULUS_BOT_RESEARCH_BACKEND: ${{ vars.METACULUS_BOT_RESEARCH_BACKEND || 'openai-web' }}
       TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY || secrets.FORECASTLAB_SEARCH_API_KEY }}
     steps:
       - uses: actions/checkout@v4

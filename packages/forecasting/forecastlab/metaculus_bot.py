@@ -89,6 +89,16 @@ OPENAI_UNKNOWN_RATE_PER_MTOK = (10.0, 50.0)
 # asks for no reasoning runs at low effort, and every call gets this much room on top of its answer's token limit.
 OPENAI_LOW_EFFORT = "low"
 OPENAI_REASONING_HEADROOM_TOKENS = 4000
+# Research backends. "tavily": planned queries on the Tavily key (free plan, 1,000 credits a month). "openai-web": the
+# research model searches the web itself through OpenAI's Responses API web search tool, with forecasting and
+# prediction-market sites blocked (EXCLUDED_DOMAINS); Tavily is the fallback when that call fails. Search content is
+# billed as input tokens (counted from usage); each search call is also counted at this fee, an estimate on the high
+# side of OpenAI's per-call price.
+RESEARCH_TAVILY = "tavily"
+RESEARCH_OPENAI_WEB = "openai-web"
+RESEARCH_BACKENDS = (RESEARCH_TAVILY, RESEARCH_OPENAI_WEB)
+OPENAI_WEB_SEARCH_FEE_USD = 0.025
+WEB_NOTES_MAX_OUTPUT_TOKENS = 6000
 # Tavily bills in credits: 1 per basic search, 2 per advanced one, $0.008 a credit at the pay-as-you-go price
 # (2026-12-08). Counted as spend so the daily budget covers searches as well as model calls.
 SEARCH_FEE_USD = {"basic": 0.008, "advanced": 0.016}
@@ -185,6 +195,18 @@ Return JSON only: {{"notes": "<the notes>", "follow_up_queries": ["...", "..."]}
 
 SEARCH RESULTS
 {results}
+"""
+
+WEB_RESEARCH_PROMPT = """You research a forecasting question for a forecaster. Today is {today}.
+Search the web for {focus}. Find, with dates: the current state of affairs and the latest developments; the official
+data, source or statement the resolution criteria name, at its latest release; scheduled events and deadlines before
+the question closes and resolves; history and base rates for similar past cases; and what could change the outcome.
+Read the resolution criteria and fine print closely and research exactly what decides them. Never use or report
+forecasting or prediction-market sites or their odds (Metaculus, Polymarket, Manifold, Kalshi, PredictIt, Good
+Judgment and the like). Write research notes of at most {words} words: facts with their dates and source URLs, then
+what is still unknown or conflicting. Give no forecast and no probability.
+
+{question}
 """
 
 DIGEST_PROMPT = """You write the research digest for a forecaster. Today is {today}.
@@ -401,6 +423,9 @@ class RunConfig:
     state_path: str | None = None
     forecast_reasoning_effort: str | None = "medium"
     followup_search_depth: str = "basic"
+    research_backend: str = RESEARCH_TAVILY  # RESEARCH_BACKENDS; the workflows choose openai-web
+    web_searches_full: int = 10  # openai-web: most search calls in one research pass, full mode
+    web_searches_lean: int = 4
     panel_lenses: bool = False  # full mode: give each panel member one angle (PANEL_LENSES); the script turns it on
     critic: bool = False  # full mode: a lead forecaster reviews the panel (CRITIC_PROMPT); the script turns it on
     critic_reasoning_effort: str | None = "high"
@@ -932,6 +957,57 @@ class OpenRouterChat:
     def complete(self, prompt: str, max_tokens: int, reasoning_effort: str | None = None) -> str:
         return self.complete_detailed(prompt, max_tokens, reasoning_effort).text
 
+    def web_research(self, prompt: str, max_searches: int) -> tuple[str, int, list[str]]:
+        """One OpenAI Responses call in which the model searches the web (forecasting and prediction-market sites
+        blocked). Returns the notes, the number of search calls and the cited URLs; spend counts tokens at list
+        price plus OPENAI_WEB_SEARCH_FEE_USD a search."""
+        if not self.openai:
+            raise MetaculusBotError(f"web research needs an OpenAI model, not {self.model}")
+        body: dict[str, Any] = {
+            "model": self.model,
+            "input": prompt,
+            "tools": [{"type": "web_search", "filters": {"blocked_domains": list(EXCLUDED_DOMAINS)}}],
+            "max_tool_calls": max(1, max_searches),
+            "reasoning": {"effort": OPENAI_LOW_EFFORT},
+            "max_output_tokens": WEB_NOTES_MAX_OUTPUT_TOKENS + OPENAI_REASONING_HEADROOM_TOKENS,
+        }
+        response = self.client.post(
+            f"{DEFAULT_OPENAI_BASE}/responses", headers={"Authorization": f"Bearer {self.api_key}"}, json=body
+        )
+        if response.status_code >= 400:
+            raise MetaculusBotError(
+                f"OpenAI web search HTTP {response.status_code}: {redact_secrets(response.text[:200])}"
+            )
+        data = response.json()
+        items = [i for i in data.get("output") or [] if isinstance(i, dict)]
+        searches = sum(1 for i in items if i.get("type") == "web_search_call")
+        texts: list[str] = []
+        urls: list[str] = []
+        for item in items:
+            if item.get("type") != "message":
+                continue
+            for part in item.get("content") or []:
+                if not isinstance(part, dict) or part.get("type") != "output_text":
+                    continue
+                texts.append(str(part.get("text") or ""))
+                urls.extend(
+                    str(note.get("url"))
+                    for note in part.get("annotations") or []
+                    if isinstance(note, dict) and note.get("url")
+                )
+        usage = data.get("usage") or {}
+        prompt_tokens = int(usage.get("input_tokens") or 0)
+        completion_tokens = int(usage.get("output_tokens") or 0)
+        rate_in, rate_out = OPENAI_RATES_PER_MTOK.get(self.model.strip().lower(), OPENAI_UNKNOWN_RATE_PER_MTOK)
+        cost = (prompt_tokens * rate_in + completion_tokens * rate_out) / 1_000_000
+        for tracker in (self.costs, self.also):
+            if tracker is None:
+                continue
+            tracker.add(cost, prompt_tokens, completion_tokens)
+            for _ in range(searches):
+                tracker.add_search(OPENAI_WEB_SEARCH_FEE_USD)
+        return "\n".join(t for t in texts if t).strip(), searches, urls
+
     def complete_detailed(self, prompt: str, max_tokens: int, reasoning_effort: str | None = None) -> Completion:
         """One chat call. OpenRouter: with ``reasoning_effort`` the request carries ``reasoning`` and no temperature;
         if that gets an HTTP 400 it is retried once without reasoning (temperature 0.3, at most 2500 tokens).
@@ -1331,6 +1407,40 @@ def _research_full(
     ).strip()
 
 
+def _research_web(
+    question: Question, chat: OpenRouterChat, config: RunConfig, result: QuestionResult, mode: str
+) -> str:
+    """openai-web backend: the research model searches the web itself and writes notes, then the digest is made from
+    the notes as in the Tavily passes."""
+    rendered, today = render_question_view(question.view), question.view["today"]
+    full = mode == MODE_FULL
+    notes, searches, urls = chat.web_research(
+        WEB_RESEARCH_PROMPT.format(
+            today=today, focus=QUERY_FOCUS[question.qtype], words=900 if full else 500, question=rendered
+        ),
+        config.web_searches_full if full else config.web_searches_lean,
+    )
+    result.searches += searches
+    result.search_passes = 1
+    result.queries = ["(web research by the research model)"]
+    blocked = sorted({urlsplit(u).hostname or "" for u in urls if _is_excluded(u)})
+    if blocked:
+        result.warnings.append(f"web research cited blocked sites, left to the digest to drop: {blocked}"[:300])
+    if not notes:
+        raise MetaculusBotError("web research returned no notes")
+    return chat.complete(
+        DIGEST_PROMPT.format(
+            today=today,
+            evidence_name="research notes",
+            words=650 if full else 450,
+            focus=DIGEST_FOCUS[question.qtype],
+            question=rendered,
+            evidence="RESEARCH NOTES\n" + notes,
+        ),
+        config.digest_max_tokens,
+    ).strip()
+
+
 def run_member(
     question: Question,
     prompt: str,
@@ -1425,10 +1535,17 @@ def forecast_question(
     """Research (with ``research_chat`` when given), then one forecast (lean) or a panel of independent forecasts
     (full) with ``chat``, aggregated and validated."""
     researcher = research_chat or chat
-    if mode == MODE_FULL:
-        digest = _research_full(question, researcher, http, tavily_key, config, result)
-    else:
-        digest = _research_lean(question, researcher, http, tavily_key, config, result)
+    digest = ""
+    if config.research_backend == RESEARCH_OPENAI_WEB and researcher.openai:
+        try:
+            digest = _research_web(question, researcher, config, result, mode)
+        except (MetaculusBotError, httpx.HTTPError) as exc:
+            result.warnings.append(redact_secrets(f"web research failed, Tavily used: {exc}")[:300])
+    if not digest:
+        if mode == MODE_FULL:
+            digest = _research_full(question, researcher, http, tavily_key, config, result)
+        else:
+            digest = _research_lean(question, researcher, http, tavily_key, config, result)
     # Blind forecasts: separate calls, allowlisted question view and the digest only.
     rendered = render_question_view(question.view)
     today = question.view["today"]
@@ -1560,6 +1677,7 @@ def run(
         "tournaments": config.tournaments,
         "model": config.model,
         "research_model": config.research_model or config.model,
+        "research_backend": config.research_backend,
         "lean_model": config.lean_model or config.model,
         "max_questions": config.max_questions,
         "max_per_24h": config.max_per_24h,
@@ -1640,7 +1758,8 @@ def run(
             recent_per_day = sum(count for stamp, _, count in spend if stamp >= two_days) / (SPEND_HISTORY_HOURS / 24)
             search_budget = searches_per_question(credits_left, now, max(recent_per_day, len(batch)))
             log.update(search_credits_left=credits_left, searches_per_question=search_budget)
-            if credits_left is not None and credits_left // MIN_SEARCHES < len(batch):
+            web = config.research_backend == RESEARCH_OPENAI_WEB  # Tavily is then only the fallback
+            if not web and credits_left is not None and credits_left // MIN_SEARCHES < len(batch):
                 # Not enough credits to research every question: start only those that can be, spend nothing on
                 # the rest and do not count them as failures.
                 batch = batch[: credits_left // MIN_SEARCHES]
