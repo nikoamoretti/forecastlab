@@ -15,6 +15,7 @@ import pytest
 
 from forecastlab.metaculus_bot import (
     EXCLUDED_DOMAINS,
+    PANEL_LENSES,
     SUPPORTED_TYPES,
     CostTracker,
     MetaculusBotError,
@@ -1071,6 +1072,7 @@ def test_script_flags_summary_and_details(
         and config.state_path == str(tmp_path / "s.json")
     )
     assert config.forecast_reasoning_effort is None and config.followup_search_depth == "advanced" and config.dry_run
+    assert config.panel_lenses and config.critic and config.critic_reasoning_effort == "high"
     out = capsys.readouterr().out
     assert "dry run: open binary=3 forecast=1 posted=0 errors=1 cost=$0.3500 stopped=no" in out
     assert "open=5 lean=1" in out
@@ -1157,3 +1159,67 @@ def test_openai_model_without_its_key_skips() -> None:
         client=fake.client(),
     )
     assert log["skipped"] == "model or search key missing" and fake.calls == []
+
+
+def _binary(p: float) -> str:
+    return json.dumps({"reasoning": f"r{p}", "probability": p})
+
+
+def test_panel_members_each_get_one_angle() -> None:
+    fake = Fake([post(1)])
+    go(fake, RunConfig(question_workers=1, panel_lenses=True))
+    prompts = [b["messages"][0]["content"] for b in fake.forecast_requests()]
+    assert len(prompts) == 3
+    for _, lens in PANEL_LENSES:
+        assert sum(lens in p for p in prompts) == 1
+    plain = Fake([post(1)])
+    go(plain, RunConfig(question_workers=1))
+    assert not any(lens in b["messages"][0]["content"] for _, lens in PANEL_LENSES for b in plain.forecast_requests())
+
+
+def test_critic_reviews_the_panel_and_gets_equal_weight() -> None:
+    fake = Fake([post(1)], forecast_reply=[_binary(0.3), _binary(0.3), _binary(0.3), _binary(0.7)])
+    log = go(fake, RunConfig(question_workers=1, panel_lenses=True, critic=True))
+    model_calls = fake.of("POST", "openrouter.ai")
+    reviews = [b for b in model_calls if "lead forecaster reviewing a panel" in b["messages"][0]["content"]]
+    assert len(reviews) == 1 and reviews[0]["reasoning"] == {"effort": "high"}
+    review = reviews[0]["messages"][0]["content"]
+    assert "Forecaster 1 (outside view)" in review and "Forecaster 3 (red team)" in review and "r0.3" in review
+    assert "0.7731" not in review and "4217" not in review  # still blind to the community prediction
+    sent = fake.of("POST", "/questions/forecast/")
+    assert sent == [[{"question": 1001, "source": "api", "probability_yes": 0.5}]]
+    result = log["results"][0]
+    assert result["critic"] == {"probability": 0.7} and result["probability"] == 0.5
+    comment = json.dumps(fake.of("POST", "/comments/create/"))
+    assert "lead forecaster" in comment and "r0.7" in comment and "different angle" in comment
+
+
+def test_failed_critic_keeps_the_panel_answer() -> None:
+    fake = Fake([post(1)], forecast_reply=[_binary(0.3), _binary(0.3), _binary(0.3), "no idea"])
+    log = go(fake, RunConfig(question_workers=1, critic=True))
+    result = log["results"][0]
+    assert result["probability"] == 0.3 and result["posted"] and not result["error"]
+    assert "error" in result["critic"] and any("critic failed" in w for w in result["warnings"])
+
+
+def test_no_critic_in_lean_mode() -> None:
+    fake = Fake([post(1)])
+    log = go(fake, RunConfig(question_workers=1, critic=True, full_per_24h=0))
+    assert log["results"][0]["mode"] == "lean" and log["results"][0]["critic"] is None
+    assert not any("lead forecaster" in b["messages"][0]["content"] for b in fake.of("POST", "openrouter.ai"))
+
+
+def test_script_can_switch_off_angles_and_critic(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    script = load_script()
+    captured: dict[str, RunConfig] = {}
+
+    def fake_run(config: RunConfig, **_: Any) -> dict:
+        captured["config"] = config
+        return {"results": [], "usage": {}}
+
+    monkeypatch.setattr(script, "run", fake_run)
+    monkeypatch.setenv("METACULUS_TOKEN", "t")
+    args = ["--dry-run", "--no-lenses", "--no-critic", "--critic-reasoning-effort", "none", "--out-dir", str(tmp_path)]
+    assert script.main(args) == 0
+    config = captured["config"]
+    assert not config.panel_lenses and not config.critic and config.critic_reasoning_effort is None
