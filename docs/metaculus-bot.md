@@ -182,3 +182,5 @@ estimate, plus search fees; questions already running finish). If OpenRouter rej
 The summary line is `open binary=N forecast=N posted=N errors=N cost=$X stopped=... open=N lean=N log=PATH`.
 Each question that failed adds a line `failed: [type] post N mode=M error=...` (redacted, cut short), so the cause is in
 the job log even where the run-log artifact cannot be downloaded.
+Without `--print-details`, each warning adds a line `warning: [type] post N ...`: web research that fell back to
+Tavily, a lead-forecaster review that failed (the panel's answer stands), a blocked site cited by web research.
