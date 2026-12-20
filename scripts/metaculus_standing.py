@@ -55,6 +55,17 @@ def leaderboard_summary(data: dict[str, Any], me_id: int | None, me_name: str | 
         f"type={data.get('score_type')} finalized={data.get('finalized')} "
         f"updated={data.get('finalize_time') or data.get('end_time') or data.get('calculated_on')}"
     ]
+    users = [e.get("user") for e in entries if isinstance(e.get("user"), dict)]
+    if users:
+        bots = sum(1 for u in users if u.get("is_bot"))
+        lines.append(f"user keys={sorted(users[0])} is_bot={bots} of {len(users)}")
+    scored = [e for e in entries if isinstance(e.get("contribution_count"), int)]
+    if scored:
+        counts = sorted(e["contribution_count"] for e in scored)
+        lines.append(
+            f"questions per entry: median={counts[len(counts) // 2]} max={counts[-1]} "
+            f"with 50+={sum(1 for c in counts if c >= 50)} with 100+={sum(1 for c in counts if c >= 100)}"
+        )
     for entry in entries[:5]:
         lines.append("top: " + entry_line(entry))
     for entry in entries:
@@ -190,10 +201,10 @@ def main(argv: list[str] | None = None) -> int:
                     month = str(post.get("scheduled_resolve_time") or "")[:7] or "none"
                     if status == "closed":
                         resolve_months[month] = resolve_months.get(month, 0) + 1
-                if status == "resolved":
+                if status in ("closed", "resolved"):
                     for post in results:
                         question = post.get("question")
-                        if isinstance(question, dict) and not score_fields(question) and details < 60:
+                        if isinstance(question, dict) and not score_fields(question) and details < 120:
                             # The list may leave out the bot's own scores; the single-post view carries them.
                             details += 1
                             detail = get(f"/posts/{post.get('id')}/")
@@ -207,8 +218,9 @@ def main(argv: list[str] | None = None) -> int:
                             )
                             shown_keys = True
                         line = question_line(post)
-                        if line:
-                            print(line)
+                        scored = isinstance(post.get("question"), dict) and bool(score_fields(post["question"]))
+                        if line and (status == "resolved" or scored):
+                            print(f"{status} " + line)
                 if len(results) < PAGE:
                     break
             counts[status] = seen
