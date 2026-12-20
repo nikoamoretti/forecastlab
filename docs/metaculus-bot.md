@@ -116,6 +116,12 @@ question's options or bounds, final forecast, each member's summary or error, se
 directories are uploaded as an artifact (7 days). Step (b) runs even if (a) failed, and the job fails if either
 failed. Read the job log or the artifact before trusting a change to the bot.
 
+**Standing:** `.github/workflows/metaculus-standing.yml` (manual dispatch, or a push to a branch named
+`claude/metaculus-standing-**`) runs `scripts/metaculus_standing.py`, read-only. Its job log shows the bot's line on the
+Fall 2026 leaderboard (`ours: rank=... score=... questions=...`, spot peer score summed over scored questions), the top
+5 bots, the Preseen bots (`watch:`), how many bots are on the board, and our forecasts still waiting to resolve by
+month. It never prints the token, community predictions or open questions.
+
 **Token:** add the repo secret `METACULUS_TOKEN` (the bot account's API token; sent as `Authorization: Token ...`).
 Without it every run prints `METACULUS_TOKEN not set; skipping` and stays green. Model and search keys use the same
 secrets as the daily run (`OPENROUTER_API_KEY` or `FORECASTLAB_MODEL_API_KEY`, `TAVILY_API_KEY` or

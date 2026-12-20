@@ -1,0 +1,29 @@
+name: Metaculus standing
+
+# Read-only: prints the bot's FutureEval leaderboard rank and score and its resolved questions
+# (scripts/metaculus_standing.py). A push to a claude/metaculus-standing-** branch runs it; the answer is in the job log.
+# Skips with a green run until the METACULUS_TOKEN secret exists. Never pushes or posts anything.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "claude/metaculus-standing-**"
+
+permissions:
+  contents: read
+
+jobs:
+  standing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python from lockfile
+        run: uv sync --frozen
+      - name: Standing
+        run: uv run --frozen python scripts/metaculus_standing.py
