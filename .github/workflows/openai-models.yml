@@ -1,0 +1,29 @@
+name: OpenAI models
+
+# Lists the models the OPENAI_API_KEY secret can use and makes one tiny call per candidate (a fraction of a cent).
+# The job log shows model ids, statuses and token counts only. Never pushes or posts anything.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "claude/openai-models-**"
+
+permissions:
+  contents: read
+
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_PROBE_MODELS: ${{ vars.OPENAI_PROBE_MODELS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python from lockfile
+        run: uv sync --frozen
+      - name: Models
+        run: uv run --frozen python scripts/openai_models.py
