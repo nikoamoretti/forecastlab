@@ -1101,6 +1101,34 @@ def test_script_flags_summary_and_details(
     assert "secret" not in out
 
 
+def test_script_prints_warnings_in_the_job_log(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    script = load_script()
+
+    def fake_run(config: RunConfig, **_: Any) -> dict:
+        return {
+            "results": [
+                {
+                    "post_id": 9, "question_id": 1009, "title": "C", "qtype": "binary", "mode": "full",
+                    "forecast": 0.4, "posted": True, "error": None, "members": [], "searches": 3, "search_passes": 1,
+                    "cost_usd": 0.2, "warnings": ["web research failed, Tavily used: HTTP 500", "critic failed, panel answer kept: x"],
+                },
+            ],
+            "open_questions": {"binary": 1},
+            "open_binary_questions": 1,
+            "usage": {"cost_usd": 0.2},
+        }  # fmt: skip
+
+    monkeypatch.setattr(script, "run", fake_run)
+    monkeypatch.setenv("METACULUS_TOKEN", "secret-token-value")
+    assert script.main(["--state-file", str(tmp_path / "s.json"), "--out-dir", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert "warning: [binary] post 9 web research failed, Tavily used: HTTP 500" in out
+    assert "warning: [binary] post 9 critic failed, panel answer kept: x" in out
+    assert "forecast: " not in out and "secret" not in out
+
+
 def test_openai_model_ids_route_to_openai() -> None:
     assert is_openai_model("gpt-6.3-astra") and is_openai_model("GPT-6.2-sol") and is_openai_model("o3")
     assert not is_openai_model("anthropic/claude-sonnet-5.5") and not is_openai_model("openai/gpt-6.3-astra")

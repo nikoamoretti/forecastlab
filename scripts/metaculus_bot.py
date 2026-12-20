@@ -195,6 +195,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"failed: [{r['qtype']}] post {r['post_id']} mode={r['mode']} error={r['error']}")
     if args.print_details:
         print_details(log)
+    else:
+        # One line per warning (web research that fell back to Tavily, a failed lead-forecaster review, a blocked
+        # site cited), so the weekly health check can count them from the job log. Warnings are redacted and short.
+        for r in log["results"]:
+            for warning in r.get("warnings", []):
+                print(f"warning: [{r['qtype']}] post {r['post_id']} {warning}")
     if log.get("skipped"):
         print(log["skipped"])
     if log.get("error"):
