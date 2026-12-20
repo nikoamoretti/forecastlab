@@ -17,7 +17,8 @@ jobs:
     timeout-minutes: 10
     env:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-      OPENAI_PROBE_MODELS: ${{ vars.OPENAI_PROBE_MODELS }}
+      OPENAI_PROBE_MODELS: ${{ vars.OPENAI_PROBE_MODELS || 'gpt-6.3-astra,gpt-6.2-sol' }}
+      OPENAI_PROBE_SEARCH_MODEL: ${{ vars.OPENAI_PROBE_SEARCH_MODEL || 'gpt-6.2-sol' }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -27,3 +28,18 @@ jobs:
         run: uv sync --frozen
       - name: Models
         run: uv run --frozen python scripts/openai_models.py
+      # Credits left on each search key the repo holds (plan and counts only) and whether the two are the same key.
+      - name: Search keys
+        continue-on-error: true
+        env:
+          TAVILY_KEY: ${{ secrets.TAVILY_API_KEY }}
+          SEARCH_KEY: ${{ secrets.FORECASTLAB_SEARCH_API_KEY }}
+        run: |
+          for NAME in TAVILY_KEY SEARCH_KEY; do
+            KEY="${!NAME}"
+            if [ -z "$KEY" ]; then echo "$NAME: not set"; continue; fi
+            curl -sS --max-time 20 -H "Authorization: Bearer $KEY" https://api.tavily.com/usage \
+              | jq -r --arg n "$NAME" '"\($n): plan=\(.account.current_plan // "n/a") plan_used=\(.account.plan_usage // "n/a") plan_limit=\(.account.plan_limit // "n/a") paygo_limit=\(.account.paygo_limit // "n/a")"' \
+              || echo "$NAME: usage unavailable"
+          done
+          if [ -n "$TAVILY_KEY" ] && [ "$TAVILY_KEY" = "$SEARCH_KEY" ]; then echo "search keys: same"; else echo "search keys: different"; fi

@@ -23,6 +23,8 @@ from forecastlab.metaculus_bot import (  # noqa: E402
     DEFAULT_MODEL,
     FALL_2026_TOURNAMENT,
     MINIBENCH_TOURNAMENT,
+    RESEARCH_BACKENDS,
+    RESEARCH_TAVILY,
     SUPPORTED_TYPES,
     RunConfig,
     run,
@@ -94,6 +96,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--followup-search-depth", default="basic", choices=["basic", "advanced"])
     parser.add_argument(
+        "--research-backend",
+        default=os.environ.get("METACULUS_BOT_RESEARCH_BACKEND") or RESEARCH_TAVILY,
+        choices=list(RESEARCH_BACKENDS),
+        help="tavily: planned queries on the Tavily key; openai-web: the research model searches the web itself",
+    )
+    parser.add_argument("--web-searches", type=int, default=10, help="openai-web: most searches per full-mode question")
+    parser.add_argument("--web-searches-lean", type=int, default=4, help="openai-web: most searches per lean question")
+    parser.add_argument(
         "--no-lenses", action="store_true", help="full mode: give every panel member the same prompt (no angles)"
     )
     parser.add_argument("--no-critic", action="store_true", help="full mode: skip the lead forecaster's review")
@@ -148,6 +158,9 @@ def main(argv: list[str] | None = None) -> int:
         types=types,
         state_path=args.state_file,
         forecast_reasoning_effort=None if effort in ("", "none") else effort,
+        research_backend=args.research_backend,
+        web_searches_full=args.web_searches,
+        web_searches_lean=args.web_searches_lean,
         panel_lenses=not args.no_lenses,
         critic=not args.no_critic,
         critic_reasoning_effort=None if critic_effort in ("", "none") else critic_effort,
