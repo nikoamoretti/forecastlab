@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "updated": "2026-12-14",
+  "version": 7,
+  "updated": "2026-12-20",
   "topics": {
     "Interest rates": [
       "For a yield or rate threshold, find the exact series the question resolves on (the Treasury's daily par yield curve or FRED DGS10) and list its last 10 daily values with dates from the official page; do not take the level from a news headline or a market-data summary.",
@@ -9,12 +9,12 @@
       "For a central-bank decision, find the bank's own calendar date, its last decision with the vote split, and the most recent economists' survey (Reuters, Bloomberg or the bank's own expectations survey) from a page you opened, with its date, and say how often the bank matched the survey at its last 6 meetings."
     ],
     "Economy": [
-      "For a statistics-office release (GDP, trade, production), find the office's release calendar date, its advance estimate or nowcast for the period, and how each of the last 6 first official figures differed from the advance estimate (direction and size).",
       "For quarterly or annual growth, work out the base effect (growth in the same period a year earlier) and calendar effects such as holidays and working days from official data, and find the central bank's or government's own forecast for the period.",
       "For a range or bucket question, state how the statistics office rounds and words its headline (for example, 'essentially unchanged' counts as 0.0) and how many of the last 8 first releases landed in a band of the same width around the latest advance estimate or consensus.",
       "For a touch (hit or dip) question on a stock, commodity or index, state the touch chance as about twice the chance of ending beyond the level, from the last 20 days' realised volatility, and do not go below it without naming a concrete reason.",
-      "For a central-bank decision, list the last two inflation prints and the bank's latest minutes or statement wording on the next move, each with its date, and say whether the data since the last meeting moved toward or away from the path it was on.",
-      "For an earnings-beat question, find the exact per-share threshold and the consensus it is based on from a page you opened, with its date and the release time, and count the last 8 results against that same measure; if the threshold cannot be confirmed, say so and stay near the base rate."
+      "For a central-bank decision, quote the latest minutes or statement with its date (the vote split, any member who wanted a hike or cut, and the stated bias) and the last two inflation prints with dates, say whether the data since the last meeting moved toward or away from that path, and only then use how often past meetings held.",
+      "For an earnings-beat question, find the exact per-share threshold and the consensus it is based on from a page you opened, with its date and the release time, and count the last 8 results against that same measure; if the threshold cannot be confirmed, say so and stay near the base rate.",
+      "When a question resolves on a published series (a daily count, or a final figure revised from a preliminary one), count that series' own last 12 or more values or revisions from its official page and say how often the threshold or bracket was crossed."
     ],
     "Politics": [
       "For a runoff or a most-seats question, take the first-round or previous-election result by candidate or party from the electoral board's own page, and look for endorsements, vote-transfer evidence and turnout trends that bear on how the vote moves.",
