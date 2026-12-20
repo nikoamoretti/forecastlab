@@ -10,13 +10,13 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import time
 from typing import Any
 
 import httpx
 
 BASE = "https://www.metaculus.com/api"
 DEFAULT_TOURNAMENTS = ["33121", "minibench"]
-LEADERBOARD_PATHS = ["/leaderboards/project/{t}/", "/leaderboards/project/{t}/?primary=true"]
 WATCH = ("preseen",)  # bots we compare with (Preseen-Atlas, Preseen-Chestnut)
 PAGE = 100
 
@@ -108,33 +108,56 @@ def main(argv: list[str] | None = None) -> int:
         headers={"Authorization": f"Token {token}", "Accept-Language": "en"}, timeout=40, follow_redirects=True
     )
 
+    def get(path: str, params: dict[str, Any] | None = None) -> httpx.Response:
+        # Metaculus rate-limits (429): space requests out and back off when told to.
+        response = client.get(f"{BASE}{path}", params=params)
+        for attempt in range(4):
+            if response.status_code != 429:
+                break
+            wait = min(float(response.headers.get("Retry-After") or 10 * (attempt + 1)), 60.0)
+            time.sleep(wait)
+            response = client.get(f"{BASE}{path}", params=params)
+        time.sleep(1.5)
+        return response
+
+    def print_leaderboard(path: str) -> bool:
+        response = get(path)
+        print(f"leaderboard {path}: status={response.status_code}")
+        if response.status_code != 200:
+            return False
+        try:
+            data = response.json()
+        except ValueError:
+            print("leaderboard: not JSON")
+            return False
+        boards = data if isinstance(data, list) else [data]
+        if isinstance(data, list):
+            print(f"leaderboard: a list of {len(data)}")
+        for board in boards:
+            if isinstance(board, dict):
+                print(f"board: name={board.get('name')} type={board.get('score_type')} id={board.get('id')}")
+                for line in leaderboard_summary(board, me_id, me_name):
+                    print(line)
+            else:
+                print(f"board: {type(board).__name__}")
+        return True
+
     me_id: int | None = None
     me_name: str | None = None
-    response = client.get(f"{BASE}/users/me/")
+    response = get("/users/me/")
     if response.status_code == 200:
         body = response.json()
         me_id = body.get("id") if isinstance(body.get("id"), int) else None
         me_name = body.get("username")
     print(f"me: status={response.status_code} id={me_id} name={me_name}")
 
+    project_ids: dict[str, int] = {}
     for tournament in args.tournament or DEFAULT_TOURNAMENTS:
         print(f"== tournament {tournament}")
-        for template in LEADERBOARD_PATHS:
-            path = template.format(t=tournament)
-            response = client.get(f"{BASE}{path}")
-            print(f"leaderboard {path}: status={response.status_code}")
-            if response.status_code == 200:
-                try:
-                    data = response.json()
-                except ValueError:
-                    print("leaderboard: not JSON")
-                    continue
-                if isinstance(data, dict):
-                    for line in leaderboard_summary(data, me_id, me_name):
-                        print(line)
-                break
-
+        if tournament.isdigit():
+            print_leaderboard(f"/leaderboards/project/{tournament}/")
         counts: dict[str, int] = {}
+        resolve_months: dict[str, int] = {}
         details = 0
         shown_keys = False
         for status in ("open", "closed", "resolved"):
@@ -142,8 +165,8 @@ def main(argv: list[str] | None = None) -> int:
                 break
             seen = 0
             for page in range(20):
-                response = client.get(
-                    f"{BASE}/posts/",
+                response = get(
+                    "/posts/",
                     params={
                         "tournaments": tournament,
                         "statuses": status,
@@ -158,13 +181,22 @@ def main(argv: list[str] | None = None) -> int:
                     break
                 results = response.json().get("results") or []
                 seen += len(results)
+                for post in results:
+                    projects = post.get("projects") if isinstance(post.get("projects"), dict) else {}
+                    for project in projects.get("tournament") or []:
+                        if isinstance(project, dict) and isinstance(project.get("id"), int):
+                            key = f"{project.get('id')} {project.get('slug')} {project.get('name')}"
+                            project_ids[key] = project_ids.get(key, 0) + 1
+                    month = str(post.get("scheduled_resolve_time") or "")[:7] or "none"
+                    if status == "closed":
+                        resolve_months[month] = resolve_months.get(month, 0) + 1
                 if status == "resolved":
                     for post in results:
                         question = post.get("question")
                         if isinstance(question, dict) and not score_fields(question) and details < 60:
                             # The list may leave out the bot's own scores; the single-post view carries them.
                             details += 1
-                            detail = client.get(f"{BASE}/posts/{post.get('id')}/")
+                            detail = get(f"/posts/{post.get('id')}/")
                             if detail.status_code == 200:
                                 post = detail.json()
                         if not shown_keys and isinstance(post.get("question"), dict):
@@ -181,6 +213,15 @@ def main(argv: list[str] | None = None) -> int:
                     break
             counts[status] = seen
         print(f"our questions: {counts}")
+        print(f"closed questions by scheduled resolve month: {dict(sorted(resolve_months.items()))}")
+
+    print("tournaments our questions belong to (id slug name: count):")
+    for key, count in sorted(project_ids.items()):
+        print(f"  {key}: {count}")
+    for key in sorted(project_ids):
+        project_id = key.split(" ", 1)[0]
+        if project_id not in (args.tournament or DEFAULT_TOURNAMENTS):
+            print_leaderboard(f"/leaderboards/project/{project_id}/")
     return 0
 
 
