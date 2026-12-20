@@ -25,6 +25,7 @@ from forecastlab.metaculus_bot import (
     aggregate_multiple_choice,
     build_question_view,
     fetch_search_credits,
+    is_openai_model,
     load_spend,
     load_state,
     parse_forecast_json,
@@ -94,7 +95,7 @@ def post(post_id: int, *, qtype: str = "binary", forecasts: list[float] | None =
 
 
 class Fake:
-    """Mock transport for Metaculus, OpenRouter and Tavily."""
+    """Mock transport for Metaculus, OpenRouter, OpenAI and Tavily."""
 
     def __init__(
         self,
@@ -159,7 +160,7 @@ class Fake:
                     ]
                 },
             )
-        if "openrouter.ai" in url:
+        if "openrouter.ai" in url or "api.openai.com" in url:
             prompt = body["messages"][0]["content"]
             if "research notes for a forecaster" in prompt:
                 text = self.notes_reply
@@ -1077,3 +1078,82 @@ def test_script_flags_summary_and_details(
     assert "failed: [binary] post 8 mode=full error=boom" in out
     assert "[numeric] post 7 'A title'" in out and "mode=lean" in out and "error: boom" in out and "member 1:" in out
     assert "secret" not in out
+
+
+def test_openai_model_ids_route_to_openai() -> None:
+    assert is_openai_model("gpt-6.3-astra") and is_openai_model("GPT-6.2-sol") and is_openai_model("o3")
+    assert not is_openai_model("anthropic/claude-sonnet-5.5") and not is_openai_model("openai/gpt-6.3-astra")
+    assert not is_openai_model("m")
+
+
+def test_openai_chat_request_shape_and_cost_from_list_price() -> None:
+    seen: list[tuple[str, str, dict]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append((str(request.url), request.headers.get("Authorization", ""), json.loads(request.content)))
+        usage = {"prompt_tokens": 1_000_000, "completion_tokens": 100_000}  # no "cost": OpenAI sends none
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}], "usage": usage})
+
+    costs = CostTracker(ceiling_usd=99)
+    chat = OpenRouterChat("sk-test", httpx.Client(transport=httpx.MockTransport(handler)), "gpt-6.3-astra", costs)
+    assert chat.complete_detailed("hi", 8000, "medium").text == "ok"
+    url, auth, body = seen[0]
+    assert url == "https://api.openai.com/v1/chat/completions" and auth == "Bearer sk-test"
+    assert body["reasoning_effort"] == "medium" and body["max_completion_tokens"] == 12000
+    assert "temperature" not in body and "max_tokens" not in body and "reasoning" not in body and "usage" not in body
+    assert costs.spent_usd == pytest.approx(8.0 + 4.0)  # $8 per M in, $40 per M out
+    # no reasoning asked: low effort, never a temperature
+    chat.complete("hi", 400)
+    assert seen[1][2]["reasoning_effort"] == "low" and "temperature" not in seen[1][2]
+    # an OpenAI model with no listed price counts at the dearest rate
+    other = OpenRouterChat("k", httpx.Client(transport=httpx.MockTransport(handler)), "gpt-9-new", CostTracker(99))
+    other.complete("hi", 10)
+    assert other.costs.spent_usd == pytest.approx(10.0 + 5.0)
+
+
+def test_openai_error_is_named_and_not_retried() -> None:
+    seen: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(request.content))
+        return httpx.Response(400, json={"error": {"message": "bad"}})
+
+    chat = OpenRouterChat("k", httpx.Client(transport=httpx.MockTransport(handler)), "gpt-6.2-sol", CostTracker(9))
+    with pytest.raises(MetaculusBotError, match="OpenAI HTTP 400"):
+        chat.complete_detailed("hi", 8000, "medium")
+    assert len(seen) == 1
+
+
+def test_full_run_on_openai_uses_research_and_lean_models() -> None:
+    fake = Fake([post(1), post(2)])
+    config = RunConfig(
+        question_workers=1,
+        model="gpt-6.3-astra",
+        research_model="gpt-6.2-sol",
+        lean_model="gpt-6.2-sol",
+        full_per_24h=1,
+    )
+    log = run(config, metaculus_token="tok", openrouter_key="", openai_key="oa", tavily_key="tv", client=fake.client())
+    assert [r["posted"] for r in log["results"]] == [True, True] and not any(r["error"] for r in log["results"])
+    assert [r["mode"] for r in log["results"]] == ["full", "lean"]
+    assert fake.of("POST", "openrouter.ai") == []
+    model_calls = fake.of("POST", "api.openai.com")
+    forecasts = [b for b in model_calls if "superforecaster" in b["messages"][0]["content"]]
+    research = [b for b in model_calls if "superforecaster" not in b["messages"][0]["content"]]
+    assert [b["model"] for b in forecasts] == ["gpt-6.3-astra"] * 3 + ["gpt-6.2-sol"]
+    assert research and {b["model"] for b in research} == {"gpt-6.2-sol"}
+    assert log["model"] == "gpt-6.3-astra" and log["research_model"] == "gpt-6.2-sol"
+    comments = fake.of("POST", "/comments/create/")
+    assert "gpt-6.3-astra" in json.dumps(comments[0]) and "gpt-6.2-sol" in json.dumps(comments[1])
+
+
+def test_openai_model_without_its_key_skips() -> None:
+    fake = Fake([post(1)])
+    log = run(
+        RunConfig(model="gpt-6.3-astra"),
+        metaculus_token="tok",
+        openrouter_key="or",
+        tavily_key="tv",
+        client=fake.client(),
+    )
+    assert log["skipped"] == "model or search key missing" and fake.calls == []

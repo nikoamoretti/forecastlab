@@ -5,8 +5,8 @@
 
 Forecasts binary, multiple choice, numeric and discrete questions.
 
-Reads METACULUS_TOKEN, OPENROUTER_API_KEY and TAVILY_API_KEY from the environment. Without METACULUS_TOKEN it
-prints one line and exits 0. Writes a run log JSON to --out-dir (never committed).
+Reads METACULUS_TOKEN, TAVILY_API_KEY and the model keys from the environment: OPENAI_API_KEY for OpenAI model ids
+(gpt-...), OPENROUTER_API_KEY for vendor/model ids. Without METACULUS_TOKEN it prints one line and exits 0. Writes a run log JSON to --out-dir (never committed).
 """
 
 from __future__ import annotations
@@ -92,7 +92,21 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--followup-search-depth", default="basic", choices=["basic", "advanced"])
     parser.add_argument("--print-details", action="store_true", help="print a block per question")
-    parser.add_argument("--model", default=os.environ.get("METACULUS_BOT_MODEL") or DEFAULT_MODEL)
+    parser.add_argument(
+        "--model",
+        default=os.environ.get("METACULUS_BOT_MODEL") or DEFAULT_MODEL,
+        help="full-mode panel model: an OpenAI id (gpt-6.3-astra) goes to OpenAI, a vendor/model id to OpenRouter",
+    )
+    parser.add_argument(
+        "--research-model",
+        default=os.environ.get("METACULUS_BOT_RESEARCH_MODEL") or None,
+        help="model for queries, notes and digest (default: --model)",
+    )
+    parser.add_argument(
+        "--lean-model",
+        default=os.environ.get("METACULUS_BOT_LEAN_MODEL") or None,
+        help="model for the single lean-mode forecast (default: --model)",
+    )
     parser.add_argument("--out-dir", default="data/local/metaculus-bot")
     args = parser.parse_args(argv)
     types = tuple(t.strip() for t in args.types.split(",") if t.strip())
@@ -114,6 +128,8 @@ def main(argv: list[str] | None = None) -> int:
         cost_ceiling_usd=args.cost_ceiling,
         dry_run=args.dry_run,
         model=args.model,
+        research_model=args.research_model,
+        lean_model=args.lean_model,
         panel_size=args.panel_size,
         full_per_24h=args.full_per_24h,
         daily_full_budget_usd=args.daily_full_budget,
@@ -128,6 +144,7 @@ def main(argv: list[str] | None = None) -> int:
         config,
         metaculus_token=token,
         openrouter_key=os.environ.get("OPENROUTER_API_KEY", "").strip(),
+        openai_key=os.environ.get("OPENAI_API_KEY", "").strip(),
         tavily_key=os.environ.get("TAVILY_API_KEY", "").strip(),
     )
     path = write_run_log(log, args.out_dir)
