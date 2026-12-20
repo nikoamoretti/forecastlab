@@ -55,7 +55,7 @@ def leaderboard_summary(data: dict[str, Any], me_id: int | None, me_name: str | 
         f"type={data.get('score_type')} finalized={data.get('finalized')} "
         f"updated={data.get('finalize_time') or data.get('end_time') or data.get('calculated_on')}"
     ]
-    users = [e.get("user") for e in entries if isinstance(e.get("user"), dict)]
+    users: list[dict[str, Any]] = [u for u in (e.get("user") for e in entries) if isinstance(u, dict)]
     if users:
         bots = sum(1 for u in users if u.get("is_bot"))
         lines.append(f"user keys={sorted(users[0])} is_bot={bots} of {len(users)}")
