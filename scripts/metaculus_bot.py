@@ -46,6 +46,8 @@ def print_details(log: dict) -> None:
         print(f"  forecast: {r['forecast']}")
         for number, member in enumerate(r.get("members", []), start=1):
             print(f"  member {number}: {member}")
+        if r.get("critic"):
+            print(f"  critic: {r['critic']}")
         print(f"  searches: {r['searches']} in {r['search_passes']} pass(es)")
         for warning in r.get("warnings", []):
             print(f"  warning: {warning}")
@@ -91,6 +93,13 @@ def main(argv: list[str] | None = None) -> int:
         "--reasoning-effort", default="medium", help="reasoning effort for full-mode forecasts; 'none' switches it off"
     )
     parser.add_argument("--followup-search-depth", default="basic", choices=["basic", "advanced"])
+    parser.add_argument(
+        "--no-lenses", action="store_true", help="full mode: give every panel member the same prompt (no angles)"
+    )
+    parser.add_argument("--no-critic", action="store_true", help="full mode: skip the lead forecaster's review")
+    parser.add_argument(
+        "--critic-reasoning-effort", default="high", help="reasoning effort for the review; 'none' = off"
+    )
     parser.add_argument("--print-details", action="store_true", help="print a block per question")
     parser.add_argument(
         "--model",
@@ -121,6 +130,7 @@ def main(argv: list[str] | None = None) -> int:
     defaults = [FALL_2026_TOURNAMENT, MINIBENCH_TOURNAMENT]
     tournaments = [t.strip() for raw in (args.tournament or defaults) for t in raw.split(",") if t.strip()]
     effort = args.reasoning_effort.strip().lower()
+    critic_effort = args.critic_reasoning_effort.strip().lower()
     config = RunConfig(
         tournaments=tournaments or defaults,
         max_questions=args.max_questions,
@@ -138,6 +148,9 @@ def main(argv: list[str] | None = None) -> int:
         types=types,
         state_path=args.state_file,
         forecast_reasoning_effort=None if effort in ("", "none") else effort,
+        panel_lenses=not args.no_lenses,
+        critic=not args.no_critic,
+        critic_reasoning_effort=None if critic_effort in ("", "none") else critic_effort,
         followup_search_depth=args.followup_search_depth,
     )
     log = run(

@@ -232,14 +232,68 @@ Return JSON only, with the reasoning first and the numbers after it:
 """
 
 
-def build_forecast_prompt(qtype: str, rendered: str, digest: str, today: str) -> str:
-    tail = {
-        "binary": BINARY_FORECAST_TAIL,
-        "multiple_choice": MC_FORECAST_TAIL,
-        "numeric": NUMERIC_FORECAST_TAIL,
-        "discrete": NUMERIC_FORECAST_TAIL,
-    }[qtype]
-    return FORECAST_COMMON.format(today=today) + f"\n{rendered}\n\nRESEARCH DIGEST\n{digest}\n\n" + tail
+# Full-mode panel members each get one angle, so the panel is three different looks at the question rather than
+# three copies of one (without them the members came out nearly identical, practice run 2026-12-20).
+PANEL_LENSES = (
+    (
+        "outside view",
+        "Your angle: the OUTSIDE VIEW. Before anything else, name the reference class of similar past cases, estimate "
+        "how often they turned out each way, and start from that base rate; then adjust only for evidence specific to "
+        "this question.",
+    ),
+    (
+        "inside view",
+        "Your angle: the INSIDE VIEW. Work out exactly what has to happen, by whom and by when, for each outcome under "
+        "the resolution criteria and the time left, and how likely each step is; the status quo wins ties.",
+    ),
+    (
+        "red team",
+        "Your angle: the RED TEAM. First state the answer most forecasters would give, then make the strongest case "
+        "that it is wrong (a misread criterion, a stale fact in the digest, a deadline closer or further than it "
+        "looks), and only then give your own forecast.",
+    ),
+)
+
+CRITIC_PROMPT = """You are the lead forecaster reviewing a panel. Today is {today}. The question is still open: never
+answer as if it were already decided, and stay inside the allowed range of answers.
+Below are the question, the research digest the panel used, and {count} independent forecasts with their reasoning.
+Check each forecast against the resolution criteria and fine print word by word, against the dates (time left until
+the question closes and resolves), against the facts the digest does and does not support, and against base rates
+and arithmetic. Name the most important errors or omissions, then give your own final forecast. Do not simply
+average the panel: move away from it only where an argument is better supported.
+"""
+
+FORECAST_TAILS = {
+    "binary": BINARY_FORECAST_TAIL,
+    "multiple_choice": MC_FORECAST_TAIL,
+    "numeric": NUMERIC_FORECAST_TAIL,
+    "discrete": NUMERIC_FORECAST_TAIL,
+}
+
+
+def build_forecast_prompt(qtype: str, rendered: str, digest: str, today: str, lens: str | None = None) -> str:
+    angle = f"{lens}\n\n" if lens else ""
+    return (
+        FORECAST_COMMON.format(today=today)
+        + f"\n{rendered}\n\nRESEARCH DIGEST\n{digest}\n\n"
+        + angle
+        + FORECAST_TAILS[qtype]
+    )
+
+
+def build_critic_prompt(qtype: str, rendered: str, digest: str, today: str, panel: list[tuple[str, str, str]]) -> str:
+    """``panel``: (angle, forecast summary, reasoning) for each usable member."""
+    lines = [
+        f"Forecaster {number} ({angle}): {summary}\nReasoning: {reasoning.strip() or '(none)'}"
+        for number, (angle, summary, reasoning) in enumerate(panel, start=1)
+    ]
+    return (
+        CRITIC_PROMPT.format(today=today, count=len(panel))
+        + f"\n{rendered}\n\nRESEARCH DIGEST\n{digest}\n\nPANEL FORECASTS\n"
+        + "\n\n".join(lines)
+        + "\n\n"
+        + FORECAST_TAILS[qtype]
+    )
 
 
 class MetaculusBotError(Exception):
@@ -316,6 +370,7 @@ class QuestionResult:
     search_passes: int = 0
     search_budget: int = MAX_SEARCHES  # search credits this question may use (see searches_per_question)
     members: list[dict[str, Any]] = field(default_factory=list)
+    critic: dict[str, Any] | None = None
     warnings: list[str] = field(default_factory=list)
     info: dict[str, Any] = field(default_factory=dict)
     cost_usd: float = 0.0
@@ -346,6 +401,9 @@ class RunConfig:
     state_path: str | None = None
     forecast_reasoning_effort: str | None = "medium"
     followup_search_depth: str = "basic"
+    panel_lenses: bool = False  # full mode: give each panel member one angle (PANEL_LENSES); the script turns it on
+    critic: bool = False  # full mode: a lead forecaster reviews the panel (CRITIC_PROMPT); the script turns it on
+    critic_reasoning_effort: str | None = "high"
 
 
 @dataclass
@@ -378,6 +436,8 @@ class Forecast:
     asked: int = 0
     searches: int = 0
     passes: int = 1
+    critic: Member | None = None  # the lead forecaster's review, when it ran and passed validation
+    lensed: bool = False  # panel members each had one of PANEL_LENSES
 
     def payload(self) -> float | dict[str, float] | list[float]:
         if self.qtype == "binary" and self.probability is not None:
@@ -1129,6 +1189,12 @@ def _how_it_was_made(forecast: Forecast) -> str:
     count = f"{forecast.used} independent forecasts"
     if forecast.used != forecast.asked:
         count = f"{forecast.used} of {forecast.asked} independent forecasts (the rest failed validation)"
+    angles = ", each from a different angle (outside view, inside view, red team)" if forecast.lensed else ""
+    if forecast.critic is not None:
+        return (
+            f"Made from {count}{angles}, combined by {combine} and then weighed equally with a lead forecaster who "
+            f"reviewed them, after {searches} in {passes}."
+        )
     return f"Made from {count}, combined by {combine}, after {searches} in {passes}."
 
 
@@ -1151,7 +1217,8 @@ def build_comment(question: Question, forecast: Forecast, model: str) -> str:
     return (
         f"{_forecast_lines(question, forecast)}\n\n"
         f"{_how_it_was_made(forecast)}\n\n"
-        f"## Reasoning (the forecast closest to the final answer)\n{reasoning or '(none)'}\n\n"
+        f"## Reasoning ({'the lead forecaster' if forecast.critic else 'the forecast closest to the final answer'})\n"
+        f"{(forecast.critic.reasoning if forecast.critic else reasoning) or '(none)'}\n\n"
         f"## Research highlights\n{forecast.digest.strip() or '(none)'}\n\n"
         f"Automated forecast by an AI bot ({model}). The forecaster saw only the question text and web research "
         f"that excluded forecasting and prediction-market sites."
@@ -1264,10 +1331,17 @@ def _research_full(
     ).strip()
 
 
-def run_member(question: Question, prompt: str, chat: OpenRouterChat, config: RunConfig, mode: str) -> Member:
+def run_member(
+    question: Question,
+    prompt: str,
+    chat: OpenRouterChat,
+    config: RunConfig,
+    mode: str,
+    effort_override: str | None = None,
+) -> Member:
     """One independent forecast. Never raises: a failure comes back as a Member with an error."""
     full = mode == MODE_FULL
-    effort = config.forecast_reasoning_effort if full else None
+    effort = (effort_override or config.forecast_reasoning_effort) if full else None
     max_tokens = config.forecast_max_tokens if full else config.lean_forecast_max_tokens
     fallback = False
     try:
@@ -1289,7 +1363,9 @@ def run_member(question: Question, prompt: str, chat: OpenRouterChat, config: Ru
         return Member(ok=False, error=redact_secrets(f"{type(exc).__name__}: {exc}")[:200], reasoning_fallback=fallback)
 
 
-def combine_members(question: Question, members: list[Member]) -> Forecast:
+def combine_members(question: Question, members: list[Member], critic: Member | None = None) -> Forecast:
+    """The panel's aggregate; with a valid ``critic`` the final answer gives the critic and the panel equal weight
+    (binary: mean of the two probabilities; multiple choice: mean per option; numeric: mean of the two CDFs)."""
     usable = [m for m in members if m.ok]
     if not usable:
         errors = "; ".join(m.error or "failed" for m in members)
@@ -1309,9 +1385,31 @@ def combine_members(question: Question, members: list[Member]) -> Forecast:
         except CdfError as exc:
             raise MetaculusBotError(f"could not combine distributions: {exc}") from exc
     validate_forecast(question, forecast)
+    if critic is not None and critic.ok:
+        forecast = _with_critic(question, forecast, critic)
     chosen = closest_member(question, members, forecast)
-    forecast.reasoning = chosen.reasoning if chosen else ""
+    forecast.reasoning = forecast.critic.reasoning if forecast.critic else (chosen.reasoning if chosen else "")
     return forecast
+
+
+def _with_critic(question: Question, panel: Forecast, critic: Member) -> Forecast:
+    """Panel aggregate and critic at equal weight; the panel's answer stands if the blend fails validation."""
+    blended = Forecast(qtype=panel.qtype, members=panel.members, used=panel.used, asked=panel.asked, critic=critic)
+    try:
+        if question.qtype == "binary" and panel.probability is not None and critic.probability is not None:
+            blended.probability = aggregate_binary([panel.probability, critic.probability])
+        elif question.qtype == "multiple_choice" and panel.option_probs and critic.option_probs:
+            blended.option_probs = aggregate_multiple_choice(
+                [panel.option_probs, critic.option_probs], question.options
+            )
+        elif panel.cdf is not None and critic.cdf is not None:
+            blended.cdf = average_cdfs([panel.cdf, critic.cdf])
+        else:
+            return panel
+        validate_forecast(question, blended)
+    except (CdfError, MetaculusBotError):
+        return panel
+    return blended
 
 
 def forecast_question(
@@ -1332,15 +1430,30 @@ def forecast_question(
     else:
         digest = _research_lean(question, researcher, http, tavily_key, config, result)
     # Blind forecasts: separate calls, allowlisted question view and the digest only.
-    prompt = build_forecast_prompt(question.qtype, render_question_view(question.view), digest, question.view["today"])
+    rendered = render_question_view(question.view)
+    today = question.view["today"]
     size = max(1, config.panel_size) if mode == MODE_FULL else 1
+    lensed = mode == MODE_FULL and config.panel_lenses and size > 1
+    angles = [PANEL_LENSES[i % len(PANEL_LENSES)] if lensed else ("panel", "") for i in range(size)]
+    prompts = [build_forecast_prompt(question.qtype, rendered, digest, today, lens or None) for _, lens in angles]
     if size == 1:
-        members = [run_member(question, prompt, chat, config, mode)]
+        members = [run_member(question, prompts[0], chat, config, mode)]
     else:
         with ThreadPoolExecutor(max_workers=size) as pool:
-            members = list(pool.map(lambda _: run_member(question, prompt, chat, config, mode), range(size)))
+            members = list(pool.map(lambda p: run_member(question, p, chat, config, mode), prompts))
     result.members = [member_summary(m, question) for m in members]
-    forecast = combine_members(question, members)
+    critic: Member | None = None
+    panel = [
+        (angles[i][0], json.dumps(member_summary(m, question)), m.reasoning) for i, m in enumerate(members) if m.ok
+    ]
+    if mode == MODE_FULL and config.critic and panel:
+        critic_prompt = build_critic_prompt(question.qtype, rendered, digest, today, panel)
+        critic = run_member(question, critic_prompt, chat, config, mode, config.critic_reasoning_effort)
+        result.critic = member_summary(critic, question)
+        if not critic.ok:
+            result.warnings.append(f"critic failed, panel answer kept: {critic.error}"[:300])
+    forecast = combine_members(question, members, critic)
+    forecast.lensed = lensed
     forecast.digest = digest
     forecast.mode = mode
     forecast.searches = result.searches

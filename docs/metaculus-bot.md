@@ -63,6 +63,17 @@ survives as long as one member is valid, and with none nothing is posted.
   renormalised so the values sum to exactly 1.0 at 6 decimals, each within [0.001, 0.999].
 * numeric and discrete: each member's percentiles become a CDF; the CDFs are averaged pointwise (a mixture).
 
+**Angles and review** (since 2026-12-20; the script turns both on, `--no-lenses` and `--no-critic` turn them off; the
+library's `RunConfig` keeps them off). In FULL mode each panel member gets one angle (`PANEL_LENSES`: outside view,
+inside view, red team) added before the answer format, because three copies of one prompt gave nearly identical
+answers. Then a lead forecaster (`CRITIC_PROMPT`, the panel model at `--critic-reasoning-effort`, default high) sees
+the same question view and digest plus every valid member's forecast and reasoning, checks them against the
+resolution criteria, the dates, the digest and base rates, and gives its own forecast in the same format. The final
+answer weighs the panel's aggregate and the review equally (binary: mean of the two; multiple choice: mean per
+option; numeric: mean of the two CDFs). If the review fails validation, or the blend does, the panel's answer stands
+and the run log's `warnings` says so; the review is in the run log as `critic`. The posted comment then shows the
+review's reasoning. LEAN mode has no angles and no review. The review sees nothing the panel did not see.
+
 **Numeric CDF rules** (`metaculus_cdf.py`, a port of the official SDK's `NumericDistribution`, forecasting-tools
 0.3.7, MIT). Percentiles in the question's units are checked (log-scale fields, not far outside the bounds), given
 explicit bound points, evaluated on the question's grid (201 points, or `inbound_outcome_count + 1` for discrete),
