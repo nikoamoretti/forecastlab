@@ -127,15 +127,27 @@ Without it every run prints `METACULUS_TOKEN not set; skipping` and stays green.
 secrets as the daily run (`OPENROUTER_API_KEY` or `FORECASTLAB_MODEL_API_KEY`, `TAVILY_API_KEY` or
 `FORECASTLAB_SEARCH_API_KEY`).
 
-**Costs:** model `anthropic/claude-sonnet-5.5` on OpenRouter (override with `--model` or `METACULUS_BOT_MODEL`;
-Sonnet 5.5 lists at $2 in and $10 out per million tokens). Measured in the practice run of 2026-12-08 (6 FULL
+**Models** (since 2026-12-20, when the OpenRouter account ran out of credit): the workflows set three models through
+environment variables (a repo variable of the same name overrides each): `METACULUS_BOT_MODEL` = `gpt-6.3-astra` for
+the FULL panel, `METACULUS_BOT_RESEARCH_MODEL` = `gpt-6.2-sol` for queries, notes and digest, and
+`METACULUS_BOT_LEAN_MODEL` = `gpt-6.2-sol` for the single LEAN forecast (`--model`, `--research-model`,
+`--lean-model`). A model id that names an OpenAI model (`gpt-...`, `o3`) is called directly at api.openai.com with
+the `OPENAI_API_KEY` secret; an id with a vendor prefix (`anthropic/claude-sonnet-5.5`) goes through OpenRouter. On
+OpenAI every call sends `reasoning_effort` (the FULL panel's, else `low`) and `max_completion_tokens` (the answer's
+limit plus 4,000 tokens of reasoning room) and no temperature, which these models refuse. OpenAI reports no cost, so
+spend is counted from `OPENAI_RATES_PER_MTOK` (list prices read 2026-12-20: Astra 6.3 $8 in and $40 out per million
+tokens, Sol 6.2 $2 and $10); an unlisted OpenAI model counts at the dearest rate. `scripts/openai_models.py`
+(workflow `openai-models.yml`, push to `claude/openai-models-**`) lists the models the key can use.
+
+**Costs:** before 2026-12-20, model `anthropic/claude-sonnet-5.5` on OpenRouter (Sonnet 5.5 lists at $2 in and $10
+out per million tokens). Measured in the practice run of 2026-12-08 (6 FULL
 questions, every type): $0.093 of model calls per FULL question (3 research and 3 panel calls, about 24,000 prompt
 and 4,500 completion tokens) plus 5-8 searches, so about $0.15 with search fees. LEAN is about $0.05 of model calls
 (3 calls) plus 3-4 searches, about $0.08. Every successful search is counted as spend at Tavily's pay-as-you-go
 price ($0.008 basic, $0.016 advanced; `SEARCH_FEE_USD`), in the per-question cost, the run total, the cost ceiling
 and the 24-hour budget; the run log's `usage` shows `searches` and `search_usd`. On the free plan that money is
 not actually charged, so reported costs are an upper bound. Both workflows also print one `search credits:` line
-(plan and credits used) at the start of a run. A run stops starting new questions once it has spent $6.00 (OpenRouter's reported cost, else a token
+(plan and credits used) at the start of a run. A run stops starting new questions once it has spent $6.00 (OpenRouter's reported cost, else the list-price
 estimate, plus search fees; questions already running finish). If OpenRouter rejects the reasoning parameter (HTTP
 400) the call is retried once without it (temperature 0.3, at most 2500 tokens) and the run log counts
 `reasoning_fallbacks`.

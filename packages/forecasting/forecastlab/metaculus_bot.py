@@ -45,7 +45,7 @@ from forecastlab.metaculus_cdf import (
     cdf_percentile_value,
     validate_cdf,
 )
-from forecastlab.providers.openai_compatible import DEFAULT_OPENROUTER_BASE
+from forecastlab.providers.openai_compatible import DEFAULT_OPENAI_BASE, DEFAULT_OPENROUTER_BASE
 from forecastlab.question_interest import unwanted
 
 METACULUS_BASE = "https://www.metaculus.com/api"
@@ -71,6 +71,24 @@ MODE_LEAN = "lean"
 # anthropic/claude-sonnet-5.5 on 2026-11-28.
 FALLBACK_RATE_PER_MTOK = (2.0, 10.0)
 REASONING_FALLBACK_MAX_TOKENS = 2500
+# A model id that names an OpenAI model (``gpt-6.3-astra``, ``o3``) is called directly at api.openai.com with the
+# OPENAI_API_KEY; an id with a vendor prefix (``anthropic/claude-sonnet-5.5``) goes through OpenRouter. OpenAI sends no
+# cost, so spend is counted from these list prices (USD per million input and output tokens, read 2026-12-20; cached
+# input is counted at the full rate). An OpenAI model not listed counts at the dearest rate here, so caps err safe.
+OPENAI_RATES_PER_MTOK: dict[str, tuple[float, float]] = {
+    "gpt-6.3-astra": (8.0, 40.0),
+    "gpt-6.2-astra": (8.0, 40.0),
+    "gpt-6-astra": (10.0, 50.0),
+    "gpt-6.2-sol": (2.0, 10.0),
+    "gpt-6.1-sol": (2.0, 10.0),
+    "gpt-6.1-terra": (1.0, 5.0),
+    "gpt-6-luna": (0.1, 0.5),
+}
+OPENAI_UNKNOWN_RATE_PER_MTOK = (10.0, 50.0)
+# OpenAI's reasoning models take no temperature and count reasoning tokens against max_completion_tokens: a call that
+# asks for no reasoning runs at low effort, and every call gets this much room on top of its answer's token limit.
+OPENAI_LOW_EFFORT = "low"
+OPENAI_REASONING_HEADROOM_TOKENS = 4000
 # Tavily bills in credits: 1 per basic search, 2 per advanced one, $0.008 a credit at the pay-as-you-go price
 # (2026-12-08). Counted as spend so the daily budget covers searches as well as model calls.
 SEARCH_FEE_USD = {"basic": 0.008, "advanced": 0.016}
@@ -310,7 +328,9 @@ class RunConfig:
     max_per_24h: int = 60
     cost_ceiling_usd: float = 6.0
     dry_run: bool = False
-    model: str = DEFAULT_MODEL
+    model: str = DEFAULT_MODEL  # full-mode panel forecasts
+    research_model: str | None = None  # queries, notes and digest; None = model
+    lean_model: str | None = None  # the single lean-mode forecast; None = model
     queries_max_tokens: int = 400
     digest_max_tokens: int = 1500
     notes_max_tokens: int = 1500
@@ -831,6 +851,8 @@ class OpenRouterChat:
         self.model = model
         self.costs = costs
         self.also = also  # a per-question tracker that sees the same spend
+        self.openai = is_openai_model(model)
+        self.provider = "OpenAI" if self.openai else "OpenRouter"
 
     def note_search(self, depth: str) -> None:
         """Count one successful search's fee as spend, in the run total and the question's own total."""
@@ -840,8 +862,9 @@ class OpenRouterChat:
             self.also.add_search(fee)
 
     def _post(self, body: dict[str, Any]) -> httpx.Response:
+        base = DEFAULT_OPENAI_BASE if self.openai else DEFAULT_OPENROUTER_BASE
         return self.client.post(
-            f"{DEFAULT_OPENROUTER_BASE}/chat/completions",
+            f"{base}/chat/completions",
             headers={"Authorization": f"Bearer {self.api_key}"},
             json=body,
         )
@@ -850,21 +873,31 @@ class OpenRouterChat:
         return self.complete_detailed(prompt, max_tokens, reasoning_effort).text
 
     def complete_detailed(self, prompt: str, max_tokens: int, reasoning_effort: str | None = None) -> Completion:
-        """One chat call. With ``reasoning_effort`` the request carries ``reasoning`` and no temperature; if that
-        gets an HTTP 400 it is retried once without reasoning (temperature 0.3, at most 2500 tokens)."""
-        body: dict[str, Any] = {
-            "model": self.model,
-            "messages": [{"role": "user", "content": prompt}],
-            "max_tokens": max_tokens,
-            "usage": {"include": True},
-        }
-        if reasoning_effort:
-            body["reasoning"] = {"effort": reasoning_effort}
+        """One chat call. OpenRouter: with ``reasoning_effort`` the request carries ``reasoning`` and no temperature;
+        if that gets an HTTP 400 it is retried once without reasoning (temperature 0.3, at most 2500 tokens).
+        OpenAI: ``reasoning_effort`` (low when none is asked) and ``max_completion_tokens`` with reasoning room, no
+        temperature, and no retry."""
+        if self.openai:
+            body: dict[str, Any] = {
+                "model": self.model,
+                "messages": [{"role": "user", "content": prompt}],
+                "max_completion_tokens": max_tokens + OPENAI_REASONING_HEADROOM_TOKENS,
+                "reasoning_effort": reasoning_effort or OPENAI_LOW_EFFORT,
+            }
         else:
-            body["temperature"] = 0.3
+            body = {
+                "model": self.model,
+                "messages": [{"role": "user", "content": prompt}],
+                "max_tokens": max_tokens,
+                "usage": {"include": True},
+            }
+            if reasoning_effort:
+                body["reasoning"] = {"effort": reasoning_effort}
+            else:
+                body["temperature"] = 0.3
         response = self._post(body)
         fallback = False
-        if reasoning_effort and response.status_code == 400:
+        if reasoning_effort and response.status_code == 400 and not self.openai:
             fallback = True
             self.costs.note_reasoning_fallback()
             del body["reasoning"]
@@ -872,14 +905,19 @@ class OpenRouterChat:
             body["max_tokens"] = min(max_tokens, REASONING_FALLBACK_MAX_TOKENS)
             response = self._post(body)
         if response.status_code >= 400:
-            raise MetaculusBotError(f"OpenRouter HTTP {response.status_code}: {redact_secrets(response.text[:200])}")
+            raise MetaculusBotError(
+                f"{self.provider} HTTP {response.status_code}: {redact_secrets(response.text[:200])}"
+            )
         data = response.json()
         usage = data.get("usage") or {}
         prompt_tokens = int(usage.get("prompt_tokens") or 0)
         completion_tokens = int(usage.get("completion_tokens") or 0)
         cost = usage.get("cost")
         if not isinstance(cost, int | float):
-            rate_in, rate_out = FALLBACK_RATE_PER_MTOK
+            if self.openai:
+                rate_in, rate_out = OPENAI_RATES_PER_MTOK.get(self.model.strip().lower(), OPENAI_UNKNOWN_RATE_PER_MTOK)
+            else:
+                rate_in, rate_out = FALLBACK_RATE_PER_MTOK
             cost = (prompt_tokens * rate_in + completion_tokens * rate_out) / 1_000_000
         self.costs.add(float(cost), prompt_tokens, completion_tokens)
         if self.also is not None:
@@ -889,7 +927,13 @@ class OpenRouterChat:
         try:
             return Completion(str(data["choices"][0]["message"]["content"] or ""), fallback)
         except (KeyError, IndexError, TypeError) as exc:
-            raise MetaculusBotError("OpenRouter reply had no message content") from exc
+            raise MetaculusBotError(f"{self.provider} reply had no message content") from exc
+
+
+def is_openai_model(model: str) -> bool:
+    """True for an OpenAI model id called directly (``gpt-6.3-astra``); an id with a vendor prefix uses OpenRouter."""
+    name = model.strip().lower()
+    return "/" not in name and (name.startswith("gpt-") or re.match(r"o\d", name) is not None)
 
 
 def _is_excluded(url: str) -> bool:
@@ -1278,12 +1322,15 @@ def forecast_question(
     config: RunConfig,
     result: QuestionResult,
     mode: str = MODE_FULL,
+    research_chat: OpenRouterChat | None = None,
 ) -> Forecast:
-    """Research, then one forecast (lean) or a panel of independent forecasts (full), aggregated and validated."""
+    """Research (with ``research_chat`` when given), then one forecast (lean) or a panel of independent forecasts
+    (full) with ``chat``, aggregated and validated."""
+    researcher = research_chat or chat
     if mode == MODE_FULL:
-        digest = _research_full(question, chat, http, tavily_key, config, result)
+        digest = _research_full(question, researcher, http, tavily_key, config, result)
     else:
-        digest = _research_lean(question, chat, http, tavily_key, config, result)
+        digest = _research_lean(question, researcher, http, tavily_key, config, result)
     # Blind forecasts: separate calls, allowlisted question view and the digest only.
     prompt = build_forecast_prompt(question.qtype, render_question_view(question.view), digest, question.view["today"])
     size = max(1, config.panel_size) if mode == MODE_FULL else 1
@@ -1388,6 +1435,7 @@ def run(
     metaculus_token: str,
     openrouter_key: str,
     tavily_key: str,
+    openai_key: str = "",
     client: httpx.Client | None = None,
     now: datetime | None = None,
 ) -> dict[str, Any]:
@@ -1398,6 +1446,8 @@ def run(
         "dry_run": config.dry_run,
         "tournaments": config.tournaments,
         "model": config.model,
+        "research_model": config.research_model or config.model,
+        "lean_model": config.lean_model or config.model,
         "max_questions": config.max_questions,
         "max_per_24h": config.max_per_24h,
         "cost_ceiling_usd": config.cost_ceiling_usd,
@@ -1411,7 +1461,13 @@ def run(
     if not metaculus_token:
         log["skipped"] = "METACULUS_TOKEN not set"
         return log
-    if not (openrouter_key and tavily_key) and not config.dry_run:
+
+    def key_for(model: str) -> str:
+        return openai_key if is_openai_model(model) else openrouter_key
+
+    models = {config.model, config.research_model or config.model, config.lean_model or config.model}
+    model_keys = all(key_for(m) for m in models)
+    if not (model_keys and tavily_key) and not config.dry_run:
         log["skipped"] = "model or search key missing"
         return log
     costs = CostTracker(ceiling_usd=config.cost_ceiling_usd)
@@ -1458,7 +1514,7 @@ def run(
             skipped_after_failures=skipped_after_failures,
             skipped_not_wanted=not_wanted,
         )
-        listing_only = config.dry_run and not (openrouter_key and tavily_key)
+        listing_only = config.dry_run and not (model_keys and tavily_key)
         if listing_only:
             log["note"] = "dry run without model or search keys: listed questions only"
         batch = [] if listing_only else todo[:allowance]
@@ -1505,9 +1561,12 @@ def run(
                 search_budget=search_budget,
             )
             spent = CostTracker(ceiling_usd=float("inf"))
-            chat = OpenRouterChat(openrouter_key, http, config.model, costs, also=spent)
+            forecast_model = config.model if mode == MODE_FULL else (config.lean_model or config.model)
+            research_model = config.research_model or config.model
+            chat = OpenRouterChat(key_for(forecast_model), http, forecast_model, costs, also=spent)
+            research_chat = OpenRouterChat(key_for(research_model), http, research_model, costs, also=spent)
             try:
-                forecast = forecast_question(question, chat, http, tavily_key, config, result, mode)
+                forecast = forecast_question(question, chat, http, tavily_key, config, result, mode, research_chat)
                 validate_forecast(question, forecast)  # never post anything that has not passed validation
                 result.forecast = forecast_summary(question, forecast)
                 if question.qtype == "binary":
@@ -1515,7 +1574,7 @@ def run(
                 if not config.dry_run:
                     metaculus.post_forecast(question.question_id, forecast.payload())
                     result.posted = True
-                    metaculus.post_private_comment(question.post_id, build_comment(question, forecast, config.model))
+                    metaculus.post_private_comment(question.post_id, build_comment(question, forecast, forecast_model))
             except Exception as exc:  # one question never stops the run
                 result.error = redact_secrets(f"{type(exc).__name__}: {exc}")[:300]
             result.cost_usd = round(spent.spent_usd, 6)
