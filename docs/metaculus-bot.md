@@ -153,7 +153,7 @@ tokens, Sol 6.2 $2 and $10); an unlisted OpenAI model counts at the dearest rate
 **Research backend** (`--research-backend`, env `METACULUS_BOT_RESEARCH_BACKEND`; the workflows choose
 `openai-web` since 2026-12-20, the script's default is `tavily`). With `openai-web` and an OpenAI research model, the
 research model searches the web itself in one Responses API call with the `web_search` tool, at most 10 searches in
-FULL mode and 4 in LEAN (`--web-searches`, `--web-searches-lean`), with `filters.blocked_domains` set to
+FULL mode and 4 in LEAN (`--web-searches`, `--web-searches-lean`; the prompt asks for at least 5 and 2), with `filters.blocked_domains` set to
 `EXCLUDED_DOMAINS` (accepted by the API on 2026-12-20). It writes notes (facts with dates and URLs, at most 900 or 500
 words, no forecast), and the usual digest step makes the digest from them, dropping any market or forecasting-site
 odds. A cited URL on a blocked site adds a run-log warning. If the call fails, the question falls back to the Tavily

@@ -198,7 +198,8 @@ SEARCH RESULTS
 """
 
 WEB_RESEARCH_PROMPT = """You research a forecasting question for a forecaster. Today is {today}.
-Search the web for {focus}. Find, with dates: the current state of affairs and the latest developments; the official
+Search the web for {focus}. Run at least {min_searches} separate searches, one for each item below, and more where
+a fact is missing or stale. Find, with dates: the current state of affairs and the latest developments; the official
 data, source or statement the resolution criteria name, at its latest release; scheduled events and deadlines before
 the question closes and resolves; history and base rates for similar past cases; and what could change the outcome.
 Read the resolution criteria and fine print closely and research exactly what decides them. Never use or report
@@ -1416,7 +1417,11 @@ def _research_web(
     full = mode == MODE_FULL
     notes, searches, urls = chat.web_research(
         WEB_RESEARCH_PROMPT.format(
-            today=today, focus=QUERY_FOCUS[question.qtype], words=900 if full else 500, question=rendered
+            today=today,
+            focus=QUERY_FOCUS[question.qtype],
+            min_searches=5 if full else 2,
+            words=900 if full else 500,
+            question=rendered,
         ),
         config.web_searches_full if full else config.web_searches_lean,
     )

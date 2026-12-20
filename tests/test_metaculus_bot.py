@@ -1261,6 +1261,7 @@ def test_web_research_replaces_tavily_searches() -> None:
     assert body["model"] == "gpt-6.2-sol" and body["max_tool_calls"] == 10
     assert body["tools"] == [{"type": "web_search", "filters": {"blocked_domains": list(EXCLUDED_DOMAINS)}}]
     assert "0.7731" not in body["input"] and "4217" not in body["input"]  # blind to the community prediction
+    assert "Run at least 5 separate searches" in body["input"]
     assert [c for c in fake.calls if "api.tavily.com/search" in c[1]] == []
     result = log["results"][0]
     assert result["posted"] and not result["error"] and result["searches"] == 2 and result["warnings"] == []
