@@ -59,8 +59,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "packages" / "forecasting"))
 sys.path.insert(0, str(ROOT / "apps" / "api"))
 
-from forecastlab.cursor_research import digest, live_prices  # noqa: E402
-from forecastlab.live_counts import NO_TALLY  # noqa: E402
+from forecastlab.cursor_research import (  # noqa: E402
+    digest,
+    failed_skips,  # noqa: E402
+    live_prices,
+)
 from forecastlab.market_questions import (  # noqa: E402
     DAILY_LIMIT,
     KALSHI_DAILY_LIMIT,
@@ -217,12 +220,7 @@ def record(directory: Path, forecasts_path: Path, skip: set[str] | None = None, 
     forecasts = {f["id"]: f for f in data["forecasts"]}
     skipped = {identifier: "no research" for identifier in skip or ()}
     if skip_failed:
-        research = directory / "research.json"
-        failed = json.loads(research.read_text()).get("failed", {}) if research.exists() else {}
-        for identifier in failed:
-            no_tally = isinstance(failed, dict) and failed[identifier] == NO_TALLY
-            skipped.setdefault(identifier, "no live tally for a count/total question" if no_tally
-                               else "research failed or timed out")
+        skipped = {**failed_skips(directory), **skipped}
     if set(skipped) - set(questions):
         raise SystemExit(f"cannot skip unknown questions: {sorted(set(skipped) - set(questions))}")
     if set(skipped) & set(forecasts):

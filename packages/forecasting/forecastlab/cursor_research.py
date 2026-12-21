@@ -53,6 +53,18 @@ MAX_SOURCES = 8  # per reply
 MAX_TOTAL_SOURCES = 20  # after the passes are merged
 RESERVE_PER_LATER_PASS = 3  # an early pass may not use the room a later pass needs for its own sources (3 x 4 later passes = 12 of 20)
 MIN_PRIMARY = 2  # primary sources with quotes the merged result needs before the extra primary-source round is skipped
+# Filed under ``failed`` for a question whose research quotes no page: it is not forecast (see ``research``).
+NO_QUOTES = "no page could be opened: the facts rest on search summaries alone; not forecast"
+# Why a question under ``failed`` in research.json gets no forecast, as recorded under ``skipped``.
+SKIP_REASONS = {live_counts.NO_TALLY: "no live tally for a count/total question", NO_QUOTES: "research opened no page"}
+
+
+def failed_skips(directory: Path) -> dict[str, str]:
+    """The questions ``research.json`` lists under ``failed``, each with the reason it is skipped."""
+    path = directory / "research.json"
+    failed = json.loads(path.read_text()).get("failed", {}) if path.exists() else {}
+    reasons = failed if isinstance(failed, dict) else {}
+    return {qid: SKIP_REASONS.get(reasons.get(qid, ""), "research failed or timed out") for qid in failed}
 MAX_MERGED_QUOTES = 5
 MAX_UNCERTAINTIES = 6
 MAX_CHECKLIST_ITEMS = 6  # per topic
@@ -818,8 +830,9 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
                                 "rely on the facts less than on official data")
             merged["primary_sources"] = primary_count(merged)
         if not any(src["quotes"] for src in merged["sources"]):
-            warnings.append("no source has a quote: the pages could not be opened, so the facts rest on search "
-                            "summaries; rely on them less")
+            # No page was opened, so every fact is a search summary. Forecasts made from those scored worse than a coin
+            # flip (0.360 on 31 decided questions, 2026-11-06 to 2026-12-20, against the market's 0.292): unresearched.
+            return Outcome(NO_QUOTES, round(time.monotonic() - started, 1), cost, runs, failed)
         if warnings:
             merged["warnings"] = warnings
         return Outcome(merged, round(time.monotonic() - started, 1), cost, runs, failed)

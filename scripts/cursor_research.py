@@ -51,6 +51,7 @@ sys.path.insert(0, str(ROOT / "packages" / "forecasting"))
 from forecastlab.cursor_research import (  # noqa: E402
     CHECKLIST_FILE,
     CONFIG_FILE,
+    NO_QUOTES,
     claude_agent,
     cursor_agent,
     digest,
@@ -365,10 +366,10 @@ def fill(args: argparse.Namespace) -> None:
             f"({result['runs']} Claude runs, ${sum(result['cost_usd'].values()):.2f})")
         for qid, reason in sorted(result["failed"].items()):
             log(f"  {qid}: {reason}")
-        bare = sorted(qid for qid, items in result["sources"].items() if not any(s["quotes"] for s in items))
+        bare = sorted(qid for qid, reason in result["failed"].items() if reason == NO_QUOTES)
         if bare:
-            log(f"WARNING: no source has a quote for {', '.join(bare)}: WebFetch could not open the pages "
-                "(network policy of this environment?)")
+            log(f"WARNING: no page could be opened for {', '.join(bare)} (network policy of this environment?): "
+                "they are not forecast")
     if changed:
         pushed = push_request(branch, "download", changed, f"Research: Claude {label} ({passes} passes)")
         if pushed:
