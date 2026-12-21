@@ -38,7 +38,7 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
   const api = origin();
   if (!api) return NextResponse.json({ detail: "This preview has no production data" }, { status: 503 });
   const init: RequestInit = { method: request.method, headers: forwarded(request), redirect: "manual", cache: "no-store" };
-  if (request.method !== "GET") init.body = await request.arrayBuffer();
+  if (request.method !== "GET" && request.method !== "HEAD") init.body = await request.arrayBuffer();  // Next answers HEAD with the GET handler; fetch refuses a body on either
   try {
     return returned(await fetch(`${api}/api/${path.map(encodeURIComponent).join("/")}${request.nextUrl.search}`, init));
   } catch {
