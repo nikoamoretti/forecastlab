@@ -1652,6 +1652,20 @@ def test_a_question_whose_research_opened_no_page_is_unresearched_and_one_with_q
     assert "warnings" not in quoted["findings"]["q1"] and not quoted["failed"]
 
 
+def test_the_primary_source_round_runs_before_research_counts_as_having_opened_no_page(tmp_path: Path) -> None:
+    bare = json.loads(OUTSIDE)
+    for source in bare["sources"]:
+        source["quotes"] = []
+
+    def agent(text: str) -> str:  # the five passes open nothing; only the extra primary-source round reads a page
+        return EXTRA if "Extra round: primary sources only" in text else json.dumps(bare)
+
+    result = cr.research(rates_dir(tmp_path), agent, "2026-10-31", parallel=1, budget=10, passes=5)
+    assert not result["failed"] and result["runs"] == 6 and result["findings"]["q1"]["primary_sources"] == 1
+    none = cr.research(rates_dir(tmp_path / "b"), lambda text: json.dumps(bare), "2026-10-31", parallel=1, budget=10, passes=5)
+    assert none["failed"] == {"q1": cr.NO_QUOTES} and none["runs"] == 6
+
+
 # --- The second look (claude_second_look_v1) must never reach the blind forecaster ---------------------------------
 
 SECOND_LOOK = "claude_second_look_v1"

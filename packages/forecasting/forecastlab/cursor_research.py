@@ -818,10 +818,6 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
         if live_counts.needs_tally(merged, task, today):
             # A running count that was not read is a blind guess (2-5% on questions that then resolved yes): unresearched.
             return Outcome(live_counts.NO_TALLY, round(time.monotonic() - started, 1), cost, runs, failed)
-        if not any(src["quotes"] for src in merged["sources"]):
-            # No page was opened, so every fact is a search summary. Forecasts made from those scored worse than a coin
-            # flip (0.360 on 31 decided questions, 2026-11-06 to 2026-12-20, against the market's 0.292): unresearched.
-            return Outcome(NO_QUOTES, round(time.monotonic() - started, 1), cost, runs, failed)
         warnings: list[str] = []
         if "rules" in names:  # the primary-source gate
             if primary_count(merged) < MIN_PRIMARY and not limit_hit.is_set():
@@ -833,6 +829,10 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
                 warnings.append(f"only {primary_count(merged)} primary source(s) with quotes (need {MIN_PRIMARY}): "
                                 "rely on the facts less than on official data")
             merged["primary_sources"] = primary_count(merged)
+        if not any(src["quotes"] for src in merged["sources"]):
+            # No page was opened, so every fact is a search summary. Forecasts made from those scored worse than a coin
+            # flip (0.360 on 31 decided questions, 2026-11-06 to 2026-12-20, against the market's 0.292): unresearched.
+            return Outcome(NO_QUOTES, round(time.monotonic() - started, 1), cost, runs, failed)
         if warnings:
             merged["warnings"] = warnings
         return Outcome(merged, round(time.monotonic() - started, 1), cost, runs, failed)
