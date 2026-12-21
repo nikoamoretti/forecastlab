@@ -1,0 +1,1695 @@
+{
+  "cost_usd": {
+    "polymarket-1131457": 0.255,
+    "polymarket-1335146": 0.2733,
+    "polymarket-1342872": 0.2743,
+    "polymarket-1342939": 0.3155,
+    "polymarket-3088911": 0.2023,
+    "polymarket-4178740": 0.1843,
+    "polymarket-7853102": 0.217,
+    "polymarket-7881679": 0.3884
+  },
+  "failed": {
+    "polymarket-1131457": "no running tally read for a count/total question; not forecast"
+  },
+  "findings": {
+    "polymarket-1335146": {
+      "against": "For the Yes outcome (a low at or below 1.05 by 31 December), the strongest case is the rate gap and the recent trend.\nThe Fed raised rates to 4%-4.25% on 9 December 2026 with a 12-0 vote and tied the move to inflation (investingLive, 2026-12-09).\nThe ECB's hike to 2.75% on 17 December narrows the gap less than the Fed's move widens it, per the ECB page's summary.\nA snippet from Trading News reports EUR/USD fell 1.17% to 1.0761 on 10 December 2026, its largest one-day drop since July 2025.\nThe pair was already near 1.0698 on 21 December 2026 per the prior pass, roughly 2% above 1.05 with nine trading days left.",
+      "base_rate": "Not completed.\nI did not count how often EUR/USD's low fell at least about 2% below its mid-December level within a roughly 10-day window, so there is no frequency or period to report.\nWhat I have is context only: the annual lows listed for 2021 to 2025 on a secondary site (not verified against ECB data) are 1.1206, 0.9565, 1.0469, 1.0389 and 1.0198.\nThose show annual lows near 1.05 in 2023 to 2025, but they do not count windows.\nThe ECB daily series (2021 to 2026) would be the primary source for the window count, and it was not retrieved in full.",
+      "different_now": "Both central banks hiked in December 2026: the ECB by 25bp on 17 December to a 2.75% deposit rate, and the Fed by 25bp on 9-10 December to 4.00%-4.25%.\nThe policy-rate gap still favours the dollar, and the Fed's dot plot signals further hikes in 2027, which on rate differentials pushes EUR/USD lower.\nThe ECB's hike and an energy shock it cites push the other way.\nScheduled events before 31 December 2026 are sparse: the ECB has no meeting after 17 December, and the Fed's next decision is 27 January 2027.\nThe first ECB decision of 2027 is 4 February.\nAny move to 1.05 in the remaining window woul",
+      "facts": [
+        {
+          "fact": "The Investing.com EUR/USD overview page, fetched 2026-12-21, showed a price of 1.0698 with a change of +0.0031 (+0.29%), a day range of 1.0667 to 1.0699, and a timestamp of 05:15:09 with no date shown.",
+          "source": 1
+        },
+        {
+          "fact": "The Investing.com EUR/USD streaming chart page is described as streaming real-time data, with a timestamp of 05:13:36 and no date shown; its rate table showed 1.0698.",
+          "source": 0
+        },
+        {
+          "fact": "The ECB reference-rate page could not be fully read verbatim; a summary of its unread part gives 1.0704 USD per euro dated 18 December 2026, which I could not verify against the page's data table.",
+          "source": 2
+        },
+        {
+          "fact": "The ECB's USD graph page, as read by a fetch agent (the table text came from a model summary, not verbatim), lists the 18 December 2026 USD reference rate as 1.0704, with 16 December at 1.0704 and 14 December at 1.0754; no rates are shown for 19 to 31 December.",
+          "source": 2
+        },
+        {
+          "fact": "The ECB 31 December 2025 reference rate PDF was not readable through the fetch tool; the only figure seen from a search snippet is 1.1750 USD for 31 December 2025, which was not verified on the page.",
+          "source": 3
+        },
+        {
+          "fact": "A secondary site (search snippet, page not opened) gives 2026 year-to-date low of 1.0801 on data through 7 December 2026, with 2025 low 1.0198 (13 January 2025), 2024 low 1.0389, 2023 low 1.0469, 2022 low 0.9565, 2021 low 1.1206.",
+          "source": 4
+        },
+        {
+          "fact": "A Trading News item (snippet only, page not opened) reports EUR/USD fell 1.17% to 1.0761 on 10 December 2026, its biggest one-day drop since July 2025, and that the 2026 low before that was 1.0801 on 4 December.",
+          "source": 5
+        },
+        {
+          "fact": "The ECB raised its three key interest rates by 25 basis points on 17 December 2026, with the deposit facility rate at 2.75%, the main refinancing rate at 2.90% and the marginal lending rate at 3.15%, effective 23 December 2026 (per search summary of the ECB release; not verified on the page text).",
+          "source": 9
+        },
+        {
+          "fact": "The ECB's December 2026 statement, as summarised by the fetch agent, says 'We raised our key interest rates by 0.25 percentage points.' The page text itself could not be read verbatim.",
+          "source": 7
+        },
+        {
+          "fact": "The ECB's published 2027 monetary policy meeting dates include 3-4 February (decision 4 February), 17-18 March, 28-29 April, 9-10 June, 21-22 July, 8-9 September, 27-28 October and 15-16 December; the fetch agent confirmed 3 and 4 February 2027 and named the other dates without verbatim quotes.",
+          "source": 6
+        },
+        {
+          "fact": "The Federal Reserve raised its target range by 25 basis points to 4.00%-4.25% at its 9-10 December 2026 meeting, by a unanimous vote, per a secondary FX news site (not checked against the Fed's own statement).",
+          "source": 8
+        },
+        {
+          "fact": "In the December 2026 Fed dot plot, nine officials projected two hikes for 2027, eight projected three hikes and one projected cuts, per a secondary FX news site (not checked against the Fed's own statement).",
+          "source": 8
+        },
+        {
+          "fact": "The next FOMC decision after December 2026 is due 27 January 2027, per a secondary FX news site (not checked against the Fed's own calendar).",
+          "source": 8
+        },
+        {
+          "fact": "The search found no EUR/USD news dated in the last 7 days (around 14-21 December 2026); the most recent item found was an FXStreet weekly preview from 27 February 2026.",
+          "source": 8
+        },
+        {
+          "fact": "On 9 December 2026 the FOMC voted 12-0 to raise the federal funds target range by 1/4 point to 4%-4.25%.",
+          "source": 8
+        },
+        {
+          "fact": "The Fed's 9 December 2026 statement says the rate rise 'will help support a timely return of inflation to the Committee's 2 percent goal', so the Fed framed the hike around inflation, not a pause.",
+          "source": 8
+        },
+        {
+          "fact": "The ECB raised its key rates by 25bp on 17 December 2026, to a 2.75% deposit rate; the page was cut off before the rate section, so this is from a summary, not verbatim text.",
+          "source": 7
+        },
+        {
+          "fact": "A Trading News item reports EUR/USD fell 1.17% to 1.0761 on 10 December 2026, its largest one-day drop since July 2025, after a 2026 low of 1.0801 on 4 December.\nThis was taken from a search snippet; the page was not opened.",
+          "source": 5
+        },
+        {
+          "fact": "On 9 December 2026 the FOMC raised the federal funds target range by 1/4 percentage point to 4 to 4-1/4 percent, approving the statement by a 12-0 vote.",
+          "source": 10
+        },
+        {
+          "fact": "The Fed's calendar page, last updated 9 December 2026, lists the January 2027 FOMC meeting as 26-27 and says each meeting date is tentative until confirmed at the meeting before it.\nThis is from a model summary, because the 2027 section was cut off in the verbatim text.",
+          "source": 11
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 3,
+      "resolution": {
+        "criteria": "Resolves Yes if the Investing.com hourly EUR/USD candle low ('L') for any candle at or before 2026-12-31 (ET) is equal to or below 1.05; otherwise No.\nA candle is final once the next candle appears; resolves as soon as any finalized low is at or below 1.05, or once the last hourly candle of the period is finalized.",
+        "current_status": "Investing.com overview page fetched 2026-12-21 showed 1.0698 (+0.29%), day range 1.0667 to 1.0699, timestamp 05:15:09 with no date.\nPage date not stated.\nThe ECB reference rate was not verified.",
+        "edge_cases": [
+          "Candles are judged on Investing.com's 'L' figure only; broker or other feeds with different lows do not count.",
+          "A candle starting at 11:00 PM ET on a date counts toward that date, so the last candle for 2026-12-31 is the one starting 11:00 PM ET on 2026-12-31 (or the last one before that cutoff, depending on the reading).",
+          "A candle counts only once finalized, meaning the next candle has appeared; the last candle of 2026-12-31 may not be final until after the period ends, so finalization timing matters.",
+          "A low equal to exactly 1.05 counts as Yes (the wording is 'equal to or below')."
+        ],
+        "settling_source": "Investing.com EUR/USD streaming chart, https://www.investing.com/currencies/eur-usd-chart (the 'L' figure at the top of the chart, hourly candles)"
+      },
+      "uncertainties": [
+        "The ECB and Fed rate facts rest on secondary sources and one agent summary; the ECB pages could not be read verbatim, so the ECB rate levels and the 2027 dates should be checked on the ECB site.",
+        "No EUR/USD news from the last 7 days was found, so the current drivers (energy prices, US data, Fed speeches) are unknown.",
+        "The ECB 2027 dates from the fetch agent were partly taken from a model summary, not verbatim page text.",
+        "The vote split of the ECB's 17 December decision was not disclosed, per one secondary report, and the ECB's minutes for that meeting were not read.",
+        "The Fed's December statement and dot plot were not read from the Fed's own site.",
+        "The ECB explainer and the ECB 17 December press release were not readable verbatim; the 2.75% deposit rate and the 17 December hike rest on summaries and secondary sources, and should be checked on the ECB site."
+      ]
+    },
+    "polymarket-1342872": {
+      "against": "Evidence for No: the pair's most recent hard print in the sources is below 165.\nThe Fed H.10 release dated 23 Nov 2026 puts the yen at 158.7600 per dollar on 20 Nov 2026, so the pair had to rise more than 6 yen in four weeks to reach 165.\nJapan has also shown it will spend heavily near these levels: the MoF recorded \u00a515,399.3 billion of intervention from 30 Jul to 26 Aug 2026, and it recorded zero intervention in the 29 Jun\u201329 Jul period, meaning the 2026 defense was concentrated and disclosed in monthly MoF tables.\nAny approach toward 165 would therefore meet a state that has already spent about \u00a515.4 trillion in one episode.\nThe window is also short: the question covers only the final days of December 2026, and the year-end holiday period usually has thinner FX liquidity, which reduces the chance of a wick to 165 in one of the last hourly candles.",
+      "base_rate": "Not counted in this pass: I did not pull a historical USD/JPY series or count how often past years' highs reached a level such as 165, so no count or period is given.",
+      "different_now": "USD/JPY was about 162 in mid-December 2026, roughly 3 yen below 165, and the 162-164 zone is where Japan's MoF intervened in July 2026 (one outlet cites 163.65; the coordinated buying with the US was 30 Jul-3 Aug).\nPushes toward Yes: the pair is near 165 with a weak trend, Japan's warnings have not yet been backed by new intervention, and the BOJ's 18 Dec hike did not close the rate gap.\nPushes toward No: Japan has repeatedly pledged to act near 162-164, US coordination was already used once, and the window is only about 9 trading days (Dec 21-31), during which thin year-end liquidity makes a ",
+      "facts": [
+        {
+          "fact": "The Investing.com USD/JPY streaming chart page showed a last price of 161.59 (change -0.21, -0.13%), a day's range of 161.47 to 161.93, and a 52-week range of 152.09 to 164.00, time-stamped only 'Real-time Data 05:07:03' with no date or time zone shown.",
+          "source": 0
+        },
+        {
+          "fact": "Al Jazeera published on 16 Dec 2026 that the yen had fallen below 162 per dollar on Wednesday (16 Dec 2026).",
+          "source": 1
+        },
+        {
+          "fact": "The yen sank below 163 per dollar in July 2026, after which Japan and the US coordinated purchases of more than 15 trillion yen.",
+          "source": 1
+        },
+        {
+          "fact": "Japan's Ministry of Finance recorded yen-buying intervention on July 30, July 31 and August 3, 2026, totaling \u00a515,399.3 billion (\u00a57,975.6bn, \u00a55,552.3bn and \u00a51,871.4bn respectively).",
+          "source": 2
+        },
+        {
+          "fact": "The Federal Reserve H.10 release dated 2026-11-23 lists the Japan yen rate at 158.7600 yen per US dollar for Nov.\n20, 2026, after 159.7600 on Nov.\n19 and 159.2500 on Nov.\n18.",
+          "source": 3
+        },
+        {
+          "fact": "On 15 Dec 2026 USD/JPY broke above 162.00 for the first time since late July, then fell back to just below that level.",
+          "source": 4
+        },
+        {
+          "fact": "Japan's Finance Minister Katayama repeated on 11 Dec 2026 that Japan would act without hesitation against a weak yen; USD/JPY had been above 160.00 since 1 Dec.",
+          "source": 4
+        },
+        {
+          "fact": "The BOJ raised its policy rate by 25 bp to 1.5% in a 7\u20132 vote in December 2026, reported 18 Dec 2026; the page gives no exact decision day, and one other search result gives 1.25% (unreconciled).",
+          "source": 5
+        },
+        {
+          "fact": "An early-December 2026 headline reported Japan and the US sending a warning as USD/JPY neared 160; the page could not be opened (403), and a search summary says the MoF recorded zero intervention from 29 Oct to 26 Nov 2026.",
+          "source": 6
+        },
+        {
+          "fact": "Japan's MoF reported \u00a515,399.3 billion of yen-buying intervention for the period 30 Jul\u201326 Aug 2026, the intervention episode that followed the yen's slide toward 163 in July 2026.",
+          "source": 7
+        },
+        {
+          "fact": "The MoF reported zero intervention for 29 Jun\u201329 Jul 2026, so the July-August operation was the first in that monthly series, and no further intervention appears in the MoF's monthly series through the 26 Aug 2026 period.",
+          "source": 8
+        },
+        {
+          "fact": "The Federal Reserve H.10 release dated 23 Nov 2026 lists the Japan yen rate at 158.7600 yen per US dollar for 20 Nov 2026, about 3 yen below the 162 level reached in mid-December.",
+          "source": 3
+        },
+        {
+          "fact": "The Fed H.10 release dated 14 Dec 2026 shows the yen at 161.3300 per dollar on 11 Dec 2026, after 161.4600 on 10 Dec and 160.3600 on 7 Dec.\nThis is the latest dated hard print from a primary source found in this pass, about 3.7 yen below 165.",
+          "source": 9
+        },
+        {
+          "fact": "Japan's Ministry of Finance recorded zero yen-buying intervention for the period 29 Oct 2026 through 26 Nov 2026, in its monthly release published 30 Nov 2026.\nNo intervention is recorded in that period.",
+          "source": 10
+        },
+        {
+          "fact": "The Bank of Japan's 2026 monetary policy releases index lists a 'Change in the Guideline for Money Market Operations' with a date of 18 Dec 2026, which is the December 2026 rate decision.\nThe rate level in that notice was not read, since the PDF could not be opened.",
+          "source": 11
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 8,
+      "resolution": {
+        "criteria": "Resolves Yes if the Investing.com 'H' (high) of any finalized USD/JPY hourly candle, for an hour on or before the end date (ET), is equal to or above 165.\nOtherwise No.\nResolves as soon as one finalized candle qualifies; otherwise at the final candle of the period.\nA candle is final once the next candle appears.\nA candle starting 11:00 PM ET on a date counts toward that date.\nResolution date 2026-12-31.",
+        "current_status": "As of 2026-12-21 I could not get a dated print.\nThe Investing.com page I opened shows last 161.59, day high 161.93, 52-week high 164.00, with an undated 'Real-time Data 05:07:03' timestamp and no time zone.\nAl Jazeera (16 Dec 2026) reported the yen below 162 per dollar that Wednesday.\nThe 2026 high on Investing.com is not established by these pages.",
+        "edge_cases": [
+          "Time zone mismatch: the question counts candles by ET (11:00 PM ET belongs to the next date), but the Investing.com chart's hourly candle times are not stated on the page, so the boundary of 31 Dec may need checking against the chart's own time setti",
+          "Finalization: a candle counts only once the next candle appears, so a 165 print in the last hour of 31 Dec may not be final by the resolution time; the rule says the final candle is judged once finalized.",
+          "'H' is the high of the candle, not the close; a wick touching 165 counts even if the candle closes below it, and an exact 165.00 print counts (equal to or above).",
+          "Source fidelity: the chart is a streaming feed; the page says data 'not necessarily real-time nor accurate' and prices 'may not be accurate', so a single spike or bad tick could be disputed; no correction or revision policy is stated."
+        ],
+        "settling_source": "Investing.com USD/JPY streaming chart, https://www.investing.com/currencies/usd-jpy-chart (the 'H' figure at the top of the chart, hourly candles)"
+      },
+      "uncertainties": [
+        "No USD/JPY price after 18 Dec 2026 was confirmed from an opened page; the Investing.com page's undated reading (161.59) cannot be dated.",
+        "The BOJ policy rate conflicts across sources (1.5% per MarketPulse vs 1.25% in another result), and the exact December decision date is not confirmed.",
+        "The 2026 Investing.com high is not established; the 52-week high of 164.00 is from the outside pass and not verified here.",
+        "The babypips and Investing-related intervention claims (zero MoF intervention 29 Oct-26 Nov; 163.65 earlier trigger) come from search summaries, not opened pages, so their quotes are empty and they are unverified.",
+        "Whether Japan or the US would intervene at 163-165, and whether any new intervention would be disclosed before 31 Dec, is unknown.",
+        "No USD/JPY print after 20 Nov 2026 was read from an opened page; the mid-December 162 level comes from secondary reporting, not a primary source, and the Investing.com reading of 161.59 is undated."
+      ]
+    },
+    "polymarket-1342939": {
+      "against": "Evidence for a touch of 1.25 by 31 Dec 2026: on 18 Dec 2026 FXStreet put GBP/USD below 1.2800 and about half a cent above a 20-month low, after a Thursday (17 Dec) low just above 1.2700 (FXStreet, 2026-12-18), so the pair was already trading in a downtrend on the day the BoE held.\nThe Fed's 9 Dec 2026 hike to 4%\u20134.25% with \"Inflation remains elevated\" (Fed, 2026-12-09) widens the dollar's rate support, while the BoE's 5-4 hold with four votes for 4.25% (BoE, 2026-12-17) is the main sterling support.\nThe 21 Dec Investing.com print of 1.2776 (from the prior pass) sits only about 2.2% above 1.25, and no central-bank decision falls before 31 Dec, so the move would have to come from data or flows rather than a policy event.",
+      "base_rate": "Not completed.\nI could not count the reference class from primary data.\nThe FRED full-history CSV (fredgraph.csv?id=DEXUSUK) returned HTTP 403 and was not retrieved, so no historical count of GBP/USD declines of about 3.3% (from 1.2918 to 1.25) within a roughly 10-day window to year-end was made.\nPound Sterling Live's 2026 history page returned HTTP 403 and was not read.\nCounts over past years would need the FRED CSV or the H.10 archive, and the quotes above are FRED/Fed page text as returned by a fetch agent, not re-checked by hand.",
+      "different_now": "Both central banks moved to hike in the most recent decisions: the Fed raised rates on 9 Dec 2026, and the BoE held on 17 Dec 2026 only on a 5-4 vote with four members wanting a rise to 4.25%.\nA split MPC that leans toward tightening is a sterling-supportive signal against the dollar, while the Fed's hike cuts the rate gap in the dollar's favour, so the two effects point in opposite directions and the net push on a touch of 1.25 is unclear.\nNo central-bank decision falls before the 31 Dec 2026 resolution date: the next BoE decision is 4 Feb 2027 and the next Fed meeting is 26-27 Jan 2027.\nThe ",
+      "facts": [
+        {
+          "fact": "Investing.com GBP/USD chart page showed a live price of 1.2776 (+0.0004, +0.03%) with day range 1.2758 to 1.2794, timestamped 05:11:30 with no date or time zone shown; the date 2026-12-21 is inferred from the page's current-day table.",
+          "source": 0
+        },
+        {
+          "fact": "Investing.com GBP/USD historical data table lists the 2026-12-21 daily row as price 1.2776, low 1.2758, high 1.2794; the table covers 2026-11-23 to 2026-12-21 and offers only daily, weekly and monthly intervals, not hourly.",
+          "source": 1
+        },
+        {
+          "fact": "Bank of England series XUDLUSS (US$ into Sterling spot) has its latest observation for 18 Dec 2026 at 1.2777; the page gives no time of day and no observation for 21 Dec 2026.",
+          "source": 2
+        },
+        {
+          "fact": "FRED's DEXUSUK series (H.10 noon buying rates, NY) shows 1.2918 USD per GBP on 2026-12-11, the latest observation on the page updated 2026-12-14.",
+          "source": 3
+        },
+        {
+          "fact": "FRED's DEXUSUK page lists these 2026 daily values: 2026-12-07 1.2998, 2026-12-08 1.3010, 2026-12-09 1.3043, 2026-12-10 1.2953, 2026-12-11 1.2918.",
+          "source": 3
+        },
+        {
+          "fact": "The Fed H.10 release dated 2026-12-14 gives the UK pound rate in U.S.\ndollars per pound for Dec.\n7 to Dec.\n11, 2026, with the same values as FRED (1.2998, 1.3010, 1.3043, 1.2953, 1.2918).",
+          "source": 4
+        },
+        {
+          "fact": "The latest closing-rate data I could open is 2026-12-11 at 1.2918.\nNo primary source for 2026-12-12 to 2026-12-21 was reachable, so the price on the question's 2026-12-21 date is unknown from these sources.",
+          "source": 4
+        },
+        {
+          "fact": "On 17 Dec 2026 the BoE held Bank Rate at 4% by a 5-4 MPC vote; four members voted for a rise to 4.25% and none voted for a cut.",
+          "source": 5
+        },
+        {
+          "fact": "The BoE's December 2026 release reports UK CPI inflation of 3.6% in November 2026, with services inflation at 3.7%, both unchanged from the previous month.",
+          "source": 5
+        },
+        {
+          "fact": "On 9 Dec 2026 the Fed raised the federal funds target range by 0.25 point to 4% to 4-1/4%, by a 12-0 vote.",
+          "source": 7
+        },
+        {
+          "fact": "The Fed's revised tentative 2027 FOMC meetings are 26-27 Jan, 16-17 Mar, 27-28 Apr, 8-9 Jun, 27-28 Jul, 14-15 Sep, 26-27 Oct (strategy meeting, no decision) and 16-17 Nov, announced 12 Nov 2026 at 12:45 p.m.\nEST.",
+          "source": 8
+        },
+        {
+          "fact": "BoE 2027 MPC announcement dates as listed on the Bank's page are 4 Feb, 18 Mar, 29 Apr, 17 Jun, 29 Jul, 16 Sep, 4 Nov and 16 Dec 2027; the Bank's page was published 17 Sep 2026.",
+          "source": 6
+        },
+        {
+          "fact": "The next BoE rate decision after December 2026 is 4 February 2027, and the next Fed meeting is 26-27 January 2027; no BoE or Fed policy decision falls between 21 Dec 2026 and the 31 Dec 2026 resolution date.",
+          "source": 6
+        },
+        {
+          "fact": "On 9 Dec 2026 the Fed voted 12-0 to raise the federal funds target range by 1/4 point to 4% to 4-1/4%, and stated that inflation remains elevated.",
+          "source": 7
+        },
+        {
+          "fact": "On 17 Dec 2026 the BoE held Bank Rate at 4% by a 5-4 vote, with the minutes saying a further increase as soon as February is possible.",
+          "source": 5
+        },
+        {
+          "fact": "On 18 Dec 2026 FXStreet reported GBP/USD back below 1.2800, about half a cent above a 20-month low, and said Thursday's (17 Dec) low was just above 1.2700.",
+          "source": 9
+        },
+        {
+          "fact": "The latest Bank of England daily spot observation on the Database is for 18 Dec 2026, at 0.7827 GBP per US$1, which converts to about 1.2777 USD per GBP (my calculation: 1 / 0.7827).",
+          "source": 10
+        },
+        {
+          "fact": "The Bank of England Database shows no rows for 10 to 21 Dec 2026 on the rates page, so it gives no official GBP/USD value for 19, 20 or 21 Dec.",
+          "source": 10
+        },
+        {
+          "fact": "The ONS inflation page lists the next UK CPI release (December 2026 data) for 20 January 2027, and the November 2026 CPI was released on 16 December 2026.",
+          "source": 11
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 8,
+      "resolution": {
+        "criteria": "Yes if the Investing.com hourly GBP/USD candle low (\"L\") for any candle on or before 2026-12-31 (ET) is at or below 1.25; otherwise No.\nA candle is final once the next candle appears; the last trading day's final candle is final at the 5 PM ET Friday close; a candle starting 11 PM ET counts as that date.",
+        "current_status": "Latest print seen on the Investing.com chart: 1.2776 at 05:11:30 on 2026-12-21 (time zone not shown), daily range 1.2758-1.2794.\nLatest Bank of England official observation: 1.2777 for 18 Dec 2026.",
+        "edge_cases": [
+          "Investing.com does not state the time zone of the chart's 05:11:30 timestamp, and the 'L' figure is a streaming-chart value whose methodology is not published on the page, so the exact hourly low used for resolution cannot be verified from the page t",
+          "The 'L' figure is the hourly candle low on Investing.com's own feed, not the Bank of England or another provider's rate; a print at or below 1.25 on another feed does not count, and a print of exactly 1.25 counts as Yes (equal or below).",
+          "Finalization: a candle counts only after the next candle appears, so a low touched in the last hour of 2026-12-31 may be ambiguous unless the candle after it is visible; the 5 PM ET close rule for the last trading day decides this.",
+          "Date boundaries: a candle starting at 11:00 PM ET on a date belongs to that date, so candles from 2026-12-31 late evening ET fall within the window while candles starting on 2027-01-01 ET do not."
+        ],
+        "settling_source": "Investing.com GBP/USD Streaming Chart, the \"L\" figure at the top of https://www.investing.com/currencies/gbp-usd-chart (hourly candle low), per the question's own terms"
+      },
+      "uncertainties": [
+        "I could not open any GBP/USD news dated 14-21 Dec 2026; the search results for the last week were older articles, so the drivers of the pair's move since 11 Dec are unverified.",
+        "The BoE's Dec 2026 page has a related guidance line ('a further increase as soon as February is possible') that I could only see in a fetch summary, not as a verified quote, so I have not relied on it.",
+        "The Investing.com chart's 'L' figure has no published methodology or time zone, so the exact hourly low that would resolve the question cannot be verified from the sources here.",
+        "The BoE 2027 dates page is a flattened table in the fetch, so which date belongs to the announcement column and which to the Monetary Policy Report column is inferred from duplicate entries and not confirmed.",
+        "I did not find a UK or US CPI, payrolls or GDP release date between 21 and 31 Dec 2026 in any primary schedule I could open, so the data calendar for the final days of the window is unknown.",
+        "The FXStreet 1.2700 low (17 Dec) is about 1.6% above 1.25 and comes from a non-primary feed; it conflicts with the Investing.com daily low of 1.2758 on 21 Dec and with the BoE 18 Dec print of 1.2777, so the true price path from 12 to 21 Dec is not settled."
+      ]
+    },
+    "polymarket-3088911": {
+      "against": "The evidence for Yes rests on the rate of large California events and on USGS forecasts, not on any pending event.\nThe USGS FAQ, citing UCERF3, gives 60% for an M6.7+ in the Los Angeles region and 72% for the Bay Area over 30 years (undated FAQ).\nThose figures are for M6.7+, a lower bar than M7.0, so they overstate the M7.0 chance.\nThe 2024 offshore Cape Mendocino M7.0 (2024-12-05) shows that California's offshore territory has produced an M7.0 in the recent past, and the Manhattan Beach M5.0 sequence of late November 2026 shows that activity is not quiet.\nNeither fact implies an M7 is due in the roughly ten days left in 2026.",
+      "base_rate": "Reference class: M7.0+ earthquakes with a USGS epicenter in California, per calendar year.\nVerified so far from pages I could open: 1906 San Francisco (M 7.9, USGS) and 1952 Kern County (red tier, M 7.5 or greater, SCEDC).\nPeriod covered: 1900 to 2026, about 127 years.\nThe count is incomplete and unverified.\nSearch snippets (not opened pages) name further candidates: 1922 offshore Eureka (7.3), 1940 Imperial Valley (about 7.0), 1991 Honeydew (7.0), 1992 Cape Mendocino (7.2), 1992 Landers (7.3), 1994 offshore Cape Mendocino (7.0), 2019 Ridgecrest (7.1), 2024 offshore Cape Mendocino (7.0).\nThose",
+      "different_now": "Nothing in the sources read points to a pending California M7 event.\nThe window left is 2026-12-21 to 2026-12-31 23:59:59 ET, about ten days, and USGS publishes no schedule for earthquakes, so the only fixed dates are the deadline and the USGS review lag after it.\nThe latest feeds show no California M6+ in the past month, which is an absence of observed activity rather than a signal either way: a M7 could occur at any time and is not forecastable from these pages.\nThe main case-specific issue is that the Manhattan Beach M5.0 sequence (late November) is the largest recent California activity se",
+      "facts": [
+        {
+          "fact": "The USGS Lists, Maps, and Statistics page directs users to the Earthquake Catalog Search to find earthquakes near a location; it shows no 2026 California value and no page date.",
+          "source": 0
+        },
+        {
+          "fact": "The USGS Significant Earthquakes 2026 page states that events with significance above 600 appear on the list; the fetched text contained no event rows, so no 2026 California M7+ event was identified from it.",
+          "source": 1
+        },
+        {
+          "fact": "The USGS Search Earthquake Catalog returned only the blank search form when opened, with results limited to 20,000 events per search; no 2026 California M7+ result was retrieved.",
+          "source": 2
+        },
+        {
+          "fact": "The USGS event page lists the 1906 San Andreas fault earthquake at M 7.9 (April 18, 1906).",
+          "source": 3
+        },
+        {
+          "fact": "The SCEDC chronological list colors its largest entries red for magnitude 7.5 and greater, and the red entries include the 1857 Fort Tejon, 1872 Owens Valley and 1952 Kern County earthquakes.",
+          "source": 4
+        },
+        {
+          "fact": "The SCEDC list is a selection of significant events, not a complete catalog of California earthquakes.",
+          "source": 4
+        },
+        {
+          "fact": "The USGS significant-earthquakes past-month feed, generated 2026-12-21 10:15:14 UTC, lists 22 events and, per the subagent's reading of the feed, none in California or offshore California at M7.0 or above.",
+          "source": 7
+        },
+        {
+          "fact": "The largest California entry in that same feed as of 2026-12-21 is an M5.01 event 5 km SW of Manhattan Beach, CA, at 2026-11-28 17:30:29 UTC; no California M6.0+ event appears in it.",
+          "source": 7
+        },
+        {
+          "fact": "The USGS M4.5+ past-month feed, generated 2026-12-21 10:15:22 UTC, lists 497 events; only about the first 40,000 of roughly 349,000 characters were read, covering roughly 2026-12-01 to 2026-12-21, and no California event appeared in that portion.",
+          "source": 8
+        },
+        {
+          "fact": "The USGS 2026 significant-earthquakes page states that any event with significance above 600 appears on the list, but the text read showed no 2026 event rows, so it gives no 2026 California M7+ result.",
+          "source": 1
+        },
+        {
+          "fact": "A search summary (page not opened) reported that the largest California quake in December 2026 was M3.7 near Hermosa Beach on 2026-12-07 and that more than 200 aftershocks followed the M5.0 offshore Los Angeles event of 2026-11-28.",
+          "source": 9
+        },
+        {
+          "fact": "The USGS FAQ, citing UCERF3, gives a 60% chance of a magnitude 6.7 or larger earthquake in the Los Angeles region within 30 years, and 72% for the San Francisco Bay Area (the FAQ carries no visible date in the text read).",
+          "source": 10
+        },
+        {
+          "fact": "The USGS catalog lists an M 7.0 offshore Cape Mendocino, California earthquake on 2024-12-05 at 18:44:21 UTC, about 40.37\u00b0N, 125.02\u00b0W, which is the most recent California M7.0 in the reference set (seen in a search snippet of the event page; the page itself was not readable).",
+          "source": 11
+        },
+        {
+          "fact": "A USGS event query for 2026-01-01 through 2026-12-21, with a box of latitude 32 to 42.1 and longitude -124.5 to -114 and a magnitude floor of 6.0, returned zero events; the response's generated timestamp (1797848288000 ms) falls on about 2026-12-21 UTC.",
+          "source": 12
+        },
+        {
+          "fact": "ABC7 reported on 2026-06-25 that a quake of 5.6 (preliminary magnitude) struck on Wednesday morning, about 7 miles northwest of Willits in Mendocino County, with the quake most likely on 2026-06-24 (an inference from the article's Wednesday wording), at 8:10 a.m.\nPT and about 5 miles deep.",
+          "source": 13
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 8,
+      "resolution": {
+        "criteria": "Yes if USGS reports at least one Mw 7.0+ earthquake with an epicenter inside California (including offshore territorial waters, and border events whose USGS epicenter falls inside California) occurring by 2026-12-31 23:59:59 ET; USGS final reviewed magnitude governs; any mainshock, aftershock or foreshock qualifies; otherwise No.",
+        "current_status": "Not determined.\nAs of 2026-12-21, the USGS pages I could open (the lists page, the 2026 significant-earthquakes page, and the blank catalog search form) gave no 2026 California M7+ event.\nA web search returned only small California events from early July 2026 (M1.6 or below).\nNo dated official value for a 2026 California M7+ was found, so the current status is unverified.",
+        "edge_cases": [
+          "Time zone: the deadline is 11:59:59 PM ET on 2026-12-31, which is 04:59:59 UTC on 2027-01-01; an event at 2026-12-31 in UTC or Pacific time after 11:59:59 PM ET falls outside the window.",
+          "Revisions: resolution uses the USGS final reviewed magnitude, so a preliminary M7.0 later revised to 6.9 would be No, and a preliminary 6.9 revised to 7.0 would be Yes, as long as the event occurred before the deadline.",
+          "Review timing: the event must occur by the deadline, but the reviewed magnitude may be published after 2026-12-31; the rules say later review still counts.",
+          "Threshold: exactly 7.0 counts (7.0 or greater); 6.95 rounded in some reports as 7.0 does not count unless USGS lists 7.0."
+        ],
+        "settling_source": "USGS Earthquake Hazards Program event catalog (https://earthquake.usgs.gov/earthquakes/search/), with the rules and lists on https://www.usgs.gov/programs/earthquake-hazards/lists-maps-and-statistics"
+      },
+      "uncertainties": [
+        "Whether a California M7.0+ occurred from January to November 2026 is not verified: the feeds read cover only the past month and the 2026 significant page showed no rows, so the year-to-date USGS catalog search has not been run.",
+        "The M4.5+ feed (497 events) was only partly read (about 40,000 of 349,000 characters); the rest was summarized by a subagent and is unverified.",
+        "The significant-events feed was read through a subagent's report, not directly by me; the quoted feed fields are JSON fragments, not sentences.",
+        "The December Hermosa Beach and aftershock facts come from a search summary of a page I did not open.",
+        "USGS review may revise magnitudes after 2026-12-31; no revised figure for any 2026 California event was found.",
+        "The FAQ quotes are fragments of sentences, not full sentences, and the FAQ has no visible date; the 'Updated Date' noted by one reader was not verified."
+      ]
+    },
+    "polymarket-4178740": {
+      "against": "The case for Yes rests on distance and recent behavior.\nThe last print in the data (5.37% on Dec 18) is 17 basis points above 5.20%, but the series moved 6 to 8 basis points in single sessions in mid-December (5.24 on Dec 15 to 5.30 on Dec 16, 5.30 to 5.38 on Dec 17, per FRED, dated Dec 18, 2026), so a 17-basis-point decline over the roughly nine sessions left before Dec 31 is inside the recent daily range.\nThe 5.24% floor was tested and held on Dec 14 and Dec 15, 2026, so the yield has come within 4 basis points of the threshold in the past week.\nThe Dec 9 Fed decision was a hike, but the statement's only stated policy outlook is that the action 'will help support a timely return of inflation to the Committee's 2 percent goal', which does not set a path for further tightening in the window.",
+      "base_rate": "Reference class: daily 30-year constant-maturity yields in the question window (2026-09-02 to 2026-12-31).\nCount so far: 0 of 73 observed trading days (2026-09-02 to 2026-12-17) were below 5.20%; the minimum was 5.24%, reached on four dates.\nDays with no value (holidays) are excluded.\nDec 18 to Dec 31 has no data in the sources, so the count covers about 9 of the roughly 20 trading days that remain in the window's end-of-year span.\nContext outside the window: in Jan\u2013Aug 2026 the same series was below 5.20% on many days (low 4.64% on 2026-02-27), so the yield has been below 5.20% earlier this y",
+      "different_now": "The Fed raised its policy rate on 2026-12-09, to 4 to 4-1/4 percent, so the rate path is tightening rather than easing, and the 30-year sat at 5.24% to 5.38% through the first half of December.\nThe gap from the last print (5.37% on Dec 18) to 5.20% is 17 basis points, and about 8 trading days remain in the window, so a dip needs a sharp move in a few sessions; the hawkish policy stance pushes against it, and the 30-year's 5.24% low on Dec 14-15 shows it was close but did not cross.\nScheduled events before Dec 31: the December FOMC minutes, which the three-week rule points to about Dec 30 (not ",
+      "facts": [
+        {
+          "fact": "Treasury began using a monotone convex spline method for its official par yield curves on 12/6/2021, replacing the quasi-cubic Hermite spline method.",
+          "source": 0
+        },
+        {
+          "fact": "The 30 Yr par yield on Friday, Dec 18, 2026 was 5.37%, per the Treasury XML feed (the feed was read by a subagent; I did not open it myself and the figure is unverified by me).",
+          "source": 1
+        },
+        {
+          "fact": "Per the same feed, the 30 Yr values were 5.24 on Dec 14, 5.24 on Dec 15, 5.30 on Dec 16, 5.38 on Dec 17 and 5.37 on Dec 18, 2026; the lowest December 1 to 18 value was 5.24, which is not below 5.20.",
+          "source": 1
+        },
+        {
+          "fact": "The feed read covers only Dec 1 to Dec 18, 2026.\nValues for Sep 2 to Nov 30, 2026 were not retrieved, so whether any 30 Yr print in that window was below 5.20% is unknown.",
+          "source": 1
+        },
+        {
+          "fact": "The 30-year constant-maturity yield (FRED DGS30, the H.15 series) was 5.38% on 2026-12-17, the latest observation shown, up from 5.24% on 2026-12-14 and 2026-12-15.",
+          "source": 2
+        },
+        {
+          "fact": "Across the 73 trading days with a value from 2026-09-02 to 2026-12-17, the lowest 30-year yield was 5.24%, on 2026-09-04, 2026-11-25, 2026-12-14 and 2026-12-15.\nNo day in that span was below 5.20%.",
+          "source": 3
+        },
+        {
+          "fact": "The highest 30-year yield in 2026-09-02 to 2026-12-17 was 5.67%, on 2026-10-07.\nThe 30-year was 5.64% on 2026-09-30.",
+          "source": 3
+        },
+        {
+          "fact": "Between 2026-01-01 and 2026-08-31 the 30-year yield ranged from 4.64% (2026-02-27) to 5.31% (2026-08-17), so it was below 5.20% on many days before the question window opened.",
+          "source": 3
+        },
+        {
+          "fact": "The Treasury's own 2026 yield-curve page could not be read with its data: the table loads by JavaScript and the fetched copy showed only a placeholder, so the Treasury values for 2026 are taken from FRED's copy of the same H.15 series.",
+          "source": 0
+        },
+        {
+          "fact": "On 2026-12-09 the FOMC raised the federal funds target range by 1/4 point to 4 to 4-1/4 percent, by a 12-0 vote; the statement names no dissenters.",
+          "source": 4
+        },
+        {
+          "fact": "The Fed's 2026 calendar ends with the Dec 8-9 meeting and its minutes are not yet listed; the page states that minutes of regularly scheduled meetings are released three weeks after the policy decision, which points to about Dec 30, 2026 (an inference, not a published date).",
+          "source": 5
+        },
+        {
+          "fact": "The next FOMC meeting after December 2026 is Jan 26-27, 2027, outside the question window.",
+          "source": 5
+        },
+        {
+          "fact": "The Treasury 30 Yr values in the XML feed were 5.41 (Dec 1), 5.42 (Dec 2), 5.42 (Dec 3), 5.37 (Dec 4), 5.37 (Dec 7), 5.38 (Dec 8), 5.31 (Dec 9), 5.30 (Dec 10), 5.26 (Dec 11), 5.24 (Dec 14), 5.24 (Dec 15), 5.30 (Dec 16), 5.38 (Dec 17) and 5.37 (Dec 18); the lowest is 5.24, still above 5.20.",
+          "source": 1
+        },
+        {
+          "fact": "The December 2026 CPI (the next US inflation print after the Nov data) is scheduled for Wednesday, January 13, 2027 at 8:30 a.m., after the question window closes on Dec 31.",
+          "source": 6
+        },
+        {
+          "fact": "The FRED 30-year constant-maturity series shows 5.24% on 2026-12-14 and 2026-12-15, the lowest December values, and 5.30% on 2026-12-16 before 5.38% on 2026-12-17.",
+          "source": 2
+        },
+        {
+          "fact": "The FRED DGS30 page was last updated Dec 18, 2026 and lists its next scheduled release as Dec 21, 2026, so values for Dec 19 to Dec 21 were not yet on the page at the time of the fetch.",
+          "source": 2
+        },
+        {
+          "fact": "On 2026-12-09 the FOMC raised the federal funds target range by 1/4 percentage point to 4 to 4-1/4 percent by a 12-0 vote, and its statement says inflation remains elevated.",
+          "source": 4
+        },
+        {
+          "fact": "Treasury's own monthly XML for Sep 2026 to Nov 2026 (61 rows, Sep 1 to Nov 30) has no 30 Yr value below 5.20%; the lowest is 5.24% on 2026-09-04 and 2026-11-25.\nSep 2 to Nov 30 is therefore confirmed directly from Treasury, not only from FRED.",
+          "source": 7
+        },
+        {
+          "fact": "The Treasury 30 Yr value on 2026-11-25 was 5.24%, the same low as Dec 14 and 15, so the 5.20% threshold was not crossed in the Nov 25 print either.",
+          "source": 8
+        },
+        {
+          "fact": "The Treasury yield.xml feed's last row is 18-DEC-26 (30 Yr 5.37%); it has no rows for Dec 19, 20 or 21, 2026 at the time of this pass (Dec 19 and 20 are a weekend, and Dec 21 has not been published).",
+          "source": 1
+        },
+        {
+          "fact": "Across the Treasury XML data for Sep 2 to Dec 18, 2026, the 30 Yr par yield never printed below 5.20%; the lowest values were 5.24% (Sep 4, Nov 25, Dec 14, Dec 15).",
+          "source": 7
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 7,
+      "resolution": {
+        "criteria": "Yes if the Treasury 30-year par yield is lower than 5.20% for any date from Sep 2 to Dec 31, 2026; otherwise No.\nResolves on the first qualifying print or once Dec 31, 2026 data is available.\nIf no qualifying value is published and Dec 31 data is not available by Jan 14, 2027, 11:59 PM ET, it resolves No.",
+        "current_status": "Latest figure found: 30 Yr 5.37% on Dec 18, 2026 (via XML feed, relayed by subagent).\nDecember 1 to 18 low was 5.24%.\nSep 2 to Nov 30 values not checked, so the Yes condition may or may not already have been met.",
+        "edge_cases": [
+          "\"Lower than 5.20%\" is strict: a print of exactly 5.20 does not qualify.",
+          "The series is published to two decimals, so a print of 5.195 or similar is not a separate value; check the rounded figure Treasury shows.",
+          "The window starts Sep 2, 2026 and includes any date in it, so a qualifying print in early September would already resolve Yes.",
+          "Treasury publishes only on business days; weekends and federal holidays have no row, and Dec 31, 2026 is a Thursday, so the Dec 31 row should exist."
+        ],
+        "settling_source": "U.S.\nDepartment of the Treasury, Daily Treasury Par Yield Curve Rates, column \"30 Yr\": https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026"
+      },
+      "uncertainties": [
+        "Quotes were not copied: I did not open these pages myself; a fetch subagent read them and reported figures and paraphrased lines, so the quote fields are left empty and the facts should be checked on the pages.",
+        "Values for Dec 19 to Dec 21, 2026 were not retrieved; the latest value I have is 5.37% on Dec 18.",
+        "The December 8-9 minutes date is inferred from the three-week rule, not published.",
+        "The December 2026 statement's stated bias and any hike-versus-hold dissent were not confirmed beyond the 12-0 vote; the minutes would show the committee's wording.",
+        "The last two inflation prints before the December meeting (dates and levels) were not retrieved in this pass, so I could not say whether data since the last meeting moved toward or away from the hike path.",
+        "Sep 2 to Nov 30, 2026 Treasury values were not checked directly by me, so a print below 5.20 in that span (which would resolve Yes at once) is not ruled out or confirmed."
+      ]
+    },
+    "polymarket-7853102": {
+      "against": "The strongest case against a 240\u2013250T result for Dec 21\u201327 rests on the weakest-sourced figures.\nThe only week-level total on file is 182T for the week of 2026-11-09, which is below the bracket, and the 250T late-November figure is a search summary I could not open or confirm.\nThe 203T and 194T figures are headlines or snippets that may cover agentic keys only or a different scope, so they do not show a platform total in the bracket.\nHoliday-week seasonality for Dec 21\u201327 was not checked, so I have no evidence on whether that week runs above or below the late-November level.",
+      "base_rate": "Not established by counting.\nThe reference class needs a series of weekly totals from the Top Models chart, and I could not read one: the rankings pages show per-model figures and no weekly sum, and the week-selector URLs returned identical content.\nThe only primary weekly totals I found are two: 5.4T (week of 2025-12-01) and 182T (week of 2026-11-09), so the count is 2 data points, 49 weeks apart, a roughly 33.7x rise.\nThe 240\u2013250T bracket sits above the highest primary weekly figure found (182T).\nThe 182T sentence was truncated in the fetch, and the state-of-ai page was only partly read, so ",
+      "different_now": "The 240\u2013250T bracket is above the only primary weekly total on file (182T, week of 2026-11-09).\nA search summary, which I could not verify, puts the last full week of November near 250T, which would put the bracket at the current run-rate.\nThat reading would push toward the bracket, while the 182T figure pushes below it.\nThe 203T 'one week' headline may refer only to agentic keys, so it cannot be used as a platform total.\nScheduled before resolution: the Dec 21\u201327 figures keep updating until the Dec 28\u2013Jan 3 week first appears, and if that week is not shown by 11:59 PM ET on Jan 1, 2027, the t",
+      "facts": [
+        {
+          "fact": "The OpenRouter rankings page describes its leaderboards as ranked by tokens processed through the OpenRouter API across text and media modalities; the page as fetched shows no week-boundary rule and no aggregate weekly total.",
+          "source": 0
+        },
+        {
+          "fact": "The weekly-view page as fetched lists DeepSeek V4.1 Flash 1214 at rank 1 under 'Top models (weekly tokens)' at 110.1T tokens/week; this is a single model's figure, not the chart's weekly total, and no date label was visible.",
+          "source": 0
+        },
+        {
+          "fact": "The week=2026-11-29 page, fetched through the same route, shows the same description and per-model weekly figures but no date range or aggregate total.",
+          "source": 1
+        },
+        {
+          "fact": "OpenRouter processed 5.4 trillion tokens in the week of December 1, 2025.",
+          "source": 2
+        },
+        {
+          "fact": "OpenRouter processed 182 trillion tokens in the week of November 9, 2026, about 39 times the same week a year earlier (per the report's text; the fetched sentence was cut off before this clause).",
+          "source": 2
+        },
+        {
+          "fact": "OpenRouter's State of AI 2026 report covers 3.13 quadrillion tokens from December 2025 through November 2026; the page is dated December 2026 with data through 2026-11-30.",
+          "source": 2
+        },
+        {
+          "fact": "The rankings page's weekly Top Models view lists per-model weekly tokens (top entry DeepSeek V4.1 Flash 1214 at 110.1T tokens/week) and shows no overall weekly total in the text I could read.",
+          "source": 0
+        },
+        {
+          "fact": "The week=2026-11-29 and week=2026-11-15 rankings URLs returned identical content with no week dates or total, so the week parameter did not visibly change the page.",
+          "source": 1
+        },
+        {
+          "fact": "The State of AI 2026 report covers 3.13 quadrillion tokens and 209 billion requests from December 2025 through November 2026, and says agentic API keys sent 79% of tokens by November 2026, up from 19% in December 2025 (search summary only; page not opened).",
+          "source": 3
+        },
+        {
+          "fact": "On December 17, 2026 OpenRouter launched personalized 'Universe' recaps and said users sent 3.2 quadrillion tokens across 956 models and 128 providers in 2026; the announcement gives no reporting cutoff or counting method (search summary only; not opened).",
+          "source": 4
+        },
+        {
+          "fact": "OpenRouter's announcements list includes 'OpenRouter is Joining Stripe' dated November 16, 2026 (search summary only; not opened).",
+          "source": 4
+        },
+        {
+          "fact": "A search summary attributes to the State of AI 2026 page a figure of about 250 trillion tokens for the last full week of November 2026.\nI could not open the page to confirm it, and it conflicts with the 182T week of 2026-11-09 already on file.",
+          "source": 3
+        },
+        {
+          "fact": "A cached rankings snapshot for the week of 2026-11-29 shows per-model weekly figures of about 13.5T for rank 2, 12.7T for rank 3 and 10.2T for rank 4.\nThese are single-model numbers, not a weekly total (search snippet only).",
+          "source": 1
+        },
+        {
+          "fact": "A Crypto Briefing headline reports that agentic API keys used 203 trillion tokens in one week.\nThe week, the date and whether the figure covers all keys are not visible in the snippet, so it is not clearly a platform-wide weekly total (headline only).",
+          "source": 6
+        },
+        {
+          "fact": "A 2026 usage recap headline says OpenRouter processed 3.2 quadrillion tokens in 2026, up 27x (headline only; not opened).",
+          "source": 5
+        },
+        {
+          "fact": "The weekly view of the rankings page lists per-model weekly figures, with a top entry at about 22.4T tokens in one snapshot, and no aggregate weekly total was visible in the search results.",
+          "source": 7
+        },
+        {
+          "fact": "A State of AI 2026 summary attributes to the week of 2026-11-09 a platform total of 182 trillion tokens, and to the last full week of November 2026 a total of about 250 trillion tokens; both are search-summary figures, not read from the page.",
+          "source": 8
+        },
+        {
+          "fact": "A search summary reports that API keys classified as agentic used 203 trillion tokens in one week, with the week and the scope of keys not stated in the headline.",
+          "source": 6
+        },
+        {
+          "fact": "A search summary reports a 194 trillion weekly figure that circulates in a chart citing OpenRouter rankings data, posted by an investor-linked analyst on X.",
+          "source": 9
+        },
+        {
+          "fact": "OpenRouter's State of AI 2026 report, dated December 2026 with data through 2026-11-30, states that OpenRouter processed 182 trillion tokens in the week of November 9, 2026.",
+          "source": 2
+        },
+        {
+          "fact": "The same report states that 250 trillion tokens flowed through the platform in the last full week of November 2026.\nThis is OpenRouter's own figure, and it replaces the search-summary-only version of that number.",
+          "source": 2
+        },
+        {
+          "fact": "The report covers 3.13 quadrillion tokens and 209 billion requests from December 2025 through November 2026.",
+          "source": 2
+        },
+        {
+          "fact": "The OpenRouter rankings page describes its leaderboards as ranked by tokens processed through the OpenRouter API across text and media modalities.\nThe weekly view as fetched on 2026-12-21 lists per-model weekly figures (for example, 110.1T tokens/week for the top model) and shows no aggregate weekly total across all models.",
+          "source": 0
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 3,
+      "resolution": {
+        "criteria": "Total weekly tokens displayed in the Top Models chart for the week Monday 12:00 AM UTC to Sunday 11:59 PM UTC (Dec 21\u201327, 2026), read once the Dec 28\u2013Jan 3 figures first appear, or by 11:59 PM ET Jan 1, 2027 if they do not.",
+        "current_status": "Not established.\nAs of 2026-12-21 I could not read an aggregate weekly total for any week.\nFetched pages showed only per-model figures (one model at 110.1T tokens/week on the weekly view).\nSearch snippets, which I could not open and cannot quote, gave conflicting numbers across snapshots (e.g., a #2 weekly entry near 13.5T and a top entry at 22.4T), so the chart's total for any week remains unveri",
+        "edge_cases": [
+          "Week boundaries are UTC (Mon 00:00 to Sun 23:59), while the resolution deadline is stated in ET (11:59 PM ET Jan 1, 2027), so the fallback timing depends on the time zone used.",
+          "Figures keep updating until the following week's figures first appear, so the value read on Dec 28 may differ from the value read later.",
+          "If the Dec 28\u2013Jan 3 week is not shown by 11:59 PM ET Jan 1, 2027, the week's total is taken as displayed at that time, which may still be incomplete.",
+          "The question says the total is 'as displayed on the chart' including rounding; a figure shown as e.g.\n'245T' versus an exact count near 240T or 250T matters at the bracket edges."
+        ],
+        "settling_source": "OpenRouter AI Model Rankings Top Models chart, https://openrouter.ai/rankings#top-models (the question's stated resolution source is https://openrouter.ai/rankings)"
+      },
+      "uncertainties": [
+        "I could not open any page in this pass.\nThe only fetch-capable tool available here is WebSearch, which returns snippets, so every quote is empty and the facts above rest on search summaries and headlines.",
+        "The ~250T figure for the last full week of November 2026 is unverified, and it conflicts with the 182T week of 2026-11-09 on file.\nWhich of the two is the chart's aggregate total is still unknown.",
+        "The 3.13 and 3.2 quadrillion annual figures differ, and the 3.2 figure's counting method and cutoff are not stated, so the scale of recent weekly totals is still uncertain.",
+        "The rankings chart as fetched shows per-model weekly figures and no aggregate weekly total, so the total that resolves the market has not been read from the chart itself.",
+        "Whether the Dec 21\u201327 figure will be read on Dec 28 or later, and how much it will still change, is unknown.",
+        "No aggregate weekly total was read from the rankings chart itself; the chart as fetched shows only per-model figures, so the resolving number is unverified."
+      ]
+    },
+    "polymarket-7881679": {
+      "against": "The strongest case for No rests on the resolution rule, not on the question's timing.\nThe only recent extension signal opened in this pass is a US statement: on 2026-12-10 Trump said the truce would be extended, but gave no duration (Al Jazeera, 2026-12-10).\nThat is a statement by an official, which the question excludes, and it is not a MOFCOM notice.\nThe MOFCOM gazette issue opened here shows no suspension notice for the six announcements, although its page is undated and only a table of contents, so it cannot establish absence for the full period.\nBecause the question requires MOFCOM to cover all six announcements in one formal numbered notice, a partial extension, a notice that lapses into a different legal vehicle, or a delay past January 10 would resolve No.\nSearch snippets I did not open also suggest the November 2026 notice may have been issued under a different number from the 2",
+      "base_rate": "Reference class: China's own suspensions of export-control measures that carried a fixed end date, 2025-2026.\nI found two such expiries and both were extended: the October 2025 rare earth package (extended 2026-11-09, one day before the 2026-11-10 expiry) and the US gallium/germanium/antimony pause (extended 2026-11-24, three days before the 2026-11-27 expiry).\nThat is 2 of 2 in the period Nov 2025 to Dec 2026, a very small sample.\nBoth extensions came in the final days before expiry, which for the 2027-01-10 deadline would put any action in roughly early January.\nI did not open any MOFCOM pri",
+      "different_now": "Nothing in the last 7 days (2026-12-14 to 2026-12-21) was found in primary or secondary sources; the newest item found is the 2026-11-09 notice.\nCompared with the reference class, the 2026 extension was issued one day before expiry, so a comparable action would fall near 2027-01-09 to 2027-01-10, inside the window.\nPushing toward Yes: the prior two extensions in the reference class, and the reported US-China talks on extending the truce that expires 2027-01-10.\nPushing toward No: the six-announcement requirement is strict (a partial or consolidated notice does not count), the reported step-by-",
+      "facts": [
+        {
+          "fact": "On 2025-11-07 MOFCOM announced a suspension, effective immediately and until 2026-11-10, of measures in MOFCOM/GAC Announcements 55, 56, 57 and 58 of 2025 and MOFCOM Announcements 61 and 62 of 2025.",
+          "source": 1
+        },
+        {
+          "fact": "On 2026-11-09 MOFCOM and GAC extended the suspension of Announcements 55, 56, 57, 58, 61 and 62 of 2025; the suspension now runs from 2026-11-11 through 2027-01-10 (per Thomson Reuters, citing the notice; SMM also quoted the notice).",
+          "source": 0
+        },
+        {
+          "fact": "The prior suspension ran through 2026-11-10 under MOFCOM/GAC Announcement No.\n70 of 2025 (per Thomson Reuters, not verified on MOFCOM's own page).",
+          "source": 0
+        },
+        {
+          "fact": "The Thomson Reuters summary says the measures are 'paused, not repealed', and lists 2027-01-10 as the date the China and BIS suspensions end.",
+          "source": 0
+        },
+        {
+          "fact": "A Chinese-language search of MOFCOM and GAC notices found no 2026 notice extending the suspension to 2027-01-10; it reported only the 2025 Announcement No.\n70 with the 2026-11-10 end date.\nThis conflicts with the Thomson Reuters report and was not resolved.",
+          "source": 2
+        },
+        {
+          "fact": "On 2025-11-07 MOFCOM suspended the October 9, 2025 rare earth control package (Announcements 55, 56, 57, 58, 61, 62 of 2025) until 2026-11-10.",
+          "source": 1
+        },
+        {
+          "fact": "On 2026-11-09, one day before the 2026-11-10 expiry, MOFCOM and the General Administration of Customs extended the suspension of Announcements 55, 56, 57, 58, 61 and 62 of 2025 through 2027-01-10.",
+          "source": 0
+        },
+        {
+          "fact": "On 2026-11-24, three days before its 2026-11-27 expiry, MOFCOM extended by two months (to 2027-01-27) the separate pause on the US-specific gallium, germanium and antimony ban, via Announcement No.\n59 of 2026.",
+          "source": 3
+        },
+        {
+          "fact": "Thomson Reuters, dated 2026-11-09, reports that the suspension of Announcements 55, 56, 57, 58, 61 and 62 of 2025 runs from 2026-11-11 through 2027-01-10; the MOFCOM notice itself was not opened.",
+          "source": 0
+        },
+        {
+          "fact": "The MOFCOM English gazette page for Issue No.\n11 2026 (opened) lists Announcement No.\n88 of 2025, MOFCOM Announcements No.\n1 and 2 of 2026, GAC Decree No.\n281 and GAC Announcements No.\n1 and 2 of 2026, with no suspension end date and no mention of Announcements 55\u201362 of 2025, and shows no publication date.",
+          "source": 2
+        },
+        {
+          "fact": "A search snippet (not opened) reports that the suspension of the October 2025 package expires 2027-01-10, that no signed extension had been found after the Trump-Xi talks, and that China's commerce ministry said officials will keep working toward extending the trade truce due to expire 2027-01-10; the date of that statement is not shown.",
+          "source": 4
+        },
+        {
+          "fact": "The separate pause on the US-specific gallium, germanium and antimony ban runs to 2027-01-27 under MOFCOM Announcement No.\n59 of 2026, per search reporting; it is not one of the six announcements.",
+          "source": 0
+        },
+        {
+          "fact": "On 2026-12-10 Trump said the US will extend the trade truce with China, which was set to expire January 10, 2027, but gave no duration for the extension.",
+          "source": 5
+        },
+        {
+          "fact": "The MOFCOM English gazette page for Issue No.\n11 2026 (undated on the page) lists Announcement No.\n88 of 2025, MOFCOM Announcements No.\n1 and 2 of 2026, GAC Decree No.\n281 and GAC Announcements No.\n1 and 2 of 2026, and contains no suspension notice covering Announcements 55, 56, 57, 58, 61 or 62 of 2025.",
+          "source": 2
+        },
+        {
+          "fact": "SMM reported on 2026-11-09 (16:43 GMT+8) that the extension of the suspension of the six 2025 announcements was issued as MOFCOM and GACC Announcement No.\n58 of 2026, running from 2026-11-11 to 2027-01-10.\nThis settles the number conflict: the notice is No.\n58 of 2026, not a 2025 number.",
+          "source": 6
+        },
+        {
+          "fact": "The MOFCOM English gazette page for Issue No.10 2026, opened in this pass, is a table of contents with no body text.\nIt lists Announcement No.89 of 2025 and other 2025 announcements (Nos.\n262 and 263), and no suspension of Announcements 55\u201358, 61 or 62 of 2025.\nThe page shows no publication date, so it cannot show absence for any date.",
+          "source": 7
+        },
+        {
+          "fact": "Per Thomson Reuters dated 2026-11-09 (secondary; not opened in this pass), the suspension of MOFCOM/GAC Announcements 55, 56, 57, 58, 61 and 62 of 2025 runs from 2026-11-11 to 2027-01-10, and the prior suspension ran to 2026-11-10 under Announcement No.\n70 of 2025.",
+          "source": 0
+        },
+        {
+          "fact": "The MOFCOM English gazette Issue No.\n11 2026 table of contents (undated on the page) lists Announcement No.\n88 of 2025, MOFCOM Announcements No.\n1 and 2 of 2026, GAC Decree No.\n281 and GAC Announcements No.\n1 and 2 of 2026, and no suspension of Announcements 55\u201362 of 2025.\nQuotes could not be copied verbatim in this pass.",
+          "source": 2
+        },
+        {
+          "fact": "The MOFCOM English gazette Issue No.\n10 2026 table of contents (undated on the page) lists Announcement No.\n89 of 2025 and GAC/MARA Announcements No.\n262 and 263 of 2025, and no suspension of Announcements 55\u201358, 61 or 62 of 2025.\nQuotes could not be copied verbatim in this pass.",
+          "source": 7
+        },
+        {
+          "fact": "The MOFCOM cumulative 2026 Chinese gazette index, dated 2026-11-04 in its header, was read for its first 39,899 of 60,536 characters and showed no suspension of Announcements 55\u201362 of 2025; the rest was only summarised.\nThe page is dated before the 2026-11-09 extension, so it cannot show whether a later notice exists.\nQuotes could not be copied verbatim in this pass.",
+          "source": 8
+        },
+        {
+          "fact": "No primary MOFCOM or GAC notice of the 2026-11-09 extension was retrieved.\nIts announcement number is unconfirmed: a search snippet (not opened) gives 'MOFCOM and GACC Announcement No.\n58 of 2026', and this is unverified.",
+          "source": 0
+        },
+        {
+          "fact": "Pages checked this pass that did not contain the suspension notice: the MOFCOM homepage and policy index (latest items to 2026-12-19, incl.\nAnnouncement No.\n68 of 2026 dated 2026-12-14 and No.\n69 of 2026 dated 2026-12-19), and the MOFCOM bgt.mofcom.gov.cn 2026 issue 3 index dated 2026-01-13.\nTheir quotes were not captured verbatim.",
+          "source": 8
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap",
+        "primary"
+      ],
+      "primary_sources": 1,
+      "resolution": {
+        "criteria": "YES if, between market creation and 2027-01-10 23:59 ET, MOFCOM formally extends the suspension of, or otherwise revokes or postpones, all of the controls in Announcements 55, 56, 57, 58, 61 and 62 of 2025, by a formal numbered notice.\nStatements by officials do not count.\nRepeal with same-item replacement taking effect by 2027-01-10 does not count.",
+        "current_status": "As of 2026-12-21, per Thomson Reuters (2026-11-09), the suspension of all six announcements runs from 2026-11-11 to 2027-01-10.\nThe MOFCOM primary notice of the 2026 extension was not retrieved, so this status is secondary-sourced.",
+        "edge_cases": [
+          "The current suspension already expires on 2027-01-10; the question asks for an extension or revocation issued by that date, and an extension issued after 2027-01-10 would not count.",
+          "Time zone: the deadline is 2027-01-10 23:59 ET, which is 2027-01-11 04:59 UTC and 2027-01-11 12:59 Beijing time; a notice dated 2027-01-10 Beijing time is within the window.",
+          "'All' six announcements must be covered: a notice that suspends only some of 55, 56, 57, 58, 61 and 62 does not resolve Yes.",
+          "Announcement No.\n70 of 2025 is the suspension vehicle, not one of the six controls; a notice that extends No.\n70 alone may or may not be read as extending the six controls."
+        ],
+        "settling_source": "MOFCOM (Ministry of Commerce of China) and GAC numbered announcements, published at https://www.mofcom.gov.cn (policy releases) and https://english.mofcom.gov.cn; the Chinese-language primary text was not opened in this pass."
+      },
+      "uncertainties": [
+        "The MOFCOM primary notice of the 2026-11-09 extension was not retrieved; the Chinese-language primary text was not opened, and the announcement number is unconfirmed (one search snippet says No.\n58, which is itself one of the six).",
+        "No reporting from 2026-12-14 to 2026-12-21 was found; the search for recent news returned only November 2026 coverage, so any December development is unknown.",
+        "Whether a future notice would cover all six announcements, or consolidate them, is unknown; the question excludes repeal-and-replace notices taking effect by 2027-01-10.",
+        "The reported US-China talks, the 'step-by-step' two-month renewals, and the USTR comment on rare earth flows come from search snippets I did not open, and no dated primary source for them was retrieved.",
+        "The reference-class count (2 of 2) is small, and the two prior cases were both Chinese extensions issued close to expiry; whether the same pattern holds near a US-China summit or a breakdown in talks is unknown.",
+        "The MOFCOM primary notice of the 2026-11-09 extension was not opened; its announcement number is unconfirmed (a Chinese search snippet cites 2026 No.\n58, which is a different number from 2025 No.\n58 and needs checking)."
+      ],
+      "warnings": [
+        "only 1 primary source(s) with quotes (need 2): rely on the facts less than on official data"
+      ]
+    }
+  },
+  "mode": "live",
+  "model": "haiku",
+  "model_family": "claude",
+  "passes": 5,
+  "provider": "cursor",
+  "researched_at": "2026-12-21T10:19:16+00:00",
+  "researched_by": {
+    "polymarket-1335146": "claude-haiku",
+    "polymarket-1342872": "claude-haiku",
+    "polymarket-1342939": "claude-haiku",
+    "polymarket-3088911": "claude-haiku",
+    "polymarket-4178740": "claude-haiku",
+    "polymarket-7853102": "claude-haiku",
+    "polymarket-7881679": "claude-haiku"
+  },
+  "runs": 41,
+  "seconds": {
+    "polymarket-1131457": 210.4,
+    "polymarket-1335146": 206.1,
+    "polymarket-1342872": 207.8,
+    "polymarket-1342939": 239.5,
+    "polymarket-3088911": 373.2,
+    "polymarket-4178740": 264.0,
+    "polymarket-7853102": 170.6,
+    "polymarket-7881679": 308.2
+  },
+  "sources": {
+    "polymarket-1335146": [
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Get instant access to the EUR USD live chart, streaming in real time."
+        ],
+        "text": "Get instant access to the EUR USD live chart, streaming in real time.",
+        "title": "EUR USD live chart, Investing.com",
+        "url": "https://www.investing.com/currencies/eur-usd-chart",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Find the latest EUR USD news from around the world."
+        ],
+        "text": "Find the latest EUR USD news from around the world.",
+        "title": "EUR USD quotes, Investing.com",
+        "url": "https://www.investing.com/currencies/eur-usd",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "US dollar (USD), ECB euro foreign exchange reference rates",
+        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2025-12-31",
+        "quotes": [],
+        "text": "",
+        "title": "ECB euro foreign exchange reference rates, 31 December 2025 (PDF)",
+        "url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2025/12/20251231.pdf",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Poundsterlinglive: EUR/USD exchange rate history (secondary republication of ECB data)",
+        "url": "https://www.poundsterlinglive.com/data/currencies/eur-pairs/EURUSD-exchange-rate/history",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Trading News: EUR/USD holds 1.0764 above 21-month low as ECB hike to 2.75% sets up 1.0900 retest",
+        "url": "https://www.tradingnews.com/news/eur-usd-holds-10764-above-21-month-low-as-ecb-hike-to-275-sets-up-10900-usd-retest",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "ECB: Schedules for the meetings of the Governing Council and General Council and related press conferences",
+        "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-17",
+        "quotes": [],
+        "text": "",
+        "title": "ECB: Our monetary policy statement at a glance - December 2026",
+        "url": "https://www.ecb.europa.eu/press/press_conference/visual-mps/2026/html/mopo_statement_explained_december.en.html",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-09",
+        "quotes": [
+          "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent",
+          "Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal."
+        ],
+        "text": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent\nToday's policy action will help support a timely return of inflation to the Committee's 2 percent goal.",
+        "title": "investingLive: The full statement from the December 2026 Fed decision (search result, not opened)",
+        "url": "https://investinglive.com/central-banks/the-full-statement-from-the-december-2026-fed-decision/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-17",
+        "quotes": [],
+        "text": "",
+        "title": "Banque de France: ECB press release, monetary policy statement, 17 December 2026 (search result, not opened)",
+        "url": "https://www.banque-france.fr/system/files/2026-12/ecb-press-release_2026-12-17_monetary-policy-statement.pdf",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-09",
+        "quotes": [
+          "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent",
+          "The Federal Open Market Committee approved the following statement for release by a 12-0 vote:"
+        ],
+        "text": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent\nThe Federal Open Market Committee approved the following statement for release by a 12-0 vote:",
+        "title": "Federal Reserve issues FOMC statement (9 December 2026)",
+        "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-09",
+        "quotes": [],
+        "text": "",
+        "title": "Federal Reserve FOMC meeting calendars, statements, and minutes (2021-2027)",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "verified": null
+      }
+    ],
+    "polymarket-1342872": [
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Fusion Media would like to remind you that the data contained in this website is not necessarily real-time nor accurate.",
+          "The data and prices on the website are not necessarily provided by any market or exchange, but may be provided by market makers, and so prices may not be accurate",
+          "prices are indicative and not appropriate for trading purposes."
+        ],
+        "text": "Fusion Media would like to remind you that the data contained in this website is not necessarily real-time nor accurate.\nThe data and prices on the website are not necessarily provided by any market or exchange, but may be provided by market makers, and so prices may not be accurate\nprices are indicative and not appropriate for trading purposes.",
+        "title": "USD/JPY Streaming Chart - Investing.com",
+        "url": "https://www.investing.com/currencies/usd-jpy-chart",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-16",
+        "quotes": [
+          "Extending its slide since the start of December, the yen fell to below 162 per dollar on Wednesday, as the gap between Japanese and US interest rates continued to exert downward pressure on the currency.",
+          "After the yen sank below 163 per dollar in July, Japan and the US coordinated the purchase of more than 15 trillion yen (worth about $96bn) to prop up the currency."
+        ],
+        "text": "Extending its slide since the start of December, the yen fell to below 162 per dollar on Wednesday, as the gap between Japanese and US interest rates continued to exert downward pressure on the currency.\nAfter the yen sank below 163 per dollar in July, Japan and the US coordinated the purchase of more than 15 trillion yen (worth about $96bn) to prop up the currency.",
+        "title": "Japan's yen continues slide, nearing low that triggered intervention",
+        "url": "https://www.aljazeera.com/economy/2026/12/16/japans-yen-continues-slide-nearing-low-that-triggered-intervention",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-11-09",
+        "quotes": [
+          "Total amount of foreign exchange intervention operations for the period from July through September 2026:"
+        ],
+        "text": "Total amount of foreign exchange intervention operations for the period from July through September 2026:",
+        "title": "Foreign Exchange Intervention Operations (July - September 2026), Ministry of Finance Japan",
+        "url": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-11-23",
+        "quotes": [
+          "Release Date: November 23, 2026"
+        ],
+        "text": "Release Date: November 23, 2026",
+        "title": "Foreign Exchange Rates - H.10, Federal Reserve Board",
+        "url": "https://www.federalreserve.gov/releases/h10/20261123/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-15",
+        "quotes": [
+          "On Tuesday, it broke above 162.00 for the first time since late July.\nThe rise did not last, and USD/JPY is trading just below that level, about where it started.",
+          "Japan has promised to act without hesitation against a weak Yen, and USD/JPY has been above 160.00 since December 1.",
+          "Japanese Finance Minister Katayama repeated the promise on December 11 (USD/JPY is higher since)."
+        ],
+        "text": "On Tuesday, it broke above 162.00 for the first time since late July.\nThe rise did not last, and USD/JPY is trading just below that level, about where it started.\nJapan has promised to act without hesitation against a weak Yen, and USD/JPY has been above 160.00 since December 1.\nJapanese Finance Minister Katayama repeated the promise on December 11 (USD/JPY is higher since).",
+        "title": "Japanese Yen weakens again as Tokyo repeats its promise to act (FXStreet)",
+        "url": "https://www.fxstreet.com/news/japanese-yen-weakens-again-as-tokyo-repeats-its-promise-to-act-202612152306",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-18",
+        "quotes": [
+          "The Bank of Japan (BOJ) raised its benchmark interest rate by 25 basis points to 1.5% in a 7\u20132 vote."
+        ],
+        "text": "The Bank of Japan (BOJ) raised its benchmark interest rate by 25 basis points to 1.5% in a 7\u20132 vote.",
+        "title": "Bank of Japan raises interest rates to their highest level since 1995 - Yen still weak?\n(MarketPulse)",
+        "url": "https://www.marketpulse.com/markets/bank-of-japan-raises-interest-rates-to-their-highest-level-since-1995-yen-still-weak/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-04",
+        "quotes": [],
+        "text": "",
+        "title": "Headline: Japan, US send warning as USD/JPY nears 160 (Babypips)",
+        "url": "https://www.babypips.com/news/headline-japan-us-send-warning-usd-jpy-nears-160-2026-12-04",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-08-28",
+        "quotes": [
+          "Total amount of foreign exchange intervention operations for the period from July 30, 2026 through August 26, 2026",
+          "\u00a5 15,399.3 billion"
+        ],
+        "text": "Total amount of foreign exchange intervention operations for the period from July 30, 2026 through August 26, 2026\n\u00a5 15,399.3 billion",
+        "title": "Ministry of Finance Japan: Foreign Exchange Intervention Operations, monthly (through 26 Aug 2026)",
+        "url": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/monthly/20260828e.html",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-07-31",
+        "quotes": [
+          "Total amount of foreign exchange intervention operations for the period from June 29, 2026 through July 29, 2026"
+        ],
+        "text": "Total amount of foreign exchange intervention operations for the period from June 29, 2026 through July 29, 2026",
+        "title": "Ministry of Finance Japan: Foreign Exchange Intervention Operations, monthly (through 29 Jul 2026)",
+        "url": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/monthly/20260731e.html",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-14",
+        "quotes": [
+          "Release Date: December 14, 2026",
+          "Last Update: December 14, 2026."
+        ],
+        "text": "Release Date: December 14, 2026\nLast Update: December 14, 2026.",
+        "title": "Federal Reserve Board - Foreign Exchange Rates - H.10 - December 14, 2026",
+        "url": "https://www.federalreserve.gov/releases/h10/current/",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-11-30",
+        "quotes": [
+          "Total amount of foreign exchange intervention operations for the period from October 29, 2026 through November 26, 2026",
+          "\u00a5\u30000"
+        ],
+        "text": "Total amount of foreign exchange intervention operations for the period from October 29, 2026 through November 26, 2026\n\u00a5\u30000",
+        "title": "Foreign Exchange Intervention Operations (monthly release, period ending November 26, 2026)",
+        "url": "https://www.mof.go.jp/english/policy/international_policy/reference/feio/monthly/20261130e.html",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-18",
+        "quotes": [
+          "Change in the Guideline for Money Market Operations"
+        ],
+        "text": "Change in the Guideline for Money Market Operations",
+        "title": "2026 Monetary Policy Releases index - Bank of Japan",
+        "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/index.htm",
+        "verified": null
+      }
+    ],
+    "polymarket-1342939": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "GBP USD Chart Live - Investing.com",
+        "url": "https://www.investing.com/currencies/gbp-usd-chart",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "GBP to USD Historical Exchange Rate Data - Investing.com",
+        "url": "https://www.investing.com/currencies/gbp-usd-historical-data",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Data Series | Bank of England | Database (XUDLUSS, Spot exchange rate, US $ into Sterling)",
+        "url": "https://www.bankofengland.co.uk/boeapps/database/fromshowcolumns.asp?Travel=NIxAZxSUx&FromSeries=1&ToSeries=50&DAT=RNG&FD=1&FM=Jan&FY=2026&TD=21&TM=Dec&TY=2026&FNY=&CSVF=TT&html.x=66&html.y=26&SeriesCodes=XUDLUSS&UsingCodes=Y&Filter=N&title=XUDLUSS&VPD=Y",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-14",
+        "quotes": [
+          "Noon buying rates in New York City for cable transfers payable in foreign currencies.",
+          "U.S.\nDollars to One U.K.\nPound Sterling, Not Seasonally Adjusted",
+          "2026-12-11: 1.2918"
+        ],
+        "text": "Noon buying rates in New York City for cable transfers payable in foreign currencies.\nU.S.\nDollars to One U.K.\nPound Sterling, Not Seasonally Adjusted\n2026-12-11: 1.2918",
+        "title": "U.S.\nDollars to U.K.\nPound Sterling Spot Exchange Rate (DEXUSUK) | FRED | St.\nLouis Fed",
+        "url": "https://fred.stlouisfed.org/series/DEXUSUK",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-14",
+        "quotes": [
+          "(Rates in currency units per U.S.\ndollar except as noted by an asterisk)",
+          "* U.S.\ndollars per currency unit."
+        ],
+        "text": "(Rates in currency units per U.S.\ndollar except as noted by an asterisk)\n* U.S.\ndollars per currency unit.",
+        "title": "Federal Reserve Board - Foreign Exchange Rates - H.10 - December 14, 2026",
+        "url": "https://www.federalreserve.gov/releases/h10/current/",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-17",
+        "quotes": [
+          "the Monetary Policy Committee (MPC) voted by a majority of 5-4 to maintain Bank Rate at 4%.",
+          "Four members voted to increase Bank Rate by 0.25 percentage points, to 4.25%.",
+          "UK CPI inflation was 3.6% in November, and services price inflation was 3.7%, both unchanged from the previous month.",
+          "voted by a majority of 5-4 to maintain Bank Rate at 4%.",
+          "a further increase as soon as February is possible."
+        ],
+        "text": "the Monetary Policy Committee (MPC) voted by a majority of 5-4 to maintain Bank Rate at 4%.\nFour members voted to increase Bank Rate by 0.25 percentage points, to 4.25%.\nUK CPI inflation was 3.6% in November, and services price inflation was 3.7%, both unchanged from the previous month.\nvoted by a majority of 5-4 to maintain Bank Rate at 4%.\na further increase as soon as February is possible.",
+        "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
+        "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-09-17",
+        "quotes": [
+          "Published on 17 September 2026"
+        ],
+        "text": "Published on 17 September 2026",
+        "title": "Monetary Policy Committee dates for 2027",
+        "url": "https://www.bankofengland.co.uk/news/2026/september/monetary-policy-committee-dates-for-2027",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-09",
+        "quotes": [
+          "raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent.",
+          "The Federal Open Market Committee approved the following statement for release by a 12-0 vote:",
+          "December 09, 2026.",
+          "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent",
+          "Inflation remains elevated."
+        ],
+        "text": "raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent.\nThe Federal Open Market Committee approved the following statement for release by a 12-0 vote:\nDecember 09, 2026.\nThe Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent\nInflation remains elevated.",
+        "title": "Federal Reserve press release, December 9, 2026 FOMC statement",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-11-12",
+        "quotes": [
+          "The Committee plans to meet on the dates listed below to discuss monetary policy and will announce its policy decision as usual on the second day of each meeting, except the October 26-27 meeting.",
+          "That meeting will be dedicated to the discussion of broad monetary policy strategy issues:",
+          "November 12, 2026"
+        ],
+        "text": "The Committee plans to meet on the dates listed below to discuss monetary policy and will announce its policy decision as usual on the second day of each meeting, except the October 26-27 meeting.\nThat meeting will be dedicated to the discussion of broad monetary policy strategy issues:\nNovember 12, 2026",
+        "title": "Federal Reserve press release, November 12, 2026: revised tentative 2027 FOMC schedule",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-18",
+        "quotes": [
+          "GBP/USD is back below 1.2800, about half a cent above a 20-month low.",
+          "Thursday's low was just above 1.2700, almost 10 cents below the August high."
+        ],
+        "text": "GBP/USD is back below 1.2800, about half a cent above a 20-month low.\nThursday's low was just above 1.2700, almost 10 cents below the August high.",
+        "title": "Three weekly falls in a row take the pound from 1.31 to 1.28 (FXStreet)",
+        "url": "https://www.fxstreet.com/news/three-weekly-falls-in-a-row-take-the-pound-from-131-to-128-202612182230",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Sterling ...\n| 0.7827 | 0.7849 | 0.7252",
+          "$1 18 Dec 2026"
+        ],
+        "text": "Sterling ...\n| 0.7827 | 0.7849 | 0.7252\n$1 18 Dec 2026",
+        "title": "Bank of England Database: Daily spot exchange rates against US Dollars",
+        "url": "https://www.bankofengland.co.uk/boeapps/database/rates.asp?into=usd",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Next release: 20 January 2027",
+          "Release date: 16 December 2026 (Consumer price inflation, UK: November 2026)"
+        ],
+        "text": "Next release: 20 January 2027\nRelease date: 16 December 2026 (Consumer price inflation, UK: November 2026)",
+        "title": "ONS: Inflation and price indices",
+        "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/",
+        "verified": null
+      }
+    ],
+    "polymarket-3088911": [
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Use the Earthquake Catalog Search to find earthquakes within a certain distance of any location."
+        ],
+        "text": "Use the Earthquake Catalog Search to find earthquakes within a certain distance of any location.",
+        "title": "Lists, Maps, and Statistics | U.S.\nGeological Survey",
+        "url": "https://www.usgs.gov/programs/earthquake-hazards/lists-maps-and-statistics",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Any event with a significance > 600 is considered a significant event and appears on the list."
+        ],
+        "text": "Any event with a significance > 600 is considered a significant event and appears on the list.",
+        "title": "Significant Earthquakes - 2026",
+        "url": "https://earthquake.usgs.gov/earthquakes/browse/significant.php",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Search results are limited to 20,000 events."
+        ],
+        "text": "Search results are limited to 20,000 events.",
+        "title": "Search Earthquake Catalog",
+        "url": "https://earthquake.usgs.gov/earthquakes/search/",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "1906: San Andreas fault (M 7.9)"
+        ],
+        "text": "1906: San Andreas fault (M 7.9)",
+        "title": "USGS: Other notable Bay Area earthquakes (1906 event page)",
+        "url": "https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/othereqs.php",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "these are selected events and they do not represent a complete list."
+        ],
+        "text": "these are selected events and they do not represent a complete list.",
+        "title": "Caltech SCEDC: Chronological list of significant California earthquakes",
+        "url": "https://scedc.caltech.edu/significant/chron-index.html",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "California Geological Survey: California's Largest Recorded Earthquakes Since 1800, Ranked by Magnitude",
+        "url": "https://www.conservation.ca.gov/index/Pages/CA-big-quakes.aspx",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "California Geological Survey: earthquakes datatable",
+        "url": "https://conservation.ca.gov/cgs/siteassets/earthquakes-datatable.aspx",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-21",
+        "quotes": [
+          "\"title\":\"USGS Significant Earthquakes, Past Month\"",
+          "\"count\":22"
+        ],
+        "text": "\"title\":\"USGS Significant Earthquakes, Past Month\"\n\"count\":22",
+        "title": "USGS Significant Earthquakes, Past Month (GeoJSON feed)",
+        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-21",
+        "quotes": [
+          "\"title\":\"USGS Magnitude 4.5+ Earthquakes, Past Month\"",
+          "\"count\":497"
+        ],
+        "text": "\"title\":\"USGS Magnitude 4.5+ Earthquakes, Past Month\"\n\"count\":497",
+        "title": "USGS Magnitude 4.5+ Earthquakes, Past Month (GeoJSON feed)",
+        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "KTLA earthquake coverage (search result, not opened)",
+        "url": "https://ktla.com/news/earthquakes/3-4-magnitude-earthquake-shakes-the-inland-empire/amp/",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "60% that an earthquake measuring magnitude 6.7",
+          "72% that an earthquake measuring magnitude 6.7",
+          "According to information supplied in the Uniform California Earthquake Rupture Forecast 3"
+        ],
+        "text": "60% that an earthquake measuring magnitude 6.7\n72% that an earthquake measuring magnitude 6.7\nAccording to information supplied in the Uniform California Earthquake Rupture Forecast 3",
+        "title": "USGS FAQ: What is the probability that an earthquake will occur in the Los Angeles Area?\nIn the San Francisco Bay Area?",
+        "url": "https://www.usgs.gov/faqs/what-probability-earthquake-will-occur-los-angeles-area-san-francisco-bay-area",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "M 7.0 - 2024 Offshore Cape Mendocino, California Earthquake (USGS event page)",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000nw7b/executive",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "USGS FDSN event query: M6.0+ events, 2026-01-01 to 2026-12-21, California box",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-01-01&endtime=2026-12-21&minlatitude=32&maxlatitude=42.1&minlongitude=-124.5&maxlongitude=-114&minmagnitude=6.0&orderby=magnitude",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-06-25",
+        "quotes": [
+          "A rural area of Northern California experienced its strongest earthquake since 1940 on Wednesday morning"
+        ],
+        "text": "A rural area of Northern California experienced its strongest earthquake since 1940 on Wednesday morning",
+        "title": "ABC7: 5.6-magnitude quake strikes near Willits, Mendocino County (USGS)",
+        "url": "https://abc7.com/post/56-magnitude-earthquake-strikes-willits-mendocino-county-northern-california-usgs-says/19372054/",
+        "verified": null
+      }
+    ],
+    "polymarket-4178740": [
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "The Treasury par yield curve is estimated daily using a monotone convex spline method.",
+          "On 12/6/2021, Treasury began using a monotone convex spline (MC) method for deriving its official par yield curves and discontinued the use of the quasi-cubic Hermite spline (HS) methodology.",
+          "Loading selected Treasury rates."
+        ],
+        "text": "The Treasury par yield curve is estimated daily using a monotone convex spline method.\nOn 12/6/2021, Treasury began using a monotone convex spline (MC) method for deriving its official par yield curves and discontinued the use of the quasi-cubic Hermite spline (HS) methodology.\nLoading selected Treasury rates.",
+        "title": "Daily Treasury Par Yield Curve Rates, 2026 (TextView), U.S.\nTreasury",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "<BID_CURVE_DATE>18-DEC-26</BID_CURVE_DATE>",
+          "<BC_30YEAR>5.41</BC_30YEAR>"
+        ],
+        "text": "<BID_CURVE_DATE>18-DEC-26</BID_CURVE_DATE>\n<BC_30YEAR>5.41</BC_30YEAR>",
+        "title": "Treasury daily yield curve XML feed (linked from Treasury Interest Rate XML files page)",
+        "url": "https://home.treasury.gov/sites/default/files/interest-rates/yield.xml",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-18",
+        "quotes": [
+          "2026-12-17: 5.38 | Percent, Not Seasonally Adjusted | Daily",
+          "Updated: Dec 18, 2026 3:16 PM CST"
+        ],
+        "text": "2026-12-17: 5.38 | Percent, Not Seasonally Adjusted | Daily\nUpdated: Dec 18, 2026 3:16 PM CST",
+        "title": "Market Yield on U.S.\nTreasury Securities at 30-Year Constant Maturity, Quoted on an Investment Basis (DGS30), FRED",
+        "url": "https://fred.stlouisfed.org/series/DGS30",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-18",
+        "quotes": [
+          "Table Data - Market Yield on U.S.\nTreasury Securities at 30-Year Constant Maturity, Quoted on an Investment Basis"
+        ],
+        "text": "Table Data - Market Yield on U.S.\nTreasury Securities at 30-Year Constant Maturity, Quoted on an Investment Basis",
+        "title": "DGS30 full observation table, FRED",
+        "url": "https://fred.stlouisfed.org/data/DGS30",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-09",
+        "quotes": [
+          "Inflation remains elevated.",
+          "Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal."
+        ],
+        "text": "Inflation remains elevated.\nToday's policy action will help support a timely return of inflation to the Committee's 2 percent goal.",
+        "title": "Federal Reserve press release, FOMC statement, December 9, 2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-09",
+        "quotes": [],
+        "text": "",
+        "title": "Federal Reserve: Meeting calendars, statements, and minutes (2021-2027)",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-09",
+        "quotes": [],
+        "text": "",
+        "title": "BLS release schedule, January 2027",
+        "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "<d:NEW_DATE m:type=\"Edm.DateTime\">2026-09-04T00:00:00</d:NEW_DATE>",
+          "<d:BC_30YEAR m:type=\"Edm.Double\">5.24</d:BC_30YEAR>"
+        ],
+        "text": "<d:NEW_DATE m:type=\"Edm.DateTime\">2026-09-04T00:00:00</d:NEW_DATE>\n<d:BC_30YEAR m:type=\"Edm.Double\">5.24</d:BC_30YEAR>",
+        "title": "Treasury daily yield curve XML, September 2026",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202609",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "<d:NEW_DATE m:type=\"Edm.DateTime\">2026-11-25T00:00:00</d:NEW_DATE>",
+          "<d:BC_30YEAR m:type=\"Edm.Double\">5.24</d:BC_30YEAR>"
+        ],
+        "text": "<d:NEW_DATE m:type=\"Edm.DateTime\">2026-11-25T00:00:00</d:NEW_DATE>\n<d:BC_30YEAR m:type=\"Edm.Double\">5.24</d:BC_30YEAR>",
+        "title": "Treasury daily yield curve XML, November 2026",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202611",
+        "verified": null
+      }
+    ],
+    "polymarket-7853102": [
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "LLM leaderboards by real-world usage, ranked by tokens processed through the OpenRouter API across text and media modalities.",
+          "Top models (weekly tokens)",
+          "DeepSeek V4.1 Flash 1214 \u2014 110.1T tokens/week"
+        ],
+        "text": "LLM leaderboards by real-world usage, ranked by tokens processed through the OpenRouter API across text and media modalities.\nTop models (weekly tokens)\nDeepSeek V4.1 Flash 1214 \u2014 110.1T tokens/week",
+        "title": "OpenRouter AI Model Rankings (weekly view)",
+        "url": "https://openrouter.ai/rankings?view=week",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "LLM leaderboards by real-world usage, ranked by tokens processed through the OpenRouter API across text and media modalities.",
+          "Top models (weekly tokens)"
+        ],
+        "text": "LLM leaderboards by real-world usage, ranked by tokens processed through the OpenRouter API across text and media modalities.\nTop models (weekly tokens)",
+        "title": "OpenRouter AI Model Rankings (week of 2026-11-29)",
+        "url": "https://openrouter.ai/rankings?week=2026-11-29",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "This report covers 3.13 quadrillion tokens and 209 billion requests from December 2025 through November 2026.",
+          "In the week of December 1, 2025, OpenRouter processed 5.4 trillion tokens",
+          "In the week of November 9, OpenRouter processed 182 trillion tokens",
+          "In the week of November 9, OpenRouter processed 182 trillion tokens, about 39 times as many as in the same week a year earlier.",
+          "In the last full week of November 2026, 250 trillion tokens flowed through the platform."
+        ],
+        "text": "This report covers 3.13 quadrillion tokens and 209 billion requests from December 2025 through November 2026.\nIn the week of December 1, 2025, OpenRouter processed 5.4 trillion tokens\nIn the week of November 9, OpenRouter processed 182 trillion tokens\nIn the week of November 9, OpenRouter processed 182 trillion tokens, about 39 times as many as in the same week a year earlier.\nIn the last full week of November 2026, 250 trillion tokens flowed through the platform.",
+        "title": "State of AI, 2026 (OpenRouter)",
+        "url": "https://openrouter.ai/state-of-ai/2026",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "State of AI 2026 (OpenRouter, markdown)",
+        "url": "https://openrouter.ai/state-of-ai-2026.md",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "OpenRouter announcements",
+        "url": "https://openrouter.ai/announcements/all",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "OpenRouter says it processed 3.2 quadrillion AI tokens in 2026, up 27x",
+        "url": "https://cryptobriefing.com/openrouter-3-2-quadrillion-ai-tokens-2026/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "OpenRouter says agentic API keys used 203 trillion tokens in one week",
+        "url": "https://cryptobriefing.com/openrouter-agentic-api-keys-203-trillion-tokens/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "AI Model Rankings (OpenRouter)",
+        "url": "https://openrouter.ai/rankings",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-01",
+        "quotes": [],
+        "text": "",
+        "title": "State of AI, 2026 (OpenRouter)",
+        "url": "https://openrouter.ai/state-of-ai",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "OpenRouter's staggering token chart is the AI bubble debate in a single image",
+        "url": "https://the-decoder.com/openrouters-staggering-token-chart-is-the-ai-bubble-debate-in-a-single-image/",
+        "verified": null
+      }
+    ],
+    "polymarket-7881679": [
+      {
+        "primary": false,
+        "published": "2026-11-09",
+        "quotes": [
+          "extended the suspension of Announcements 55, 56, 57, 58, 61 and 62 of 2025",
+          "now stay suspended from November 11, 2026, through January 10, 2027",
+          "now stay suspended from November 11, 2026, through January 10, 2027.",
+          "Date of publication: November 9, 2026."
+        ],
+        "text": "extended the suspension of Announcements 55, 56, 57, 58, 61 and 62 of 2025\nnow stay suspended from November 11, 2026, through January 10, 2027\nnow stay suspended from November 11, 2026, through January 10, 2027.\nDate of publication: November 9, 2026.",
+        "title": "China extends suspension of rare earth export controls through January 10, 2027",
+        "url": "https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/november-9th/china-extends-rare-earth-export-controls-2027",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2025-11-07",
+        "quotes": [
+          "the suspension effective immediately and set to remain in place until November 10, 2026",
+          "the suspension effective immediately and set to remain in place until November 10, 2026.",
+          "The suspension applies to measures released over six specific announcements"
+        ],
+        "text": "the suspension effective immediately and set to remain in place until November 10, 2026\nthe suspension effective immediately and set to remain in place until November 10, 2026.\nThe suspension applies to measures released over six specific announcements",
+        "title": "China suspends some export control measures announced on October 9",
+        "url": "https://news.cgtn.com/news/2025-11-07/China-suspends-some-export-control-measures-announced-on-October-9-1I78T3RbxPa/p.html",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "China Foreign Trade and Economic Cooperation Gazette [Issue No.11 2026]",
+        "url": "https://english.mofcom.gov.cn/Policies/Gazette/art/2026/art_fd09a549645f4ac68348534dd06520f3.html",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-02-21",
+        "quotes": [
+          "China will keep its broadest set of rare earth and battery-material export controls on hold until Jan.\n10, 2027.",
+          "On Nov.\n24, 2026, MOFCOM extended the suspension by two months, from Nov.\n28 to Jan.\n27, 2027, in Announcement No.\n59 of 2026 (in Chinese)."
+        ],
+        "text": "China will keep its broadest set of rare earth and battery-material export controls on hold until Jan.\n10, 2027.\nOn Nov.\n24, 2026, MOFCOM extended the suspension by two months, from Nov.\n28 to Jan.\n27, 2027, in Announcement No.\n59 of 2026 (in Chinese).",
+        "title": "China's critical minerals export (Skillings)",
+        "url": "https://www.skillings.net/chinas-critical-minerals-export/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Countdown to January 10: China's Rare Earth Export Control Cliff Meets Washington's Magnet Ban",
+        "url": "https://www.reetracker.com/policy/china-export-control-truce-expiry-jan-2027",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-10",
+        "quotes": [
+          "The United States will extend a key trade agreement with China that was set to expire January 10, leaving in place an understanding over tariffs",
+          "Trump did not give any details on how long the truce will be extended for."
+        ],
+        "text": "The United States will extend a key trade agreement with China that was set to expire January 10, leaving in place an understanding over tariffs\nTrump did not give any details on how long the truce will be extended for.",
+        "title": "Trump says US will extend trade truce with China",
+        "url": "https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-09",
+        "quotes": [
+          "Published: Nov 09, 2026 16:43 (GMT+8)",
+          "Announcement No.\n58 of 2026 announces the decision to continue suspending the implementation",
+          "Upon approval, from November 11, 2026 to January 10, 2027, MOFCOM and GACC Announcements No.\n55, 56, 57, and 58 of 2025,"
+        ],
+        "text": "Published: Nov 09, 2026 16:43 (GMT+8)\nAnnouncement No.\n58 of 2026 announces the decision to continue suspending the implementation\nUpon approval, from November 11, 2026 to January 10, 2027, MOFCOM and GACC Announcements No.\n55, 56, 57, and 58 of 2025,",
+        "title": "China Extends Suspension of Rare Earth Export Controls Until January 2027 (SMM)",
+        "url": "https://news.metal.com/newscontent/CNTOCBN4QTSC2L3BEOVBYILPAZVOOIHVV6INVPY-china-extends-suspension-of-additional-rare-earth-export-controls-until-january-2027",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "China Foreign Trade and Economic Cooperation Gazette [Issue No.10 2026]",
+          "Announcement No.89, 2025 of the Ministry of Commerce and the General Administration of Customs"
+        ],
+        "text": "China Foreign Trade and Economic Cooperation Gazette [Issue No.10 2026]\nAnnouncement No.89, 2025 of the Ministry of Commerce and the General Administration of Customs",
+        "title": "China Foreign Trade and Economic Cooperation Gazette, Issue No.10 2026 (MOFCOM English)",
+        "url": "https://english.mofcom.gov.cn/Policies/Gazette/art/2026/art_17d7dd78eea644db909d1b9bf7301a79.html",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-11-04",
+        "quotes": [],
+        "text": "",
+        "title": "2026\u5e74\u300a\u4e2d\u56fd\u5bf9\u5916\u7ecf\u6d4e\u8d38\u6613\u6587\u544a\u300b\u603b\u76ee\u5f55 (MOFCOM cumulative 2026 gazette index, Chinese)",
+        "url": "https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2026/art_4a5e33e4205a48039dbe2562f21af7e3.html",
+        "verified": null
+      }
+    ]
+  }
+}
