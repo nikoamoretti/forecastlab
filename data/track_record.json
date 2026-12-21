@@ -38187,7 +38187,8 @@
       "own_from": "2026-11-23",
       "promoted": [],
       "second_look_from": "2026-12-07",
-      "second_look_gap": 0.2
+      "second_look_gap": 0.2,
+      "tech_first_forecast_from": "2026-12-22"
     },
     "cancelled": 1,
     "coin_flip_brier": 0.25,
@@ -38341,22 +38342,30 @@
         {
           "date": "2026-12-14",
           "label": "Live crypto prices"
+        },
+        {
+          "date": "2026-12-22",
+          "label": "No forecast without an opened page"
+        },
+        {
+          "date": "2026-12-22",
+          "label": "Tech keeps Claude\u2019s first forecast"
         }
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.20156449704142013,
-          "market": 0.17202110698224854,
-          "ours": 0.1945634016108876,
-          "questions": 169
+          "claude": 0.21421214953271028,
+          "market": 0.17305268224299064,
+          "ours": 0.2056785046728972,
+          "questions": 107
         },
         "before": {
-          "claude": 0.20093849765258218,
-          "market": 0.1530639561971831,
-          "ours": 0.2031644366197183,
-          "questions": 213
+          "claude": 0.19615854545454547,
+          "market": 0.15693655545454546,
+          "ours": 0.19690050862632727,
+          "questions": 275
         },
-        "date": "2026-11-06"
+        "date": "2026-11-23"
       },
       "weeks": [
         {
@@ -38460,6 +38469,7 @@
         }
       ]
     },
+    "research_models": [],
     "resolved": 419,
     "right": 287,
     "second_look_check": {
