@@ -33,8 +33,9 @@ def entry_name(entry: dict[str, Any]) -> str:
 
 def entry_user_id(entry: dict[str, Any]) -> int | None:
     user = entry.get("user")
-    if isinstance(user, dict) and isinstance(user.get("id"), int):
-        return user["id"]
+    found = user.get("id") if isinstance(user, dict) else None
+    if isinstance(found, int):
+        return found
     value = entry.get("user_id")
     return value if isinstance(value, int) else None
 
@@ -110,7 +111,7 @@ def question_line(post: dict[str, Any]) -> str | None:
     )
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0912, PLR0915
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tournament", action="append", help="tournament id or slug (repeatable)")
     args = parser.parse_args(argv)

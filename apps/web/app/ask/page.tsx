@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { api } from "@/lib/api";
+import { api, errorText } from "@/lib/api";
 import { shortDate } from "@/lib/trackRecord";
 
 type Request = { id: string; text: string; asked_at: string; status: "waiting" | "answered"; answered_at?: string };
@@ -26,13 +26,13 @@ export default function AskPage() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
-  const load = () => api<Request[]>("/api/question-requests").then(setRequests).catch(e => setError(e.message));
-  useEffect(() => { load(); }, []);
+  const load = () => api<Request[]>("/api/question-requests").then(setRequests).catch((e: unknown) => setError(errorText(e)));
+  useEffect(() => { void load(); }, []);
   const waiting = (requests || []).filter(r => r.status === "waiting");
   const answered = (requests || []).filter(r => r.status === "answered");
   const tooShort = text.trim().length < 10;
 
-  async function submit(event: React.FormEvent) {
+  async function submit(event: React.SyntheticEvent) {
     event.preventDefault();
     setBusy(true); setError(""); setNotice("");
     try {

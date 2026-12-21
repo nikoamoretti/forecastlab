@@ -70,14 +70,14 @@ def fit_learned_model(rows: list[Row]) -> LearnedFit:
     topics = sorted({topic for _, _, topic, _ in rows})
     prior = [0.0, 1.0] + [0.0] * len(topics)
     data: list[tuple[list[float], float]] = []
-    for market, claude, topic, outcome in rows:
-        features = [1.0, _logit(market)] + [0.0] * len(topics)
-        features[2 + topics.index(topic)] = _logit(claude) - _logit(market)
-        data.append((features, float(outcome)))
+    for market, claude, topic, result in rows:
+        row = [1.0, _logit(market)] + [0.0] * len(topics)
+        row[2 + topics.index(topic)] = _logit(claude) - _logit(market)
+        data.append((row, float(result)))
     size = len(prior)
 
     def objective(knobs: list[float]) -> float:
-        total = -0.5 * SHRINKAGE * sum((knob - start) ** 2 for knob, start in zip(knobs, prior, strict=True))
+        total: float = -0.5 * SHRINKAGE * sum((knob - start) ** 2 for knob, start in zip(knobs, prior, strict=True))
         for features, outcome in data:
             z = sum(knob * feature for knob, feature in zip(knobs, features, strict=True))
             total += outcome * z - (math.log1p(math.exp(z)) if z < 30 else z)
@@ -86,7 +86,7 @@ def fit_learned_model(rows: list[Row]) -> LearnedFit:
     knobs = prior[:]
     for _ in range(100):  # Newton's method on a concave function, with step halving as a safeguard
         gradient = [-SHRINKAGE * (knob - start) for knob, start in zip(knobs, prior, strict=True)]
-        hessian = [[SHRINKAGE if i == j else 0.0 for j in range(size)] for i in range(size)]
+        hessian: list[list[float]] = [[SHRINKAGE if i == j else 0.0 for j in range(size)] for i in range(size)]
         for features, outcome in data:
             p = _sigmoid(sum(knob * feature for knob, feature in zip(knobs, features, strict=True)))
             spread = p * (1 - p)

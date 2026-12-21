@@ -32,8 +32,7 @@ from zoneinfo import ZoneInfo
 from forecastlab.macro import SERIES, MacroDataError, MacroSpec, parse_fred_csv
 from forecastlab.timeutil import as_utc, utcnow
 from forecastlab_api import official_fred_outcomes
-from forecastlab_api.official_fred_outcomes import ALFRED_GRAPH_CSV, NOT_READY
-from forecastlab_api.official_macro_outcomes import OfficialMacroOutcomeError
+from forecastlab_api.official_fred_outcomes import ALFRED_GRAPH_CSV, NOT_READY, OfficialMacroOutcomeError
 
 SCORING_VERSION = "prospective_artifact_scoring_v1"
 # Optional post-freeze forecasts by methods outside the frozen manifest, e.g.

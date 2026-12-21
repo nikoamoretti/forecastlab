@@ -52,21 +52,11 @@ jobs:
         with:
           node-version: '24'
       - run: uv sync --frozen
-      - name: Install PostgreSQL 18 backup client
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-common
-          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client-18
-          echo /usr/lib/postgresql/18/bin >> "$GITHUB_PATH"
-      - name: Pause, drain, snapshot, migrate, stage, check and promote
+      - name: Upload, stage, check and promote
         run: uv run python -m scripts.release_cloud
         env:
           FORECASTLAB_API_VERCEL_TOKEN: ${{ secrets.FORECASTLAB_API_VERCEL_TOKEN }}
           FORECASTLAB_WEB_VERCEL_TOKEN: ${{ secrets.FORECASTLAB_WEB_VERCEL_TOKEN }}
-          FORECASTLAB_RELEASE_SECRET: ${{ secrets.FORECASTLAB_INTERNAL_SECRET }}
-          FORECASTLAB_RELEASE_API: https://forecastlab-api.vercel.app
           VERCEL_ORG_ID: team_bpaUtKwQ9fN7jXrJZlx3V2dN
           FORECASTLAB_API_PROJECT_ID: prj_m4XcIxSgbxrQ1tpZ5f95DUi5Zbqf
           FORECASTLAB_WEB_PROJECT_ID: prj_ZVYlk5taMBR9jp9vC68kpCj0Vdad

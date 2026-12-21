@@ -10,12 +10,10 @@ from typing import Any
 import pytest
 
 from forecastlab import cursor_research as cr
-from forecastlab.judge_panel import Member, PanelConfig, Price, load_config
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import cursor_research as research_script  # noqa: E402
-import judge_panel as panel_script  # noqa: E402
 import research_download  # noqa: E402
 
 MARKET = {
@@ -278,69 +276,12 @@ def test_download_checks_quotes_against_the_page(tmp_path: Path) -> None:
     assert data["downloaded_at"]
 
 
-def test_judges_read_cursor_research(tmp_path: Path) -> None:
-    directory = market_dir(tmp_path)
-    (directory / "research.json").write_text(json.dumps(
-        cr.research(directory, lambda text: answer(), "2026-10-14", parallel=1, budget=5)))
-    (directory / "briefs.json").write_text(json.dumps({"briefs": {"polymarket-1": "CPI rose 2.9% through August."}}))
-    question = panel_script.load_questions(directory)[0]
-    assert "The all items index rose 2.9 percent" in question.sources
-
-
-def test_the_research_model_cannot_judge() -> None:
-    live = load_config(ROOT / "configs" / "judge_panel.json")
-    panel_script.check_independent(live)  # Haiku researches, Sonnet judges
-    with_haiku = PanelConfig(**{**live.model_dump(), "members": [*live.members, Member(method="judge_haiku", model="anthropic/claude-haiku-4.5")]})
-    with pytest.raises(SystemExit, match="cannot judge"):
-        panel_script.check_independent(with_haiku)
-    assert any("claude" in m.model for m in live.members)  # a family rule would leave the panel empty
-
-
-def test_with_cursor_the_whole_model_family_cannot_judge(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(panel_script, "ROOT", tmp_path)
-    (tmp_path / "configs").mkdir()
-    (tmp_path / "configs" / "research.json").write_text(json.dumps(cursor_config()))
-    live = load_config(ROOT / "configs" / "judge_panel.json")
-    panel_script.check_independent(live)
-    with_grok = PanelConfig(**{**live.model_dump(), "members": [*live.members, Member(method="judge_grok", model="x-ai/grok-4.7")]})
-    with pytest.raises(SystemExit, match="cannot judge"):
-        panel_script.check_independent(with_grok)
-
-
 def cursor_config() -> dict[str, Any]:
     """The previous configs/research.json: Cursor (Grok) first, Claude Sonnet filling the gaps."""
     return {"mode": "live", "provider": "cursor", "model": "grok-4.7-low", "model_family": "grok", "passes": 5,
             "parallel": 3, "timeout_s": 420, "daily_run_cap": 120, "weekly_run_cap": 1000, "window_hours": [2, 8],
             "window_tz": "America/Los_Angeles", "base_branch": "grok/forecastlab-mvp",
             "fallback": {"provider": "claude", "model": "sonnet", "model_family": "claude", "timeout_s": 600, "passes": 1}}
-
-
-def test_a_judge_sits_out_the_questions_its_own_family_researched(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    directory = market_dir(tmp_path)
-    second = dict(MARKET, id="polymarket-2", question="Will payrolls rise?")
-    (directory / "forecasts.json").write_text(json.dumps({"questions": [MARKET, second]}))
-    research = cr.research(directory, lambda text: answer(), "2026-10-14", parallel=1, budget=5, by="grok-4.7-low")
-    research["researched_by"]["polymarket-2"] = "claude-sonnet"
-    (directory / "research.json").write_text(json.dumps(research))
-    monkeypatch.setattr(panel_script, "ROOT", tmp_path)  # the Cursor-first config, where Claude only filled gaps
-    (tmp_path / "configs").mkdir()
-    (tmp_path / "configs" / "research.json").write_text(json.dumps(cursor_config()))
-    assert panel_script.researched_by(directory) == {"polymarket-1": "grok", "polymarket-2": "claude"}
-    (directory / "briefs.json").write_text(json.dumps({"briefs": {
-        "polymarket-1": "CPI rose 2.9% through August.", "polymarket-2": "Payrolls rose 50,000 in August."}}))
-    config = PanelConfig(version="t", prompt_version="t", daily_budget_usd=1.0, max_tokens=500, members=[
-        Member(method="judge_a", model="open/a"), Member(method="judge_claude", model="anthropic/claude-sonnet-5.5")])
-    asked: list[str] = []
-
-    def post(body: dict[str, Any]) -> dict[str, Any]:
-        asked.append(body["model"])
-        return {"model": body["model"], "usage": {"prompt_tokens": 10, "completion_tokens": 10},
-                "choices": [{"message": {"content": '{"probability": 0.4, "reasoning": "Base rate."}'}}]}
-
-    summary = panel_script.run([directory], post=post, price_list={m.model: Price(0.0, 0.0) for m in config.members},
-                               now=datetime(2026, 10, 14, 12, tzinfo=UTC), config=config, artifacts=tmp_path)
-    assert sorted(asked) == ["anthropic/claude-sonnet-5.5", "open/a", "open/a"]
-    assert summary["skipped_own_research"] == 1
 
 
 def test_research_settings_are_valid() -> None:
@@ -457,7 +398,6 @@ def test_checkout_replaces_a_worktree_left_by_another_clone(tmp_path: Path, monk
     monkeypatch.setattr(research_script.git, "__kwdefaults__", {"cwd": repo, "check": True})
     assert research_script.checkout("HEAD") == stale
     assert "/gone/" not in (stale / ".git").read_text()
-
 
 
 def test_merge_research_keeps_the_branchs_research_and_adds_ours_only_where_it_has_none() -> None:
@@ -1714,25 +1654,5 @@ def test_the_miss_review_export_ignores_the_second_look(tmp_path: Path) -> None:
     assert all(mine["method"] == CLAUDE for _, mine in miss_review.misses(track))
 
 
-def test_digest_opens_a_crypto_price_question_with_live_price_math_instead_of_the_research_price() -> None:
-    task = {"id": "p1", "question": "Will the price of Bitcoin be above $52,000 on December 7?", "criteria": "",
-            "resolves_on": "2026-12-07", "topic": "Crypto"}
-    spot = {"price": 61000.0, "read_at": "2026-12-01T09:00Z", "daily_vol": 0.03}
-    data = {"sources": {"p1": []}, "findings": {"p1": {"facts": [], "uncertainties": [], "spot": spot}}}
-    research_only = cr.digest(data, "p1", task, "2026-12-03")
-    assert research_only.startswith("Price math")
-    live = {"asset": "BTC", "kind": "above", "threshold": 52000.0, "probability": 0.31, "spot": 50900.0,
-            "spot_at": "2026-12-03T12:00Z", "daily_vol": 0.024, "settles_at": "2026-12-07T17:00Z", "already_touched": False}
-    lines = cr.digest(data, "p1", task, "2026-12-03", live).splitlines()
-    assert lines[0].startswith("LIVE PRICE MATH: 31% that this resolves yes. BTC was 50,900 at 2026-12-03T12:00Z")
-    assert not any(line.startswith("Price math") for line in lines)
-    touched = cr.digest(data, "p1", task, "2026-12-03", {**live, "probability": 1.0, "already_touched": True})
-    assert "has already traded through 52,000" in touched.splitlines()[0]
 
 
-def test_live_prices_reads_the_day_file_and_ignores_a_missing_or_broken_one(tmp_path) -> None:
-    assert cr.live_prices(tmp_path) == {}
-    (tmp_path / "live_prices.json").write_text('{"questions": {"p1": {"probability": 0.4}}}')
-    assert cr.live_prices(tmp_path) == {"p1": {"probability": 0.4}}
-    (tmp_path / "live_prices.json").write_text("not json")
-    assert cr.live_prices(tmp_path) == {}

@@ -17,8 +17,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from forecastlab.timeutil import utcnow
-from forecastlab_api.autopilot_models import AppSetting
 from forecastlab_api.db import get_db
+from forecastlab_api.tables import AppSetting
 
 router = APIRouter()
 PREFIX = "question_request:"
@@ -53,7 +53,7 @@ def ask(body: QuestionRequestIn, db: Session = Depends(get_db)) -> dict[str, Any
 @router.post("/api/question-requests/{request_id}/answered")
 def mark_answered(request_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
     row = _row(db, request_id)
-    item = json.loads(row.value_json) | {"status": "answered", "answered_at": utcnow().isoformat()}
+    item: dict[str, Any] = json.loads(row.value_json) | {"status": "answered", "answered_at": utcnow().isoformat()}
     row.value_json = json.dumps(item)
     db.commit()
     return item

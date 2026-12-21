@@ -1,9 +1,7 @@
 # Fast-resolving questions (FRED ICSA and DGS10)
 
 Monthly BLS questions take weeks to resolve. Two FRED-sourced indicators let a
-prospective cohort include questions that resolve within days. Autopilot,
-question suggestions and BLS release discovery are unchanged: they still select
-only the three BLS indicators (`forecastlab.macro.bls_indicators()`).
+prospective cohort include questions that resolve within days.
 
 | Indicator | FRED series | Cadence and period | Units | Lineage | Expected release |
 | --- | --- | --- | --- | --- | --- |

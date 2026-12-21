@@ -319,7 +319,7 @@ def is_post_count(question: str, rules: str, now: datetime) -> bool:
         {"question": question, "criteria": rules}, now.date().isoformat())
 
 
-def _polymarket_reject(market: dict[str, Any], price: float | None, volume: float, now: datetime,
+def _polymarket_reject(market: dict[str, Any], price: float | None, volume: float, now: datetime,  # noqa: PLR0911, PLR0913
                        floor: int = MIN_VOLUME, days: int = MAX_DAYS,
                        tags: tuple[str, ...] = ()) -> str | None:
     """The first rule a market fails (None if it passes), in the order the rule has always been applied."""
@@ -465,11 +465,6 @@ def _crowd(item: dict[str, Any], held: list[dict[str, Any]]) -> str | None:
     return None
 
 
-def _crowded(item: dict[str, Any], held: list[dict[str, Any]]) -> bool:
-    """Whether the pending questions in ``held`` already fill the cluster or asset cap around ``item``."""
-    return _crowd(item, held) is not None
-
-
 def _event_key(item: dict[str, Any]) -> str:
     """The event a question belongs to: its market page (a Polymarket event URL), also kept on recorded questions."""
     return str(item.get("market_url") or item.get("resolution_source") or "")
@@ -576,7 +571,7 @@ def _manifold_reach(stats: Stats | None, slug: str, markets: list[dict[str, Any]
         _count(stats, f"reach:{slug}:{bucket}")
 
 
-def manifold_candidates(now: datetime, fetch: Fetch = fetch_json, stats: Stats | None = None) -> list[dict[str, Any]]:
+def manifold_candidates(now: datetime, fetch: Fetch = fetch_json, stats: Stats | None = None) -> list[dict[str, Any]]:  # noqa: C901, PLR0912
     """Manifold yes/no markets that pass the rule, in the same shape as Polymarket candidates.
 
     ``stats``, if given, counts markets fetched per topic and dropped per rule without changing the result.
@@ -682,7 +677,7 @@ def kalshi_question(market: dict[str, Any]) -> str:
     return f"{title.rstrip(' ?')}: {side}?"
 
 
-def _kalshi_reject(market: dict[str, Any], now: datetime) -> tuple[str, float | None] | None:
+def _kalshi_reject(market: dict[str, Any], now: datetime) -> tuple[str, float | None] | None:  # noqa: PLR0911
     """(the first rule a market fails, price or None) or None if it passes; the price is the bid/ask midpoint."""
     if market.get("market_type") != "binary":
         return "not_binary", None
@@ -736,10 +731,10 @@ def kalshi_candidates(now: datetime, fetch: Fetch = fetch_json, stats: Stats | N
             if rejected:
                 _count(stats, f"drop:{rejected[0]}")
                 continue
-            price = _kalshi_number(market.get("yes_bid_dollars")), _kalshi_number(market.get("yes_ask_dollars"))
-            assert price[0] is not None and price[1] is not None
+            bid, ask = _kalshi_number(market.get("yes_bid_dollars")), _kalshi_number(market.get("yes_ask_dollars"))
+            assert bid is not None and ask is not None
             by_event.setdefault(event, []).append(
-                (_kalshi_number(market.get("volume_fp")) or 0.0, market, round((price[0] + price[1]) / 2, 4), tag))
+                (_kalshi_number(market.get("volume_fp")) or 0.0, market, round((bid + ask) / 2, 4), tag))
         following = str(page.get("cursor") or "")
         if not following:
             break

@@ -1,27 +1,20 @@
 """Offline tests: keyless BLS quota fallback to the FRED mirror, and the live monthly cache. HTTP is stubbed."""
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 
 import httpx
 import pytest
 
 import forecastlab.macro as macro
 from forecastlab.macro import (
-    BLS_REVISION_BASIS,
-    FRED_GRAPH_CSV,
     FRED_MIRROR_REVISION_BASIS,
     SERIES,
     LiveMonthlyCache,
     MacroDataError,
     MacroSpec,
-    bls_indicators,
-    fetch_latest_macro_snapshots,
     fetch_macro,
-    published_level_periods,
 )
-from forecastlab.macro_evidence import validate_snapshot
-from forecastlab.root_event import digest
 
 NOW = datetime(2026, 10, 3, 10, 0, tzinfo=UTC)  # 06:00 New York, before the 08:30 release time
 QUOTA = {"status": "REQUEST_NOT_PROCESSED", "responseTime": 12, "Results": {},
@@ -98,40 +91,6 @@ def _identity(snapshot) -> list[tuple]:
     return [(row.period, row.value, row.series_id, row.units, row.seasonal_adjustment) for row in snapshot.observations]
 
 
-@pytest.mark.parametrize("indicator", bls_indicators())
-def test_quota_falls_back_to_fred_mirror_with_same_window_and_normalization(indicator):
-    spec, levels = SPECS[indicator], _levels(indicator)
-    calls: list[str] = []
-    with _client(calls, bls=httpx.Response(200, json=_bls(indicator, levels))) as http:
-        direct = fetch_macro(spec, client=http)
-    assert len(calls) == 1 and direct.observations[-1].revision_basis == BLS_REVISION_BASIS
-
-    calls.clear()
-    with _client(calls, bls=httpx.Response(200, json=QUOTA), fred=_fred_ok({indicator: levels})) as http:
-        mirror = fetch_macro(spec, client=http)
-    fred_id = SERIES[indicator]["fred"]
-    # One refused BLS request, then one keyless FRED CSV over the same ten calendar years.
-    assert calls[0].startswith(macro.BLS_API_V1)
-    assert calls[1:] == [f"{FRED_GRAPH_CSV}?id={fred_id}&cosd=2017-01-01"]
-    # Same deterministic normalization: payroll changes in jobs, CPI 12-month percent rounded to 0.1.
-    assert _identity(mirror) == _identity(direct)
-    assert all(row.series_id == SERIES[indicator]["bls"] for row in mirror.observations)
-    assert {row.source_url for row in mirror.observations} == {f"https://fred.stlouisfed.org/series/{fred_id}"}
-    assert {row.revision_basis for row in mirror.observations} == {FRED_MIRROR_REVISION_BASIS}
-    assert mirror.source_lineage == "agency:bls"
-    assert mirror.raw_payload["bls_fallback_reason"] == "bls_status:REQUEST_NOT_PROCESSED"
-    assert mirror.raw_payload["bls_response"] == QUOTA
-    assert mirror.raw_payload["mirror_of"] == {"agency": "bls", "bls_series_id": SERIES[indicator]["bls"],
-                                               "fred_series_id": fred_id}
-    assert mirror.raw_hash == digest(mirror.raw_payload)
-    assert all(row.period < spec.observation_period for row in mirror.observations)
-    assert mirror.retrieved_at == NOW and all(row.available_at == NOW for row in mirror.observations)
-    if indicator == "payrolls":
-        assert mirror.observations[-1].value == 120000 and mirror.observations[-1].units == "jobs"
-    if indicator == "cpi":
-        assert mirror.observations[-1].value == round(mirror.observations[-1].value, 1)
-
-
 def test_http_429_from_bls_also_falls_back():
     calls: list[str] = []
     levels = _levels("unemployment")
@@ -185,59 +144,7 @@ def test_mirror_keeps_target_and_staleness_checks():
     assert snapshot.observations[-1].period == "2026-07"
 
 
-def test_selection_snapshots_fall_back_and_cpi_prior_year_check_reads_the_mirror():
-    from forecastlab.question_selection import ScheduledRelease, choose_questions
-
-    levels = {name: _levels(name, start=(2024, 1), end=(2026, 8)) for name in bls_indicators()}
-    calls: list[str] = []
-    with _client(calls, bls=httpx.Response(200, json=QUOTA), fred=_fred_ok(levels)) as http:
-        snapshots = fetch_latest_macro_snapshots(client=http)
-    assert len(calls) == 4 and all("cosd=2024-01-01" in url for url in calls[1:])
-    for name in bls_indicators():
-        latest = snapshots[name].observations[-1]
-        assert (latest.series_id, latest.revision_basis) == (SERIES[name]["bls"], FRED_MIRROR_REVISION_BASIS)
-        assert snapshots[name].source_lineage == "agency:bls"
-    assert "2025-09" in published_level_periods(snapshots["cpi"])
-
-    release = ScheduledRelease(family="cpi", observation_period="2026-09", release_at=datetime(2026, 10, 14, 12, 30, tzinfo=UTC),
-                               source_url="https://www.bls.gov/schedule/2026/home.htm", source_hash="a" * 64, checked_at=NOW)
-    suggestions, gaps = choose_questions([release], snapshots, now=NOW)
-    assert [item.macro.indicator for item in suggestions] == ["cpi"]
-    assert not [gap for gap in gaps if gap.startswith("cpi")]
-
-    missing = dict(levels, cpi={k: v for k, v in levels["cpi"].items() if k != "2025-09"})
-    with _client([], bls=httpx.Response(200, json=QUOTA), fred=_fred_ok(missing)) as http:
-        snapshots = fetch_latest_macro_snapshots(client=http)
-    suggestions, gaps = choose_questions([release], snapshots, now=NOW)
-    assert suggestions == [] and any("prior-year index is missing" in gap for gap in gaps)
-
-
 # --- Live monthly cache ------------------------------------------------------------------------
-
-def test_cache_reuses_one_response_per_indicator_and_keeps_point_in_time_checks(frozen_clock):
-    cache = LiveMonthlyCache()
-    calls: list[str] = []
-    payloads = {name: _bls(name, _levels(name)) for name in bls_indicators()}
-
-    def bls(request):
-        series = request.read().decode()
-        name = next(n for n in bls_indicators() if SERIES[n]["bls"] in series)
-        return httpx.Response(200, json=payloads[name])
-
-    with _client(calls, bls=bls) as http:
-        first = fetch_macro(SPECS["unemployment"], client=http, cache=cache)
-        frozen_clock["now"] = NOW + timedelta(minutes=30)
-        earlier_target = MacroSpec(indicator="unemployment", observation_period="2026-08", threshold=4.3,
-                                   release_at=datetime(2026, 9, 4, 12, 30, tzinfo=UTC))
-        second = fetch_macro(earlier_target, client=http, cache=cache)
-        fetch_macro(SPECS["payrolls"], client=http, cache=cache)
-    assert len(calls) == 2  # one per indicator
-    # The reused response keeps its original retrieval time and is re-filtered per target.
-    assert second.retrieved_at == first.retrieved_at == NOW
-    assert second.observations[-1].period == "2026-07" and first.observations[-1].period == "2026-09"
-    validate_snapshot(second, earlier_target, NOW + timedelta(minutes=30))
-    with pytest.raises(MacroDataError, match="after_cutoff"):
-        validate_snapshot(second, earlier_target, NOW - timedelta(minutes=1))
 
 
 def test_cache_stores_mirror_responses_but_never_failures(frozen_clock):
@@ -299,16 +206,3 @@ def test_historical_requests_never_use_the_cache():
     assert len(seen) == 1 and snapshot.observations[-1].value == 4.2
 
 
-def test_root_packet_names_the_mirror_and_keeps_bls_lineage():
-    from forecastlab_api.root_executor import _macro_packet
-
-    calls: list[str] = []
-    with _client(calls, bls=httpx.Response(200, json=QUOTA),
-                 fred=_fred_ok({"unemployment": _levels("unemployment")})) as http:
-        snapshot = fetch_macro(SPECS["unemployment"], client=http)
-    (item,) = _macro_packet(snapshot.model_dump(mode="json"))
-    assert item["title"] == "BLS unemployment observations (FRED mirror UNRATE)"
-    assert item["source_lineage"] == "agency:bls" and item["primary_source"]
-    assert item["url"] == "https://fred.stlouisfed.org/series/UNRATE"
-    assert item["revision_basis"] == FRED_MIRROR_REVISION_BASIS
-    assert set(item["required_sections"]) == {"current_conditions", "reference_class"}

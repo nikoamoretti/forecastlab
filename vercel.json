@@ -9,12 +9,6 @@
       "maxDuration": 600
     }
   },
-  "crons": [
-    {
-      "path": "/internal/cron",
-      "schedule": "*/15 * * * *"
-    }
-  ],
   "git": {
     "deploymentEnabled": false
   }

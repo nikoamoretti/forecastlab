@@ -15,6 +15,7 @@ import argparse
 import os
 import sys
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "packages" / "forecasting"))
@@ -32,7 +33,7 @@ from forecastlab.metaculus_bot import (  # noqa: E402
 )
 
 
-def print_details(log: dict) -> None:
+def print_details(log: dict[str, Any]) -> None:
     """One compact block per question: type, post id, title, mode, forecast, members, searches, cost, error."""
     print(
         f"open by type: {log.get('open_questions', {})} unsupported: {log.get('unsupported', {})} "
@@ -56,7 +57,7 @@ def print_details(log: dict) -> None:
         print(f"  error: {r['error'] or 'none'}")
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None) -> int:  # noqa: PLR0915
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="do everything except the forecast and comment POSTs")
     parser.add_argument(

@@ -83,7 +83,7 @@ def check_source(source: dict[str, Any], fetch: Fetch) -> dict[str, Any]:
     try:
         content_type, body, *via = fetch(source["url"])
         text = clean(page_text(str(content_type), bytes(body)))
-    except Exception as error:  # an unreadable page keeps its quotes, marked unchecked
+    except Exception as error:  # an unreadable page keeps its quotes, marked unchecked  # noqa: BLE001
         return {**source, "verified": None, "download_error": f"{type(error).__name__}: {error}"[:200]}
     if len(text) < 200:
         return {**source, "verified": None, "download_error": "no readable text on the page"}

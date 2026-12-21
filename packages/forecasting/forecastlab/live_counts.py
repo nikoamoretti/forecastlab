@@ -47,10 +47,6 @@ SUFFIX = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "billio
 NUMBER = re.compile(r"\$?\s?(\d[\d,]*(?:\.\d+)?)\s?(thousand|million|billion|trillion|k|m|b|t)?\b", re.IGNORECASE)
 
 
-def is_price_question(task: dict[str, str], today: str) -> bool:
-    return parse_price(task, today) is not None
-
-
 def parse_price(task: dict[str, str], today: str) -> Any:
     """The price_model parse of an asset-price question, or None (also None if the model cannot be imported)."""
     try:
@@ -188,7 +184,7 @@ def needs_tally(found: dict[str, Any], task: dict[str, str], today: str) -> bool
     return is_count_question(task, today) and not found.get("tally")
 
 
-def tally_block(found: dict[str, Any], task: dict[str, str], today: str) -> str:
+def tally_block(found: dict[str, Any], task: dict[str, str], today: str) -> str:  # noqa: PLR0912
     """The top-of-digest block for a count question: the running tally, a projection, and the rate each threshold needs."""
     tally = found.get("tally")
     if not tally:
@@ -295,24 +291,6 @@ def price_line(found: dict[str, Any], task: dict[str, str], today: str) -> str:
         return ""
     return (f"{PRICE_LINE}: {p:.0%}. Reference only, not the call: spot {fmt(spot['price'])} read "
             f"{spot.get('read_at') or 'at an unstated time'}, 30-day daily volatility {spot['daily_vol']:.2%}.")
-
-
-LIVE_PRICE_LINE = "LIVE PRICE MATH"
-
-
-def live_price_line(entry: dict[str, Any]) -> str:
-    """The opening line for a crypto price question priced from live hourly candles (scripts/live_prices.py)."""
-    if entry.get("already_touched"):
-        return (f"{LIVE_PRICE_LINE}: {entry['asset']} has already traded through {fmt(entry['threshold'])} inside "
-                f"this question's window (Coinbase hourly candles up to {entry['spot_at']}), so it has in effect "
-                f"resolved yes, unless the resolution rules below name a different price source that did not.")
-    return (f"{LIVE_PRICE_LINE}: {entry['probability']:.0%} that this resolves yes. {entry['asset']} was "
-            f"{fmt(entry['spot'])} at {entry['spot_at']} (Coinbase, read just before this forecast); 30-day "
-            f"volatility {entry['daily_vol']:.1%} a day; the question settles {entry['settles_at']}. Any price "
-            f"quoted in the research below may be out of date; this one is current. On 89 decided crypto price "
-            f"questions this calculation scored better than forecasts made without it (Brier 0.157 against 0.187): "
-            f"start from it, and move away only for a specific scheduled event before the deadline that price "
-            f"history cannot know about.")
 
 
 def digest_head(found: dict[str, Any], task: dict[str, str], today: str) -> list[str]:

@@ -39,7 +39,8 @@ def main(argv: list[str]) -> int:
         resolve_markets()
     except Exception as exc:  # noqa: BLE001
         print(f"market questions not checked: {type(exc).__name__}")
-    return build_track_record()
+    built: int = build_track_record()
+    return built
 
 
 if __name__ == "__main__":

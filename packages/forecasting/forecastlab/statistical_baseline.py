@@ -33,10 +33,16 @@ from collections import Counter
 from collections.abc import Callable, Iterable
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
-from typing import Any
+from typing import Any, TypedDict
 
-from forecastlab.aggregation import MAX_AGG_P, MIN_AGG_P, clip_aggregated_probability
 from forecastlab.macro import SERIES, MacroObservation, MacroSnapshot, MacroSpec
+
+MIN_AGG_P = 0.02
+MAX_AGG_P = 0.98
+
+
+def clip_aggregated_probability(probability: float) -> float:
+    return min(MAX_AGG_P, max(MIN_AGG_P, float(probability)))
 
 METHOD = "statistical_baseline_v1"
 RULE_VERSION = "statistical_baseline_rule_v1"
@@ -73,7 +79,12 @@ def point_rule(indicator: str) -> str:
     return "random_walk_last_value"
 
 
-def fred_history_options(indicator: str) -> dict[str, int]:
+class FredHistory(TypedDict, total=False):
+    fred_history_limit: int
+    fred_lookback_days: int
+
+
+def fred_history_options(indicator: str) -> FredHistory:
     """Keyword arguments for ``fetch_macro`` so FRED history covers the baseline window.
 
     The root evidence packet keeps its own capped history; only the baseline
@@ -81,11 +92,11 @@ def fred_history_options(indicator: str) -> dict[str, int]:
     """
     meta = SERIES[indicator]
     if meta["source"] != "fred":
-        return {}
+        return FredHistory()
     window = WINDOW_PERIODS[meta["cadence"]]
     # The 21-day margin covers FRED's staleness allowance (7 or 14 days).
     days = 7 * window if meta["cadence"] == "weekly" else math.ceil(window * 7 / 5)
-    return {"fred_history_limit": window, "fred_lookback_days": days + 21}
+    return FredHistory(fred_history_limit=window, fred_lookback_days=days + 21)
 
 
 def period_index(cadence: str, period: str) -> int:
@@ -352,9 +363,3 @@ def forecast_from_snapshot(spec: MacroSpec, snapshot: MacroSnapshot) -> dict[str
     return result
 
 
-def aggregation_summary(result: dict[str, Any]) -> dict[str, Any]:
-    """Compact, run-level summary stored with the ForecastVersion."""
-    keys = ("method", "rule_version", "probability", "raw_probability", "probability_rule", "probability_bounds",
-            "n", "k", "horizon", "window", "point_rule", "point_forecast", "mode", "quantiles", "interval_80",
-            "interval_90", "last_observation", "snapshot", "rationale")
-    return {key: result[key] for key in keys if key in result}

@@ -5,7 +5,7 @@ const forecasters = [
   { method: "root_event_ensemble_v1", label: "Research pipeline", about: "Three AI estimates.", forecasts: 2, resolved: 2, right: 1, wrong: 1, toss_ups: 0, brier: .24, coin_flip_brier: .25 }];
 const question = (id: string, title: string, extra: object) => ({ id, title, detail: `Exact rule for ${id}`, topic: "Jobs",
   resolves_on: "2026-10-02", status: "resolved", outcome: 1, actual: "4.2%", source_url: "https://fred.stlouisfed.org/series/UNRATE",
-  report_url: null, forecasts: [], call: null, verdict: null, ...extra });
+  forecasts: [], call: null, verdict: null, ...extra });
 
 // The "Against the market" card: one named group of scores, one row per forecaster.
 const scores = (page: Page, name: string) => page.getByRole("group", { name });
@@ -19,9 +19,9 @@ async function mockRecord(page: Page) {
       vs_market: { questions: 2, ours: .1683, market: .1518 } },
     questions: [
       question("q1", "Will unemployment come in above 4.1%?", { forecasts: [{ method: "root_event_ensemble_v1", probability: .37 }],
-        call: { method: "root_event_ensemble_v1", probability: .37 }, verdict: "wrong" }),
+        call: { method: "combined_median_v1", probability: .37 }, verdict: "wrong" }),
       question("q2", "Will the economy add more than 162,000 jobs?", { outcome: 0, actual: "+29,000 jobs",
-        forecasts: [{ method: "root_event_ensemble_v1", probability: .33 }], call: { method: "root_event_ensemble_v1", probability: .33 }, verdict: "right" }),
+        forecasts: [{ method: "root_event_ensemble_v1", probability: .33 }], call: { method: "combined_median_v1", probability: .33 }, verdict: "right" }),
       question("q3", "Will the 10-year yield on Oct 7 be above 5.28%?", { status: "pending", outcome: null, actual: null, resolves_on: "2026-10-08",
         topic: "Interest rates", call: { method: "combined_median_v1", probability: .48, members: 2 },
         forecasts: [{ method: "claude_code_forecaster_v1", probability: .56, rationale: "The yield sits just above the threshold.",
@@ -117,15 +117,13 @@ test("asking a question queues it for Claude and can be withdrawn", async ({ pag
   await expect(waiting).toHaveCount(0);
 });
 
-test("navigation keeps two main links and moves the rest under More", async ({ page }) => {
+test("navigation is two links: the track record and ask a question", async ({ page }) => {
   await mockRecord(page);
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect(nav.getByRole("link")).toHaveCount(2);
-  await nav.getByRole("button", { name: "More ▾" }).click();
-  await expect(page.getByRole("menuitem", { name: "Autopilot" })).toHaveCount(0);
-  await page.getByRole("menuitem", { name: "All runs" }).click();
-  await expect(page).toHaveURL(/\/runs$/);
+  await nav.getByRole("link", { name: "Ask a question" }).click();
+  await expect(page).toHaveURL(/\/ask$/);
 });
 
 test("the over-time section shows the share of calls right each week and the trend", async ({ page }) => {
@@ -186,7 +184,7 @@ test("a pending Kalshi question says it is waiting for Kalshi", async ({ page })
     summary: { resolved: 0, right: 0, wrong: 0, toss_ups: 0, brier: null, coin_flip_brier: .25, pending: 1, cancelled: 0, total: 1 },
     questions: [
       question("astra", "Will OpenAI release Astra 6.1 before Nov 11, 2026?", { status: "pending", outcome: null, actual: null,
-        resolves_on: "2026-11-11", source_url: "https://kalshi.com/events/KXGPT-ASTRA61", call: { method: "market_anchored_call_v1", probability: .4 },
+        resolves_on: "2026-11-11", source_url: "https://kalshi.com/events/KXGPT-ASTRA61", call: { method: "market_anchored_call_v1", probability: .4, market: .4 },
         detail: "Resolves YES if it is released before Nov 11, 2026." })] } }));
   await page.goto("/");
   await expect(page.getByRole("link", { name: /Astra 6.1/ })).toContainText("Waiting for Kalshi");
@@ -221,9 +219,9 @@ test("a question page shows Claude's raw and confidence-corrected probability on
   await page.route("**/api/track-record", route => route.fulfill({ json: { generated_on: "2026-10-31", forecasters: [...forecasters, corrected],
     summary: { resolved: 0, right: 0, wrong: 0, toss_ups: 0, brier: null, coin_flip_brier: .25, pending: 2, cancelled: 0, total: 2 },
     questions: [
-      question("fixed", "Will the corrected question resolve yes?", { ...open, call: { method: "claude_code_forecaster_v1", probability: .72 },
+      question("fixed", "Will the corrected question resolve yes?", { ...open, call: { method: "combined_median_v1", probability: .72 },
         forecasts: [claude, { method: "claude_calibrated_v1", probability: .78, raw: .72, slope: 1.17, intercept: .22, results: 52, as_of: "2026-10-31" }] }),
-      question("older", "Will the older question resolve yes?", { ...open, call: { method: "claude_code_forecaster_v1", probability: .6 },
+      question("older", "Will the older question resolve yes?", { ...open, call: { method: "combined_median_v1", probability: .6 },
         forecasts: [{ ...claude, probability: .6 }] })] } }));
   await page.goto("/q/fixed");
   await expect(page.getByText("Claude said 72%. Corrected for its track record: 78%.")).toBeVisible();
@@ -313,8 +311,8 @@ test.describe("on a phone", () => {
     const nav = page.getByRole("navigation", { name: "Main" });
     await expect(nav.getByRole("link", { name: "Ask" })).toBeVisible();
     const name = await page.getByRole("link", { name: "ForecastLab" }).boundingBox();
-    const more = await nav.getByRole("button", { name: "More ▾" }).boundingBox();
-    expect(Math.abs(name!.y + name!.height / 2 - (more!.y + more!.height / 2))).toBeLessThan(8);
+    const ask = await nav.getByRole("link", { name: "Ask" }).boundingBox();
+    expect(Math.abs(name!.y + name!.height / 2 - (ask!.y + ask!.height / 2))).toBeLessThan(8);
   });
 });
 
@@ -335,7 +333,7 @@ test("a market-anchored call shows both our call and Claude alone, and the page 
         call: { method: "market_anchored_call_v1", probability: .5, members: 1, claude: .9, market: .5, max_move: .1, held: "weak research" } })] } }));
   await page.goto("/");
   await expect(scores(page, "Scores since Nov 10").getByText("Since Nov 10, on 12 questions the market also priced")).toBeVisible();
-  for (const [who, score] of [["Our call", "0.16"], ["Claude alone", "0.21"], ["Market", "0.15"]])
+  for (const [who, score] of [["Our call", "0.16"], ["Claude alone", "0.21"], ["Market", "0.15"]] as const)
     await expect(scoreRow(page, "Scores since Nov 10", who)).toContainText(score);
   await expect(scoreRow(page, ON_PRICED, "Claude alone")).toContainText("0.20");
   await expect(page.getByText("cannot differ from it by more than 10 points")).toBeVisible();

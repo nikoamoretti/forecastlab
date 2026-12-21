@@ -8,34 +8,22 @@ dependencies = [
   "fastapi>=0.115.0",
   "uvicorn[standard]>=0.32.0",
   "sqlalchemy>=2.0.36",
-  "alembic>=1.14.0",
   "pydantic>=2.10.0",
   "pydantic-settings>=2.6.0",
   "httpx>=0.28.0",
   "trafilatura>=2.0.0",
-  "tenacity>=9.0.0",
   "pypdf>=5.1.0",
-  "python-multipart>=0.0.17",
-  "pyyaml>=6.0.2",
-  "structlog>=24.4.0",
   "psycopg[binary]>=3.2",
   "authlib>=1.6.9",
   "itsdangerous>=2.2",
-  "vercel>=0.4",
 ]
 
 [project.optional-dependencies]
 dev = [
   "pytest>=8.3.0",
-  "pytest-asyncio>=0.24.0",
   "ruff>=0.8.0",
   "mypy>=1.13.0",
-  "types-pyyaml>=6.0.12",
-  "numpy>=2.0",
-]
-# Country-month conflict panel (forecastlab.conflict); not used by the API or worker.
-conflict = [
-  "numpy>=2.0",
+  "vulture>=2.14",
 ]
 
 [build-system]
@@ -55,22 +43,45 @@ package = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = [".", "packages/forecasting", "apps/api"]
-asyncio_mode = "auto"
 filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.ruff]
 line-length = 120
 target-version = "py312"
 src = ["packages/forecasting", "apps/api", "tests"]
+include = ["packages/**/*.py", "apps/api/**/*.py", "scripts/**/*.py", "tests/**/*.py", "app.py"]
 
+# Rules chosen for code that is mostly written by AI agents: every function fully typed, no silent catch-alls,
+# and hard caps on size and branching so a function cannot quietly grow past what one read can hold.
+# A function that was over a cap when the caps came in carries a `noqa` naming the rule; no new one may.
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP"]
-ignore = ["E501", "B008"]
+select = ["E", "F", "I", "B", "UP", "ANN", "BLE", "C90", "PLR0911", "PLR0912", "PLR0913", "PLR0915"]
+# E501: lines are wrapped by hand. B008: FastAPI's Depends() in defaults. ANN401: JSON read from files and APIs
+# is typed Any at the boundary where it enters.
+ignore = ["E501", "B008", "ANN401"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12
+
+[tool.ruff.lint.pylint]
+max-branches = 12
+max-statements = 50
+max-args = 6
+max-returns = 8
+
+[tool.ruff.lint.per-file-ignores]
+# Tests are flat lists of cases: fixtures are untyped by pytest's own convention and long tests are fine.
+"tests/**" = ["ANN", "C90", "PLR"]
 
 [tool.mypy]
 python_version = "3.12"
+strict = true
 ignore_missing_imports = true
-packages = ["forecastlab", "forecastlab_api"]
+files = ["packages/forecasting", "apps/api", "scripts"]
 mypy_path = "packages/forecasting:apps/api"
-warn_unused_ignores = false
-disable_error_code = ["type-arg", "no-any-return", "attr-defined", "arg-type", "no-untyped-def", "assignment", "misc"]
+explicit_package_bases = true
+
+# The dead-code check (uv run vulture): a function nothing calls is deleted, not kept "just in case".
+[tool.vulture]
+paths = ["packages", "apps/api", "scripts", "app.py"]
+min_confidence = 80

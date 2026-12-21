@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from sqlalchemy import create_engine, event
+from collections.abc import Iterator
+from typing import Any
+
+from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from sqlalchemy.pool import NullPool
 
@@ -19,12 +22,12 @@ engine = create_engine(settings.database_url, future=True, connect_args=connect_
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, expire_on_commit=False)
 
 
-def configure_sqlite_engine(bind) -> None:
+def configure_sqlite_engine(bind: Engine) -> None:
     if bind.dialect.name != "sqlite":
         return
 
     @event.listens_for(bind, "connect")
-    def _sqlite_pragmas(dbapi_connection, _connection_record):  # type: ignore[no-untyped-def]
+    def _sqlite_pragmas(dbapi_connection: Any, _connection_record: object) -> None:
         cursor = dbapi_connection.cursor()
         cursor.execute("PRAGMA foreign_keys=ON")
         cursor.execute("PRAGMA journal_mode=WAL")
@@ -35,7 +38,7 @@ def configure_sqlite_engine(bind) -> None:
 configure_sqlite_engine(engine)
 
 
-def get_session() -> Session:
+def get_session() -> Iterator[Session]:
     session = SessionLocal()
     try:
         yield session

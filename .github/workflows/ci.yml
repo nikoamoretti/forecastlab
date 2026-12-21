@@ -11,16 +11,6 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    services:
-      postgres:
-        image: postgres:18
-        env:
-          POSTGRES_PASSWORD: test-only
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready --health-interval 10s
-          --health-timeout 5s --health-retries 5
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -37,19 +27,18 @@ jobs:
         run: uv sync --extra dev --frozen
       - name: Python tests
         run: uv run python -m pytest -q
-        env:
-          FORECASTLAB_TEST_POSTGRES_URL: postgresql+psycopg://postgres:test-only@127.0.0.1:5432/postgres
       - name: Ruff
-        run: uv run python -m ruff check packages apps/api tests scripts/verify_private_v1_release.py scripts/cloud_data.py scripts/release_cloud.py scripts/vercel_release.py scripts/conflict_panel.py scripts/market_questions.py scripts/judge_panel.py scripts/miss_review.py scripts/market_probe.py scripts/metaculus_bot.py scripts/metaculus_standing.py
+        run: uv run python -m ruff check
       - name: Mypy
-        run: |
-          uv run python -m mypy
-          uv run python -m mypy scripts/verify_private_v1_release.py scripts/cloud_data.py scripts/release_cloud.py scripts/vercel_release.py scripts/conflict_panel.py scripts/market_questions.py scripts/judge_panel.py scripts/miss_review.py scripts/market_probe.py scripts/metaculus_bot.py scripts/metaculus_standing.py
+        run: uv run python -m mypy
+      - name: Vulture (code nothing calls)
+        run: uv run python -m vulture
       - name: Frontend
         working-directory: apps/web
         run: |
           npm ci
           npm run typecheck
+          npm run lint
           npm run build
       - name: Install Playwright
         working-directory: apps/web
@@ -62,11 +51,10 @@ jobs:
           npx playwright install chromium
           timeout 240 npx playwright install-deps chromium \
             || echo "::warning::Playwright's system packages were not installed (package mirrors unreachable); using the runner's own."
-      - name: Start API and worker
+      - name: Start API
         run: |
           mkdir -p data/local
           uv run uvicorn forecastlab_api.main:app --host 127.0.0.1 --port 8765 &
-          uv run python -m forecastlab_api.worker &
           for i in $(seq 1 40); do
             if curl -sf http://127.0.0.1:8765/health >/dev/null; then
               exit 0
@@ -96,5 +84,4 @@ jobs:
         if: always()
         run: |
           pkill -f 'uvicorn forecastlab_api.main:app' || true
-          pkill -f 'forecastlab_api.worker' || true
           pkill -f 'next-server' || true

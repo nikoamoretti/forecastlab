@@ -45,8 +45,10 @@ from forecastlab.metaculus_cdf import (
     cdf_percentile_value,
     validate_cdf,
 )
-from forecastlab.providers.openai_compatible import DEFAULT_OPENAI_BASE, DEFAULT_OPENROUTER_BASE
 from forecastlab.question_interest import unwanted
+
+DEFAULT_OPENAI_BASE = "https://api.openai.com/v1"
+DEFAULT_OPENROUTER_BASE = "https://openrouter.ai/api/v1"
 
 METACULUS_BASE = "https://www.metaculus.com/api"
 TAVILY_URL = "https://api.tavily.com/search"
@@ -538,8 +540,8 @@ def parse_numeric_bounds(question_json: dict[str, Any]) -> NumericBounds | None:
         open_lower=flags[0],
         open_upper=flags[1],
         cdf_size=count + 1,
-        nominal_min=float(nominal_min) if _is_number(nominal_min) else None,
-        nominal_max=float(nominal_max) if _is_number(nominal_max) else None,
+        nominal_min=float(nominal_min) if nominal_min is not None and _is_number(nominal_min) else None,
+        nominal_max=float(nominal_max) if nominal_max is not None and _is_number(nominal_max) else None,
         unit=unit.strip() if isinstance(unit, str) and unit.strip() else None,
     )
 
@@ -835,7 +837,7 @@ class MetaculusClient:
         return questions
 
     @staticmethod
-    def parse_post(
+    def parse_post(  # noqa: C901
         post: dict[str, Any],
         today: datetime | None = None,
         types: Sequence[str] = SUPPORTED_TYPES,
@@ -1305,7 +1307,7 @@ def build_comment(question: Question, forecast: Forecast, model: str) -> str:
 # ---------------------------------------------------------------- forecasting one question
 
 
-def _search_all(
+def _search_all(  # noqa: PLR0913
     queries: list[str],
     http: httpx.Client,
     tavily_key: str,
@@ -1474,7 +1476,7 @@ def run_member(
         points, reasoning = parse_percentiles_json(text)
         cdf = build_cdf(points, question.bounds)
         return Member(ok=True, percentiles=points, cdf=cdf, reasoning=reasoning, reasoning_fallback=fallback)
-    except Exception as exc:  # a failed member is dropped, never fatal
+    except Exception as exc:  # a failed member is dropped, never fatal  # noqa: BLE001
         return Member(ok=False, error=redact_secrets(f"{type(exc).__name__}: {exc}")[:200], reasoning_fallback=fallback)
 
 
@@ -1527,7 +1529,7 @@ def _with_critic(question: Question, panel: Forecast, critic: Member) -> Forecas
     return blended
 
 
-def forecast_question(
+def forecast_question(  # noqa: PLR0913
     question: Question,
     chat: OpenRouterChat,
     http: httpx.Client,
@@ -1664,7 +1666,7 @@ def _sort_key(question: Question) -> tuple[bool, float, int]:
     return (closes is None, closes or 0.0, question.post_id)
 
 
-def run(
+def run(  # noqa: C901, PLR0912, PLR0913, PLR0915
     config: RunConfig,
     *,
     metaculus_token: str,
@@ -1812,7 +1814,7 @@ def run(
                     metaculus.post_forecast(question.question_id, forecast.payload())
                     result.posted = True
                     metaculus.post_private_comment(question.post_id, build_comment(question, forecast, forecast_model))
-            except Exception as exc:  # one question never stops the run
+            except Exception as exc:  # one question never stops the run  # noqa: BLE001
                 result.error = redact_secrets(f"{type(exc).__name__}: {exc}")[:300]
             result.cost_usd = round(spent.spent_usd, 6)
             return result

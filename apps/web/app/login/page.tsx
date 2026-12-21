@@ -1,19 +1,20 @@
 "use client";
 import { useState } from "react";
+import { detailOf } from "@/lib/api";
 
 export default function LoginPage() {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [shown, setShown] = useState(false);
-  async function submit(event: React.FormEvent) {
+  async function submit(event: React.SyntheticEvent) {
     event.preventDefault();
     setBusy(true); setError("");
     try {
       const response = await fetch("/api/auth/code", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code.trim() }) });
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full load picks up the new session
       if (response.ok) { window.location.assign("/"); return; }
-      const body = await response.json().catch(() => ({}));
-      setError(typeof body.detail === "string" ? body.detail : "Sign-in failed");
+      setError(detailOf(await response.text()) ?? "Sign-in failed");
     } catch { setError("Sign-in failed. Check your connection and try again."); }
     finally { setBusy(false); }
   }

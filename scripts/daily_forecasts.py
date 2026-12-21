@@ -34,6 +34,7 @@ import json
 import sys
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "packages" / "forecasting"))
@@ -57,7 +58,7 @@ DAILY_SCHEMA = "prospective_daily_v1"
 CLAUDE_METHOD = "claude_code_forecaster_v1"
 
 
-def entry_id(macro: dict) -> str:
+def entry_id(macro: dict[str, Any]) -> str:
     key = f"{macro['indicator']}|{macro['observation_period']}|{macro['threshold']}|{macro['comparison']}"
     return hashlib.sha256(key.encode()).hexdigest()[:16]
 
