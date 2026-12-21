@@ -1,44 +1,44 @@
 {
   "calibration": {
-    "as_of": "2026-12-20",
-    "intercept": 0.1645,
-    "results": 412,
-    "slope": 0.656042
+    "as_of": "2026-12-21",
+    "intercept": 0.156673,
+    "results": 413,
+    "slope": 0.653634
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20379514854377467,
+      "brier": 0.20416486143855378,
       "coin_flip_brier": 0.25,
-      "forecasts": 596,
+      "forecasts": 603,
       "label": "Combined forecast",
-      "last_forecast_on": "2026-12-18",
+      "last_forecast_on": "2026-12-21",
       "method": "combined_median_v1",
-      "resolved": 417,
-      "right": 286,
+      "resolved": 419,
+      "right": 287,
       "toss_ups": 9,
-      "wrong": 122
+      "wrong": 123
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.2018378640776699,
+      "brier": 0.20222149758454108,
       "coin_flip_brier": 0.25,
-      "forecasts": 591,
+      "forecasts": 598,
       "label": "Claude alone",
-      "last_forecast_on": "2026-12-18",
+      "last_forecast_on": "2026-12-21",
       "method": "claude_code_forecaster_v1",
-      "resolved": 412,
-      "right": 277,
+      "resolved": 414,
+      "right": 278,
       "toss_ups": 13,
-      "wrong": 122
+      "wrong": 123
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
       "brier": 0.15718611111111114,
       "coin_flip_brier": 0.25,
-      "forecasts": 157,
+      "forecasts": 159,
       "label": "Claude, second look",
-      "last_forecast_on": "2026-12-18",
+      "last_forecast_on": "2026-12-21",
       "method": "claude_second_look_v1",
       "resolved": 36,
       "right": 26,
@@ -47,16 +47,16 @@
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.16366257666948386,
+      "brier": 0.1657636384987771,
       "coin_flip_brier": 0.25,
-      "forecasts": 312,
+      "forecasts": 319,
       "label": "Learned model",
-      "last_forecast_on": "2026-12-18",
+      "last_forecast_on": "2026-12-21",
       "method": "learned_model_v1",
-      "resolved": 155,
+      "resolved": 157,
       "right": 116,
       "toss_ups": 0,
-      "wrong": 39
+      "wrong": 41
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -216,29 +216,29 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.19567171592352217,
+      "brier": 0.19645846439740977,
       "coin_flip_brier": 0.25,
-      "forecasts": 366,
+      "forecasts": 373,
       "label": "Claude, confidence-corrected",
-      "last_forecast_on": "2026-12-18",
+      "last_forecast_on": "2026-12-21",
       "method": "claude_calibrated_v1",
-      "resolved": 203,
-      "right": 151,
+      "resolved": 205,
+      "right": 152,
       "toss_ups": 0,
-      "wrong": 52
+      "wrong": 53
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16753992721518987,
+      "brier": 0.16846624842767297,
       "coin_flip_brier": 0.25,
-      "forecasts": 449,
+      "forecasts": 456,
       "label": "Prediction market (benchmark)",
-      "last_forecast_on": "2026-12-18",
+      "last_forecast_on": "2026-12-21",
       "method": "market_price_v1",
-      "resolved": 316,
+      "resolved": 318,
       "right": 237,
       "toss_ups": 0,
-      "wrong": 79
+      "wrong": 81
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
@@ -267,18 +267,19 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-20",
+  "generated_on": "2026-12-21",
   "learned_model": {
-    "as_of": "2026-12-20",
-    "intercept": -0.047466,
-    "results": 380,
-    "slope": 0.950889,
+    "as_of": "2026-12-21",
+    "intercept": -0.058161,
+    "results": 381,
+    "slope": 0.948126,
     "weights": {
-      "Crypto": -0.424528,
-      "Economy": -0.302174,
-      "Politics": -0.203244,
-      "Tech": 0.506901,
-      "World": -0.322456
+      "Crypto": -0.427254,
+      "Economy": -0.306092,
+      "Politics": -0.206429,
+      "Science": -0.003992,
+      "Tech": 0.503172,
+      "World": -0.323787
     }
   },
   "learning": {
@@ -393,6 +394,124 @@
     "reviews": 9
   },
   "questions": [
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.55
+      },
+      "detail": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Bitcoin (BTC/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Low\" prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.55,
+          "rationale": "The live price math gives 59% for a Binance 1-minute low at or below 44,000 between 2026-12-14 and 2026-12-20, from a spot near 46,850 (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT). The historical 7-day base rate for a 6.2% dip is 29.6% (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000), but recent volatility is much higher, with a daily low of 40,832 on 2026-12-05. Spot ETF flows are net negative for December (https://www.tftc.io/bitcoin-etf-flows/december-2026), and no scheduled catalyst exists, so I shade slightly below the live figure.",
+          "sources": [
+            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
+            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000",
+            "https://www.tftc.io/bitcoin-etf-flows/december-2026"
+          ]
+        },
+        {
+          "as_of": "2026-12-14",
+          "claude": 0.55,
+          "claude_weight": -0.420224,
+          "intercept": 0.006036,
+          "market": 0.475,
+          "method": "learned_model_v1",
+          "probability": 0.446327,
+          "results": 356,
+          "slope": 0.950948
+        },
+        {
+          "as_of": "2026-12-14",
+          "intercept": 0.171675,
+          "method": "claude_calibrated_v1",
+          "probability": 0.575137,
+          "raw": 0.55,
+          "results": 388,
+          "slope": 0.65365
+        },
+        {
+          "made_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.475
+        }
+      ],
+      "id": "polymarket-7807924",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-21",
+      "scored": true,
+      "source": "prospective_markets_20261214",
+      "source_url": "https://polymarket.com/event/what-price-will-bitcoin-hit-december-14-20-2026",
+      "status": "resolved",
+      "title": "Will Bitcoin dip to $44,000 December 14-20?",
+      "topic": "Crypto",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.6
+      },
+      "detail": "This market will resolve according to the total number of earthquakes with a magnitude of 6.5 or higher that occur anywhere on Earth between December 14, 2026, 12:00 AM UTC and December 20, 2026, 11:59 PM UTC.\n\nThe resolution source for this market is the United States Geological Survey (USGS) Earthquake Hazards Program, with the minimum magnitude set to 6.5 and the date parameters set to the relevant dates for this market's timeframe (https://earthquake.usgs.gov/earthquakes/search/).\n\nIf an earthquake of substantial size has occurred within this market's timeframe but not yet appeared on the resolution source, this market may remain open until 48 hours after the market's closing time, or until the earthquake in question otherwise appears on the resolution source. If such an earthquake has not appeared on the resolution source by that time, another credible resolution source will be used.\n\nThis market may not resolve until the timeframe of this market has concluded. If a qualifying earthquake has been recorded on the final day, this market may remain open for 24 hours to allow for revisions to the recorded magnitude. After 24 hours, this market will resolve according to the latest provided data.\n\nIf no earthquake data for this market's timeframe has been published on the resolution source by 48 hours after the market's closing time, this market will resolve to the lowest bracket.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-16T12:42:18+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.6,
+          "rationale": "USGS queries run 2026-12-16 show no M6.0+ event from Dec 14 00:00 UTC through Dec 16 12:00 UTC (https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-14T00:00:00&endtime=2026-12-16T12:00:00&minmagnitude=6.0&orderby=time). About 4.5 days remain; 7-day windows have had zero M6.5+ events in roughly 47-49% of cases (2000-2026: 47.6%, 2016-2026: 49.2%), which implies roughly 0.1 events per day after allowing for clustering. That gives about a 60% chance of no event in the remaining days, with a small allowance for upward magnitude revisions.",
+          "sources": [
+            "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-14T00:00:00&endtime=2026-12-16T12:00:00&minmagnitude=6.0&orderby=time",
+            "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson",
+            "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-25T00:00:00&endtime=2026-12-16T12:00:00&minmagnitude=6.5&orderby=time"
+          ]
+        },
+        {
+          "as_of": "2026-12-16",
+          "claude": 0.6,
+          "claude_weight": 0.0,
+          "intercept": 0.002495,
+          "market": 0.595,
+          "method": "learned_model_v1",
+          "probability": 0.592147,
+          "results": 366,
+          "slope": 0.962766
+        },
+        {
+          "as_of": "2026-12-16",
+          "intercept": 0.18151,
+          "method": "claude_calibrated_v1",
+          "probability": 0.610015,
+          "raw": 0.6,
+          "results": 398,
+          "slope": 0.655708
+        },
+        {
+          "made_at": "2026-12-16T10:26:57.746646+00:00",
+          "method": "market_price_v1",
+          "probability": 0.595
+        }
+      ],
+      "id": "polymarket-7747103",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-20",
+      "scored": true,
+      "source": "prospective_markets_20261216",
+      "source_url": "https://polymarket.com/event/how-many-6pt5-or-above-earthquakes-worldwide-december-14-december-20",
+      "status": "resolved",
+      "title": "Will there be 0 earthquakes of 6.5 or above magnitude worldwide?",
+      "topic": "Science",
+      "verdict": "wrong"
+    },
     {
       "actual": "Polymarket: Yes",
       "call": {
@@ -27415,65 +27534,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.6
-      },
-      "detail": "This market will resolve according to the total number of earthquakes with a magnitude of 6.5 or higher that occur anywhere on Earth between December 14, 2026, 12:00 AM UTC and December 20, 2026, 11:59 PM UTC.\n\nThe resolution source for this market is the United States Geological Survey (USGS) Earthquake Hazards Program, with the minimum magnitude set to 6.5 and the date parameters set to the relevant dates for this market's timeframe (https://earthquake.usgs.gov/earthquakes/search/).\n\nIf an earthquake of substantial size has occurred within this market's timeframe but not yet appeared on the resolution source, this market may remain open until 48 hours after the market's closing time, or until the earthquake in question otherwise appears on the resolution source. If such an earthquake has not appeared on the resolution source by that time, another credible resolution source will be used.\n\nThis market may not resolve until the timeframe of this market has concluded. If a qualifying earthquake has been recorded on the final day, this market may remain open for 24 hours to allow for revisions to the recorded magnitude. After 24 hours, this market will resolve according to the latest provided data.\n\nIf no earthquake data for this market's timeframe has been published on the resolution source by 48 hours after the market's closing time, this market will resolve to the lowest bracket.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-16T12:42:18+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.6,
-          "rationale": "USGS queries run 2026-12-16 show no M6.0+ event from Dec 14 00:00 UTC through Dec 16 12:00 UTC (https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-14T00:00:00&endtime=2026-12-16T12:00:00&minmagnitude=6.0&orderby=time). About 4.5 days remain; 7-day windows have had zero M6.5+ events in roughly 47-49% of cases (2000-2026: 47.6%, 2016-2026: 49.2%), which implies roughly 0.1 events per day after allowing for clustering. That gives about a 60% chance of no event in the remaining days, with a small allowance for upward magnitude revisions.",
-          "sources": [
-            "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-14T00:00:00&endtime=2026-12-16T12:00:00&minmagnitude=6.0&orderby=time",
-            "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson",
-            "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-25T00:00:00&endtime=2026-12-16T12:00:00&minmagnitude=6.5&orderby=time"
-          ]
-        },
-        {
-          "as_of": "2026-12-16",
-          "claude": 0.6,
-          "claude_weight": 0.0,
-          "intercept": 0.002495,
-          "market": 0.595,
-          "method": "learned_model_v1",
-          "probability": 0.592147,
-          "results": 366,
-          "slope": 0.962766
-        },
-        {
-          "as_of": "2026-12-16",
-          "intercept": 0.18151,
-          "method": "claude_calibrated_v1",
-          "probability": 0.610015,
-          "raw": 0.6,
-          "results": 398,
-          "slope": 0.655708
-        },
-        {
-          "made_at": "2026-12-16T10:26:57.746646+00:00",
-          "method": "market_price_v1",
-          "probability": 0.595
-        }
-      ],
-      "id": "polymarket-7747103",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-20",
-      "scored": true,
-      "source": "prospective_markets_20261216",
-      "source_url": "https://polymarket.com/event/how-many-6pt5-or-above-earthquakes-worldwide-december-14-december-20",
-      "status": "pending",
-      "title": "Will there be 0 earthquakes of 6.5 or above magnitude worldwide?",
-      "topic": "Science",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.4
       },
       "detail": "Will the first published U.S. 10-year Treasury constant-maturity yield (FRED DGS10) for 2026-12-18 be above 4.88 percent?",
@@ -27515,65 +27575,6 @@
       "status": "pending",
       "title": "Will the 10-year U.S. Treasury yield on Dec 18, 2026 be above 4.88%?",
       "topic": "Interest rates",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.55
-      },
-      "detail": "This market will immediately resolve to \"Yes\" if any Binance 1 minute candle for Bitcoin (BTC/USDT) during the date range specified in the title (from 12:00 AM ET on the first date to 11:59 PM ET on the last) has a final \"Low\" price equal to or lower than the price specified in the title. Otherwise, this market will resolve to \"No.\"\n\nThe resolution source for this market is Binance, specifically the BTC/USDT \"Low\" prices available at https://www.binance.com/en/trade/BTC_USDT, with the chart settings on \"1m\" candles selected on the top bar.\n\nPlease note that the outcome of this market depends solely on the price data from the Binance BTC/USDT trading pair. Prices from other exchanges, different trading pairs, or spot markets will not be considered for the resolution of this market.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-14T12:42:17+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.55,
-          "rationale": "The live price math gives 59% for a Binance 1-minute low at or below 44,000 between 2026-12-14 and 2026-12-20, from a spot near 46,850 (https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT). The historical 7-day base rate for a 6.2% dip is 29.6% (https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000), but recent volatility is much higher, with a daily low of 40,832 on 2026-12-05. Spot ETF flows are net negative for December (https://www.tftc.io/bitcoin-etf-flows/december-2026), and no scheduled catalyst exists, so I shade slightly below the live figure.",
-          "sources": [
-            "https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT",
-            "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=1000",
-            "https://www.tftc.io/bitcoin-etf-flows/december-2026"
-          ]
-        },
-        {
-          "as_of": "2026-12-14",
-          "claude": 0.55,
-          "claude_weight": -0.420224,
-          "intercept": 0.006036,
-          "market": 0.475,
-          "method": "learned_model_v1",
-          "probability": 0.446327,
-          "results": 356,
-          "slope": 0.950948
-        },
-        {
-          "as_of": "2026-12-14",
-          "intercept": 0.171675,
-          "method": "claude_calibrated_v1",
-          "probability": 0.575137,
-          "raw": 0.55,
-          "results": 388,
-          "slope": 0.65365
-        },
-        {
-          "made_at": "2026-12-14T10:09:51.974125+00:00",
-          "method": "market_price_v1",
-          "probability": 0.475
-        }
-      ],
-      "id": "polymarket-7807924",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-21",
-      "scored": true,
-      "source": "prospective_markets_20261214",
-      "source_url": "https://polymarket.com/event/what-price-will-bitcoin-hit-december-14-20-2026",
-      "status": "pending",
-      "title": "Will Bitcoin dip to $44,000 December 14-20?",
-      "topic": "Crypto",
       "verdict": null
     },
     {
@@ -28225,6 +28226,70 @@
       "source_url": "https://polymarket.com/event/when-will-the-next-claude-opus-model-5pt6-be-released-20261127",
       "status": "pending",
       "title": "Will there be no next Claude Opus model (5.6+) release by December 27, 2026?",
+      "topic": "Tech",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.1
+      },
+      "detail": "This market will resolve according to the total number of tokens processed on OpenRouter for the week of December 21 to December 27, 2026.\n\nThe total number of tokens is the weekly total displayed in the Top Models chart on OpenRouter's AI Model Rankings page (https://openrouter.ai/rankings#top-models). OpenRouter's weeks run from 12:00 AM UTC on Monday to 11:59 PM UTC on Sunday, and a week's figures continue to update until the following week's figures are first displayed.\n\nThis market will resolve according to the total displayed for the week of December 21 to December 27, 2026 once the figures for the week of December 28, 2026 are first displayed. If the figures for the week of December 28, 2026 have not been displayed by 11:59 PM ET on January 1, 2027, this market will resolve according to the total displayed for the week of December 21 to December 27, 2026 at that time.\n\nThis market will resolve based on the total as displayed on the chart, including any rounding applied by OpenRouter. If the displayed total falls exactly on the boundary between two brackets, this market will resolve to the higher bracket.\n\nThe resolution source for this market is https://openrouter.ai/rankings.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.1,
+          "rationale": "OpenRouter's own State of AI 2026 report gives 182T for the week of 2026-11-09 and 250T for the last full week of November (https://openrouter.ai/state-of-ai/2026), and an earlier 260T-or-more call for the week of Nov 23 resolved no. Weekly totals are growing fast, so the Dec 21-27 total most likely sits above 250T, while the holiday week adds downside; a 10T-wide bracket captures only a small slice of that spread. The resolving chart total itself was never read.",
+          "sources": [
+            "https://openrouter.ai/state-of-ai/2026",
+            "https://openrouter.ai/rankings?view=week"
+          ]
+        },
+        {
+          "made_at": "2026-12-21T12:42:53.567934+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.13,
+          "rationale": "Report totals of 182T (Nov 9 week) and ~250T (last full Nov week) suggest Dec 21-27 sits near or above 250T with wide spread; a 10T bracket is a thin slice, holiday dip adds some mass near 240-250T. Market 0.2075 is within 10 points, so I stay modestly below it."
+        },
+        {
+          "as_of": "2026-12-21",
+          "claude": 0.1,
+          "claude_weight": 0.503172,
+          "intercept": -0.058161,
+          "market": 0.2075,
+          "method": "learned_model_v1",
+          "probability": 0.146789,
+          "results": 381,
+          "slope": 0.948126
+        },
+        {
+          "as_of": "2026-12-21",
+          "intercept": 0.156673,
+          "method": "claude_calibrated_v1",
+          "probability": 0.217634,
+          "raw": 0.1,
+          "results": 413,
+          "slope": 0.653634
+        },
+        {
+          "made_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.2075
+        }
+      ],
+      "id": "polymarket-7853102",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-28",
+      "scored": true,
+      "source": "prospective_markets_20261221",
+      "source_url": "https://polymarket.com/event/openrouter-token-usage-week-of-december-21",
+      "status": "pending",
+      "title": "Will OpenRouter process between 240T and 250T tokens the week of December 21?",
       "topic": "Tech",
       "verdict": null
     },
@@ -29329,6 +29394,308 @@
       "status": "pending",
       "title": "Best LLM end of December? (Artificial Analysis): OpenAI?",
       "topic": "Tech",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.13
+      },
+      "detail": "This market will resolve to \"Yes\" if the Treasury 30-year yield is lower than the listed value for any date between September 2, 2026 and December 31, 2026. Otherwise this market will resolve to \"No\".\n\nThis market will resolve as soon as the Treasury 30-year yield is lower than the listed value, or once data is available for December 31, 2026. If no qualifying value is published and data is not available for December 31, 2026 by January 14, 2027, 11:59 PM ET, this market will resolve to \"No\".\n\nThe resolution source for this market is the Department of the treasury, specially the data listed under \"Daily Treasury Par Yield Curve Rates\" for the column \"30 Yr\" (see: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026).",
+      "forecasts": [
+        {
+          "made_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "Treasury's 30 Yr was 5.37% on 2026-12-18 and has not printed below 5.20% in any of 73 sessions since Sep 2 (low 5.24% on Sep 4, Nov 25, Dec 14, Dec 15). A 18 bp drop in about 8 sessions is roughly a 1.1-1.3 sigma barrier touch at recent 5-6 bp daily moves, and the Fed's 12-0 Dec 9 hike points against it. Sources: https://home.treasury.gov/sites/default/files/interest-rates/yield.xml, https://fred.stlouisfed.org/data/DGS30 (2026-12-18), https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm.",
+          "sources": [
+            "https://home.treasury.gov/sites/default/files/interest-rates/yield.xml",
+            "https://fred.stlouisfed.org/data/DGS30",
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-21",
+          "claude": 0.13,
+          "claude_weight": -0.306092,
+          "intercept": -0.058161,
+          "market": 0.07,
+          "method": "learned_model_v1",
+          "probability": 0.061771,
+          "results": 381,
+          "slope": 0.948126
+        },
+        {
+          "as_of": "2026-12-21",
+          "intercept": 0.156673,
+          "method": "claude_calibrated_v1",
+          "probability": 0.252399,
+          "raw": 0.13,
+          "results": 413,
+          "slope": 0.653634
+        },
+        {
+          "made_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.07
+        }
+      ],
+      "id": "polymarket-4178740",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261221",
+      "source_url": "https://polymarket.com/event/how-low-will-30-year-treasury-yield-get-before-2027",
+      "status": "pending",
+      "title": "Will the 30-year Treasury yield dip below 5.20% before 2027?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.1
+      },
+      "detail": "This market will resolve to \u201cYes\u201d if the Investing.com low price (\u201cL\u201d) for any GBP/USD hourly candle for an hour on or before the listed end date (ET) is equal to or below the listed price. Otherwise, this market will resolve to \u201cNo\u201d.\n\nData for a given candle will be considered finalized once the next candle appears on the specified graph. The last trading day of a given week will be considered finalized once the market closes on that day, typically at 5 PM ET on Friday.\n\nThis market will resolve as soon as any finalized GBP/USD hourly candle low price is equal to or below the listed price, or once the final hourly candle in the specified period is finalized. A candle starting at 11:00 PM ET on a given date will be considered to be on that date.\n\nThis market\u2019s resolution will be based solely on information from the \u201cL\u201d figure located at the top of the GBP/USD Streaming Chart on Investing.com for the specified currency pair (https://www.investing.com/currencies/gbp-usd-chart).",
+      "forecasts": [
+        {
+          "made_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.1,
+          "rationale": "Investing.com showed GBP/USD at 1.2776 on 2026-12-21 (day low 1.2758), 2.2% above 1.25, with about 9 sessions left and no BoE or Fed decision before Dec 31. At roughly 0.45-0.5% daily volatility that is a 1.5 sigma barrier touch, and the pair is in a downtrend (FXStreet 2026-12-18: near a 20-month low, 17 Dec low just above 1.27), but the BoE's 5-4 hold with four votes to hike (https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026) supports sterling.",
+          "sources": [
+            "https://www.investing.com/currencies/gbp-usd-chart",
+            "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+            "https://www.fxstreet.com/news/three-weekly-falls-in-a-row-take-the-pound-from-131-to-128-202612182230"
+          ]
+        },
+        {
+          "as_of": "2026-12-21",
+          "claude": 0.1,
+          "claude_weight": -0.306092,
+          "intercept": -0.058161,
+          "market": 0.097,
+          "method": "learned_model_v1",
+          "probability": 0.101216,
+          "results": 381,
+          "slope": 0.948126
+        },
+        {
+          "as_of": "2026-12-21",
+          "intercept": 0.156673,
+          "method": "claude_calibrated_v1",
+          "probability": 0.217634,
+          "raw": 0.1,
+          "results": 413,
+          "slope": 0.653634
+        },
+        {
+          "made_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.097
+        }
+      ],
+      "id": "polymarket-1342939",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261221",
+      "source_url": "https://polymarket.com/event/will-gbpusd-hit-in-2026",
+      "status": "pending",
+      "title": "Will GBP/USD hit 1.25 (Low) in 2026?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.02
+      },
+      "detail": "This market will resolve \"Yes\" if the United States Geological Survey (USGS) (https://www.usgs.gov/programs/earthquake-hazards/lists-maps-and-statistics) reports at least one earthquake of moment magnitude (Mw) 7.0 or greater with an epicenter located within the state of California by December 31, 2026 at 11:59:59 PM ET. Otherwise, this market will resolve \"No\".\n\nThe state of California includes the entirety of California as recognized under U.S. law including offshore areas within California's territorial boundaries. Earthquakes occurring on the California border must have their USGS-listed epicenter coordinates fall within California's boundaries.\n\nAny individual event meeting the magnitude and location criteria resolves the market \"Yes\", regardless of whether it is classified as a mainshock, aftershock, or foreshock.\n\nResolution will be based on the USGS's final reviewed magnitude, not preliminary estimates, regardless of when that review is published, but the qualifying earthquake needs to have occurred within California by December 31, 2026 at 11:59:59 PM ET. This market will resolve based on official information from USGS, however, an overwhelming consensus of credible reporting confirming a qualifying earthquake may also resolve this market in an instance where USGS becomes unavailable.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.02,
+          "rationale": "A USGS query for M6.0+ events in a California box from 2026-01-01 to 2026-12-21 returned zero events, so no M7+ has occurred yet this year, and the largest recent quake was an M5.0 off Manhattan Beach on 2026-11-28. California has roughly 8-10 M7+ events in about 127 years, about 0.07-0.1 per year, which gives well under 1% for the ten days left; the figure is floored at 0.02. Sources: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson (2026-12-21).",
+          "sources": [
+            "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-01-01&endtime=2026-12-21&minlatitude=32&maxlatitude=42.1&minlongitude=-124.5&maxlongitude=-114&minmagnitude=6.0&orderby=magnitude",
+            "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson"
+          ]
+        },
+        {
+          "as_of": "2026-12-21",
+          "claude": 0.02,
+          "claude_weight": -0.003992,
+          "intercept": -0.058161,
+          "market": 0.2185,
+          "method": "learned_model_v1",
+          "probability": 0.221658,
+          "results": 381,
+          "slope": 0.948126
+        },
+        {
+          "as_of": "2026-12-21",
+          "intercept": 0.156673,
+          "method": "claude_calibrated_v1",
+          "probability": 0.084158,
+          "raw": 0.02,
+          "results": 413,
+          "slope": 0.653634
+        },
+        {
+          "made_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.2185
+        }
+      ],
+      "id": "polymarket-3088911",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261221",
+      "source_url": "https://polymarket.com/event/will-california-experience-a-7pt0-or-above-magnitude-earthquake-in-2026-20260723232901145",
+      "status": "pending",
+      "title": "Will California experience a 7.0 or above magnitude earthquake in 2026?",
+      "topic": "Science",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "claude": 0.05,
+        "market": 0.255,
+        "members": 1,
+        "method": "claude_second_look_call_v1",
+        "probability": 0.08
+      },
+      "detail": "This market will resolve to \u201cYes\u201d if the Investing.com high price (\u201cH\u201d) for any USD/JPY hourly candle for an hour on or before the listed end date (ET) is equal to or above the listed price. Otherwise, this market will resolve to \u201cNo\u201d.\n\nData for a given candle will be considered finalized once the next candle appears on the specified graph. The last trading day of a given week will be considered finalized once the market closes on that day, typically at 5 PM ET on Friday.\n\nThis market will resolve as soon as any finalized USD/JPY hourly candle high price is equal to or above the listed price, or once the final hourly candle in the specified period is finalized. A candle starting at 11:00 PM ET on a given date will be considered to be on that date.\n\nThis market\u2019s resolution will be based solely on information from the \u201cH\u201d figure located at the top of the USD/JPY Streaming Chart on Investing.com for the specified currency pair (https://www.investing.com/currencies/usd-jpy-chart).",
+      "forecasts": [
+        {
+          "made_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.05,
+          "rationale": "Investing.com showed USD/JPY at 161.59 (day high 161.93) with a 52-week high of 164.00, so 165 has not been reached; the pair needs about +2.1% in roughly 9 sessions. Japan intervened with \u00a515.4T at 163-164 in July-August 2026 (https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html), and Finance Minister Katayama repeated on 11 Dec that Japan would act without hesitation, which caps upside near 163-164 even though the pair broke 162 on 15 Dec.",
+          "sources": [
+            "https://www.investing.com/currencies/usd-jpy-chart",
+            "https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html",
+            "https://www.aljazeera.com/economy/2026/12/16/japans-yen-continues-slide-nearing-low-that-triggered-intervention"
+          ]
+        },
+        {
+          "made_at": "2026-12-21T12:42:53.567934+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.08,
+          "rationale": "USD/JPY about 161.6 (day high 161.93), 52-week high 164.00, so 165 needs +2% in about 9 sessions against a Japan/US intervention zone (JPY 15.4T spent at 163-164 in July-Aug and Katayama's 11 Dec warning). Market 0.255 is more than 10 points higher; the digest shows 164.00 as the 52-week high and a capped upside."
+        },
+        {
+          "as_of": "2026-12-21",
+          "claude": 0.05,
+          "claude_weight": -0.306092,
+          "intercept": -0.058161,
+          "market": 0.255,
+          "method": "learned_model_v1",
+          "probability": 0.377173,
+          "results": 381,
+          "slope": 0.948126
+        },
+        {
+          "as_of": "2026-12-21",
+          "intercept": 0.156673,
+          "method": "claude_calibrated_v1",
+          "probability": 0.145802,
+          "raw": 0.05,
+          "results": 413,
+          "slope": 0.653634
+        },
+        {
+          "made_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.255
+        }
+      ],
+      "id": "polymarket-1342872",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261221",
+      "source_url": "https://polymarket.com/event/will-usdjpy-hit-in-2026-479",
+      "status": "pending",
+      "title": "Will USD/JPY hit 165 (High) in 2026?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.13
+      },
+      "detail": "This market will resolve to \u201cYes\u201d if the Investing.com low price (\u201cL\u201d) for any EUR/USD hourly candle for an hour on or before the listed end date (ET) is equal to or below the listed price. Otherwise, this market will resolve to \u201cNo\u201d.\n\nData for a given candle will be considered finalized once the next candle appears on the specified graph. The last trading day of a given week will be considered finalized once the market closes on that day, typically at 5 PM ET on Friday.\n\nThis market will resolve as soon as any finalized EUR/USD hourly candle low price is equal to or below the listed price, or once the final hourly candle in the specified period is finalized. A candle starting at 11:00 PM ET on a given date will be considered to be on that date.\n\nThis market\u2019s resolution will be based solely on information from the \u201cL\u201d figure located at the top of the EUR/USD Streaming Chart on Investing.com for the specified currency pair (e.g., https://www.investing.com/currencies/eur-usd-chart).",
+      "forecasts": [
+        {
+          "made_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "Investing.com showed EUR/USD at 1.0698 on 2026-12-21 (day range 1.0667-1.0699), about 1.9% above 1.05, with roughly 9 sessions left. The Fed hiked 25 bp on 12-9 with dots showing more hikes, but the ECB also hiked on 12-17 and no central-bank decision falls before Dec 31. At about 0.45-0.5% daily volatility a touch is a 1.3-1.4 sigma event, trimmed for thin year-end trading; the trend is clearly down (2026 low 1.0801 on Dec 4, then 1.0761 on Dec 10, per secondary reports). Sources: https://www.investing.com/currencies/eur-usd, https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm.",
+          "sources": [
+            "https://www.investing.com/currencies/eur-usd",
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+            "https://www.tradingnews.com/news/eur-usd-holds-10764-above-21-month-low-as-ecb-hike-to-275-sets-up-10900-usd-retest"
+          ]
+        },
+        {
+          "as_of": "2026-12-21",
+          "claude": 0.13,
+          "claude_weight": -0.306092,
+          "intercept": -0.058161,
+          "market": 0.2,
+          "method": "learned_model_v1",
+          "probability": 0.228816,
+          "results": 381,
+          "slope": 0.948126
+        },
+        {
+          "as_of": "2026-12-21",
+          "intercept": 0.156673,
+          "method": "claude_calibrated_v1",
+          "probability": 0.252399,
+          "raw": 0.13,
+          "results": 413,
+          "slope": 0.653634
+        },
+        {
+          "made_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.2
+        }
+      ],
+      "id": "polymarket-1335146",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261221",
+      "source_url": "https://polymarket.com/event/will-eurusd-hit-in-2026",
+      "status": "pending",
+      "title": "Will EUR/USD hit 1.05 (Low) in 2026?",
+      "topic": "Economy",
       "verdict": null
     },
     {
@@ -37456,6 +37823,65 @@
     {
       "actual": null,
       "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.78
+      },
+      "detail": "On October 9, 2025, China's Ministry of Commerce (MOFCOM) announced a package of export controls on rare earths and related technologies (MOFCOM Announcements No. 55, 56, 57, 58, 61 and 62 of 2025). China later suspended these controls, and the suspension is currently set to expire on January 10, 2027.\n\nThis market will resolve to \"Yes\" if, between market creation and January 10, 2027, 11:59 PM ET, MOFCOM officially extends the suspension of, or otherwise revokes or postpones, the export controls announced under MOFCOM Announcements No. 55, 56, 57, 58, 61 and 62. Otherwise, this market will resolve to \"No\".\n\nOnly a formal numbered announcement or notice of such an extension, revocation, or postponement, issued by MOFCOM, whether alone or in conjunction with another Chinese government authority, will qualify. Remarks at press conferences or other statements by officials will not qualify.\n\nMOFCOM must extend the suspension of, or otherwise revoke or postpone, all the referenced export controls for a \u201cYes\u201d resolution.\n\nThe repeal and concurrent replacement or consolidation of the referenced export controls with new export controls covering the same items and measures, taking effect on or before January 10, 2027, will not be considered a revocation or postponement.\n\nAn extension or postponement of any duration will qualify.\n\nThe primary resolution source for this market will be official information from the government of China, including MOFCOM.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.78,
+          "rationale": "MOFCOM and GAC extended the suspension of the six 2025 announcements on 2026-11-09, one day before expiry, to 2027-01-10 (Thomson Reuters, https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/november-9th/china-extends-rare-earth-export-controls-2027), and the gallium/germanium/antimony pause was also renewed days before expiry. Trump said on 2026-12-10 that the truce would be extended (https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china). Risks: the notice must be a formal numbered notice covering all six, and could be replaced, consolidated or issued after the deadline; only one primary source is checked.",
+          "sources": [
+            "https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/november-9th/china-extends-rare-earth-export-controls-2027",
+            "https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china",
+            "https://news.metal.com/newscontent/CNTOCBN4QTSC2L3BEOVBYILPAZVOOIHVV6INVPY-china-extends-suspension-of-additional-rare-earth-export-controls-until-january-2027"
+          ]
+        },
+        {
+          "as_of": "2026-12-21",
+          "claude": 0.78,
+          "claude_weight": -0.323787,
+          "intercept": -0.058161,
+          "market": 0.925,
+          "method": "learned_model_v1",
+          "probability": 0.938628,
+          "results": 381,
+          "slope": 0.948126
+        },
+        {
+          "as_of": "2026-12-21",
+          "intercept": 0.156673,
+          "method": "claude_calibrated_v1",
+          "probability": 0.727892,
+          "raw": 0.78,
+          "results": 413,
+          "slope": 0.653634
+        },
+        {
+          "made_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.925
+        }
+      ],
+      "id": "polymarket-7881679",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2027-01-11",
+      "scored": true,
+      "source": "prospective_markets_20261221",
+      "source_url": "https://polymarket.com/event/will-china-delay-rare-earth-export-controls-by-january-10",
+      "status": "pending",
+      "title": "Will China delay rare earth export controls by January 10?",
+      "topic": "World",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
         "claude": 0.58,
         "market": 0.8525,
         "members": 1,
@@ -37750,7 +38176,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20379514854377467,
+    "brier": 0.20416486143855378,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -37810,16 +38236,16 @@
           "rule": 0.16315806337899544
         },
         "counted": {
-          "dates": 35,
-          "difference": -0.0018985706211180065,
+          "dates": 37,
+          "difference": -0.0022872384662576406,
           "interval": [
-            -0.006621,
-            0.003123
+            -0.007071,
+            0.002446
           ],
-          "market": 0.17496824633540373,
+          "market": 0.17668428012269938,
           "meets_bar": false,
-          "questions": 161,
-          "rule": 0.17306967571428572
+          "questions": 163,
+          "rule": 0.17439704165644174
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -37864,16 +38290,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 34,
-          "difference": 0.000745263176303218,
+          "dates": 36,
+          "difference": 0.0009111952411783308,
           "interval": [
-            -0.004851,
-            0.005177
+            -0.004543,
+            0.005671
           ],
-          "market": 0.1693294349032258,
+          "market": 0.1711828815923567,
           "meets_bar": false,
-          "questions": 155,
-          "rule": 0.17007469807952902
+          "questions": 157,
+          "rule": 0.17209407683353503
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -37881,7 +38307,7 @@
         "status": "testing"
       }
     ],
-    "pending": 174,
+    "pending": 179,
     "progress": {
       "changes": [
         {
@@ -37919,10 +38345,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.20061017964071856,
-          "market": 0.17031088071856287,
-          "ours": 0.19352523875592814,
-          "questions": 167
+          "claude": 0.20156449704142013,
+          "market": 0.17202110698224854,
+          "ours": 0.1945634016108876,
+          "questions": 169
         },
         "before": {
           "claude": 0.20093849765258218,
@@ -38024,18 +38450,18 @@
           "wrong": 6
         },
         {
-          "claude": 0.24064000000000002,
-          "market": 0.188695,
-          "ours": 0.21056,
-          "questions": 5,
-          "right": 3,
+          "claude": 0.25224285714285716,
+          "market": 0.22473214285714288,
+          "ours": 0.23075714285714286,
+          "questions": 7,
+          "right": 4,
           "start": "2026-12-14",
-          "wrong": 2
+          "wrong": 3
         }
       ]
     },
-    "resolved": 417,
-    "right": 286,
+    "resolved": 419,
+    "right": 287,
     "second_look_check": {
       "call": 0.26437142857142854,
       "claude": 0.39481428571428573,
@@ -38044,23 +38470,23 @@
       "questions": 7
     },
     "toss_ups": 9,
-    "total": 600,
+    "total": 607,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.2007942105263158,
-      "claude_questions": 380,
-      "market": 0.16064352565789472,
-      "ours": 0.19892826282168422,
-      "questions": 380,
+      "claude": 0.201215445026178,
+      "claude_questions": 382,
+      "market": 0.16145075850785343,
+      "ours": 0.19935926668125656,
+      "questions": 382,
       "since_anchored": {
-        "claude": 0.20638571428571428,
+        "claude": 0.2073042944785276,
         "date": "2026-11-10",
-        "market": 0.17496824633540373,
-        "ours": 0.19706832708074534,
-        "questions": 161
+        "market": 0.17668428012269938,
+        "ours": 0.19810123104294478,
+        "questions": 163
       }
     },
-    "wrong": 122
+    "wrong": 123
   },
   "version": "track_record_v2"
 }

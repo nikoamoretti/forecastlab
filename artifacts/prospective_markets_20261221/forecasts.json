@@ -1,0 +1,235 @@
+{
+  "note": "Questions borrowed from a prediction market (Polymarket, Manifold or Kalshi) and resolved by it. The market price at selection is a benchmark, not part of our call; our forecasters did not look at it.",
+  "questions": [
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.07
+        },
+        {
+          "created_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "Treasury's 30 Yr was 5.37% on 2026-12-18 and has not printed below 5.20% in any of 73 sessions since Sep 2 (low 5.24% on Sep 4, Nov 25, Dec 14, Dec 15). A 18 bp drop in about 8 sessions is roughly a 1.1-1.3 sigma barrier touch at recent 5-6 bp daily moves, and the Fed's 12-0 Dec 9 hike points against it. Sources: https://home.treasury.gov/sites/default/files/interest-rates/yield.xml, https://fred.stlouisfed.org/data/DGS30 (2026-12-18), https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm.",
+          "sources": [
+            "https://home.treasury.gov/sites/default/files/interest-rates/yield.xml",
+            "https://fred.stlouisfed.org/data/DGS30",
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          ]
+        }
+      ],
+      "id": "polymarket-4178740",
+      "market_id": "4178740",
+      "outcome": null,
+      "question": "Will the 30-year Treasury yield dip below 5.20% before 2027?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Treasury 30-year yield is lower than the listed value for any date between September 2, 2026 and December 31, 2026. Otherwise this market will resolve to \"No\".\n\nThis market will resolve as soon as the Treasury 30-year yield is lower than the listed value, or once data is available for December 31, 2026. If no qualifying value is published and data is not available for December 31, 2026 by January 14, 2027, 11:59 PM ET, this market will resolve to \"No\".\n\nThe resolution source for this market is the Department of the treasury, specially the data listed under \"Daily Treasury Par Yield Curve Rates\" for the column \"30 Yr\" (see: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026).",
+      "resolution_date": "2026-12-31",
+      "resolution_source": "https://polymarket.com/event/how-low-will-30-year-treasury-yield-get-before-2027",
+      "topic": "Economy",
+      "volume": 53595.54981,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.2075
+        },
+        {
+          "created_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.1,
+          "rationale": "OpenRouter's own State of AI 2026 report gives 182T for the week of 2026-11-09 and 250T for the last full week of November (https://openrouter.ai/state-of-ai/2026), and an earlier 260T-or-more call for the week of Nov 23 resolved no. Weekly totals are growing fast, so the Dec 21-27 total most likely sits above 250T, while the holiday week adds downside; a 10T-wide bracket captures only a small slice of that spread. The resolving chart total itself was never read.",
+          "sources": [
+            "https://openrouter.ai/state-of-ai/2026",
+            "https://openrouter.ai/rankings?view=week"
+          ]
+        },
+        {
+          "created_at": "2026-12-21T12:42:53.567934+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.13,
+          "rationale": "Report totals of 182T (Nov 9 week) and ~250T (last full Nov week) suggest Dec 21-27 sits near or above 250T with wide spread; a 10T bracket is a thin slice, holiday dip adds some mass near 240-250T. Market 0.2075 is within 10 points, so I stay modestly below it.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-7853102",
+      "market_id": "7853102",
+      "outcome": null,
+      "question": "Will OpenRouter process between 240T and 250T tokens the week of December 21?",
+      "resolution_criteria": "This market will resolve according to the total number of tokens processed on OpenRouter for the week of December 21 to December 27, 2026.\n\nThe total number of tokens is the weekly total displayed in the Top Models chart on OpenRouter's AI Model Rankings page (https://openrouter.ai/rankings#top-models). OpenRouter's weeks run from 12:00 AM UTC on Monday to 11:59 PM UTC on Sunday, and a week's figures continue to update until the following week's figures are first displayed.\n\nThis market will resolve according to the total displayed for the week of December 21 to December 27, 2026 once the figures for the week of December 28, 2026 are first displayed. If the figures for the week of December 28, 2026 have not been displayed by 11:59 PM ET on January 1, 2027, this market will resolve according to the total displayed for the week of December 21 to December 27, 2026 at that time.\n\nThis market will resolve based on the total as displayed on the chart, including any rounding applied by OpenRouter. If the displayed total falls exactly on the boundary between two brackets, this market will resolve to the higher bracket.\n\nThe resolution source for this market is https://openrouter.ai/rankings.",
+      "resolution_date": "2026-12-28",
+      "resolution_source": "https://polymarket.com/event/openrouter-token-usage-week-of-december-21",
+      "topic": "Tech",
+      "volume": 1636.923304,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.925
+        },
+        {
+          "created_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.78,
+          "rationale": "MOFCOM and GAC extended the suspension of the six 2025 announcements on 2026-11-09, one day before expiry, to 2027-01-10 (Thomson Reuters, https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/november-9th/china-extends-rare-earth-export-controls-2027), and the gallium/germanium/antimony pause was also renewed days before expiry. Trump said on 2026-12-10 that the truce would be extended (https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china). Risks: the notice must be a formal numbered notice covering all six, and could be replaced, consolidated or issued after the deadline; only one primary source is checked.",
+          "sources": [
+            "https://www.thomsonreuters.com/en-us/help/onesource-global-trade/regulatory-insights/2026/november-9th/china-extends-rare-earth-export-controls-2027",
+            "https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china",
+            "https://news.metal.com/newscontent/CNTOCBN4QTSC2L3BEOVBYILPAZVOOIHVV6INVPY-china-extends-suspension-of-additional-rare-earth-export-controls-until-january-2027"
+          ]
+        }
+      ],
+      "id": "polymarket-7881679",
+      "market_id": "7881679",
+      "outcome": null,
+      "question": "Will China delay rare earth export controls by January 10?",
+      "resolution_criteria": "On October 9, 2025, China's Ministry of Commerce (MOFCOM) announced a package of export controls on rare earths and related technologies (MOFCOM Announcements No. 55, 56, 57, 58, 61 and 62 of 2025). China later suspended these controls, and the suspension is currently set to expire on January 10, 2027.\n\nThis market will resolve to \"Yes\" if, between market creation and January 10, 2027, 11:59 PM ET, MOFCOM officially extends the suspension of, or otherwise revokes or postpones, the export controls announced under MOFCOM Announcements No. 55, 56, 57, 58, 61 and 62. Otherwise, this market will resolve to \"No\".\n\nOnly a formal numbered announcement or notice of such an extension, revocation, or postponement, issued by MOFCOM, whether alone or in conjunction with another Chinese government authority, will qualify. Remarks at press conferences or other statements by officials will not qualify.\n\nMOFCOM must extend the suspension of, or otherwise revoke or postpone, all the referenced export controls for a \u201cYes\u201d resolution.\n\nThe repeal and concurrent replacement or consolidation of the referenced export controls with new export controls covering the same items and measures, taking effect on or before January 10, 2027, will not be considered a revocation or postponement.\n\nAn extension or postponement of any duration will qualify.\n\nThe primary resolution source for this market will be official information from the government of China, including MOFCOM.",
+      "resolution_date": "2027-01-11",
+      "resolution_source": "https://polymarket.com/event/will-china-delay-rare-earth-export-controls-by-january-10",
+      "topic": "World",
+      "volume": 3759.856799,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.097
+        },
+        {
+          "created_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.1,
+          "rationale": "Investing.com showed GBP/USD at 1.2776 on 2026-12-21 (day low 1.2758), 2.2% above 1.25, with about 9 sessions left and no BoE or Fed decision before Dec 31. At roughly 0.45-0.5% daily volatility that is a 1.5 sigma barrier touch, and the pair is in a downtrend (FXStreet 2026-12-18: near a 20-month low, 17 Dec low just above 1.27), but the BoE's 5-4 hold with four votes to hike (https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026) supports sterling.",
+          "sources": [
+            "https://www.investing.com/currencies/gbp-usd-chart",
+            "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+            "https://www.fxstreet.com/news/three-weekly-falls-in-a-row-take-the-pound-from-131-to-128-202612182230"
+          ]
+        }
+      ],
+      "id": "polymarket-1342939",
+      "market_id": "1342939",
+      "outcome": null,
+      "question": "Will GBP/USD hit 1.25 (Low) in 2026?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if the Investing.com low price (\u201cL\u201d) for any GBP/USD hourly candle for an hour on or before the listed end date (ET) is equal to or below the listed price. Otherwise, this market will resolve to \u201cNo\u201d.\n\nData for a given candle will be considered finalized once the next candle appears on the specified graph. The last trading day of a given week will be considered finalized once the market closes on that day, typically at 5 PM ET on Friday.\n\nThis market will resolve as soon as any finalized GBP/USD hourly candle low price is equal to or below the listed price, or once the final hourly candle in the specified period is finalized. A candle starting at 11:00 PM ET on a given date will be considered to be on that date.\n\nThis market\u2019s resolution will be based solely on information from the \u201cL\u201d figure located at the top of the GBP/USD Streaming Chart on Investing.com for the specified currency pair (https://www.investing.com/currencies/gbp-usd-chart).",
+      "resolution_date": "2026-12-31",
+      "resolution_source": "https://polymarket.com/event/will-gbpusd-hit-in-2026",
+      "topic": "Economy",
+      "volume": 39180.975901000005,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.2185
+        },
+        {
+          "created_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.02,
+          "rationale": "A USGS query for M6.0+ events in a California box from 2026-01-01 to 2026-12-21 returned zero events, so no M7+ has occurred yet this year, and the largest recent quake was an M5.0 off Manhattan Beach on 2026-11-28. California has roughly 8-10 M7+ events in about 127 years, about 0.07-0.1 per year, which gives well under 1% for the ten days left; the figure is floored at 0.02. Sources: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson (2026-12-21).",
+          "sources": [
+            "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-01-01&endtime=2026-12-21&minlatitude=32&maxlatitude=42.1&minlongitude=-124.5&maxlongitude=-114&minmagnitude=6.0&orderby=magnitude",
+            "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson"
+          ]
+        }
+      ],
+      "id": "polymarket-3088911",
+      "market_id": "3088911",
+      "outcome": null,
+      "question": "Will California experience a 7.0 or above magnitude earthquake in 2026?",
+      "resolution_criteria": "This market will resolve \"Yes\" if the United States Geological Survey (USGS) (https://www.usgs.gov/programs/earthquake-hazards/lists-maps-and-statistics) reports at least one earthquake of moment magnitude (Mw) 7.0 or greater with an epicenter located within the state of California by December 31, 2026 at 11:59:59 PM ET. Otherwise, this market will resolve \"No\".\n\nThe state of California includes the entirety of California as recognized under U.S. law including offshore areas within California's territorial boundaries. Earthquakes occurring on the California border must have their USGS-listed epicenter coordinates fall within California's boundaries.\n\nAny individual event meeting the magnitude and location criteria resolves the market \"Yes\", regardless of whether it is classified as a mainshock, aftershock, or foreshock.\n\nResolution will be based on the USGS's final reviewed magnitude, not preliminary estimates, regardless of when that review is published, but the qualifying earthquake needs to have occurred within California by December 31, 2026 at 11:59:59 PM ET. This market will resolve based on official information from USGS, however, an overwhelming consensus of credible reporting confirming a qualifying earthquake may also resolve this market in an instance where USGS becomes unavailable.",
+      "resolution_date": "2026-12-31",
+      "resolution_source": "https://polymarket.com/event/will-california-experience-a-7pt0-or-above-magnitude-earthquake-in-2026-20260723232901145",
+      "topic": "Science",
+      "volume": 9795.227804,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.255
+        },
+        {
+          "created_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.05,
+          "rationale": "Investing.com showed USD/JPY at 161.59 (day high 161.93) with a 52-week high of 164.00, so 165 has not been reached; the pair needs about +2.1% in roughly 9 sessions. Japan intervened with \u00a515.4T at 163-164 in July-August 2026 (https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html), and Finance Minister Katayama repeated on 11 Dec that Japan would act without hesitation, which caps upside near 163-164 even though the pair broke 162 on 15 Dec.",
+          "sources": [
+            "https://www.investing.com/currencies/usd-jpy-chart",
+            "https://www.mof.go.jp/english/policy/international_policy/reference/feio/quarter/2026_3Qe.html",
+            "https://www.aljazeera.com/economy/2026/12/16/japans-yen-continues-slide-nearing-low-that-triggered-intervention"
+          ]
+        },
+        {
+          "created_at": "2026-12-21T12:42:53.567934+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.08,
+          "rationale": "USD/JPY about 161.6 (day high 161.93), 52-week high 164.00, so 165 needs +2% in about 9 sessions against a Japan/US intervention zone (JPY 15.4T spent at 163-164 in July-Aug and Katayama's 11 Dec warning). Market 0.255 is more than 10 points higher; the digest shows 164.00 as the 52-week high and a capped upside.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-1342872",
+      "market_id": "1342872",
+      "outcome": null,
+      "question": "Will USD/JPY hit 165 (High) in 2026?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if the Investing.com high price (\u201cH\u201d) for any USD/JPY hourly candle for an hour on or before the listed end date (ET) is equal to or above the listed price. Otherwise, this market will resolve to \u201cNo\u201d.\n\nData for a given candle will be considered finalized once the next candle appears on the specified graph. The last trading day of a given week will be considered finalized once the market closes on that day, typically at 5 PM ET on Friday.\n\nThis market will resolve as soon as any finalized USD/JPY hourly candle high price is equal to or above the listed price, or once the final hourly candle in the specified period is finalized. A candle starting at 11:00 PM ET on a given date will be considered to be on that date.\n\nThis market\u2019s resolution will be based solely on information from the \u201cH\u201d figure located at the top of the USD/JPY Streaming Chart on Investing.com for the specified currency pair (https://www.investing.com/currencies/usd-jpy-chart).",
+      "resolution_date": "2026-12-31",
+      "resolution_source": "https://polymarket.com/event/will-usdjpy-hit-in-2026-479",
+      "topic": "Economy",
+      "volume": 15746.109463,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.2
+        },
+        {
+          "created_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "Investing.com showed EUR/USD at 1.0698 on 2026-12-21 (day range 1.0667-1.0699), about 1.9% above 1.05, with roughly 9 sessions left. The Fed hiked 25 bp on 12-9 with dots showing more hikes, but the ECB also hiked on 12-17 and no central-bank decision falls before Dec 31. At about 0.45-0.5% daily volatility a touch is a 1.3-1.4 sigma event, trimmed for thin year-end trading; the trend is clearly down (2026 low 1.0801 on Dec 4, then 1.0761 on Dec 10, per secondary reports). Sources: https://www.investing.com/currencies/eur-usd, https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm.",
+          "sources": [
+            "https://www.investing.com/currencies/eur-usd",
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+            "https://www.tradingnews.com/news/eur-usd-holds-10764-above-21-month-low-as-ecb-hike-to-275-sets-up-10900-usd-retest"
+          ]
+        }
+      ],
+      "id": "polymarket-1335146",
+      "market_id": "1335146",
+      "outcome": null,
+      "question": "Will EUR/USD hit 1.05 (Low) in 2026?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if the Investing.com low price (\u201cL\u201d) for any EUR/USD hourly candle for an hour on or before the listed end date (ET) is equal to or below the listed price. Otherwise, this market will resolve to \u201cNo\u201d.\n\nData for a given candle will be considered finalized once the next candle appears on the specified graph. The last trading day of a given week will be considered finalized once the market closes on that day, typically at 5 PM ET on Friday.\n\nThis market will resolve as soon as any finalized EUR/USD hourly candle low price is equal to or below the listed price, or once the final hourly candle in the specified period is finalized. A candle starting at 11:00 PM ET on a given date will be considered to be on that date.\n\nThis market\u2019s resolution will be based solely on information from the \u201cL\u201d figure located at the top of the EUR/USD Streaming Chart on Investing.com for the specified currency pair (e.g., https://www.investing.com/currencies/eur-usd-chart).",
+      "resolution_date": "2026-12-31",
+      "resolution_source": "https://polymarket.com/event/will-eurusd-hit-in-2026",
+      "topic": "Economy",
+      "volume": 9239.882252,
+      "volume_floor": 2500
+    }
+  ],
+  "schema": "market_questions_v1",
+  "selection": "polymarket_selection_v12+manifold_selection_v6+kalshi_selection_v4",
+  "skipped": [
+    {
+      "id": "polymarket-1131457",
+      "reason": "no live tally for a count/total question"
+    }
+  ]
+}
