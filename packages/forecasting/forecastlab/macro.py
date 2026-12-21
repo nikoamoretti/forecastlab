@@ -3,21 +3,26 @@ from __future__ import annotations
 
 import calendar
 import csv
+import hashlib
 import io
+import json
 import re
 import threading
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from time import sleep as _sleep
-from typing import Literal
+from typing import Any, Literal
 from zoneinfo import ZoneInfo
 
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from forecastlab.root_event import digest
-from forecastlab.schemas import ForecastContract
 from forecastlab.timeutil import as_utc, utcnow
+
+
+def digest(value: Any) -> str:
+    """SHA-256 of a JSON value in canonical form: the fingerprint stored beside every official payload."""
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 # ``source`` selects the live adapter and outcome adjudicator, ``cadence`` the
 # observation-period format, and ``transform`` the deterministic normalization.
@@ -55,11 +60,6 @@ _FRED_LOOKBACK_DAYS = {"weekly": 7 * 110, "daily": 200}
 _FRED_VALUE = re.compile(r"^-?\d+(?:\.\d+)?$")
 
 
-def bls_indicators() -> tuple[str, ...]:
-    """The three monthly BLS indicators used by question selection and Autopilot."""
-    return tuple(name for name, meta in SERIES.items() if meta["source"] == "bls")
-
-
 def series_id(indicator: str) -> str:
     """The identifier of the series in the indicator's own live source."""
     meta = SERIES[indicator]
@@ -73,9 +73,12 @@ def next_weekday(day: date) -> date:
     return following
 
 
+Indicator = Literal["unemployment", "payrolls", "cpi", "jobless_claims", "treasury_10y"]
+
+
 class MacroSpec(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
-    indicator: Literal["unemployment", "payrolls", "cpi", "jobless_claims", "treasury_10y"]
+    indicator: Indicator
     # YYYY-MM for monthly series; YYYY-MM-DD for weekly (week-ending Saturday)
     # and daily (weekday) series. The cadence check is in the model validator.
     observation_period: str = Field(pattern=r"^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$")
@@ -92,7 +95,7 @@ class MacroSpec(BaseModel):
         return as_utc(value)
 
     @model_validator(mode="after")
-    def period_precedes_release(self):
+    def period_precedes_release(self) -> MacroSpec:
         cadence = SERIES[self.indicator]["cadence"]
         if cadence == "monthly":
             if len(self.observation_period) != 7:
@@ -118,63 +121,6 @@ class MacroSpec(BaseModel):
             raise ValueError("observation_period_must_precede_release")
         return self
 
-    def template(self, question_id: str, contract_id: str) -> ForecastContract:
-        series = SERIES[self.indicator]
-        if series["source"] == "fred":
-            return self._fred_template(question_id, contract_id)
-        op = {"gt": "greater than", "ge": "at least", "lt": "less than", "le": "at most"}[self.comparison]
-        rule = "first published value" if self.revision_policy == "first_release" else "latest value available at the resolution time"
-        release_name = "cpi" if self.indicator == "cpi" else "empsit"
-        question = f"Will the {series['label']} for {self.observation_period} be {op} {self.threshold:g} {series['units'].replace('_', ' ')} in the {self.release_at.date()} release?"
-        return ForecastContract(
-            id=contract_id, question_id=question_id, created_at=utcnow(), created_by="macro_template_v1",
-            original_question=question, normalized_question=question,
-            yes_condition=f"The {rule} of {series['label']} for {self.observation_period} is {op} {self.threshold:g} {series['units']}.",
-            no_condition="The specified published value does not satisfy the yes condition.",
-            resolution_date=self.release_at, authoritative_source=f"https://www.bls.gov/news.release/{release_name}.nr0.htm",
-            fallback_sources=[f"https://www.bls.gov/bls/news-release/{release_name}.htm"],
-            resolution_method=f"Use BLS series {series['bls']} ({series['adjustment']}) and the {rule}. Payroll changes use the published change in jobs; CPI uses the published 12-month percent change. Retain the dated release table as outcome evidence. Do not substitute later revisions for a first release.",
-            cancellation_conditions="Cancel if the specified release is withdrawn or the measurement cannot be established from an official dated record.",
-            domain="us_macro", geography="US", units=series["units"],
-            initial_reference_class=f"Historical monthly observations of {series['label']}",
-            suggested_drivers=["Recent monthly observations", "Trend and revision uncertainty"],
-        )
-
-    def _fred_template(self, question_id: str, contract_id: str) -> ForecastContract:
-        series = SERIES[self.indicator]
-        fred_id = series["fred"]
-        weekly = series["cadence"] == "weekly"
-        op = {"gt": "greater than", "ge": "at least", "lt": "less than", "le": "at most"}[self.comparison]
-        rule = "first published value" if self.revision_policy == "first_release" else "latest value available at the resolution time"
-        units = series["units"].replace("_", " ")
-        period = f"the week ending {self.observation_period}" if weekly else self.observation_period
-        name = f"{series['label']} ({series['adjustment'].replace('_', ' ')}, FRED series {fred_id})"
-        threshold = f"{int(self.threshold):,}" if self.threshold.is_integer() else f"{self.threshold:g}"
-        question = (f"Will the {rule} of {name} for {period} be {op} {threshold} {units} "
-                    f"in the release expected on {self.release_at.date()}?")
-        revision_note = ("The DOL advance figure is revised the following week; that revision is not used. "
-                         if weekly else "")
-        return ForecastContract(
-            id=contract_id, question_id=question_id, created_at=utcnow(), created_by="macro_template_fred_v1",
-            original_question=question, normalized_question=question,
-            yes_condition=f"The {rule} of {name} for {period} is {op} {threshold} {units}.",
-            no_condition="The specified published value does not satisfy the yes condition.",
-            resolution_date=self.release_at, authoritative_source=f"https://fred.stlouisfed.org/series/{fred_id}",
-            fallback_sources=[f"https://alfred.stlouisfed.org/series?seid={fred_id}", series["fallback_url"]],
-            resolution_method=(f"Use FRED series {fred_id} ({series['adjustment']}, {series['cadence']}, units {series['units']}), "
-                f"originally published by the {series['publisher']}, and the {rule}. The initial-release value is the "
-                f"value for {self.observation_period} in the earliest ALFRED vintage of {fred_id} that contains that "
-                f"observation. Retain the dated ALFRED vintage CSV and its vintage date as outcome evidence. "
-                f"{revision_note}Do not substitute later revisions for a first release."),
-            cancellation_conditions=("Cancel if no value is published for the specified observation period (for example "
-                "a market or federal holiday), the release is withdrawn, or the measurement cannot be established from "
-                "an official dated record."),
-            domain="us_macro", geography="US", units=series["units"],
-            initial_reference_class=f"Historical {series['cadence']} observations of {series['label']}",
-            suggested_drivers=[f"Recent {series['cadence']} observations",
-                               "Revision uncertainty" if weekly else "Scheduled data releases and monetary-policy communications"],
-        )
-
 
 class MacroObservation(BaseModel):
     model_config = ConfigDict(allow_inf_nan=False)
@@ -195,7 +141,7 @@ class MacroSnapshot(BaseModel):
     retrieved_at: datetime
     observations: list[MacroObservation]
     raw_hash: str
-    raw_payload: dict
+    raw_payload: dict[str, Any]
     source_lineage: str = "agency:bls"
 
 
@@ -209,7 +155,7 @@ def _previous_period(period: str, months: int) -> str:
     return f"{index // 12:04d}-{index % 12 + 1:02d}"
 
 
-def normalize_observations(indicator: str, values: dict[str, float], *, available_at: datetime,
+def normalize_observations(indicator: str, values: dict[str, float], *, available_at: datetime,  # noqa: PLR0913
                            vintage: str, source_url: str, revision_basis: str,
                            footnotes: dict[str, list[str]] | None = None) -> list[MacroObservation]:
     meta = SERIES[indicator]
@@ -240,7 +186,7 @@ def normalize_observations(indicator: str, values: dict[str, float], *, availabl
 class BlsRequestNotSucceeded(MacroDataError):
     """BLS refused a keyless request: daily quota, throttling, or another non-success status."""
 
-    def __init__(self, reason: str, payload: dict | None = None) -> None:
+    def __init__(self, reason: str, payload: dict[str, Any] | None = None) -> None:
         super().__init__("bls_request_not_succeeded")
         self.reason = reason
         self.payload = payload
@@ -255,7 +201,7 @@ class MonthlyFetch:
     """
     values: dict[str, float]
     notes: dict[str, list[str]]
-    payload: dict
+    payload: dict[str, Any]
     source_url: str
     revision_basis: str
     retrieved_at: datetime
@@ -312,19 +258,19 @@ class LiveMonthlyCache:
 LIVE_MONTHLY_CACHE = LiveMonthlyCache()
 
 
-def _bls_request(http: httpx.Client, series_ids: list[str], *, start_year: int, end_year: int) -> dict:
+def _bls_request(http: httpx.Client, series_ids: list[str], *, start_year: int, end_year: int) -> dict[str, Any]:
     response = http.post(BLS_API_V1, json={"seriesid": series_ids, "startyear": str(start_year), "endyear": str(end_year)})
     if response.status_code == 429:
         raise BlsRequestNotSucceeded("bls_http_429")
     response.raise_for_status()
-    payload = response.json()
+    payload: dict[str, Any] = response.json()
     if payload.get("status") != "REQUEST_SUCCEEDED":
         # The keyless quota answers HTTP 200 with REQUEST_NOT_PROCESSED and a message.
         raise BlsRequestNotSucceeded(f"bls_status:{str(payload.get('status'))[:64]}", payload)
     return payload
 
 
-def _bls_monthly_values(rows: list[dict]) -> tuple[dict[str, float], dict[str, list[str]]]:
+def _bls_monthly_values(rows: list[dict[str, Any]]) -> tuple[dict[str, float], dict[str, list[str]]]:
     values: dict[str, float] = {}
     notes: dict[str, list[str]] = {}
     for row in rows:
@@ -384,29 +330,6 @@ def fetch_fred_mirror(indicator: str, http: httpx.Client, *, start_year: int,
                         revision_basis=FRED_MIRROR_REVISION_BASIS, retrieved_at=utcnow())
 
 
-def _monthly_snapshot(indicator: str, fetched: MonthlyFetch) -> MacroSnapshot:
-    observations = normalize_observations(indicator, fetched.values, available_at=fetched.retrieved_at,
-        vintage=fetched.retrieved_at.isoformat(), source_url=fetched.source_url,
-        revision_basis=fetched.revision_basis, footnotes=fetched.notes)
-    return MacroSnapshot(indicator=indicator, retrieved_at=fetched.retrieved_at, observations=observations,
-                         raw_payload=fetched.payload, raw_hash=digest(fetched.payload))
-
-
-def published_level_periods(snapshot: MacroSnapshot) -> set[str]:
-    """Monthly periods with a published raw level in the retained payload (BLS or its FRED mirror)."""
-    meta = SERIES[snapshot.indicator]
-    payload = snapshot.raw_payload
-    if "csv" in payload:
-        try:
-            return {day[:7] for day, raw in parse_fred_csv(payload["csv"], meta["fred"]) if raw not in {"", "."}}
-        except MacroDataError:
-            return set()
-    rows: list[dict] = next((s.get("data", []) for s in payload.get("Results", {}).get("series", [])
-                             if s.get("seriesID") == meta["bls"]), [])
-    return {f"{r.get('year')}-{str(r.get('period', ''))[1:]}" for r in rows
-            if str(r.get("value", "")).strip() not in {"-", ".", ""}}
-
-
 def live_bls_monthly(indicator: str, http: httpx.Client, *, now: datetime,
                      cache: LiveMonthlyCache | None = None) -> MonthlyFetch:
     """Ten calendar years of one BLS series: BLS first, its FRED mirror if BLS refuses."""
@@ -431,48 +354,7 @@ def live_bls_monthly(indicator: str, http: httpx.Client, *, now: datetime,
     return fetched
 
 
-def fetch_latest_macro_snapshots(*, client: httpx.Client | None = None, history_years: int = 3) -> dict[str, MacroSnapshot]:
-    """One keyless BLS request for question selection, covering all three series.
-
-    The short history is only a threshold anchor. Research fetches its own full
-    history after approval; these observations never substitute for vintage data.
-    If BLS refuses the request (quota or another non-success status), each
-    series is read from its keyless FRED mirror over the same calendar window.
-    """
-    owned = client is None
-    http = client or httpx.Client(timeout=12, follow_redirects=False)
-    now = utcnow()
-    start_year = now.year - min(10, max(3, history_years)) + 1
-    try:
-        try:
-            payload = _bls_request(http, [SERIES[name]["bls"] for name in bls_indicators()],
-                                   start_year=start_year, end_year=now.year)
-        except BlsRequestNotSucceeded as exc:
-            return {indicator: _monthly_snapshot(indicator, fetch_fred_mirror(indicator, http, start_year=start_year,
-                                                                              bls_error=exc))
-                    for indicator in bls_indicators()}
-        series = {row["seriesID"]: row["data"] for row in payload["Results"]["series"]}
-        if set(series) != {SERIES[name]["bls"] for name in bls_indicators()}:
-            raise MacroDataError("macro_series_mismatch")
-        retrieved = utcnow()
-        snapshots = {}
-        for indicator in bls_indicators():
-            meta = SERIES[indicator]
-            values, notes = _bls_monthly_values(series[meta["bls"]])
-            snapshots[indicator] = _monthly_snapshot(indicator, MonthlyFetch(values=values, notes=notes,
-                payload=payload, source_url=f"https://data.bls.gov/timeseries/{meta['bls']}",
-                revision_basis=BLS_REVISION_BASIS, retrieved_at=retrieved))
-        return snapshots
-    except (httpx.HTTPError, KeyError, TypeError, ValueError) as exc:
-        if isinstance(exc, MacroDataError):
-            raise
-        raise MacroDataError(f"macro_request_failed:{type(exc).__name__}") from None
-    finally:
-        if owned:
-            http.close()
-
-
-def fetch_macro(spec: MacroSpec, *, as_of: datetime | None = None, fred_api_key: str | None = None,
+def fetch_macro(spec: MacroSpec, *, as_of: datetime | None = None, fred_api_key: str | None = None,  # noqa: C901, PLR0912, PLR0913, PLR0915
                 client: httpx.Client | None = None, timeout: float = 15,
                 fred_history_limit: int | None = None, fred_lookback_days: int | None = None,
                 cache: LiveMonthlyCache | None = None) -> MacroSnapshot:

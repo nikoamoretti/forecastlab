@@ -3,22 +3,23 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import re
 import secrets
 import time
 from datetime import timedelta
 from pathlib import Path
+from typing import Any
 
 from authlib.integrations.starlette_client import OAuth
-from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi import APIRouter, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse, RedirectResponse, Response
 from pydantic import BaseModel, Field
+from starlette.middleware.base import RequestResponseEndpoint
 from starlette.middleware.sessions import SessionMiddleware
 
 from forecastlab.timeutil import as_utc, utcnow
-from forecastlab_api.autopilot_models import AuthSession
 from forecastlab_api.config import settings
+from forecastlab_api.tables import AuthSession
 
 router = APIRouter()
 COOKIE = "forecastlab_session"
@@ -40,7 +41,7 @@ def owner(request: Request) -> str:
     return getattr(request.state, "owner_id", "local" if not settings.cloud else "")
 
 
-def install_auth(app) -> None:
+def install_auth(app: FastAPI) -> None:
     # OAuth state contains no access token or provider secret. A separate opaque,
     # database-backed cookie authenticates application requests.
     app.add_middleware(SessionMiddleware, secret_key=settings.session_secret or secrets.token_hex(32),
@@ -48,15 +49,9 @@ def install_auth(app) -> None:
                        same_site="lax", max_age=600)
 
     @app.middleware("http")
-    async def authorize(request: Request, call_next):
+    async def authorize(request: Request, call_next: RequestResponseEndpoint) -> Response:  # noqa: PLR0911
         path = request.url.path
         if path == "/health":
-            return await call_next(request)
-        if path.startswith("/internal/"):
-            token = request.headers.get("authorization", "").removeprefix("Bearer ")
-            expected = os.environ.get("CRON_SECRET") if path == "/internal/cron" else settings.internal_secret
-            if not matches(token, expected):
-                return JSONResponse({"detail": "Internal authentication required"}, status_code=401)
             return await call_next(request)
         if not settings.cloud:
             request.state.owner_id = "local"
@@ -90,7 +85,7 @@ def install_auth(app) -> None:
         return response
 
 
-def github():
+def github() -> Any:  # authlib ships no types
     if not settings.github_client_id or not settings.github_client_secret:
         raise HTTPException(503, "Configure the GitHub OAuth application before signing in")
     oauth = OAuth()
@@ -100,12 +95,13 @@ def github():
 
 
 @router.get("/api/auth/github")
-async def login(request: Request):
-    return await github().authorize_redirect(request, settings.web_origin.rstrip("/") + "/api/auth/github/callback")
+async def login(request: Request) -> Response:
+    redirect: Response = await github().authorize_redirect(request, settings.web_origin.rstrip("/") + "/api/auth/github/callback")
+    return redirect
 
 
 @router.get("/api/auth/github/callback")
-async def callback(request: Request):
+async def callback(request: Request) -> Response:
     client = github()
     try:
         token = await client.authorize_access_token(request)
@@ -120,7 +116,7 @@ async def callback(request: Request):
     return _start_session(identity, RedirectResponse(settings.web_origin.rstrip("/") + "/", status_code=303))
 
 
-def _start_session(identity: str, response):
+def _start_session(identity: str, response: Response) -> Response:
     """Create an opaque, database-backed owner session and set its cookies on ``response``."""
     from forecastlab_api.db import SessionLocal
     session_token, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
@@ -160,7 +156,7 @@ class AccessCodeIn(BaseModel):
 
 
 @router.post("/api/auth/code")
-def code_login(request: Request, body: AccessCodeIn):
+def code_login(request: Request, body: AccessCodeIn) -> Response:
     """Owner sign-in with a private access code, as an alternative to GitHub OAuth."""
     if settings.cloud and request.headers.get("origin") != settings.web_origin.rstrip("/"):
         raise HTTPException(403, "Request verification failed")
@@ -173,12 +169,12 @@ def code_login(request: Request, body: AccessCodeIn):
 
 
 @router.get("/api/auth/session")
-def get_session(request: Request):
+def get_session(request: Request) -> dict[str, str | bool]:
     return {"owner_id": owner(request), "cloud": settings.cloud}
 
 
 @router.post("/api/auth/logout")
-def logout(request: Request):
+def logout(request: Request) -> Response:
     from forecastlab_api.db import SessionLocal
     with SessionLocal() as session:
         row = session.get(AuthSession, hashed(request.cookies.get(COOKIE, "")))

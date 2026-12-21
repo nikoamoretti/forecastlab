@@ -1,28 +1,23 @@
-PYTHON ?= python3.12
-UV ?= uv
-
-.PHONY: install install-web test lint typecheck web-build demo
+.PHONY: install test lint typecheck web-build run
 
 install:
-	$(UV) pip install --python $(PYTHON) -e ".[dev]"
-	cd apps/web && npm install
-
-install-web:
-	cd apps/web && npm install
+	uv sync --extra dev --frozen
+	cd apps/web && npm ci
 
 test:
-	$(PYTHON) -m pytest -q
+	uv run pytest -q
 
 lint:
-	$(PYTHON) -m ruff check packages apps/api tests
+	uv run ruff check
+	uv run vulture
 	cd apps/web && npm run lint
 
 typecheck:
-	$(PYTHON) -m mypy
+	uv run mypy
 	cd apps/web && npm run typecheck
 
 web-build:
 	cd apps/web && npm run build
 
-demo:
+run:
 	./scripts/dev_up.sh

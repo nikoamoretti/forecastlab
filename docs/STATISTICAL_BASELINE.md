@@ -119,10 +119,9 @@ attempt record, latency, frozen-assignment checks and deadline work as for the o
 
 ## Historical backtest (`statistical_baseline_backtest_v1`)
 
-`scripts/backtest_statistical_baseline.py` backtests the deployed rule and writes
-`artifacts/statistical_baseline_backtest_v1/results.json` and `summary.md`. Run it with
-`uv run --frozen python scripts/backtest_statistical_baseline.py`; add `--offline` to replay the cached
-responses. These are backtest results for a fixed rule, not prospective results, and they say nothing about
+A one-off script backtested the deployed rule and wrote
+`artifacts/statistical_baseline_backtest_v1/results.json` and `summary.md` (the script was removed on 2026-12-21;
+its results stay). These are backtest results for a fixed rule, not prospective results, and they say nothing about
 the language-model methods.
 
 **Questions.** The question rule was fixed before any result was computed and not tuned. For every target

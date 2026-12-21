@@ -1,21 +1,32 @@
+import { pct } from "@/lib/api";
 import { call } from "@/lib/verdict";
 
 export type Source = string | { url: string; published?: string };
-export type Forecast = { method: string; probability: number; rationale?: string; sources?: Source[]; made_at?: string; members?: number; weights?: Record<string, number>;
-  // A market-anchored call keeps both numbers it was made from; "held" is set when weak research kept it at the price.
-  // max_move is how far the call was allowed to move (absent on calls frozen before it was recorded: 0.10); rule is the
-  // id of the tested edge that set it, absent when only the default applied. When the edge uses another forecaster's
-  // probability (the second look, the learned model), forecaster is its method and target the probability the call was pulled toward.
-  claude?: number; market?: number; held?: string; max_move?: number; rule?: string; forecaster?: string; target?: number;
-  // Claude's confidence-corrected forecast carries the raw probability it corrects and the fit it came from.
-  raw?: number; slope?: number; intercept?: number; results?: number; as_of?: string };
-export type Question = {
-  id: string; title: string; detail: string; topic: string; resolves_on: string;
-  status: "pending" | "resolved" | "cancelled"; outcome: 0 | 1 | null; actual: string | null;
-  source_url: string | null; report_url: string | null; note?: string | null; scored?: boolean;
+// One forecaster's probability for a question. Claude's confidence-corrected forecast also carries the raw
+// probability it corrects and how many decided calls the correction was fitted on.
+export type Forecast = { method: string; probability: number; rationale?: string; sources?: Source[]; made_at?: string; raw?: number; results?: number };
+// Our call on a question, by the rule that made it. The rule changed over time and a call is frozen when it is made,
+// so every rule that ever made a call is listed here.
+export type Call = { probability: number } & (
+  | { method: "claude_call_v1" | "claude_corrected_call_v1" }
+  | { method: "claude_second_look_call_v1"; claude: number; market: number }
+  // Starts from the market's price. held: weak research kept it at the price. max_move: how far it could move
+  // (0.10 on calls frozen before it was recorded). rule: the tested edge that set it. forecaster: whose probability
+  // that edge used (the second look, the learned model).
+  | { method: "market_anchored_call_v1"; market: number; held?: string; max_move?: number; rule?: string; forecaster?: string }
+  | { method: "combined_median_v1" | "combined_weighted_v1"; members?: number });
+export type AnchoredCall = Extract<Call, { method: "market_anchored_call_v1" }>;
+type Result =
+  | { status: "pending" | "cancelled"; outcome: null; verdict: null }
+  | { status: "resolved"; outcome: 0 | 1; verdict: "right" | "wrong" | "toss_up" | null };
+export type Question = Result & {
+  id: string; title: string; detail: string; topic: string; resolves_on: string; actual: string | null;
+  source_url: string | null; note?: string | null; scored?: boolean;
   series?: string; series_label?: string; source: string;
-  forecasts: Forecast[]; call: Forecast | null; verdict: "right" | "wrong" | "toss_up" | null;
+  forecasts: Forecast[]; call: Call | null;
 };
+export type Resolved = Extract<Question, { status: "resolved" }>;
+export const isResolved = (q: Question): q is Resolved => q.status === "resolved";
 export type Tally = { resolved: number; right: number; wrong: number; toss_ups: number; brier: number | null; coin_flip_brier: number };
 // last_forecast_on is the latest day this forecaster forecast a question (absent in records built before it was added,
 // null when no question of its carries a day); the page lists a forecaster that has gone quiet under "earlier forecasters".
@@ -86,7 +97,7 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 // such a market can stay unsettled long after it closes (an election runoff, a new government).
 export function lateDeadline(rules: string, listed: string): string | null {
   const dates = [...rules.matchAll(new RegExp(`\\b(${MONTHS.join("|")}) (\\d{1,2}),? (\\d{4})\\b`, "g"))]
-    .map(([, month, day, year]) => new Date(Date.UTC(+year, MONTHS.indexOf(month), +day, 12)).toISOString().slice(0, 10));
+    .map(([, month = "", day = "", year = ""]) => new Date(Date.UTC(+year, MONTHS.indexOf(month), +day, 12)).toISOString().slice(0, 10));
   const latest = dates.sort().at(-1);
   return latest && (noon(latest).getTime() - noon(listed).getTime()) / 86_400_000 > 30 ? latest : null;
 }
@@ -128,14 +139,64 @@ export function versusGuessing(brier: number | null, coinFlip: number) {
 export const DEFAULT_POLICY: CallPolicy = { default_move: 0.1, promoted: [], bar: { questions: 40, dates: 10, interval: 0.9 } };
 export const points = (move: number) => `${Math.round(move * 100)} point${Math.round(move * 100) === 1 ? "" : "s"}`;
 
-// One question's call, in words: what the market said and what, if anything, moved the call off it.
-export function anchoredCallText(call: Forecast, marketPct: string, edges: EdgeTest[] | undefined) {
-  if (call.held) return `held at the market’s ${marketPct} because the research behind Claude’s forecast was thin`;
+const edgeLabel = (call: AnchoredCall, edges: EdgeTest[] | undefined) => edges?.find(e => e.id === call.rule)?.label ?? call.rule;
+
+// A market-anchored call, in words: what the market said and what, if anything, moved the call off it.
+function anchoredCallText(call: AnchoredCall, edges: EdgeTest[] | undefined) {
+  const market = pct(call.market);
+  if (call.held) return `held at the market’s ${market} because the research behind Claude’s forecast was thin`;
   const move = call.max_move ?? DEFAULT_POLICY.default_move;
-  if (call.rule && call.forecaster) return `the market’s ${marketPct}, set by the tested edge “${edges?.find(e => e.id === call.rule)?.label ?? call.rule}”`;
-  if (call.rule) return `the market’s ${marketPct}, moved toward Claude’s forecast under the tested edge “${edges?.find(e => e.id === call.rule)?.label ?? call.rule}”`;
-  if (move === 0) return `the market’s ${marketPct}; no tested edge applies to this question`;
-  return `the market’s ${marketPct}, moved toward Claude’s forecast by at most ${points(move)}`;
+  if (call.rule && call.forecaster) return `the market’s ${market}, set by the tested edge “${edgeLabel(call, edges)}”`;
+  if (call.rule) return `the market’s ${market}, moved toward Claude’s forecast under the tested edge “${edgeLabel(call, edges)}”`;
+  if (move === 0) return `the market’s ${market}; no tested edge applies to this question`;
+  return `the market’s ${market}, moved toward Claude’s forecast by at most ${points(move)}`;
+}
+
+// Where a call's number came from, as the clause after "48% chance of yes ·".
+export function callBasis(call: Call, edges: EdgeTest[] | undefined): string {
+  switch (call.method) {
+    case "market_anchored_call_v1": return anchoredCallText(call, edges);
+    case "claude_call_v1": return "Claude’s own forecast";
+    case "claude_second_look_call_v1": return "Claude’s second look, made after seeing the market’s price because Claude and the market were 20 points or more apart";
+    case "claude_corrected_call_v1": return "Claude’s forecast, corrected for how its past calls turned out";
+    case "combined_median_v1":
+    case "combined_weighted_v1": {
+      const who = call.members == null ? "the forecasters" : `${call.members} forecaster${call.members === 1 ? "" : "s"}`;
+      return `the middle (median) of ${who}${call.method === "combined_weighted_v1" ? ", better records counting more" : ""}`;
+    }
+  }
+}
+
+// The market-anchored step of the research trail, worded by how far this call could move and which tested edge, if any, allowed it.
+function anchoredStep(call: AnchoredCall, edges: EdgeTest[] | undefined) {
+  const move = call.max_move ?? DEFAULT_POLICY.default_move;
+  const label = call.rule ? edgeLabel(call, edges) : null;
+  const yes = `${percent(call.probability)} yes${call.held ? ", held at the price because the research was thin" : ""}`;
+  if (label && call.forecaster) {
+    const source = call.forecaster === "learned_model_v1"
+      ? "a small model fitted on our decided questions, which corrects the market’s price by how prices and Claude’s disagreements with them have turned out"
+      : "Claude’s second look, made after also seeing the market’s price and its own first forecast";
+    return `Our call is set by the tested edge “${label}”: ${source}${move < 1 ? `, limited to ${points(move)} from the price` : ""}. ${yes}. Claude’s first forecast was made without seeing the price and stays on record as “Claude alone”.`;
+  }
+  const how = label ? `Our call starts from the market’s price and moves toward Claude’s forecast under the tested edge “${label}”`
+    : move === 0 ? "Our call is the market’s price, because no tested edge applies to this question"
+    : `Our call starts from the market’s price and moves toward Claude’s forecast by at most ${points(move)}`;
+  return `${how}: ${yes}. Claude never saw the price; the price was added only when the call was fixed. Claude’s own forecast stays on record as “Claude alone”.`;
+}
+
+const BENCHMARK_ONLY = "The prediction market is only a benchmark and never part of it.";
+
+// How our call was fixed, as the last step of a question's research trail.
+export function callStep(call: Call, edges: EdgeTest[] | undefined): string {
+  const yes = `${percent(call.probability)} yes`;
+  switch (call.method) {
+    case "market_anchored_call_v1": return anchoredStep(call, edges);
+    case "claude_call_v1": return `Our call is Claude’s own forecast: ${yes}. ${BENCHMARK_ONLY}`;
+    case "claude_corrected_call_v1": return `Our call is Claude’s forecast corrected for how its past calls turned out: ${yes}. ${BENCHMARK_ONLY}`;
+    case "claude_second_look_call_v1": return `Claude’s first forecast (${percent(call.claude)}) and the market (${percent(call.market)}) were 20 points or more apart, so Claude took a second look with the market’s price in front of it. Our call is that second look: ${yes}.`;
+    case "combined_median_v1": return `Our call is the middle of the forecasters’ probabilities: ${yes}. ${BENCHMARK_ONLY}`;
+    case "combined_weighted_v1": return `Our call is the middle of the forecasters’ probabilities, with better records counting more: ${yes}. ${BENCHMARK_ONLY}`;
+  }
 }
 
 export const percent = (p: number) => `${Math.round(p * 100)}%`;
@@ -154,12 +215,12 @@ export type Week = { start: string; right: number; wrong: number; brier: number;
 
 // Scored results by the week they were decided, oldest first; toss-ups count in the score but not as right or wrong.
 export function byWeek(questions: Question[]): Week[] {
-  const rows = questions.filter(q => q.status === "resolved" && q.scored !== false && q.call && q.outcome != null)
-    .map(q => {
-      const day = noon(q.resolves_on);
-      day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
-      return { start: day.toISOString().slice(0, 10), verdict: q.verdict, brier: (q.call!.probability - q.outcome!) ** 2 };
-    }).sort((a, b) => a.start.localeCompare(b.start));
+  const rows = questions.filter(isResolved).flatMap(q => {
+    if (q.scored === false || !q.call) return [];
+    const day = noon(q.resolves_on);
+    day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
+    return [{ start: day.toISOString().slice(0, 10), verdict: q.verdict, brier: (q.call.probability - q.outcome) ** 2 }];
+  }).sort((a, b) => a.start.localeCompare(b.start));
   const weeks: Week[] = [];
   let total = 0, count = 0;
   for (const start of [...new Set(rows.map(r => r.start))]) {

@@ -503,7 +503,7 @@ def reply_object(reply: str) -> Any:
     return found[0]  # an object without a sources list: validate says so
 
 
-def validate(reply: str, *, min_sources: int = MIN_SOURCES, min_facts: int = MIN_FACTS,
+def validate(reply: str, *, min_sources: int = MIN_SOURCES, min_facts: int = MIN_FACTS,  # noqa: C901, PLR0912
              need_against: bool = False) -> dict[str, Any]:
     """The evidence in an agent's reply, cleaned, or ValueError saying why it cannot be used."""
     data = reply_object(reply)
@@ -520,7 +520,7 @@ def validate(reply: str, *, min_sources: int = MIN_SOURCES, min_facts: int = MIN
         if any(s["url"] == url for s in sources) or len(sources) == MAX_SOURCES:
             continue
         quotes = [q for q in (_text(q, 600) for q in item.get("quotes") or [] if isinstance(q, str)) if q][:3]
-        published = item.get("published") if isinstance(item.get("published"), str) else ""
+        published = str(item["published"]) if isinstance(item.get("published"), str) else ""
         index[n] = len(sources)
         sources.append({"url": url, "title": _text(item.get("title"), 200),
                         "published": published if DATE.match(published) else "", "quotes": quotes,
@@ -559,7 +559,7 @@ def _url_key(url: str) -> str:
     return url.split("#")[0].rstrip("/").lower()
 
 
-def merge(parts: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def merge(parts: dict[str, dict[str, Any]]) -> dict[str, Any]:  # noqa: C901
     """The replies of the passes that ran as one set of findings.
 
     Sources are de-duplicated by URL (the quotes of a repeated page are pooled) and each pass's fact
@@ -715,11 +715,25 @@ def claude_agent(model: str, timeout_s: int, binary: str = "claude") -> Agent:
     return run
 
 
+@dataclass(frozen=True)
+class Researched:
+    """The merged evidence the passes for one question found."""
+
+    evidence: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class Unresearched:
+    """Why one question has no usable evidence: it is filed as failed and never forecast."""
+
+    reason: str
+
+
 @dataclass
 class Outcome:
     """What the passes for one question came to."""
 
-    result: Any  # the merged evidence, or why there is none
+    result: Researched | Unresearched
     seconds: float | None
     cost: float | None
     runs: int  # agent runs made
@@ -737,7 +751,7 @@ def runs_per_question(passes: int) -> int:
     return len(plan) + (1 if "rules" in plan else 0)
 
 
-def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget: int,
+def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget: int,  # noqa: C901, PLR0913, PLR0915
              limit: int | None = None, by: str = "", passes: int = 1,
              checklists: dict[str, list[str]] | None = None) -> dict[str, Any]:
     """Research the directory's questions not yet in research.json, at most ``budget`` agent runs.
@@ -763,7 +777,7 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
     limit_hit = threading.Event()
     total = len(names)
 
-    def one(task: dict[str, str]) -> Outcome:
+    def one(task: dict[str, str]) -> Outcome:  # noqa: C901, PLR0912, PLR0915
         started, cost, runs = time.monotonic(), None, 0
         parts: dict[str, dict[str, Any]] = {}
         failed: dict[str, str] = {}
@@ -796,7 +810,7 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
                     cost = (cost or 0.0) + (spent or 0.0)
                 parts[name] = validate(reply, **need)
                 return True
-            except Exception as error:  # a failed question is skipped, never the run
+            except Exception as error:  # a failed question is skipped, never the run  # noqa: BLE001
                 if limit_reached(error):
                     limit_hit.set()
                 failed[name] = failure_reason(error)
@@ -805,19 +819,19 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
         for number, name in enumerate(names, 1):
             if limit_hit.is_set():
                 if not parts:
-                    return Outcome("skipped: the research model's usage limit was reached earlier in this run",
+                    return Outcome(Unresearched("skipped: the research model's usage limit was reached earlier in this run"),
                                    None, None, runs, failed)
                 failed[name] = "skipped: the research model's usage limit was reached"
                 continue
             if not ask(name, number) and name in ("outside", "combined") and not set(parts) - {"rules"}:
                 # the outside (or combined) pass is the base of the rest: without it the question has no evidence
-                return Outcome(failed[name], round(time.monotonic() - started, 1), cost, runs, failed)
+                return Outcome(Unresearched(failed[name]), round(time.monotonic() - started, 1), cost, runs, failed)
         if not parts:
-            return Outcome(next(iter(failed.values()), "no evidence"), round(time.monotonic() - started, 1), cost, runs, failed)
+            return Outcome(Unresearched(next(iter(failed.values()), "no evidence")), round(time.monotonic() - started, 1), cost, runs, failed)
         merged = merge(parts)
         if live_counts.needs_tally(merged, task, today):
             # A running count that was not read is a blind guess (2-5% on questions that then resolved yes): unresearched.
-            return Outcome(live_counts.NO_TALLY, round(time.monotonic() - started, 1), cost, runs, failed)
+            return Outcome(Unresearched(live_counts.NO_TALLY), round(time.monotonic() - started, 1), cost, runs, failed)
         warnings: list[str] = []
         if "rules" in names:  # the primary-source gate
             if primary_count(merged) < MIN_PRIMARY and not limit_hit.is_set():
@@ -832,10 +846,10 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
         if not any(src["quotes"] for src in merged["sources"]):
             # No page was opened, so every fact is a search summary. Forecasts made from those scored worse than a coin
             # flip (0.360 on 31 decided questions, 2026-11-06 to 2026-12-20, against the market's 0.292): unresearched.
-            return Outcome(NO_QUOTES, round(time.monotonic() - started, 1), cost, runs, failed)
+            return Outcome(Unresearched(NO_QUOTES), round(time.monotonic() - started, 1), cost, runs, failed)
         if warnings:
             merged["warnings"] = warnings
-        return Outcome(merged, round(time.monotonic() - started, 1), cost, runs, failed)
+        return Outcome(Researched(merged), round(time.monotonic() - started, 1), cost, runs, failed)
 
     with ThreadPoolExecutor(max_workers=max(1, parallel)) as pool:
         results = list(pool.map(one, todo))
@@ -846,14 +860,14 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
     seconds = dict(saved.get("seconds", {}))
     costs = dict(saved.get("cost_usd", {}))
     for task, outcome in zip(todo, results):  # noqa: B905 -- equal lengths; strict= needs Python 3.10
-        result = outcome.result
         if outcome.seconds is not None:
             seconds[task["id"]] = outcome.seconds
         if outcome.cost is not None:
             costs[task["id"]] = round(outcome.cost, 4)
-        if isinstance(result, str):
-            failed[task["id"]] = result
+        if isinstance(outcome.result, Unresearched):
+            failed[task["id"]] = outcome.result.reason
             continue
+        result = outcome.result.evidence
         failed.pop(task["id"], None)
         sources[task["id"]] = [{"title": s["title"], "url": s["url"], "published": s["published"],
                                 "quotes": s["quotes"], "text": "\n".join(s["quotes"]), "verified": None,
@@ -883,39 +897,19 @@ def _resolution_lines(found: dict[str, Any]) -> list[str]:
     return ["Resolution rules:"] + [f"  {label}: {value}" for label, value in rows] if rows else []
 
 
-LIVE_PRICES_FILE = "live_prices.json"
-
-
-def live_prices(directory: Path) -> dict[str, dict[str, Any]]:
-    """{question id: entry} from the day's live_prices.json (the daily run's `prices` step), {} when there is none."""
-    path = directory / LIVE_PRICES_FILE
-    try:
-        return dict(json.loads(path.read_text()).get("questions") or {}) if path.exists() else {}
-    except (OSError, ValueError, AttributeError):
-        return {}
-
-
-def digest(data: dict[str, Any], qid: str, task: dict[str, str] | None = None, today: str = "",
-           live: dict[str, Any] | None = None) -> str:
+def digest(data: dict[str, Any], qid: str, task: dict[str, str] | None = None, today: str = "") -> str:
     """The evidence for one question as a short text for the forecaster: facts, base rate, what differs now, gaps, sources.
 
     With the question's ``task``, a count/total question opens with its live tally and projection (or a warning that
     none was found) and an asset-price question gets one price-math reference line, both before the facts.
-    With ``live`` (this question's entry in the day's live_prices.json) a crypto price question opens with the
-    price math from live hourly candles instead of the researcher's price read.
     """
     sources = data.get("sources", {}).get(qid, [])
     found = data.get("findings", {}).get(qid)
     if not found:
         why = data.get("failed", {}).get(qid)
         return f"No research for this question: SKIP it ({why})." if why else "No research for this question."
-    lines = []
-    if live:
-        try:
-            lines = [live_counts.live_price_line(live)]
-        except Exception:  # noqa: BLE001 -- the digest must always print
-            lines = []
-    if task and not lines:
+    lines: list[str] = []
+    if task:
         try:
             lines = live_counts.digest_head(found, task, today or f"{datetime.now(UTC):%Y-%m-%d}")
         except Exception:  # noqa: BLE001 -- the digest must always print

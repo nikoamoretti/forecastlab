@@ -141,7 +141,7 @@ from datetime import date, datetime, timedelta
 from itertools import accumulate
 from pathlib import Path
 from statistics import median
-from typing import Any, TypedDict
+from typing import Any, Final, Literal, NamedTuple, NotRequired, TypedDict
 
 from forecastlab.fast_questions import bond_market_holidays
 from forecastlab.macro import SERIES, MacroSpec
@@ -150,16 +150,16 @@ from forecastlab.timeutil import utcnow
 from forecastlab_api.learned_model import LearnedFit, fit_learned_model, learned_probability
 
 TRACK_RECORD_VERSION = "track_record_v2"
-COMBINED = "combined_median_v1"
-WEIGHTED = "combined_weighted_v1"
+COMBINED: Final = "combined_median_v1"
+WEIGHTED: Final = "combined_weighted_v1"
 WEIGHTED_FROM = date(2026, 10, 24)
-CLAUDE_CALL = "claude_call_v1"
+CLAUDE_CALL: Final = "claude_call_v1"
 CLAUDE_CALL_FROM = date(2026, 11, 5)
-CORRECTED_CALL = "claude_corrected_call_v1"
+CORRECTED_CALL: Final = "claude_corrected_call_v1"
 CORRECTED_CALL_FROM = date(2026, 11, 6)
 # The call starts from the market price: the forward-walk test of 2026-11-09 found the correction worse out of sample,
 # and Claude alone trailed the market (0.2024 against 0.1548 on 191 questions).
-ANCHORED_CALL = "market_anchored_call_v1"
+ANCHORED_CALL: Final = "market_anchored_call_v1"
 ANCHORED_FROM = date(2026, 11, 10)
 # How far the call may move from the market price toward Claude's forecast when no promoted rule applies (the one place
 # for the cap), and the range the call stays within. 0.0 since 2026-11-10 (owner's decision): the call is the market
@@ -174,7 +174,7 @@ OWN_CALL_FROM = date(2026, 11, 23)
 # is Claude's second look (made after seeing the price); see the module docstring.
 SECOND_LOOK_GAP = 0.20
 SECOND_LOOK_CALL_FROM = date(2026, 12, 7)
-SECOND_LOOK_CALL = "claude_second_look_call_v1"
+SECOND_LOOK_CALL: Final = "claude_second_look_call_v1"
 # Shown on a question first forecast from OWN_CALL_FROM that Claude did not forecast: it gets no call.
 NO_FORECAST_NOTE = ("Claude made no forecast on this question, so we have no call on it "
                     "and it counts in no score.")
@@ -194,6 +194,45 @@ LEARNED_MIN_RESULTS = 100
 # on questions first forecast on or after its registered date. "testing" rules change nothing; promoting one (a reviewed
 # one-line change of "status" to "promoted") lets the call move by the rule's `move` on the questions whose topic it
 # names (None = every topic). A rule whose counted interval stops being below zero is set back to "testing".
+
+
+# Our call on one question, by the rule that made it. The rule changed over time and a call is frozen when it is made
+# (calls.json), so every rule that ever made a call keeps its shape here; ``method`` tells them apart.
+class CombinedCall(TypedDict):
+    method: Literal["combined_median_v1", "combined_weighted_v1"]
+    probability: float
+    members: int
+    weights: NotRequired[dict[str, float]]  # the weighted median's weight per forecaster
+
+
+class ClaudeCall(TypedDict):
+    method: Literal["claude_call_v1", "claude_corrected_call_v1"]
+    probability: float
+    members: int
+
+
+class SecondLookCall(TypedDict):
+    method: Literal["claude_second_look_call_v1"]
+    probability: float
+    members: int
+    claude: float
+    market: float
+
+
+class AnchoredCall(TypedDict):
+    method: Literal["market_anchored_call_v1"]
+    probability: float
+    members: int
+    claude: float
+    market: float
+    max_move: float
+    rule: NotRequired[str]  # the tested edge that set the move
+    forecaster: NotRequired[str]  # whose probability that edge used, with ``target``
+    target: NotRequired[float]
+    held: NotRequired[str]  # why the call stayed at the price
+
+
+Call = CombinedCall | ClaudeCall | SecondLookCall | AnchoredCall
 
 
 class CallRule(TypedDict):
@@ -239,24 +278,29 @@ CALIBRATED_FROM = date(2026, 10, 31)
 DEEPER_RESEARCH_FROM = date(2026, 11, 9)
 # From this day the market selection takes every Tech question (polymarket_selection_v10): closing in 2 to 30 days, up to 12 a day.
 MORE_TECH_FROM = date(2026, 12, 7)
-# From this day crypto price questions open with price math from a live exchange price read just before Claude
-# forecasts (scripts/live_prices.py; on 89 decided crypto price questions: 0.157 against Claude's 0.187).
+# From this day crypto price questions opened with price math from a live exchange price read just before Claude
+# forecast. The step was removed on 2026-12-21 (crypto questions are no longer selected); the marker stays as history.
 LIVE_PRICES_FROM = date(2026, 12, 14)
 # From this day a question whose research opened no page is not forecast (cursor_research.NO_QUOTES): on the 31 such
 # questions decided from 2026-11-06 to 2026-12-20 Claude scored 0.360 against the market's 0.292, worse than a coin flip,
 # and they were 2.1 of Claude's 5.0 points of extra error on the 169 questions both priced.
 OPENED_PAGES_FROM = date(2026, 12, 22)
 # Milestones drawn on the "Are we improving?" chart, in plain words.
+class Change(NamedTuple):
+    date: date
+    label: str
+
+
 CHANGES = (
-    {"date": WEIGHTED_FROM, "label": "Weighted by track record"},
-    {"date": CORRECTED_CALL_FROM, "label": "Confidence correction"},
-    {"date": DEEPER_RESEARCH_FROM, "label": "Deeper research"},
-    {"date": ANCHORED_FROM, "label": "Call anchored to market"},
-    {"date": OWN_CALL_FROM, "label": "Call is Claude’s own forecast"},
-    {"date": SECOND_LOOK_CALL_FROM, "label": "Second look on big disagreements"},
-    {"date": MORE_TECH_FROM, "label": "Every Tech question"},
-    {"date": LIVE_PRICES_FROM, "label": "Live crypto prices"},
-    {"date": OPENED_PAGES_FROM, "label": "No forecast without an opened page"},
+    Change(WEIGHTED_FROM, "Weighted by track record"),
+    Change(CORRECTED_CALL_FROM, "Confidence correction"),
+    Change(DEEPER_RESEARCH_FROM, "Deeper research"),
+    Change(ANCHORED_FROM, "Call anchored to market"),
+    Change(OWN_CALL_FROM, "Call is Claude’s own forecast"),
+    Change(SECOND_LOOK_CALL_FROM, "Second look on big disagreements"),
+    Change(MORE_TECH_FROM, "Every Tech question"),
+    Change(LIVE_PRICES_FROM, "Live crypto prices"),
+    Change(OPENED_PAGES_FROM, "No forecast without an opened page"),
 )
 # "Before / after" splits forecasts made on or after this day against earlier ones: the day our call became what it is
 # today. It was CORRECTED_CALL_FROM until 2026-12-21, which mixed three retired call rules into "after".
@@ -366,7 +410,7 @@ COMBINED_INFO = {"label": "Combined forecast",
                           "yardstick; a tested edge that has beaten the market takes its place on the questions it covers."}
 
 
-def _call(forecasts: list[dict[str, Any]]) -> dict[str, Any] | None:
+def _call(forecasts: list[dict[str, Any]]) -> Call | None:
     """Our call: the median probability across the forecasters that answered (benchmarks excluded)."""
     members = [f["probability"] for f in forecasts if f["method"] not in EXCLUDED]
     if not members:
@@ -392,7 +436,7 @@ def _weights(resolved: list[dict[str, Any]]) -> dict[str, float]:
             for method, (count, brier) in totals.items()}
 
 
-def _weighted_call(forecasts: list[dict[str, Any]], weights: dict[str, float]) -> dict[str, Any] | None:
+def _weighted_call(forecasts: list[dict[str, Any]], weights: dict[str, float]) -> Call | None:
     """The weighted median: the probability where half the members' total weight lies on each side."""
     default = 1 / COIN_FLIP_BRIER ** 2
     members = sorted((f["probability"], round(weights.get(f["method"], default), 2), f["method"])
@@ -405,7 +449,7 @@ def _weighted_call(forecasts: list[dict[str, Any]], weights: dict[str, float]) -
             "weights": {method: weight for _, weight, method in members}}
 
 
-def _claude_call(forecasts: list[dict[str, Any]], weights: dict[str, float]) -> dict[str, Any] | None:
+def _claude_call(forecasts: list[dict[str, Any]], weights: dict[str, float]) -> Call | None:
     """Claude's own probability as our call; the weighted call when Claude has no forecast on the question."""
     claude = next((f for f in forecasts if f["method"] == CLAUDE), None)
     if claude is None:
@@ -465,7 +509,7 @@ def _moved(price: float, claude: float, move: float, held: bool) -> float:
 
 
 def _anchored_call(forecasts: list[dict[str, Any]], weights: dict[str, float],
-                   research: dict[str, Any] | None = None, question_id: str = "", topic: str = "") -> dict[str, Any] | None:
+                   research: dict[str, Any] | None = None, question_id: str = "", topic: str = "") -> Call | None:
     """The market price moved toward Claude's forecast by the allowed move; held at the price when the research is weak.
 
     The target and the allowed move come from ``_policy``; when the move is 0 the call is the price. No market price: Claude's own
@@ -477,13 +521,15 @@ def _anchored_call(forecasts: list[dict[str, Any]], weights: dict[str, float],
         return _claude_call(forecasts, weights)
     target, move, rule, forecaster = _policy(topic, forecasts, claude["probability"])
     held = move > 0 and _weak_research(research, question_id)
-    call = {"method": ANCHORED_CALL, "probability": _moved(price, target, move, held), "members": 1,
-            "claude": claude["probability"], "market": price, "max_move": move}
+    call: AnchoredCall = {"method": ANCHORED_CALL, "probability": _moved(price, target, move, held), "members": 1,
+                          "claude": claude["probability"], "market": price, "max_move": move}
     if rule:
         call["rule"] = rule
     if forecaster:
-        call |= {"forecaster": forecaster, "target": target}
-    return call | {"held": "weak research"} if held else call
+        call["forecaster"], call["target"] = forecaster, target
+    if held:
+        call["held"] = "weak research"
+    return call
 
 
 def big_gap(claude: float, price: float) -> bool:
@@ -493,7 +539,7 @@ def big_gap(claude: float, price: float) -> bool:
 
 def _own_call(forecasts: list[dict[str, Any]], weights: dict[str, float],
               research: dict[str, Any] | None = None, question_id: str = "", topic: str = "",
-              *, day: date | None = None) -> dict[str, Any] | None:
+              *, day: date | None = None) -> Call | None:
     """Claude's own forecast as our call (from OWN_CALL_FROM); a promoted call rule that matches still decides the call.
 
     Such a rule has beaten the market on new results, so it is applied from the market's price as ``_anchored_call``
@@ -515,7 +561,7 @@ def _own_call(forecasts: list[dict[str, Any]], weights: dict[str, float],
     return _claude_call(forecasts, weights)
 
 
-def _corrected_call(forecasts: list[dict[str, Any]], weights: dict[str, float]) -> dict[str, Any] | None:
+def _corrected_call(forecasts: list[dict[str, Any]], weights: dict[str, float]) -> Call | None:
     """Claude's confidence-corrected probability as our call; Claude's own when no correction exists yet."""
     corrected = next((f for f in forecasts if f["method"] == CALIBRATED), None)
     if corrected is None:
@@ -529,6 +575,19 @@ def _research(artifacts: Path, source: str, loaded: dict[str, dict[str, Any] | N
         path = artifacts / source / "research.json"
         loaded[source] = json.loads(path.read_text()) if path.exists() else None
     return loaded[source]
+
+
+def _new_call(question: dict[str, Any], day: date, weights: dict[str, float], artifacts: Path,
+              research_files: dict[str, dict[str, Any] | None]) -> Call | None:
+    """The call for a question first forecast on ``day``, under the rule in force that day (newest first)."""
+    forecasts = question["forecasts"]
+    if day < ANCHORED_FROM:
+        rule = _corrected_call if day >= CORRECTED_CALL_FROM else _claude_call if day >= CLAUDE_CALL_FROM else _weighted_call
+        return rule(forecasts, weights)
+    research = _research(artifacts, question["source"], research_files)
+    if day < OWN_CALL_FROM:
+        return _anchored_call(forecasts, weights, research, question["id"], question["topic"])
+    return _own_call(forecasts, weights, research, question["id"], question["topic"], day=day)
 
 
 def _withdrawn(artifacts: Path, source: str, loaded: dict[str, dict[str, Any]]) -> dict[str, Any]:
@@ -798,7 +857,7 @@ def _progress(resolved: list[dict[str, Any]]) -> dict[str, Any]:
                    "claude": _mean([r[3] for r in rows if r[3] is not None]),
                    "right": sum(r[2] == "right" for r in rows), "wrong": sum(r[2] == "wrong" for r in rows)}
                   for start, rows in sorted(weeks.items())],
-        "changes": [{"date": c["date"].isoformat(), "label": c["label"]} for c in CHANGES],
+        "changes": [{"date": c.date.isoformat(), "label": c.label} for c in CHANGES],
         "since_last_change": {
             "date": PROGRESS_SPLIT.isoformat(),
             **{key: {"questions": len(rows), "ours": _mean([r[0] for r in rows]), "market": _mean([r[1] for r in rows]),
@@ -938,7 +997,7 @@ def _learning(root: Path) -> dict[str, Any] | None:
                           "topics": [{"topic": t, "items": items} for t, items in sorted(checklist.get("topics", {}).items())]}}
 
 
-def build_track_record(artifacts: Path, *, today: date | None = None, freeze: bool = False) -> dict[str, Any]:
+def build_track_record(artifacts: Path, *, today: date | None = None, freeze: bool = False) -> dict[str, Any]:  # noqa: C901, PLR0912, PLR0915
     """The track record; with ``freeze``, new weighted calls are saved so they never change later."""
     questions: list[dict[str, Any]] = []
     for directory in sorted(artifacts.glob("prospective_*")):
@@ -946,7 +1005,7 @@ def build_track_record(artifacts: Path, *, today: date | None = None, freeze: bo
             questions += _macro_questions(directory)
         elif (directory / "forecasts.json").exists():
             questions += _general_questions(directory / "forecasts.json")
-    frozen: dict[str, dict[str, dict[str, Any]]] = {}
+    frozen: dict[str, dict[str, Call]] = {}  # per directory: its calls.json
     for question in questions:
         path = artifacts / question["source"] / CALLS_FILE
         if question["source"] not in frozen:
@@ -997,19 +1056,12 @@ def build_track_record(artifacts: Path, *, today: date | None = None, freeze: bo
     taken_out: set[tuple[str, str]] = set()
     for question in questions:
         day = _forecast_day(question)
+        call: Call | None
         if day is None or day < WEIGHTED_FROM:
             call = _call(question["forecasts"])
         else:
             calls = frozen[question["source"]]
-            pick = ((lambda forecasts, weights, q=question, d=day,
-                     rule=_own_call if day >= OWN_CALL_FROM else _anchored_call: (
-                        rule(forecasts, weights, _research(artifacts, q["source"], research_files), q["id"], q["topic"], day=d)
-                        if rule is _own_call
-                        else rule(forecasts, weights, _research(artifacts, q["source"], research_files), q["id"], q["topic"])))
-                    if day >= ANCHORED_FROM
-                    else _corrected_call if day >= CORRECTED_CALL_FROM
-                    else _claude_call if day >= CLAUDE_CALL_FROM else _weighted_call)
-            if question["id"] not in calls and (fresh := pick(question["forecasts"], weights)):
+            if question["id"] not in calls and (fresh := _new_call(question, day, weights, artifacts, research_files)):
                 calls[question["id"]] = fresh
             call = calls.get(question["id"])
         withdrawal = _withdrawn(artifacts, question["source"], withdrawn).get(question["id"])

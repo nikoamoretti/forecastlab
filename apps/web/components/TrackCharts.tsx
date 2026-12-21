@@ -59,7 +59,9 @@ export function OverTime({ weeks: all }: { weeks: Week[] }) {
   const weeks = all.filter(wk => wk.right + wk.wrong > 0).slice(-8);
   if (weeks.length < 2) return null;
   const hit = (wk: Week) => wk.right / (wk.right + wk.wrong);
-  const fit = trend(weeks, hit)!;
+  const fit = trend(weeks, hit);
+  if (!fit) return null;
+  const at = hover == null ? undefined : weeks[hover];
   const narrow = width < 420;
   const h = 250, left = narrow ? 34 : 42, right = narrow ? 2 : 10, top = 24, bottom = 46, base = h - bottom;
   const slot = (width - left - right) / weeks.length, bar = Math.min(24, slot * 0.56);
@@ -98,10 +100,10 @@ export function OverTime({ weeks: all }: { weeks: Week[] }) {
         {weeks.map((wk, i) => <rect key={wk.start} x={left + slot * i} width={slot} y={top - 20} height={base - top + 20} fill="transparent"
           onPointerEnter={() => setHover(i)} onPointerMove={() => setHover(i)} />)}
       </svg>
-      {hover != null && <Tip x={x(hover)} y={y(hit(weeks[hover]))} width={width}>
-        <strong className="block text-base tabular-nums">{pct(hit(weeks[hover]))} right</strong>
-        <span className="block text-ink/70">{weeks[hover].right} of {weeks[hover].right + weeks[hover].wrong} {weeks[hover].right + weeks[hover].wrong === 1 ? "call" : "calls"} right</span>
-        <span className="block text-ink/50">Week of {shortDate(weeks[hover].start)}</span>
+      {hover != null && at && <Tip x={x(hover)} y={y(hit(at))} width={width}>
+        <strong className="block text-base tabular-nums">{pct(hit(at))} right</strong>
+        <span className="block text-ink/70">{at.right} of {at.right + at.wrong} {at.right + at.wrong === 1 ? "call" : "calls"} right</span>
+        <span className="block text-ink/50">Week of {shortDate(at.start)}</span>
       </Tip>}
     </div>
     <Key>
@@ -117,18 +119,17 @@ export function OverTime({ weeks: all }: { weeks: Week[] }) {
 const ENOUGH_TO_JUDGE = 40, TOO_EARLY = 10, THIN_WEEK = 3;
 type Series = { key: "market" | "claude" | "ours"; name: string; line: string; fill: string; ring: string; bg: string };
 // Drawn in this order, so our own line lies on top. A series keeps its colour wherever it appears on the site.
-const SERIES: Series[] = [
-  { key: "market", name: "Market", line: "stroke-chart-market", fill: "fill-chart-market", ring: "stroke-chart-market", bg: "bg-chart-market" },
-  { key: "claude", name: "Claude alone", line: "stroke-chart-claude", fill: "fill-chart-claude", ring: "stroke-chart-claude", bg: "bg-chart-claude" },
-  { key: "ours", name: "Our call", line: "stroke-chart-us", fill: "fill-chart-us", ring: "stroke-chart-us", bg: "bg-chart-us" },
-];
-const LEGEND = ["ours", "market", "claude"].map(key => SERIES.find(s => s.key === key)!);
+const MARKET: Series = { key: "market", name: "Market", line: "stroke-chart-market", fill: "fill-chart-market", ring: "stroke-chart-market", bg: "bg-chart-market" };
+const CLAUDE: Series = { key: "claude", name: "Claude alone", line: "stroke-chart-claude", fill: "fill-chart-claude", ring: "stroke-chart-claude", bg: "bg-chart-claude" };
+const OURS: Series = { key: "ours", name: "Our call", line: "stroke-chart-us", fill: "fill-chart-us", ring: "stroke-chart-us", bg: "bg-chart-us" };
+const SERIES = [MARKET, CLAUDE, OURS];
+const LEGEND = [OURS, MARKET, CLAUDE];
 
 // Gives each marker a row: 0 normally, one lower each time it sits within 20px of the marker before it.
 function stagger<T extends { cx: number }>(marks: T[]): (T & { row: number })[] {
   const out: (T & { row: number })[] = [];
   for (const mark of marks) {
-    const last = out[out.length - 1];
+    const last = out.at(-1);
     out.push({ ...mark, row: last && mark.cx - last.cx < 20 ? last.row + 1 : 0 });
   }
   return out;
@@ -140,8 +141,9 @@ export function Improving({ progress, policy }: { progress: Progress; policy: Ca
   const [hover, setHover] = useState<number | null>(null);
   const weeks = progress.weeks.filter(wk => wk.ours != null && wk.market != null);
   const { before, after, date } = progress.since_last_change;
-  if (weeks.length < 2) return null;
-  const f = (v: number | null | undefined) => v!.toFixed(2);
+  const first = weeks[0], latest = weeks.at(-1);
+  if (weeks.length < 2 || !first || !latest) return null;
+  const f = (v: number | null | undefined) => v?.toFixed(2) ?? "—";
   const headline = after.questions < TOO_EARLY
     ? `Too early to tell: ${after.questions} ${after.questions === 1 ? "question" : "questions"} decided since ${shortDate(date)}, we need about ${ENOUGH_TO_JUDGE}.`
     : `Since the ${shortDate(date)} changes: our score ${f(after.ours)} vs the market's ${f(after.market)} on ${after.questions} questions`
@@ -150,7 +152,7 @@ export function Improving({ progress, policy }: { progress: Progress; policy: Ca
   const narrow = width < 420;
   const day = (iso: string) => new Date(`${iso}T12:00:00Z`).getTime() / DAY;
   const changes = progress.changes;
-  const t0 = day(weeks[0].start), t1 = Math.max(day(weeks[weeks.length - 1].start) + 7, ...changes.map(c => day(c.date) + 1));
+  const t0 = day(first.start), t1 = Math.max(day(latest.start) + 7, ...changes.map(c => day(c.date) + 1));
   const left = narrow ? 34 : 42, right = 12, bottom = 46;
   const x = (t: number) => left + (t - t0) / (t1 - t0) * (width - left - right);
   // Changes that fall close together get their number on a second (or third) row, so no two numbers overlap.
@@ -163,7 +165,7 @@ export function Improving({ progress, policy }: { progress: Progress; policy: Ca
   const y = (v: number) => top + (1 - v / top_) * (base - top);
   const ticks = Array.from({ length: Math.round(top_ * 10) + 1 }, (_, n) => n / 10);
   const small = narrow ? "text-[10px]" : "text-[11px]";
-  const nearest = (px: number) => weeks.reduce((best, wk, i) => Math.abs(centre(wk) - px) < Math.abs(centre(weeks[best]) - px) ? i : best, 0);
+  const nearest = (px: number) => weeks.reduce((best, wk, i) => Math.abs(centre(wk) - px) < Math.abs(centre(weeks[best] ?? wk) - px) ? i : best, 0);
   const at = hover != null ? weeks[hover] : null;
   return <section aria-label="Are we improving?" className="card min-w-0 p-5 sm:p-6">
     <h3 className="font-serif text-2xl">Are we improving?</h3>
@@ -184,12 +186,12 @@ export function Improving({ progress, policy }: { progress: Progress; policy: Ca
         </g>)}
         {at && <line x1={centre(at)} x2={centre(at)} y1={top} y2={base} className="stroke-ink/50" />}
         {series.map(s => {
-          const drawn = weeks.filter(wk => wk[s.key] != null);
+          const drawn = weeks.flatMap(wk => { const value = wk[s.key]; return value == null ? [] : [{ ...wk, value }]; });
           return <g key={s.key}>
-            <polyline points={drawn.map(wk => `${centre(wk)},${y(wk[s.key]!)}`).join(" ")} fill="none" className={s.line} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+            <polyline points={drawn.map(wk => `${centre(wk)},${y(wk.value)}`).join(" ")} fill="none" className={s.line} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
             {drawn.map(wk => wk.questions < THIN_WEEK
-              ? <circle key={wk.start} cx={centre(wk)} cy={y(wk[s.key]!)} r={3.5} className={`fill-white ${s.ring}`} strokeWidth={2} />
-              : <circle key={wk.start} cx={centre(wk)} cy={y(wk[s.key]!)} r={5} className={`${s.fill} stroke-white`} strokeWidth={2} />)}
+              ? <circle key={wk.start} cx={centre(wk)} cy={y(wk.value)} r={3.5} className={`fill-white ${s.ring}`} strokeWidth={2} />
+              : <circle key={wk.start} cx={centre(wk)} cy={y(wk.value)} r={5} className={`${s.fill} stroke-white`} strokeWidth={2} />)}
           </g>;
         })}
         {weeks.map(wk => <g key={wk.start}>
@@ -237,24 +239,24 @@ function Meters({ rows }: { rows: { name: string; value: number; bg: string }[] 
   </div>;
 }
 
-const bg = (key: Series["key"]) => SERIES.find(s => s.key === key)!.bg;
 
 // Our call, the market and Claude alone on the questions the market also priced: over the whole record and,
 // once there are results, since the call began to start from the market's price.
 export function AgainstMarket({ vs }: { vs: VersusMarket }) {
   const since = vs.since_anchored && vs.since_anchored.questions > 0 && vs.since_anchored.ours != null
     && vs.since_anchored.claude != null && vs.since_anchored.market != null ? vs.since_anchored : null;
-  const rows = (ours: number, market: number, claude: number | null | undefined) => [
-    { name: "Our call", value: ours, bg: bg("ours") }, { name: "Market", value: market, bg: bg("market") },
-    ...(claude != null ? [{ name: "Claude alone", value: claude, bg: bg("claude") }] : [])];
+  const rows = (scores: { ours: number | null; market: number | null; claude?: number | null }) => [OURS, MARKET, CLAUDE].flatMap(s => {
+    const value = scores[s.key];
+    return value == null ? [] : [{ name: s.name, value, bg: s.bg }];
+  });
   return <div className="space-y-5">
     <div role="group" aria-label="Scores on the questions the market also priced">
       <p className="mb-3 text-sm text-ink/65">On the {vs.questions} questions the market also priced{vs.claude != null && vs.claude_questions !== vs.questions && ` (Claude alone forecast ${vs.claude_questions} of them)`}</p>
-      <Meters rows={rows(vs.ours!, vs.market!, vs.claude)} />
+      <Meters rows={rows(vs)} />
     </div>
     {since && <div role="group" aria-label={`Scores since ${shortDate(since.date)}`}>
       <p className="mb-3 text-sm text-ink/65">Since {shortDate(since.date)}, on {since.questions} questions the market also priced</p>
-      <Meters rows={rows(since.ours!, since.market!, since.claude)} />
+      <Meters rows={rows(since)} />
     </div>}
   </div>;
 }

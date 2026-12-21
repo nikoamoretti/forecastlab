@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CallPill, ResultMark } from "@/components/CallBadges";
 import { AgainstMarket, Improving, OverTime } from "@/components/TrackCharts";
-import { api } from "@/lib/api";
+import { api, errorText } from "@/lib/api";
 import { CallPolicy, DEFAULT_POLICY, EdgeTest, Learning, Forecaster, Question, QuestionGroup, TrackRecord, byWeek, callText, groupBySeries, lateDeadline, marketNameOf, nextMilestone, points, relativeDay, shortDate, todayUTC, versusGuessing } from "@/lib/trackRecord";
 
 const SHOWN = 5;
@@ -32,7 +32,7 @@ const settledBy = (q: Question) => marketNameOf(q.source_url) ?? "the official f
 
 function OpenRow({ q, today }: { q: Question; today: string }) {
   const overdue = q.resolves_on < today;
-  const late = overdue && settledBy(q) !== "the official figure" ? lateDeadline(q.detail ?? "", q.resolves_on) : null;
+  const late = overdue && settledBy(q) !== "the official figure" ? lateDeadline(q.detail, q.resolves_on) : null;
   return <li><Link href={`/q/${q.id}`} className="row">
     <span className="flex items-center justify-between gap-3">
       <span className="text-[13px] font-medium text-ink/55">{overdue ? `Due ${shortDate(q.resolves_on)}` : relativeDay(q.resolves_on, today)} · {q.topic}</span>
@@ -45,7 +45,8 @@ function OpenRow({ q, today }: { q: Question; today: string }) {
 // Several questions on one indicator collapse into one row that opens to show each of them.
 function GroupRow({ group, children, summary }: { group: QuestionGroup; children: (q: Question) => React.ReactNode; summary: string }) {
   const [open, setOpen] = useState(false);
-  if (group.items.length === 1) return <>{children(group.items[0])}</>;
+  const [only, ...rest] = group.items;
+  if (only && rest.length === 0) return <>{children(only)}</>;
   return <li>
     <button className="row grid w-full gap-x-4 gap-y-1.5 text-left sm:grid-cols-[5.75rem_1fr_auto] sm:items-center"
       aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -81,7 +82,7 @@ function ListCard({ title, count, note, children, className = "" }: { title: str
 
 const span = (g: QuestionGroup) => {
   const days = g.items.map(q => q.resolves_on).sort();
-  const first = shortDate(days[0]), last = shortDate(days[days.length - 1]);
+  const first = shortDate(days[0] ?? ""), last = shortDate(days.at(-1) ?? "");
   return first === last ? first : `${first} to ${last}`;
 };
 
@@ -158,7 +159,7 @@ function ForecasterRow({ f }: { f: Forecaster }) {
       <span className="flex items-center gap-3">
         <strong className="whitespace-nowrap tabular-nums">{f.right} of {calls} right</strong>
         {calls > 0 && <span className="meter" aria-hidden><span className="block bg-ink/55" style={{ width: `${f.right / calls * 100}%` }} /></span>}</span>
-      <span className="mt-1 block text-sm text-ink/60">{versusGuessing(f.brier, f.coin_flip_brier)}: score {f.brier!.toFixed(2)} on {f.resolved} decided questions · {f.forecasts} forecasts</span></>
+      <span className="mt-1 block text-sm text-ink/60">{versusGuessing(f.brier, f.coin_flip_brier)}: score {f.brier?.toFixed(2)} on {f.resolved} decided questions · {f.forecasts} forecasts</span></>
       : <span className="text-sm text-ink/60">No results yet · {f.forecasts} forecasts</span>}</span>
   </li>;
 }
@@ -186,7 +187,7 @@ function Forecasters({ forecasters, asOf }: { forecasters: Forecaster[]; asOf: s
 export default function TrackRecordPage() {
   const [data, setData] = useState<TrackRecord | null>(null);
   const [error, setError] = useState("");
-  useEffect(() => { api<TrackRecord>("/api/track-record").then(setData).catch(e => setError(e.message)); }, []);
+  useEffect(() => { api<TrackRecord>("/api/track-record").then(setData).catch((e: unknown) => setError(errorText(e))); }, []);
   if (error) return <p role="alert">The track record could not be loaded: {error}</p>;
   if (!data) return <p className="text-ink/60">Loading your track record…</p>;
 

@@ -157,7 +157,7 @@ def _cdf_at(location: float, mapping: list[tuple[float, float]]) -> float:
     raise CdfError(f"cdf location {location} cannot be found")
 
 
-def _standardize_cdf(cdf: list[float], bounds: NumericBounds) -> list[float]:
+def _standardize_cdf(cdf: list[float], bounds: NumericBounds) -> list[float]:  # noqa: C901
     lower_open, upper_open = bounds.open_lower, bounds.open_upper
     scale_lower_to = 0.0 if lower_open else cdf[0]
     scale_upper_to = 1.0 if upper_open else cdf[-1]
@@ -281,7 +281,7 @@ def build_cdf(percentiles: dict[float, float], bounds: NumericBounds) -> list[fl
     return cdf
 
 
-def validate_cdf(cdf: list[float], bounds: NumericBounds) -> None:
+def validate_cdf(cdf: list[float], bounds: NumericBounds) -> None:  # noqa: C901, PLR0912
     """Raise CdfError unless the CDF is something the Metaculus API will accept for these bounds."""
     size = bounds.cdf_size
     if len(cdf) != size:

@@ -55,7 +55,6 @@ from forecastlab.cursor_research import (  # noqa: E402
     claude_agent,
     cursor_agent,
     digest,
-    live_prices,
     load_checklists,
     load_settings,
     record_notes,
@@ -80,7 +79,7 @@ def log(message: str) -> None:
     print(f"{datetime.now(UTC):%Y-%m-%d %H:%M:%S}Z {message}", flush=True)
 
 
-def git(*args: str, cwd: Path = ROOT, check: bool = True) -> subprocess.CompletedProcess:
+def git(*args: str, cwd: Path = ROOT, check: bool = True) -> subprocess.CompletedProcess[str]:
     done = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
     if check and done.returncode:
         raise RuntimeError(f"git {' '.join(args)}: {done.stderr.strip()[-300:]}")
@@ -135,7 +134,8 @@ def push_request(branch: str, step: str, dirs: list[str], message: str) -> list[
 
 def _read_json(path: Path) -> dict[str, Any]:
     try:
-        return json.loads(path.read_text())
+        found: dict[str, Any] = json.loads(path.read_text())
+        return found
     except (OSError, ValueError):
         return {}
 
@@ -194,7 +194,8 @@ def week_of(day: datetime) -> str:
 
 def ledger() -> dict[str, int]:
     try:
-        return json.loads(LEDGER.read_text())
+        found: dict[str, int] = json.loads(LEDGER.read_text())
+        return found
     except (OSError, ValueError):
         return {}
 
@@ -215,7 +216,7 @@ def claude_binary() -> Optional[str]:  # noqa: UP045 -- the Mac may run Python 3
     return str(fallback) if fallback.is_file() else None
 
 
-def daily(args: argparse.Namespace) -> None:
+def daily(args: argparse.Namespace) -> None:  # noqa: C901, PLR0912, PLR0915
     settings = load_settings(ROOT / CONFIG_FILE)
     binary = None
     if settings.provider == "claude":
@@ -385,9 +386,8 @@ def show_digest(directories: list[str]) -> None:
     for name in directories:
         directory = ROOT / name
         data: dict[str, Any] = json.loads((directory / RESEARCH_FILE).read_text())
-        live = live_prices(directory)
         for task in tasks(directory):
-            text = digest(data, task["id"], task, today, live.get(task["id"]))
+            text = digest(data, task["id"], task, today)
             related = related_forecasts(history, task, today) if task["id"] in data.get("findings", {}) else ""
             print(f"## {task['id']}: {task['question']}\n{text}\n" + (f"{related}\n" if related else ""))
 

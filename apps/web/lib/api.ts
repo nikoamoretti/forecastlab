@@ -1,65 +1,40 @@
-const API = process.env.NEXT_PUBLIC_API_URL || "";
-
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+// The token the API expects back on every write, read from the cookie it set at sign-in.
+function csrfToken(): string | null {
+  if (typeof document === "undefined") return null;
+  const cookie = document.cookie.split("; ").find(c => c.startsWith("forecastlab_csrf="));
+  return cookie ? decodeURIComponent(cookie.split("=").slice(1).join("=")) : null;
 }
 
-export async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  const isForm = typeof FormData !== "undefined" && init?.body instanceof FormData;
-  const method = (init?.method || "GET").toUpperCase();
-  // Writes can create Questions, contracts, runs, and provider-backed work. A
-  // transport failure after the server has accepted one must stay observable,
-  // rather than being replayed by the browser and creating duplicate work.
-  const attempts = ["GET", "HEAD", "OPTIONS"].includes(method) ? 3 : 1;
-  let lastError: Error | null = null;
-  for (let attempt = 0; attempt < attempts; attempt += 1) {
-    const headers = new Headers(init?.headers);
-    if (!["GET", "HEAD", "OPTIONS"].includes(method) && typeof document !== "undefined") {
-      const csrf = document.cookie.split("; ").find(c => c.startsWith("forecastlab_csrf="))?.split("=").slice(1).join("=");
-      if (csrf) headers.set("x-csrf-token", decodeURIComponent(csrf));
-    }
-    if (!isForm && !headers.has("Content-Type")) {
-      headers.set("Content-Type", "application/json");
-    }
-    const response = await fetch(`${API}${path}`, {
-      ...init,
-      headers,
-      cache: "no-store"
-    });
-    const text = await response.text();
-    if (response.status === 401 && typeof window !== "undefined" && window.location.pathname !== "/login") {
-      // A full navigation clears cached private client state at the auth boundary.
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-      window.location.assign("/login");
-      throw new Error("Sign in to ForecastLab");
-    }
-    if (response.status === 404 && attempt < attempts - 1) {
-      await sleep(120 * (attempt + 1));
-      continue;
-    }
-    if (!response.ok) {
-      let detail = `${response.status} ${path}`;
-      try {
-        const body = text ? JSON.parse(text) : {};
-        if (typeof body.detail === "string") detail = body.detail;
-        else if (Array.isArray(body.detail?.gaps)) detail = body.detail.gaps.join(". ");
-        else if (Array.isArray(body.reasons) && body.reasons.length) detail = body.reasons.join(", ");
-      } catch {
-        if (text) detail = text.slice(0, 240);
-      }
-      lastError = new Error(detail);
-      if (response.status >= 500 && attempt < attempts - 1) {
-        await sleep(150 * (attempt + 1));
-        continue;
-      }
-      throw lastError;
-    }
-    return (text ? JSON.parse(text) : {}) as T;
+// One JSON call to the API through the site's own /api proxy. A 401 sends the browser to the sign-in page.
+export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = new Headers(init.headers);
+  if (init.body) headers.set("Content-Type", "application/json");
+  const csrf = init.method && init.method !== "GET" ? csrfToken() : null;
+  if (csrf) headers.set("x-csrf-token", csrf);
+  const response = await fetch(path, { ...init, headers, cache: "no-store" });
+  const text = await response.text();
+  if (response.status === 401 && typeof window !== "undefined" && window.location.pathname !== "/login") {
+    // A full navigation clears cached private client state at the auth boundary.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign("/login");
+    throw new Error("Sign in to ForecastLab");
   }
-  throw lastError || new Error(`failed ${path}`);
+  if (!response.ok) throw new Error(detailOf(text) ?? `${response.status} ${path}`);
+  return (text ? JSON.parse(text) : {}) as T;
+}
+
+export const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+// The API's own error sentence, if the body carries one.
+export function detailOf(text: string): string | null {
+  try {
+    const body: unknown = JSON.parse(text);
+    return typeof body === "object" && body !== null && "detail" in body && typeof body.detail === "string" ? body.detail : null;
+  } catch {
+    return text ? text.slice(0, 240) : null;
+  }
 }
 
 export function pct(value?: number | null) {
-  if (value == null) return "—";
-  return `${(value * 100).toFixed(1)}%`;
+  return value == null ? "—" : `${(value * 100).toFixed(1)}%`;
 }

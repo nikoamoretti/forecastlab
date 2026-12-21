@@ -187,7 +187,7 @@ def one_line(value: Any, name: str, limit: int) -> str:
     return text
 
 
-def check_review(data: Any, questions: dict[str, dict[str, Any]] | None, today: str) -> dict[str, Any]:
+def check_review(data: Any, questions: dict[str, dict[str, Any]] | None, today: str) -> dict[str, Any]:  # noqa: C901, PLR0912
     """The review cleaned and checked, or ValueError saying what is wrong with it."""
     if not isinstance(data, dict):
         raise ValueError("the review must be a JSON object")
@@ -270,7 +270,7 @@ def apply(root: Path, review_path: Path, today: str | None = None) -> dict[str, 
     questions = {q["id"]: q for q in load(track_path).get("questions", [])} if track_path.exists() else None
     review = check_review(load(review_path), questions, today)
     path = root / CHECKLIST_FILE
-    saved = load(path) if path.exists() else {"version": 0, "topics": {}}
+    saved: dict[str, Any] = load(path) if path.exists() else {"version": 0, "topics": {}}
     merged, added, dropped = merge_checklists(saved.get("topics", {}), review["checklist_items"])
     if added or dropped:
         saved |= {"version": int(saved.get("version", 0)) + 1, "updated": review["reviewed_on"], "topics": merged}

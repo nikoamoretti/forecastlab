@@ -1,38 +1,18 @@
 name: Daily run steps
 
-# The network and key steps of docs/DAILY_CLAUDE_FORECASTS.md, for a Claude
-# session whose container cannot reach FRED, Polymarket, Manifold, Kalshi or OpenRouter,
-# or no longer holds the OpenRouter key. Each step commits its output to the
-# daily branch claude/daily-forecasts-YYYYMMDD.
-#   prepare    create the branch from grok/forecastlab-mvp if needed, then run
-#              daily_forecasts.py prepare and market_questions.py prepare, each only if
-#              the day has no questions of that kind yet; if either fails or a market
-#              source is skipped, what was prepared is committed and the run fails
-#   research   run research_pack.py on DIRS (each needs research_queries.json):
-#              Tavily searches with full page text, saved as research.json (retired:
-#              research now comes from the routine's `cursor_research.py fill` (Claude Haiku); before 2026-11-10 from the Mac's cursor-agent job)
-#   download   run research_download.py on DIRS: download every page the Mac's
-#              cursor-agent research cited and check its quotes against the page
-#   prices     run live_prices.py on DIRS: read Coinbase hourly candles and write each crypto price
-#              question's price math to <dir>/live_prices.json; the digest shows it first (since 2026-12-13)
-#   finish     run judge_panel.py on DIRS (each needs briefs.json), then
-#              score_prospective_artifacts.py, then dispatch CI on the branch
+# The network steps of docs/DAILY_CLAUDE_FORECASTS.md, for a Claude session whose container cannot reach FRED,
+# Polymarket or Kalshi. Each step commits its output to the daily branch claude/daily-forecasts-YYYYMMDD.
+#   prepare    create the branch from grok/forecastlab-mvp if needed, then run daily_forecasts.py prepare and
+#              market_questions.py prepare, each only if the day has no questions of that kind yet; if either
+#              fails or a market source is skipped, what was prepared is committed and the run fails
+#   download   run research_download.py on DIRS: download every page the research cited and check its quotes
+#   finish     run score_prospective_artifacts.py, then dispatch CI on the branch
 #              (pushes made with GITHUB_TOKEN start no workflows on their own)
-#   conflict-score  run conflict_panel.py score --fetch (UCDP's ucdp.uu.se is blocked
-#              in locked-down containers) and commit artifacts/conflict_panel_v1/live_score_*.json;
-#              needs no secrets, and exits cleanly with a log message if UCDP has not yet
-#              published the month the forecasts target
-#   pool       read-only diagnostic: market_questions.py pool prints the selection funnel
-#              (fetched, dropped by each rule, caps, chosen) per source; commits nothing
-#   probe      read-only diagnostic: market_probe.py asks each market API one small
-#              question per set of request headers and prints the status it gets
-#   check-key  only check that the key reaches OpenRouter
-# Triggers: no schedule (daily runs are paused until the research pipeline
-# plan is approved, 2026-10-13). A push to a daily
-# branch that adds daily-run-request.json ({"step": "prepare"|"download"|"prices"|"finish"|"conflict-score",
-# "dirs": [...]}) runs that step and removes the file; the Claude GitHub App
-# cannot dispatch workflows, but its pushes do start them. workflow_dispatch
-# works for people.
+#   pool       read-only: market_questions.py pool prints the selection funnel per source; commits nothing
+#   probe      read-only: market_probe.py asks each market API one small question and prints the status
+# Triggers: a push to a daily branch that adds daily-run-request.json ({"step": "prepare"|"download"|"finish",
+# "dirs": [...]}) runs that step and removes the file; the Claude GitHub App cannot dispatch workflows, but its
+# pushes do start them. workflow_dispatch works for people.
 on:
   push:
     branches: ["claude/daily-forecasts-*"]
@@ -41,14 +21,14 @@ on:
     inputs:
       step:
         type: choice
-        options: [prepare, pool, probe, research, download, prices, finish, conflict-score, check-key]
+        options: [prepare, pool, probe, download, finish]
         required: true
       branch:
         description: "claude/daily-forecasts-YYYYMMDD"
         required: false
         default: ""
       dirs:
-        description: "research, download, prices and finish: space-separated artifacts/<dir>"
+        description: "download: space-separated artifacts/<dir>"
         required: false
         default: ""
 
@@ -67,8 +47,6 @@ jobs:
     env:
       BASE: grok/forecastlab-mvp
       GH_TOKEN: ${{ github.token }}
-      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.FORECASTLAB_MODEL_API_KEY }}
-      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY || secrets.FORECASTLAB_SEARCH_API_KEY }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,7 +60,6 @@ jobs:
           REF_NAME: ${{ github.ref_name }}
         run: |
           case "$EVENT" in
-            schedule) STEP=prepare; BRANCH="claude/daily-forecasts-$(date -u +%Y%m%d)"; DIRS="" ;;
             push)
               BRANCH="$REF_NAME"
               [ -f daily-run-request.json ] || { echo "request file was removed; nothing to do"; echo "STEP=none" >> "$GITHUB_ENV"; exit 0; }
@@ -90,24 +67,15 @@ jobs:
               DIRS=$(jq -r '(.dirs // []) | join(" ")' daily-run-request.json) ;;
             *) STEP="$IN_STEP"; BRANCH="$IN_BRANCH"; DIRS="$IN_DIRS" ;;
           esac
-          if [ "$STEP" != check-key ]; then
-            [[ "$STEP" =~ ^(prepare|pool|probe|research|download|prices|finish|conflict-score)$ ]] || { echo "unknown step $STEP"; exit 1; }
-            [[ "$BRANCH" =~ ^claude/daily-forecasts-[0-9]{8}(-[a-z0-9-]+)?$ ]] || { echo "branch must be claude/daily-forecasts-YYYYMMDD"; exit 1; }
-          fi
+          [[ "$STEP" =~ ^(prepare|pool|probe|download|finish)$ ]] || { echo "unknown step $STEP"; exit 1; }
+          [[ "$BRANCH" =~ ^claude/daily-forecasts-[0-9]{8}(-[a-z0-9-]+)?$ ]] || { echo "branch must be claude/daily-forecasts-YYYYMMDD"; exit 1; }
           if [ -n "$DIRS" ]; then
             [[ "$DIRS" =~ ^artifacts/[A-Za-z0-9_]+(\ artifacts/[A-Za-z0-9_]+)*$ ]] || { echo "dirs must be artifacts/<name> ..."; exit 1; }
           fi
           { echo "STEP=$STEP"; echo "BRANCH=$BRANCH"; echo "DIRS=$DIRS"; } >> "$GITHUB_ENV"
           echo "Step: $STEP on $BRANCH ${DIRS:+(dirs: $DIRS)}" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Check the key reaches OpenRouter
-        if: env.STEP == 'check-key' || (env.STEP == 'finish' && env.DIRS != '')
-        run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $OPENROUTER_API_KEY" https://openrouter.ai/api/v1/key)
-          echo "OpenRouter key check: HTTP $code" | tee -a "$GITHUB_STEP_SUMMARY"
-          if [ "$STEP" = check-key ]; then test "$code" = 200; fi
-          if [ "$code" != 200 ]; then echo "NO_KEY=1" >> "$GITHUB_ENV"; fi
       - name: Switch to the daily branch
-        if: env.STEP == 'prepare' || env.STEP == 'research' || env.STEP == 'download' || env.STEP == 'prices' || env.STEP == 'finish' || env.STEP == 'conflict-score'
+        if: env.STEP == 'prepare' || env.STEP == 'download' || env.STEP == 'finish'
         run: |
           if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
             git checkout -B "$BRANCH" "origin/$BRANCH"
@@ -119,7 +87,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - uses: astral-sh/setup-uv@v5
-        if: env.STEP == 'prepare' || env.STEP == 'pool' || env.STEP == 'probe' || env.STEP == 'research' || env.STEP == 'download' || env.STEP == 'prices' || env.STEP == 'finish' || env.STEP == 'conflict-score'
+        if: env.STEP != 'none'
         with:
           python-version: "3.12"
       - name: Prepare questions
@@ -156,13 +124,6 @@ jobs:
           # Read-only: one small request per market API and header set. Prints statuses and content types, never a body.
           uv sync --frozen
           { echo '```'; uv run --frozen python scripts/market_probe.py; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Fetch source documents
-        if: env.STEP == 'research'
-        run: |
-          [ -n "$DIRS" ] || { echo "research needs dirs"; exit 1; }
-          uv sync --frozen
-          # $DIRS is validated above; word splitting is intended.
-          uv run --frozen python -u scripts/research_pack.py run $DIRS | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Download the cited pages
         if: env.STEP == 'download'
         run: |
@@ -170,46 +131,16 @@ jobs:
           uv sync --frozen
           # $DIRS is validated above; word splitting is intended.
           uv run --frozen python -u scripts/research_download.py run $DIRS | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Read live prices
-        if: env.STEP == 'prices'
-        run: |
-          [ -n "$DIRS" ] || { echo "prices needs dirs"; exit 1; }
-          set -o pipefail
-          uv sync --frozen
-          # $DIRS is validated above; word splitting is intended.
-          uv run --frozen python -u scripts/live_prices.py run $DIRS | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Run the judge panel
-        if: env.STEP == 'finish' && env.DIRS != '' && env.NO_KEY != '1'
-        # A slow panel must not cost the day: answers already logged are still scored and committed.
-        timeout-minutes: 40
-        continue-on-error: true
-        run: |
-          uv sync --frozen
-          # $DIRS is validated above; word splitting is intended.
-          uv run --frozen python -u scripts/judge_panel.py run $DIRS | tee -a "$GITHUB_STEP_SUMMARY"
-          uv run --frozen python scripts/judge_panel.py spend | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Score
         if: env.STEP == 'finish'
         run: |
           uv sync --frozen
           uv run --frozen python scripts/score_prospective_artifacts.py | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Score the conflict panel
-        if: env.STEP == 'conflict-score'
-        run: |
-          uv sync --frozen --extra conflict
-          uv run --frozen python scripts/conflict_panel.py score --fetch > "$RUNNER_TEMP/conflict_score.json"
-          if ls artifacts/conflict_panel_v1/live_score_*.json >/dev/null 2>&1 && grep -q '"written"' "$RUNNER_TEMP/conflict_score.json"; then
-            grep '"written"' "$RUNNER_TEMP/conflict_score.json" | tee -a "$GITHUB_STEP_SUMMARY"
-          else
-            echo "UCDP has not published outcomes for the forecast months yet; nothing scored, nothing committed." | tee -a "$GITHUB_STEP_SUMMARY"
-            cat "$RUNNER_TEMP/conflict_score.json"
-          fi
       - name: Commit and push
-        if: env.STEP == 'prepare' || env.STEP == 'research' || env.STEP == 'download' || env.STEP == 'prices' || env.STEP == 'finish' || env.STEP == 'conflict-score'
+        if: env.STEP == 'prepare' || env.STEP == 'download' || env.STEP == 'finish'
         run: |
           git rm -q --ignore-unmatch daily-run-request.json
           git add artifacts data/track_record.json data/research
-          if [ "$STEP" = conflict-score ]; then git reset -q artifacts data/track_record.json data/research; git add artifacts/conflict_panel_v1/live_score_*.json artifacts/conflict_panel_v1/live_score_countries_*.csv 2>/dev/null || true; fi
           if ! git diff --cached --quiet; then git commit -m "Daily run: $STEP"; fi
           git push origin "HEAD:$BRANCH"
       - name: Fail when questions were lost

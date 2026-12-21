@@ -12,11 +12,9 @@ lognormal model (log-price drift of -sigma^2/2):
 Inputs are the spot price at the forecast time and realized volatility from
 daily closes dated before the forecast day. No market price or odds are used.
 
-Since 2026-12-13 the daily run also prices crypto questions from HOURLY candles read just before the forecast
-(``hourly_probability``; scripts/live_prices.py writes the result and the digest shows it first). The daily-close
-version reads a spot price up to a day and a half old: on 113 decided questions it scored 0.212 (Brier) against
-Claude's 0.196. The hourly version, on 89 decided crypto questions, scored 0.157 against Claude's 0.187 and the
-market's 0.154 (scripts/backtest_price_model_hourly.py).
+The spot price can be up to a day and a half old: on 113 decided questions this scored 0.212 (Brier) against
+Claude's 0.196. A version on hourly candles read just before the forecast ran from 2026-12-14 to 2026-12-21 for
+crypto questions; it was removed with them (crypto questions are no longer selected).
 """
 
 from __future__ import annotations
@@ -25,7 +23,7 @@ import math
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, timedelta, timezone
 
 CRYPTO = "crypto"
 WEEKDAY = "weekday"
@@ -136,7 +134,7 @@ def _parse_kind_title(title: str) -> str | None:
     return None
 
 
-def _parse_window(title: str, detail: str, forecast_day: date, is_touch: bool):
+def _parse_window(title: str, detail: str, forecast_day: date, is_touch: bool) -> tuple[date, date] | None:
     t = title
     ey = re.search(r"\b(20\d\d)\b", t)
     explicit = int(ey.group(1)) if ey else None
@@ -234,16 +232,6 @@ def terminal_above_probability(spot: float, strike: float, sigma: float, t: floa
     return _phi((math.log(spot / strike) + nu * t) / (sigma * math.sqrt(t)))
 
 
-def realized_daily_vol(closes: Sequence[float], window: int = 30) -> float | None:
-    """Sample stdev of daily log returns over the last `window` closes."""
-    xs = [c for c in closes if c and c > 0][-(window + 1):]
-    if len(xs) < 11:
-        return None
-    r = [math.log(b / a) for a, b in zip(xs, xs[1:], strict=False)]
-    mean = sum(r) / len(r)
-    return math.sqrt(sum((x - mean) ** 2 for x in r) / (len(r) - 1))
-
-
 def _weekdays(after: date, upto: date) -> int:
     """Weekdays in (after, upto]."""
     n, d = 0, after + timedelta(days=1)
@@ -312,83 +300,3 @@ HOUR = 3600
 UTC = timezone.utc  # noqa: UP017 -- datetime.UTC needs Python 3.11
 
 
-def _nth_sunday(year: int, month: int, nth: int) -> date:
-    first = date(year, month, 1)
-    return first + timedelta(days=(6 - first.weekday()) % 7, weeks=nth - 1)
-
-
-def new_york_offset(day: date) -> int:
-    """Hours New York is behind UTC on that day: 4 in summer time (second Sunday of March to first Sunday of November), else 5."""
-    return 4 if _nth_sunday(day.year, 3, 2) <= day < _nth_sunday(day.year, 11, 1) else 5
-
-
-def new_york(day: date, hour: int, minute: int = 0) -> datetime:
-    """That New York wall-clock time as an aware UTC datetime."""
-    return datetime(day.year, day.month, day.day, hour, minute, tzinfo=UTC) + timedelta(hours=new_york_offset(day))
-
-
-def settles_at(q: ParsedQuestion) -> datetime:
-    """When the question is decided: noon New York for "on <date>" questions (Polymarket reads the 12:00 ET
-    one-minute candle), the end of the last day in New York for "reach / dip" windows."""
-    if q.is_touch:
-        return new_york(q.window_end + timedelta(days=1), 0)
-    return new_york(q.window_end, 12)
-
-
-def hourly_daily_vol(closes: Sequence[float]) -> float | None:
-    """Daily volatility from consecutive hourly closes (sample stdev of hourly log returns times sqrt 24)."""
-    xs = [c for c in closes if c and c > 0]
-    r = [math.log(b / a) for a, b in zip(xs, xs[1:])]  # noqa: B905 -- equal lengths by construction
-    if len(r) < 48:
-        return None
-    mean = sum(r) / len(r)
-    return math.sqrt(sum((x - mean) ** 2 for x in r) / (len(r) - 1)) * math.sqrt(24)
-
-
-def _days(a: datetime, b: datetime) -> float:
-    return (b - a).total_seconds() / 86400
-
-
-def hourly_probability(
-    q: ParsedQuestion, bars: dict[int, tuple[float, float, float]], at: datetime, vol_days: int = 30,
-) -> dict | None:
-    """Probability of yes using only hourly candles that closed before ``at``.
-
-    ``bars`` maps each candle's start (unix seconds, UTC) to (low, high, close). Returns None when there is no
-    candle in the 3 hours before ``at`` or too little history for a volatility. Otherwise a dict with the
-    probability, the spot price and when it was read, the daily volatility and the settling time.
-    """
-    last_start = int(at.timestamp()) - HOUR
-    hours = sorted(t for t in bars if t <= last_start)
-    if not hours or last_start - hours[-1] > 3 * HOUR:
-        return None
-    spot_at = datetime.fromtimestamp(hours[-1] + HOUR, UTC)
-    spot = bars[hours[-1]][2]
-    sigma = hourly_daily_vol([bars[t][2] for t in hours if t > hours[-1] - vol_days * 24 * HOUR])
-    if not sigma:
-        return None
-    ends = settles_at(q)
-    out = {"spot": spot, "spot_at": spot_at.strftime("%Y-%m-%dT%H:%MZ"), "daily_vol": round(sigma, 5),
-           "settles_at": ends.strftime("%Y-%m-%dT%H:%MZ"), "already_touched": False}
-    if q.is_touch:
-        up = q.kind == TOUCH_UP
-        opens = new_york(q.window_start, 0)
-        seen = [bars[t] for t in hours if t >= int(opens.timestamp())]
-        if any((up and high >= q.threshold) or (not up and low <= q.threshold) for low, high, _close in seen):
-            return {**out, "probability": 1.0, "already_touched": True}
-        if spot_at >= opens:
-            p = barrier_hit_probability(spot, q.threshold, sigma, max(_days(spot_at, ends), 1e-4), up)
-        else:  # the window opens later: average the touch probability over the price at the opening
-            t_gap, t_in = _days(spot_at, opens), max(_days(opens, ends), 1e-4)
-            s = sigma * math.sqrt(t_gap)
-            total = wsum = 0.0
-            for i in range(-20, 21):
-                z = i * 0.15
-                w = math.exp(-0.5 * z * z)
-                total += w * barrier_hit_probability(spot * math.exp(-0.5 * sigma * sigma * t_gap + s * z),
-                                                     q.threshold, sigma, t_in, up)
-                wsum += w
-            p = total / wsum
-        return {**out, "probability": p}
-    above = terminal_above_probability(spot, q.threshold, sigma, max(_days(spot_at, ends), 1e-4))
-    return {**out, "probability": above if q.kind == ABOVE else 1.0 - above}

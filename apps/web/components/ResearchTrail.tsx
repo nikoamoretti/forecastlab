@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import type { EdgeTest, Forecast, Question } from "@/lib/trackRecord";
-import { DEFAULT_POLICY, points, shortDate } from "@/lib/trackRecord";
+import type { EdgeTest, Question } from "@/lib/trackRecord";
+import { callStep, shortDate } from "@/lib/trackRecord";
 
 type Source = { title: string; url: string; published?: string; verified?: boolean | null; quotes?: string[] };
 type Judge = { method: string; model: string; at?: string; ok: boolean; error?: string | null; cost_usd?: number | null };
@@ -33,20 +33,6 @@ function Step({ at, children }: { at?: string | null; children: React.ReactNode 
 }
 
 // Everything done to research and forecast one question, in order, with the evidence itself.
-// The market-anchored step, worded by how far this call was allowed to move and which tested edge, if any, allowed it.
-function anchoredStep(call: Forecast, edges: EdgeTest[] | undefined) {
-  const move = call.max_move ?? DEFAULT_POLICY.default_move;
-  const label = call.rule ? edges?.find(e => e.id === call.rule)?.label ?? call.rule : null;
-  const source = call.forecaster === "learned_model_v1"
-    ? "a small model fitted on our decided questions, which corrects the market’s price by how prices and Claude’s disagreements with them have turned out"
-    : "Claude’s second look, made after also seeing the market’s price and its own first forecast";
-  if (label && call.forecaster) return `Our call is set by the tested edge “${label}”: ${source}${move < 1 ? `, limited to ${points(move)} from the price` : ""}. ${Math.round(call.probability * 100)}% yes${call.held ? ", held at the price because the research was thin" : ""}. Claude’s first forecast was made without seeing the price and stays on record as “Claude alone”.`;
-  const how = label ? `Our call starts from the market’s price and moves toward Claude’s forecast under the tested edge “${label}”`
-    : move === 0 ? "Our call is the market’s price, because no tested edge applies to this question"
-    : `Our call starts from the market’s price and moves toward Claude’s forecast by at most ${points(move)}`;
-  return `${how}: ${Math.round(call.probability * 100)}% yes${call.held ? ", held at the price because the research was thin" : ""}. Claude never saw the price; the price was added only when the call was fixed. Claude’s own forecast stays on record as “Claude alone”.`;
-}
-
 export function ResearchTrail({ q, labels, edges }: { q: Question; labels: Record<string, string>; edges?: EdgeTest[] }) {
   const [research, setResearch] = useState<Research | null | undefined>(undefined);
   useEffect(() => {
@@ -72,14 +58,10 @@ export function ResearchTrail({ q, labels, edges }: { q: Question; labels: Recor
           ? `Claude read the research${(claude.made_at ?? "") >= "2026-10-24" ? " and its own record so far" : ""} and made its forecast: ${Math.round(claude.probability * 100)}% yes. It does not search the web itself.`
           : `Claude made its forecast: ${Math.round(claude.probability * 100)}% yes.`}</Step>}
         {research?.brief && <Step at={research.brief_written_at}>Claude wrote a brief from the research for the judges, with no probability or lean in it.</Step>}
-        {research && research.judges.length > 0 && <Step at={research.judges[0].at}>
+        {research && research.judges.length > 0 && <Step at={research.judges[0]?.at}>
           {answered.length} of {count(research.judges.length, "judge model")} answered from the brief and the checked sources{cost > 0 && ` (cost $${cost.toFixed(3)})`}.
           {failed.length > 0 && <span className="mt-1 block text-sm text-ink/60">No answer from {failed.map(j => `${labels[j.method] ?? j.model} (${j.error ?? "failed"})`).join("; ")}.</span>}</Step>}
-        {q.call && q.call.method === "market_anchored_call_v1" && <Step>{anchoredStep(q.call, edges)}</Step>}
-        {q.call && q.call.method === "claude_call_v1" && <Step>Our call is Claude’s own forecast: {Math.round(q.call.probability * 100)}% yes. The prediction market is only a benchmark and never part of it.</Step>}
-        {q.call && q.call.method === "claude_second_look_call_v1" && <Step>Claude’s first forecast ({Math.round((q.call.claude ?? 0) * 100)}%) and the market ({Math.round((q.call.market ?? 0) * 100)}%) were 20 points or more apart, so Claude took a second look with the market’s price in front of it. Our call is that second look: {Math.round(q.call.probability * 100)}% yes.</Step>}
-        {q.call && q.call.method === "claude_corrected_call_v1" && <Step>Our call is Claude’s forecast corrected for how its past calls turned out: {Math.round(q.call.probability * 100)}% yes. The prediction market is only a benchmark and never part of it.</Step>}
-        {q.call && q.call.method !== "claude_call_v1" && q.call.method !== "claude_corrected_call_v1" && q.call.method !== "market_anchored_call_v1" && q.call.method !== "claude_second_look_call_v1" && <Step>Our call is the middle of the forecasters’ probabilities{q.call.weights ? ", with better records counting more" : ""}: {Math.round(q.call.probability * 100)}% yes. The prediction market is only a benchmark and never part of it.</Step>}
+        {q.call && <Step>{callStep(q.call, edges)}</Step>}
         {q.status === "resolved" && <Step>The result came in on {shortDate(q.resolves_on, true)}: {q.outcome ? "yes" : "no"}{q.actual ? ` (${q.actual})` : ""}.</Step>}
       </ol>
     </section>

@@ -9,6 +9,7 @@ import subprocess
 import tarfile
 import time
 from pathlib import Path, PurePosixPath
+from typing import Any
 
 import httpx
 
@@ -16,6 +17,7 @@ import httpx
 # committed by mistake, far under Vercel's 250 MB function limit. The API bundle carries data/, which
 # grows by about 0.3 MB every forecast day (8 MB on 2026-11-24).
 BUNDLE_LIMIT = 50_000_000
+Json = dict[str, Any]  # a JSON object as Vercel's API sends and takes it
 
 
 def included(name: str, *, web: bool) -> bool:
@@ -26,11 +28,11 @@ def included(name: str, *, web: bool) -> bool:
         return name.startswith("apps/web/") and not name.startswith("apps/web/e2e/")
     if name.startswith(("data/local/", "apps/web/")) or ".db" in path.name or path.suffix == ".sqlite":
         return False
-    return name in {"app.py", "vercel.json", "pyproject.toml", "uv.lock", "README.md", "alembic.ini"} or name.startswith(
-        ("apps/api/", "packages/", "configs/", "prompts/", "alembic/", "data/"))
+    return name in {"app.py", "vercel.json", "pyproject.toml", "uv.lock", "README.md"} or name.startswith(
+        ("apps/api/", "packages/", "configs/", "data/"))
 
 
-def source_files(root: Path, *, web: bool) -> list[dict]:
+def source_files(root: Path, *, web: bool) -> list[Json]:
     """The committed files one application ships, as {"file": its path, "data": its bytes}."""
     # Read the committed tree, never ignored local files or uncommitted changes.
     archive = subprocess.run(["git", "archive", "HEAD"], cwd=root, capture_output=True, check=True).stdout
@@ -64,17 +66,18 @@ def failure(response: httpx.Response, *, detail: bool = True) -> str:
 
 
 class VercelProject:
-    def __init__(self, project_id: str, token: str, team_id: str):
+    def __init__(self, project_id: str, token: str, team_id: str) -> None:
         self.project_id, self.team_id = project_id, team_id
         self.client = httpx.Client(base_url="https://api.vercel.com", timeout=90,
             headers={"Authorization": "Bearer " + token})
 
-    def request(self, path, *, method="GET", body=None, params=None):
+    def request(self, path: str, *, method: str = "GET", body: Json | None = None, params: dict[str, str] | None = None) -> Json:
         response = self.client.request(method, path, params={"teamId": self.team_id, **(params or {})}, json=body)
         if response.status_code >= 300:
             # An environment call never repeats Vercel's message: only its status and error code are logged.
             raise RuntimeError(f"vercel_api_failed:{method}:{path}:{failure(response, detail='/env' not in path)}")
-        return response.json() if response.content else {}
+        found: Json = response.json() if response.content else {}
+        return found
 
     def upload(self, data: bytes, digest: str, *, wait: float = 2.0) -> None:
         """Put one file in Vercel's file store under its SHA-1; sending a file it already holds is harmless."""
@@ -97,7 +100,7 @@ class VercelProject:
             time.sleep(wait * (attempt + 1))
         raise RuntimeError("vercel_api_failed:POST:/v2/files:" + reason)
 
-    def prepare(self, root: Path, *, web: bool) -> dict:
+    def prepare(self, root: Path, *, web: bool) -> Json:
         """Read one application's committed files and upload them. Nothing here touches production.
 
         A deployment names its files by digest. Their contents used to travel inside the
@@ -117,45 +120,10 @@ class VercelProject:
             "bytes": sum(f["size"] for f in listed)}), flush=True)
         return {"files": listed, "config": config}
 
-    def project(self):
+    def project(self) -> Json:
         return self.request("/v9/projects/" + self.project_id)
 
-    def environment(self):
-        response = self.request("/v10/projects/" + self.project_id + "/env")
-        values = {}
-        for variable in response["envs"]:
-            if variable["key"] not in {"DATABASE_URL_UNPOOLED", "BLOB_READ_WRITE_TOKEN"} or "production" not in variable.get("target", []):
-                continue
-            decrypted = self.request(f"/v1/projects/{self.project_id}/env/{variable['id']}")
-            if not decrypted.get("decrypted"):
-                raise RuntimeError("release_credential_unavailable:" + variable["key"])
-            values[variable["key"]] = decrypted["value"]
-        return values
-
-    def production_files(self) -> dict[str, str]:
-        """{path: SHA-1} of the source files the live production deployment was built from.
-
-        A deployment made from named files (a release, or Vercel's command line) lists them under
-        src/ with each file's SHA-1 as its uid. Empty when the project has no production deployment.
-        """
-        target = self.project().get("targets", {}).get("production", {}).get("id")
-        if not target:
-            return {}
-        listed: dict[str, str] = {}
-
-        def walk(nodes, prefix):
-            for node in nodes:
-                path = prefix + str(node.get("name", ""))
-                if node.get("type") == "directory":
-                    walk(node.get("children") or [], path + "/")
-                elif node.get("type") == "file" and node.get("uid"):
-                    listed[path] = str(node["uid"])
-
-        tree = self.request(f"/v6/deployments/{target}/files")
-        walk(tree if isinstance(tree, list) else [], "")
-        return {path.removeprefix("src/"): uid for path, uid in listed.items() if path.startswith("src/")}
-
-    def stage(self, root: Path, bundle: dict, *, web: bool):
+    def stage(self, root: Path, bundle: Json, *, web: bool) -> Json:
         """Build a deployment from a bundle `prepare` uploaded, without moving the production target."""
         project = self.project()
         previous = project.get("targets", {}).get("production", {}).get("id")
@@ -186,7 +154,7 @@ class VercelProject:
             deployment = self.request("/v13/deployments/" + deployment["id"])
         raise RuntimeError("vercel_build_timeout")
 
-    def smoke(self, deployment, path, expected):
+    def smoke(self, deployment: Json, path: str, expected: int) -> None:
         url = deployment["url"]
         url = url if url.startswith("https://") else "https://" + url
         if not url.endswith(".vercel.app"):
@@ -199,7 +167,7 @@ class VercelProject:
         if response.status_code != expected:
             raise RuntimeError(f"staged_smoke_failed:{path}:{response.status_code}")
 
-    def promote(self, deployment):
+    def promote(self, deployment: Json) -> None:
         self.request(f"/v10/projects/{self.project_id}/promote/{deployment['id']}", method="POST", body={})
         deadline = time.monotonic() + 120
         while time.monotonic() < deadline:

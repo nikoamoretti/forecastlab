@@ -28,9 +28,10 @@ from __future__ import annotations
 
 from collections.abc import Collection, Mapping
 from datetime import UTC, date, datetime, time, timedelta
+from typing import Any
 from zoneinfo import ZoneInfo
 
-from forecastlab.macro import MacroSnapshot, MacroSpec, next_weekday
+from forecastlab.macro import Indicator, MacroSnapshot, MacroSpec, next_weekday
 from forecastlab.timeutil import as_utc
 
 FAST_SELECTION_VERSION = "fast_fred_question_selection_v3"
@@ -115,8 +116,8 @@ def _latest(snapshots: Mapping[str, MacroSnapshot], indicator: str, before: str)
     return max(prior, key=lambda row: row.period).value if prior else None
 
 
-def _question(indicator: str, period: date, threshold: float, release_at: datetime, cutoff: datetime,
-              release_event: str) -> dict:
+def _question(indicator: Indicator, period: date, threshold: float, release_at: datetime, cutoff: datetime,
+              release_event: str) -> dict[str, Any]:
     spec = MacroSpec(indicator=indicator, observation_period=period.isoformat(), threshold=threshold,
                      comparison="gt", release_at=release_at)
     return {"macro": spec.model_dump(mode="json"), "cutoff": cutoff.isoformat(), "release_event": release_event}
@@ -132,7 +133,7 @@ def dgs10_target(today: date) -> date:
 
 
 def propose_fast_questions(now: datetime, snapshots: Mapping[str, MacroSnapshot],
-                           open_indicators: Collection[str] = ()) -> list[dict]:
+                           open_indicators: Collection[str] = ()) -> list[dict[str, Any]]:
     """Return CohortQuestionIn-compatible dicts for the fixed fast-question rule.
 
     ``snapshots`` maps ``jobless_claims`` / ``treasury_10y`` to observations
@@ -140,7 +141,7 @@ def propose_fast_questions(now: datetime, snapshots: Mapping[str, MacroSnapshot]
     its target period yields no question, and so does one in ``open_indicators``.
     """
     now = as_utc(now)
-    questions: list[dict] = []
+    questions: list[dict[str, Any]] = []
     if "jobless_claims" not in open_indicators:
         # The most recent Saturday on or before today, then forward to the first week
         # whose release still leaves a valid cutoff.

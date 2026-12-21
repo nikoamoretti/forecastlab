@@ -1213,11 +1213,11 @@ def test_second_look_check_scores_the_call_claude_and_the_market_on_decided_seco
     assert check["claude"] == pytest.approx((0.81 + 0.01) / 2)
     assert check["market"] == pytest.approx(0.25)
     assert record["summary"]["call_policy"]["second_look_from"] == "2026-12-07"
-    assert {"date": date(2026, 12, 7), "label": "Second look on big disagreements"} in track_record.CHANGES
+    assert (date(2026, 12, 7), "Second look on big disagreements") in track_record.CHANGES
     assert track_record.MORE_TECH_FROM == date(2026, 12, 7)
-    assert track_record.CHANGES[-3] == {"date": track_record.MORE_TECH_FROM, "label": "Every Tech question"}
-    assert track_record.CHANGES[-2] == {"date": date(2026, 12, 14), "label": "Live crypto prices"}
-    assert track_record.CHANGES[-1] == {"date": date(2026, 12, 22), "label": "No forecast without an opened page"}
+    assert track_record.CHANGES[-3] == (track_record.MORE_TECH_FROM, "Every Tech question")
+    assert track_record.CHANGES[-2] == (date(2026, 12, 14), "Live crypto prices")
+    assert track_record.CHANGES[-1] == (date(2026, 12, 22), "No forecast without an opened page")
     empty = build_track_record(tmp_path / "none", today=date(2026, 12, 21)) if (tmp_path / "none").exists() else None
     assert empty is None
     assert track_record._second_look_check([]) == {"questions": 0, "dates": 0, "call": None, "claude": None, "market": None}
