@@ -76,7 +76,7 @@ def day_problems(directory: Path, day: date, settings: Settings) -> tuple[list[s
     if research is None:
         return [*problems, f"{_day(day)}: forecasts were made with no research file"], len(prepared), len(forecast)
     sources = research.get("sources", {})
-    bare = [qid for qid in forecast if qid in sources and not any(s.get("quotes") for s in sources[qid])]
+    bare = [qid for qid in forecast if not any(s.get("quotes") for s in sources.get(qid, []))]
     if bare:
         problems.append(f"{_day(day)}: {len(bare)} question(s) were forecast on research that opened no page")
     backup = set(research.get("backup", []))

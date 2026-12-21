@@ -80,13 +80,14 @@ def test_backup_research_dropped_questions_and_unquoted_research_are_off(tmp_pat
     replace_day(root, "20261222", ids, forecast=ids[2:], skipped={"q0": "research opened no page", "q1": "no live tally for a count/total question"})
     replace_day(root, "20261223", ids, forecast=ids[3:], skipped=dict.fromkeys(ids[:3], "no live tally for a count/total question"))
     replace_day(root, "20261224", ids, forecast=ids[1:], skipped={"q0": "no live tally for a count/total question"})
-    replace_day(root, "20261225", ids, research={"sources": {"q0": [{"quotes": []}], "q1": [{"quotes": ["x"]}]}})
+    # q0's research quoted nothing and q7 has no research entry at all: both were forecast on no opened page.
+    replace_day(root, "20261225", ids, research={"sources": {"q0": [{"quotes": []}], **{qid: [{"quotes": ["x"]}] for qid in ids[1:7]}}})
     problems, lines = weekly_check.check(root, TODAY)
     assert problems == [
         "Mon Dec 21: the Mac did not research 3 of 8 questions; the backup in Actions did",
         "Tue Dec 22: 1 question(s) got no forecast because no page could be opened or for no recorded reason",
         "Wed Dec 23: 3 of 8 questions got no forecast",  # more than a quarter; Dec 24's one tally drop is not reported
-        "Fri Dec 25: 1 question(s) were forecast on research that opened no page"]
+        "Fri Dec 25: 2 question(s) were forecast on research that opened no page"]
     assert lines[0] == "5 forecast days, 40 questions picked, 34 forecast"  # all five days rewritten with 8 questions
 
 
