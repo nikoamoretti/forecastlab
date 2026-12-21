@@ -782,7 +782,8 @@ def runs_per_question(passes: int) -> int:
 
 def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget: int,  # noqa: C901, PLR0913, PLR0915
              limit: int | None = None, by: str = "", passes: int = 1,
-             checklists: dict[str, list[str]] | None = None, trial: Trial | None = None) -> dict[str, Any]:
+             checklists: dict[str, list[str]] | None = None, trial: Trial | None = None,
+             backup: bool = False) -> dict[str, Any]:
     """Research the directory's questions not yet in research.json, at most ``budget`` agent runs.
 
     ``passes`` picks the plan (``PLANS``): 5 = rules, outside view, inside view (with the topic's checklist),
@@ -794,7 +795,8 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
     findings); questions run ``parallel`` at a time. The outside (or combined) pass failing fails the question;
     the rules pass or a later pass failing keeps the passes that succeeded (``passes_done`` and
     ``passes_failed`` in its findings). With a ``trial``, the questions it takes are researched by its agent and
-    recorded under its name in ``researched_by``.
+    recorded under its name in ``researched_by``. ``backup`` marks this run as the backup for the Mac job: the ids it
+    takes on are kept under ``backup`` in the result, so a day the Mac did not deliver can be told apart afterwards.
     """
     path = directory / RESEARCH_FILE
     saved = json.loads(path.read_text()) if path.exists() else {}
@@ -912,8 +914,10 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
         if by:
             researched_by[task["id"]] = trial.by if trial and trial.takes(task["id"]) else by
     # "provider" names the file format (research_download.py reads it); researched_by names the model.
+    by_backup = sorted({*saved.get("backup", []), *(task["id"] for task in todo if backup)})
     return {"provider": "cursor", "researched_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
             "runs": sum(o.runs for o in results), "passes": total, "sources": sources, "findings": findings,
+            **({"backup": by_backup} if by_backup else {}),
             "failed": failed, "researched_by": researched_by, "seconds": seconds, "cost_usd": costs}
 
 
