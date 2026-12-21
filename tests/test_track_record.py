@@ -469,7 +469,7 @@ def test_the_record_scores_the_call_claude_alone_and_the_market_on_the_same_ques
                                         "claude": versus["claude"], "market": versus["market"]}
     week = record["summary"]["progress"]["weeks"][0]
     assert week["claude"] == pytest.approx(versus["claude"]) and week["ours"] == pytest.approx(versus["ours"])
-    assert record["summary"]["progress"]["changes"][-6:-1] == [
+    assert record["summary"]["progress"]["changes"][-7:-2] == [
         {"date": "2026-11-10", "label": "Call anchored to market"}, {"date": "2026-11-23", "label": "Call is Claude’s own forecast"},
         {"date": "2026-12-07", "label": "Second look on big disagreements"},
         {"date": "2026-12-07", "label": "Every Tech question"}, {"date": "2026-12-14", "label": "Live crypto prices"}]
@@ -512,7 +512,7 @@ def test_progress_groups_by_forecast_week_and_splits_before_and_after_nov_6(tmp_
     assert second["ours"] == pytest.approx(0.25) and second["market"] == pytest.approx(0.01)
     assert (second["right"], second["wrong"]) == (0, 0)  # an exact 50% is a toss-up
     assert [c["date"] for c in progress["changes"]] == ["2026-10-24", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-23", "2026-12-07", "2026-12-07",
-                                                        "2026-12-14", "2026-12-22"]
+                                                        "2026-12-14", "2026-12-22", "2026-12-22"]
     split = progress["since_last_change"]
     assert split["date"] == "2026-11-23"  # the day our call became Claude's own forecast, the rule still in force
     assert split["before"]["questions"] == 3 and split["before"]["ours"] == pytest.approx((0.04 + 0.16 + 0.25) / 3)
@@ -558,7 +558,8 @@ def test_a_testing_rule_changes_no_call_and_a_default_move_is_what_moves_it(tmp_
         assert call[qid] == {"method": "market_anchored_call_v1", "probability": 0.6, "members": 1, "claude": 0.9,
                              "market": 0.5, "max_move": 0.1}
     assert record["summary"]["call_policy"] == {"default_move": 0.1, "own_from": "2026-11-23",
-                                                "second_look_from": "2026-12-07", "second_look_gap": 0.2, "promoted": [],
+                                                "second_look_from": "2026-12-07", "second_look_gap": 0.2,
+                                                "tech_first_forecast_from": "2026-12-22", "promoted": [],
                                                 "bar": {"questions": 40, "dates": 10, "interval": 0.9}}
     ours = next(f for f in record["forecasters"] if f["method"] == "combined_median_v1")
     assert "moved at most 10 points toward Claude's forecast" in ours["about"]
@@ -1187,6 +1188,34 @@ def test_a_question_first_forecast_before_dec_7_keeps_claudes_call_even_with_a_b
     assert again == first
 
 
+def test_from_dec_22_a_tech_question_keeps_claudes_first_forecast_even_on_a_big_gap(tmp_path: Path) -> None:
+    def calls(root: Path, day: str) -> dict[str, dict]:
+        root.mkdir()
+        _looks(root, day, [("tech", "Tech", 0.3, 0.9, 0.8, 0, "2026-12-30"), ("politics", "Politics", 0.3, 0.9, 0.8, 0, "2026-12-30")])
+        return {q["id"]: q["call"] for q in build_track_record(root, today=date(2026, 12, 31), freeze=True)["questions"]}
+
+    before, after = calls(tmp_path / "before", "20261221"), calls(tmp_path / "after", "20261222")
+    assert before["tech"]["method"] == before["politics"]["method"] == "claude_second_look_call_v1"
+    assert after["tech"] == {"method": "claude_call_v1", "probability": 0.3, "members": 1}
+    assert after["politics"] == {"method": "claude_second_look_call_v1", "probability": 0.8, "members": 1, "claude": 0.3, "market": 0.9}
+    assert track_record.TECH_FIRST_FORECAST_FROM == date(2026, 12, 22)
+    assert track_record._call_policy()["tech_first_forecast_from"] == "2026-12-22"
+
+
+def test_research_models_scores_claude_and_the_market_by_who_researched_from_the_trial_day(tmp_path: Path) -> None:
+    for day in ("20261221", "20261222"):  # the day before the trial does not count
+        directory = _looks(tmp_path, day, [("a", "Politics", 0.8, 0.6, None, 1, "2026-12-30"), ("b", "Politics", 0.3, 0.5, None, 1, "2026-12-30"),
+                                           ("c", "Politics", 0.9, 0.5, None, 1, "2026-12-30"), ("open", "Politics", 0.9, 0.5, None, None, "2027-01-30")])
+        path = directory / "research.json"
+        path.write_text(json.dumps(json.loads(path.read_text()) | {
+            "researched_by": {"a": "claude-haiku", "b": "claude-sonnet", "c": "claude-haiku", "open": "claude-sonnet"}}))
+    models = build_track_record(tmp_path, today=date(2026, 12, 31))["summary"]["research_models"]
+    assert [(m["model"], m["questions"]) for m in models] == [("claude-haiku", 2), ("claude-sonnet", 1)]
+    assert models[0]["claude"] == pytest.approx((0.04 + 0.01) / 2) and models[0]["market"] == pytest.approx((0.16 + 0.25) / 2)
+    assert models[1]["claude"] == pytest.approx(0.49) and models[1]["market"] == pytest.approx(0.25)
+    assert track_record.RESEARCH_TRIAL_FROM == date(2026, 12, 22)
+
+
 def test_a_promoted_rule_still_wins_over_the_second_look_call(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(track_record, "CALL_RULES", _rules(tech_move_v1="promoted"))
     directory = tmp_path / "prospective_markets_20261207"
@@ -1215,9 +1244,10 @@ def test_second_look_check_scores_the_call_claude_and_the_market_on_decided_seco
     assert record["summary"]["call_policy"]["second_look_from"] == "2026-12-07"
     assert (date(2026, 12, 7), "Second look on big disagreements") in track_record.CHANGES
     assert track_record.MORE_TECH_FROM == date(2026, 12, 7)
-    assert track_record.CHANGES[-3] == (track_record.MORE_TECH_FROM, "Every Tech question")
-    assert track_record.CHANGES[-2] == (date(2026, 12, 14), "Live crypto prices")
-    assert track_record.CHANGES[-1] == (date(2026, 12, 22), "No forecast without an opened page")
+    assert track_record.CHANGES[-4] == (track_record.MORE_TECH_FROM, "Every Tech question")
+    assert track_record.CHANGES[-3] == (date(2026, 12, 14), "Live crypto prices")
+    assert track_record.CHANGES[-2] == (date(2026, 12, 22), "No forecast without an opened page")
+    assert track_record.CHANGES[-1] == (date(2026, 12, 22), "Tech keeps Claude’s first forecast")
     empty = build_track_record(tmp_path / "none", today=date(2026, 12, 21)) if (tmp_path / "none").exists() else None
     assert empty is None
     assert track_record._second_look_check([]) == {"questions": 0, "dates": 0, "call": None, "claude": None, "market": None}

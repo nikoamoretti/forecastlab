@@ -27,6 +27,7 @@ Runs on the Mac's own Python, so this module uses the standard library only (3.9
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -36,7 +37,7 @@ import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Optional, Tuple, Union  # noqa: UP035 -- the Mac may run Python 3.9
 from zoneinfo import ZoneInfo
@@ -124,6 +125,13 @@ class Settings:
     # The cloud `fill` is the fallback to the Mac's research and is paid per run: when set, it caps one fill's runs
     # (provider claude) instead of daily_run_cap. None: not set, daily_run_cap applies.
     cloud_run_cap: int | None = None
+    # A second research model under test on the Mac: it researches one question in `trial_one_in`, until `trial_until`.
+    trial_model: str = ""
+    trial_one_in: int = 0
+    trial_until: date | None = None
+
+    def trial_on(self, day: date) -> bool:
+        return bool(self.trial_model) and self.trial_until is not None and day <= self.trial_until
 
     @property
     def families(self) -> tuple[str, ...]:
@@ -167,6 +175,9 @@ def load_settings(path: Path) -> Settings:
     passes, fallback_passes = int(data.get("passes", 1)), int(fallback.get("passes", 1))
     if not (1 <= passes <= MAX_PASSES and 1 <= fallback_passes <= MAX_PASSES):
         raise ValueError("configs/research.json: passes must be 1, 2, 3, 4 or 5")
+    trial = data.get("trial") or {}
+    if trial and (provider != "claude" or int(trial["one_in"]) < 2 or trial["model"] == data["model"]):
+        raise ValueError("configs/research.json: trial needs provider claude, another model and one_in of 2 or more")
     return Settings(mode=data["mode"], model=data["model"], model_family=data["model_family"].lower(),
                     parallel=int(data["parallel"]), timeout_s=int(data["timeout_s"]),
                     daily_run_cap=int(data["daily_run_cap"]), weekly_run_cap=int(data["weekly_run_cap"]),
@@ -174,7 +185,9 @@ def load_settings(path: Path) -> Settings:
                     base_branch=data["base_branch"],
                     fallback_model=fallback.get("model", ""), fallback_family=fallback.get("model_family", "").lower(),
                     fallback_timeout_s=int(fallback.get("timeout_s", 600)), passes=passes, fallback_passes=fallback_passes,
-                    provider=provider, cloud_run_cap=int(data["cloud_run_cap"]) if "cloud_run_cap" in data else None)
+                    provider=provider, cloud_run_cap=int(data["cloud_run_cap"]) if "cloud_run_cap" in data else None,
+                    trial_model=trial.get("model", ""), trial_one_in=int(trial.get("one_in", 0)),
+                    trial_until=date.fromisoformat(trial["until"]) if trial else None)
 
 
 def load_checklists(path: Path) -> dict[str, list[str]]:
@@ -740,6 +753,22 @@ class Outcome:
     failed: dict[str, str]  # passes that ran or were skipped without evidence (the first pass failing fails the question)
 
 
+@dataclass(frozen=True)
+class Trial:
+    """A second research model under test: it researches the questions ``takes`` picks, the main model the rest.
+
+    The pick depends only on the question's id, so it is the same on every run and no one chooses which questions the
+    trial model gets. The two groups can then be compared on how Claude's forecasts from each scored.
+    """
+
+    agent: Agent
+    by: str
+    one_in: int
+
+    def takes(self, question_id: str) -> bool:
+        return int(hashlib.sha256(question_id.encode()).hexdigest(), 16) % self.one_in == 0
+
+
 def plan_for(passes: int) -> tuple[str, ...]:
     """The passes one question takes for a ``passes`` setting (see PLANS); out-of-range values are clamped."""
     return PLANS[max(1, min(passes, MAX_PASSES))]
@@ -753,7 +782,7 @@ def runs_per_question(passes: int) -> int:
 
 def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget: int,  # noqa: C901, PLR0913, PLR0915
              limit: int | None = None, by: str = "", passes: int = 1,
-             checklists: dict[str, list[str]] | None = None) -> dict[str, Any]:
+             checklists: dict[str, list[str]] | None = None, trial: Trial | None = None) -> dict[str, Any]:
     """Research the directory's questions not yet in research.json, at most ``budget`` agent runs.
 
     ``passes`` picks the plan (``PLANS``): 5 = rules, outside view, inside view (with the topic's checklist),
@@ -764,7 +793,8 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
     ``runs_per_question``) fit in the budget. Passes for one question run in order (each gets the earlier ones'
     findings); questions run ``parallel`` at a time. The outside (or combined) pass failing fails the question;
     the rules pass or a later pass failing keeps the passes that succeeded (``passes_done`` and
-    ``passes_failed`` in its findings).
+    ``passes_failed`` in its findings). With a ``trial``, the questions it takes are researched by its agent and
+    recorded under its name in ``researched_by``.
     """
     path = directory / RESEARCH_FILE
     saved = json.loads(path.read_text()) if path.exists() else {}
@@ -804,7 +834,7 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
                 text, need = primary_prompt(task, today, merge(parts)), {"min_sources": 1, "min_facts": 0}
             try:
                 runs += 1
-                reply = agent(text)
+                reply = (trial.agent if trial and trial.takes(task["id"]) else agent)(text)
                 if isinstance(reply, tuple):
                     reply, spent = reply
                     cost = (cost or 0.0) + (spent or 0.0)
@@ -880,7 +910,7 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
                                 **({"primary_sources": result["primary_sources"]} if "primary_sources" in result else {}),
                                 **({"passes_failed": outcome.failed} if outcome.failed else {})}
         if by:
-            researched_by[task["id"]] = by
+            researched_by[task["id"]] = trial.by if trial and trial.takes(task["id"]) else by
     # "provider" names the file format (research_download.py reads it); researched_by names the model.
     return {"provider": "cursor", "researched_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
             "runs": sum(o.runs for o in results), "passes": total, "sources": sources, "findings": findings,

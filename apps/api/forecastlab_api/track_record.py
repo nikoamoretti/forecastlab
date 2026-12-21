@@ -109,6 +109,21 @@ the price. The call applies only when the question has a price, a Claude forecas
 and of the market on those questions). If after 20 decided such questions the second look scores worse than Claude's first
 forecast, the rule ends with a new dated constant.
 
+From TECH_FIRST_FORECAST_FROM (2026-12-22) the second-look call no longer applies to Tech questions: there the call stays
+Claude's first forecast, whatever the gap. Tech is the one topic where the first forecast beats the price (47 decided
+questions with a Polymarket or Kalshi price: 0.057 better, better in 94% of resamples), and the second look, which moves
+toward the price, gives that up: on the 26 decided Tech questions with a second look it scored 0.062 worse than the first
+forecast (90% interval +0.012 to +0.122), and on the 7 of them with a gap of 20+ points 0.194 worse (0.292 against
+0.098). Outside Tech the rule stands: on the 8 decided second-look calls (Politics and Economy) the second look scored
+0.309, the first forecast 0.383 and the market 0.308. The second look is still made on Tech questions and still scored
+as its own forecaster (``tech_second_look_v1``), so this can be checked again.
+
+``summary.research_models`` compares research models. From RESEARCH_TRIAL_FROM (2026-12-22) to 2027-01-16 the Mac researches
+one question in three with Claude Sonnet and the rest with Haiku (``trial`` in configs/research.json; the pick depends
+only on the question's id). For each model it gives the decided questions and the mean Brier of Claude's forecast and of
+the market's price on them. Why: on the 125 decided questions with quoted research Claude scored 0.157 against the
+market's 0.142, and nothing yet shows whether a stronger research model would close that.
+
 In this period a question Claude did not forecast has no call (for example, a daily figure whose research failed, so
 only the statistical baseline answered). Until then such a question fell back to the weighted call, and one of them
 (forecast day 2026-11-17) was decided on 2026-11-23 with the baseline's 51% as our call. A question with no call stays
@@ -174,6 +189,11 @@ OWN_CALL_FROM = date(2026, 11, 23)
 # is Claude's second look (made after seeing the price); see the module docstring.
 SECOND_LOOK_GAP = 0.20
 SECOND_LOOK_CALL_FROM = date(2026, 12, 7)
+# From this day the Mac researches one question in three with Claude Sonnet and the rest with Haiku (the ``trial`` in
+# configs/research.json, picked by the question's id). ``summary.research_models`` scores Claude's forecasts from each.
+RESEARCH_TRIAL_FROM = date(2026, 12, 22)
+# From this day the second-look call does not apply to Tech: its call stays Claude's first forecast (module docstring).
+TECH_FIRST_FORECAST_FROM = date(2026, 12, 22)
 SECOND_LOOK_CALL: Final = "claude_second_look_call_v1"
 # Shown on a question first forecast from OWN_CALL_FROM that Claude did not forecast: it gets no call.
 NO_FORECAST_NOTE = ("Claude made no forecast on this question, so we have no call on it "
@@ -301,6 +321,7 @@ CHANGES = (
     Change(MORE_TECH_FROM, "Every Tech question"),
     Change(LIVE_PRICES_FROM, "Live crypto prices"),
     Change(OPENED_PAGES_FROM, "No forecast without an opened page"),
+    Change(TECH_FIRST_FORECAST_FROM, "Tech keeps Claude’s first forecast"),
 )
 # "Before / after" splits forecasts made on or after this day against earlier ones: the day our call became what it is
 # today. It was CORRECTED_CALL_FROM until 2026-12-21, which mixed three retired call rules into "after".
@@ -545,7 +566,8 @@ def _own_call(forecasts: list[dict[str, Any]], weights: dict[str, float],
     Such a rule has beaten the market on new results, so it is applied from the market's price as ``_anchored_call``
     does. With no promoted rule for the question, or no market price, the call is Claude's forecast as stated. A
     question Claude did not forecast has no call: another forecaster's number is never passed off as ours. From
-    SECOND_LOOK_CALL_FROM, when the forecast and the price are far apart and Claude took a second look, that is the call.
+    SECOND_LOOK_CALL_FROM, when the forecast and the price are far apart and Claude took a second look, that is the call
+    (from TECH_FIRST_FORECAST_FROM, not on Tech questions).
     """
     claude = _probability_of(forecasts, CLAUDE)
     if claude is None:
@@ -555,8 +577,9 @@ def _own_call(forecasts: list[dict[str, Any]], weights: dict[str, float],
         return _anchored_call(forecasts, weights, research, question_id, topic)
     price = _market_price(forecasts)
     look = _probability_of(forecasts, SECOND_LOOK)
-    if (day is not None and day >= SECOND_LOOK_CALL_FROM and price is not None and look is not None
-            and big_gap(claude, price)):
+    second_look_decides = day is not None and day >= SECOND_LOOK_CALL_FROM and not (
+        topic == "Tech" and day >= TECH_FIRST_FORECAST_FROM)
+    if second_look_decides and price is not None and look is not None and big_gap(claude, price):
         return {"method": SECOND_LOOK_CALL, "probability": look, "members": 1, "claude": claude, "market": price}
     return _claude_call(forecasts, weights)
 
@@ -960,11 +983,30 @@ def _second_look_check(resolved: list[dict[str, Any]]) -> dict[str, Any]:
             "market": _mean(markets)}
 
 
+def _research_models(resolved: list[dict[str, Any]], artifacts: Path,
+                     research_files: dict[str, dict[str, Any] | None]) -> list[dict[str, Any]]:
+    """Claude's forecast against the market, by the model that researched the question (``researched_by``).
+
+    Only decided questions first forecast from RESEARCH_TRIAL_FROM with a Claude forecast and a market price count:
+    from that day which model researches a question is decided by the question's id alone, so the groups are comparable.
+    """
+    scores: dict[str, list[tuple[float, float]]] = {}
+    for q in resolved:
+        day, claude, price = _forecast_day(q), _claude_probability(q), _market_price(q["forecasts"])
+        model = ((_research(artifacts, q["source"], research_files) or {}).get("researched_by") or {}).get(q["id"])
+        if day is None or day < RESEARCH_TRIAL_FROM or claude is None or price is None or not model:
+            continue
+        scores.setdefault(model, []).append((_brier(claude, q["outcome"]), _brier(price, q["outcome"])))
+    return [{"model": model, "questions": len(rows), "claude": _mean([c for c, _ in rows]), "market": _mean([m for _, m in rows])}
+            for model, rows in sorted(scores.items())]
+
+
 def _call_policy() -> dict[str, Any]:
     """How far the anchored call could move, the day Claude's own forecast became the call again, which rules are promoted
     and the bar a rule must clear, so the web copy follows the data."""
     return {"default_move": DEFAULT_MOVE, "own_from": OWN_CALL_FROM.isoformat(),
             "second_look_from": SECOND_LOOK_CALL_FROM.isoformat(), "second_look_gap": SECOND_LOOK_GAP,
+            "tech_first_forecast_from": TECH_FIRST_FORECAST_FROM.isoformat(),
             "promoted": [r["label"] for r in CALL_RULES if r["status"] == "promoted"],
             "bar": {"questions": PROMOTION_QUESTIONS, "dates": PROMOTION_DATES,
                     "interval": round(PROMOTION_INTERVAL[1] - PROMOTION_INTERVAL[0], 2)}}
@@ -1097,7 +1139,8 @@ def build_track_record(artifacts: Path, *, today: date | None = None, freeze: bo
     summary = _tally([(q["call"]["probability"], q["outcome"]) for q in resolved])
     summary |= {"vs_market": _versus_market(resolved), "progress": _progress(resolved),
                 "call_policy": _call_policy(), "second_look_check": _second_look_check(resolved),
-                "edge_tests": _edge_tests(resolved, artifacts, research_files)}
+                "edge_tests": _edge_tests(resolved, artifacts, research_files),
+                "research_models": _research_models(resolved, artifacts, research_files)}
     summary |= {"pending": sum(q["status"] == "pending" for q in questions),
                 "cancelled": sum(q["status"] == "cancelled" for q in questions),
                 "unscored": sum(not q["scored"] for q in questions), "total": len(questions)}
