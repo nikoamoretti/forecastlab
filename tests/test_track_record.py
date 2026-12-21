@@ -469,7 +469,7 @@ def test_the_record_scores_the_call_claude_alone_and_the_market_on_the_same_ques
                                         "claude": versus["claude"], "market": versus["market"]}
     week = record["summary"]["progress"]["weeks"][0]
     assert week["claude"] == pytest.approx(versus["claude"]) and week["ours"] == pytest.approx(versus["ours"])
-    assert record["summary"]["progress"]["changes"][-5:] == [
+    assert record["summary"]["progress"]["changes"][-6:-1] == [
         {"date": "2026-11-10", "label": "Call anchored to market"}, {"date": "2026-11-23", "label": "Call is Claude’s own forecast"},
         {"date": "2026-12-07", "label": "Second look on big disagreements"},
         {"date": "2026-12-07", "label": "Every Tech question"}, {"date": "2026-12-14", "label": "Live crypto prices"}]
@@ -512,12 +512,12 @@ def test_progress_groups_by_forecast_week_and_splits_before_and_after_nov_6(tmp_
     assert second["ours"] == pytest.approx(0.25) and second["market"] == pytest.approx(0.01)
     assert (second["right"], second["wrong"]) == (0, 0)  # an exact 50% is a toss-up
     assert [c["date"] for c in progress["changes"]] == ["2026-10-24", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-23", "2026-12-07", "2026-12-07",
-                                                        "2026-12-14"]
+                                                        "2026-12-14", "2026-12-22"]
     split = progress["since_last_change"]
-    assert split["date"] == "2026-11-06"
-    assert split["before"]["questions"] == 1 and split["before"]["ours"] == pytest.approx(0.04)
-    assert split["after"]["questions"] == 2 and split["after"]["ours"] == pytest.approx((0.16 + 0.25) / 2)
-    assert split["after"]["market"] == pytest.approx(0.01)
+    assert split["date"] == "2026-11-23"  # the day our call became Claude's own forecast, the rule still in force
+    assert split["before"]["questions"] == 3 and split["before"]["ours"] == pytest.approx((0.04 + 0.16 + 0.25) / 3)
+    assert split["before"]["market"] == pytest.approx((0.16 + 0.01 + 0.01) / 3)
+    assert split["after"] == {"questions": 0, "ours": None, "market": None, "claude": None}
 
 
 # --- Call rules and edge tests -------------------------------------------------------------------------------------
@@ -1215,8 +1215,9 @@ def test_second_look_check_scores_the_call_claude_and_the_market_on_decided_seco
     assert record["summary"]["call_policy"]["second_look_from"] == "2026-12-07"
     assert {"date": date(2026, 12, 7), "label": "Second look on big disagreements"} in track_record.CHANGES
     assert track_record.MORE_TECH_FROM == date(2026, 12, 7)
-    assert track_record.CHANGES[-2] == {"date": track_record.MORE_TECH_FROM, "label": "Every Tech question"}
-    assert track_record.CHANGES[-1] == {"date": date(2026, 12, 14), "label": "Live crypto prices"}
+    assert track_record.CHANGES[-3] == {"date": track_record.MORE_TECH_FROM, "label": "Every Tech question"}
+    assert track_record.CHANGES[-2] == {"date": date(2026, 12, 14), "label": "Live crypto prices"}
+    assert track_record.CHANGES[-1] == {"date": date(2026, 12, 22), "label": "No forecast without an opened page"}
     empty = build_track_record(tmp_path / "none", today=date(2026, 12, 21)) if (tmp_path / "none").exists() else None
     assert empty is None
     assert track_record._second_look_check([]) == {"questions": 0, "dates": 0, "call": None, "claude": None, "market": None}

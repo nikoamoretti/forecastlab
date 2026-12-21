@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from forecastlab.cursor_research import NO_QUOTES
 from forecastlab.live_counts import NO_TALLY
 from forecastlab.market_questions import (
     CLUSTER_LIMIT,
@@ -620,6 +621,10 @@ def test_record_skips_questions_without_research(tmp_path: Path, capsys: pytest.
     script.record(directory, answers, skip={ids[1]}, skip_failed=True)
     assert json.loads((directory / "forecasts.json").read_text())["skipped"][0] == {
         "id": ids[0], "reason": "no live tally for a count/total question"}
+    (directory / "research.json").write_text(json.dumps({"failed": {ids[0]: NO_QUOTES}}))
+    script.record(directory, answers, skip={ids[1]}, skip_failed=True)
+    assert json.loads((directory / "forecasts.json").read_text())["skipped"][0] == {
+        "id": ids[0], "reason": "research opened no page"}
     with pytest.raises(SystemExit, match="unknown"):
         script.record(directory, answers, skip={"nope"})
     with pytest.raises(SystemExit, match="both skipped and forecast"):

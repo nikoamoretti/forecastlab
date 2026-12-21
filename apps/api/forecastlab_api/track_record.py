@@ -242,6 +242,10 @@ MORE_TECH_FROM = date(2026, 12, 7)
 # From this day crypto price questions open with price math from a live exchange price read just before Claude
 # forecasts (scripts/live_prices.py; on 89 decided crypto price questions: 0.157 against Claude's 0.187).
 LIVE_PRICES_FROM = date(2026, 12, 14)
+# From this day a question whose research opened no page is not forecast (cursor_research.NO_QUOTES): on the 31 such
+# questions decided from 2026-11-06 to 2026-12-20 Claude scored 0.360 against the market's 0.292, worse than a coin flip,
+# and they were 2.1 of Claude's 5.0 points of extra error on the 169 questions both priced.
+OPENED_PAGES_FROM = date(2026, 12, 22)
 # Milestones drawn on the "Are we improving?" chart, in plain words.
 CHANGES = (
     {"date": WEIGHTED_FROM, "label": "Weighted by track record"},
@@ -252,9 +256,11 @@ CHANGES = (
     {"date": SECOND_LOOK_CALL_FROM, "label": "Second look on big disagreements"},
     {"date": MORE_TECH_FROM, "label": "Every Tech question"},
     {"date": LIVE_PRICES_FROM, "label": "Live crypto prices"},
+    {"date": OPENED_PAGES_FROM, "label": "No forecast without an opened page"},
 )
-# "Before / after" splits forecasts made on or after this day against earlier ones.
-PROGRESS_SPLIT = CORRECTED_CALL_FROM
+# "Before / after" splits forecasts made on or after this day against earlier ones: the day our call became what it is
+# today. It was CORRECTED_CALL_FROM until 2026-12-21, which mixed three retired call rules into "after".
+PROGRESS_SPLIT = OWN_CALL_FROM
 CALIBRATED_FILE = "calibrated.json"
 # No corrected forecast until this many decided Claude forecasts were known before the forecast day.
 CALIBRATION_MIN_RESULTS = 30

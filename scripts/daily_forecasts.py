@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "packages" / "forecasting"))
 sys.path.insert(0, str(ROOT / "apps" / "api"))
 
+from forecastlab.cursor_research import failed_skips  # noqa: E402
 from forecastlab.fast_questions import FAST_SELECTION_VERSION, propose_fast_questions  # noqa: E402
 from forecastlab.macro import MacroSpec, fetch_fred_snapshot, fetch_macro  # noqa: E402
 from forecastlab.plain_questions import question_text  # noqa: E402
@@ -132,10 +133,7 @@ def record(directory: Path, forecasts_path: Path, skip: set[str] | None = None, 
         raise SystemExit('each forecast needs an "entry_id" (or "id")') from None
     skipped = {identifier: "no research" for identifier in skip or ()}
     if skip_failed:
-        research = directory / "research.json"
-        failed = json.loads(research.read_text()).get("failed", {}) if research.exists() else {}
-        for identifier in failed:
-            skipped.setdefault(identifier, "research failed or timed out")
+        skipped = {**failed_skips(directory), **skipped}
     if set(skipped) - set(entries):
         raise SystemExit(f"cannot skip unknown entries: {sorted(set(skipped) - set(entries))}")
     if set(skipped) & set(forecasts):

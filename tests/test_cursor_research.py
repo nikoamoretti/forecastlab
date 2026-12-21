@@ -1640,14 +1640,16 @@ def test_the_claude_agent_tells_the_model_how_to_get_exact_quotes_from_webfetch(
     assert "Copy word for word" in cr.CLAUDE_TOOL_NOTES and "never invent" in cr.CLAUDE_TOOL_NOTES
 
 
-def test_a_result_without_any_quote_carries_a_warning_and_one_with_quotes_does_not(tmp_path: Path) -> None:
+def test_a_question_whose_research_opened_no_page_is_unresearched_and_one_with_quotes_is_not(tmp_path: Path) -> None:
     bare = json.loads(OUTSIDE)
     for source in bare["sources"]:
         source["quotes"] = []
-    result = cr.research(rates_dir(tmp_path), lambda text: json.dumps(bare), "2026-10-31", parallel=1, budget=1, passes=1)
-    assert "no source has a quote" in result["findings"]["q1"]["warnings"][0]
+    directory = rates_dir(tmp_path)
+    result = cr.research(directory, lambda text: json.dumps(bare), "2026-10-31", parallel=1, budget=1, passes=1)
+    assert result["failed"] == {"q1": cr.NO_QUOTES} and not result["findings"] and not result["sources"]
+    assert cr.digest(result, "q1").startswith("No research for this question: SKIP it (no page could be opened")
     quoted = cr.research(rates_dir(tmp_path / "b"), lambda text: OUTSIDE, "2026-10-31", parallel=1, budget=1, passes=1)
-    assert "warnings" not in quoted["findings"]["q1"]
+    assert "warnings" not in quoted["findings"]["q1"] and not quoted["failed"]
 
 
 # --- The second look (claude_second_look_v1) must never reach the blind forecaster ---------------------------------
