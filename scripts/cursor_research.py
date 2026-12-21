@@ -407,7 +407,7 @@ def fill_here(dirs: list[Path], settings: Any, now: datetime) -> None:
         if left is not None:
             budget = min(budget, left)
         result = research(directory, agent, f"{now:%Y-%m-%d}", parallel=settings.parallel, budget=budget,
-                          by=by, passes=passes, checklists=checklists)
+                          by=by, passes=passes, checklists=checklists, backup=True)
         if left is not None:
             left -= result["runs"]
             known = set(saved.get("findings", {})) | set(result["findings"]) | set(result["failed"])
