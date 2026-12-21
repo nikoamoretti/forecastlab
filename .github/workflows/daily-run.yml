@@ -5,12 +5,16 @@ name: Daily run steps
 #   prepare    create the branch from grok/forecastlab-mvp if needed, then run daily_forecasts.py prepare and
 #              market_questions.py prepare, each only if the day has no questions of that kind yet; if either
 #              fails or a market source is skipped, what was prepared is committed and the run fails
+#   research   the backup when the Mac job has not delivered: cursor_research.py fill --here researches, with Claude
+#              on ANTHROPIC_API_KEY, every question of the day that has no findings (at most cloud_run_cap runs),
+#              then downloads the cited pages. It runs here because a GitHub machine can open web pages and the
+#              routine's cloud container cannot.
 #   download   run research_download.py on DIRS: download every page the research cited and check its quotes
 #   finish     run score_prospective_artifacts.py, then dispatch CI on the branch
 #              (pushes made with GITHUB_TOKEN start no workflows on their own)
 #   pool       read-only: market_questions.py pool prints the selection funnel per source; commits nothing
 #   probe      read-only: market_probe.py asks each market API one small question and prints the status
-# Triggers: a push to a daily branch that adds daily-run-request.json ({"step": "prepare"|"download"|"finish",
+# Triggers: a push to a daily branch that adds daily-run-request.json ({"step": "prepare"|"research"|"download"|"finish",
 # "dirs": [...]}) runs that step and removes the file; the Claude GitHub App cannot dispatch workflows, but its
 # pushes do start them. workflow_dispatch works for people.
 on:
@@ -21,7 +25,7 @@ on:
     inputs:
       step:
         type: choice
-        options: [prepare, pool, probe, download, finish]
+        options: [prepare, research, pool, probe, download, finish]
         required: true
       branch:
         description: "claude/daily-forecasts-YYYYMMDD"
@@ -43,7 +47,7 @@ concurrency:
 jobs:
   step:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       BASE: grok/forecastlab-mvp
       GH_TOKEN: ${{ github.token }}
@@ -67,7 +71,7 @@ jobs:
               DIRS=$(jq -r '(.dirs // []) | join(" ")' daily-run-request.json) ;;
             *) STEP="$IN_STEP"; BRANCH="$IN_BRANCH"; DIRS="$IN_DIRS" ;;
           esac
-          [[ "$STEP" =~ ^(prepare|pool|probe|download|finish)$ ]] || { echo "unknown step $STEP"; exit 1; }
+          [[ "$STEP" =~ ^(prepare|research|pool|probe|download|finish)$ ]] || { echo "unknown step $STEP"; exit 1; }
           [[ "$BRANCH" =~ ^claude/daily-forecasts-[0-9]{8}(-[a-z0-9-]+)?$ ]] || { echo "branch must be claude/daily-forecasts-YYYYMMDD"; exit 1; }
           if [ -n "$DIRS" ]; then
             [[ "$DIRS" =~ ^artifacts/[A-Za-z0-9_]+(\ artifacts/[A-Za-z0-9_]+)*$ ]] || { echo "dirs must be artifacts/<name> ..."; exit 1; }
@@ -75,7 +79,7 @@ jobs:
           { echo "STEP=$STEP"; echo "BRANCH=$BRANCH"; echo "DIRS=$DIRS"; } >> "$GITHUB_ENV"
           echo "Step: $STEP on $BRANCH ${DIRS:+(dirs: $DIRS)}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Switch to the daily branch
-        if: env.STEP == 'prepare' || env.STEP == 'download' || env.STEP == 'finish'
+        if: env.STEP == 'prepare' || env.STEP == 'research' || env.STEP == 'download' || env.STEP == 'finish'
         run: |
           if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
             git checkout -B "$BRANCH" "origin/$BRANCH"
@@ -124,6 +128,21 @@ jobs:
           # Read-only: one small request per market API and header set. Prints statuses and content types, never a body.
           uv sync --frozen
           { echo '```'; uv run --frozen python scripts/market_probe.py; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Research (backup for the Mac job)
+        if: env.STEP == 'research'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set -o pipefail
+          [ -n "$ANTHROPIC_API_KEY" ] || { echo "the ANTHROPIC_API_KEY secret is not set"; exit 1; }
+          uv sync --frozen
+          npm install --global --silent @anthropic-ai/claude-code
+          uv run --frozen python -u scripts/cursor_research.py fill --here --branch "$BRANCH" | tee -a "$GITHUB_STEP_SUMMARY"
+          # Download the pages cited by the research files this run wrote, and check the quotes against them.
+          CHANGED=$(git status --porcelain --untracked-files=all -- artifacts | grep -E 'research\.json$' | awk '{print $2}' | xargs -r -n1 dirname)
+          if [ -n "$CHANGED" ]; then
+            uv run --frozen python -u scripts/research_download.py run $CHANGED | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Download the cited pages
         if: env.STEP == 'download'
         run: |
@@ -137,12 +156,24 @@ jobs:
           uv sync --frozen
           uv run --frozen python scripts/score_prospective_artifacts.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit and push
-        if: env.STEP == 'prepare' || env.STEP == 'download' || env.STEP == 'finish'
+        if: env.STEP == 'prepare' || env.STEP == 'research' || env.STEP == 'download' || env.STEP == 'finish'
         run: |
           git rm -q --ignore-unmatch daily-run-request.json
           git add artifacts data/track_record.json data/research
-          if ! git diff --cached --quiet; then git commit -m "Daily run: $STEP"; fi
-          git push origin "HEAD:$BRANCH"
+          # The research step always commits: that commit is how `fill` knows the backup has run.
+          if [ "$STEP" = research ] || ! git diff --cached --quiet; then git commit --allow-empty -m "Daily run: $STEP"; fi
+          if ! git push origin "HEAD:$BRANCH"; then
+            # Someone pushed meanwhile (the Mac job, with research it made itself). Put ours on top if the two do not
+            # touch the same file; if they do, theirs stays and ours is dropped.
+            [ "$STEP" = research ] || exit 1
+            git fetch -q origin "$BRANCH"
+            if git rebase "origin/$BRANCH"; then
+              git push origin "HEAD:$BRANCH"
+            else
+              git rebase --abort
+              echo "::warning::The branch got research from elsewhere while this ran; the backup's research was dropped."
+            fi
+          fi
       - name: Fail when questions were lost
         if: env.STEP == 'prepare' && env.LOST != ''
         run: |
