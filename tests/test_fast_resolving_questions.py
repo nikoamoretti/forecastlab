@@ -178,10 +178,38 @@ def test_malformed_or_empty_fred_csv_fails_closed(monkeypatch, content, error):
 
 def test_fred_http_errors_and_backtests_fail_closed(monkeypatch):
     monkeypatch.setattr("forecastlab.macro.utcnow", lambda: NOW)
-    with _client(b"", status=503) as http, pytest.raises(MacroDataError, match="macro_request_failed:HTTPStatusError"):
+    pauses: list[float] = []
+    monkeypatch.setattr("forecastlab.macro._sleep", pauses.append)
+    seen: list[str] = []
+    with _client(b"", seen, status=503) as http, pytest.raises(MacroDataError, match="macro_request_failed:HTTPStatusError:503"):
+        fetch_macro(claims_spec(), client=http)
+    assert len(seen) == 6 and pauses == [3.0, 8.0]  # the dated and the whole file, three times
+    with _client(b"", status=404) as http, pytest.raises(MacroDataError, match="macro_request_failed:HTTPStatusError:404"):
         fetch_macro(claims_spec(), client=http)
     with pytest.raises(MacroDataError, match="historical_fred_series_not_supported"):
         fetch_macro(claims_spec(), as_of=datetime(2026, 10, 1, tzinfo=UTC), fred_api_key="test")
+
+
+def test_refused_fred_request_falls_back_to_the_whole_file_cut_to_the_start(monkeypatch):
+    # 2026-12-21: FRED's CDN answered 403 to the dated ICSA request while the whole file came back.
+    monkeypatch.setattr("forecastlab.macro.utcnow", lambda: NOW)
+    monkeypatch.setattr("forecastlab.macro._sleep", lambda _: None)
+    old_rows = [("1999-01-02", "300000"), ("2001-01-06", "310000")]
+    content = _csv("ICSA", old_rows + _weekly(date(2026, 9, 26), 200))
+    seen: list[str] = []
+
+    def handler(request):
+        seen.append(str(request.url))
+        if "cosd=" in str(request.url):
+            return httpx.Response(403, content=b"<HTML>Access Denied</HTML>", headers={"content-type": "text/html"})
+        return httpx.Response(200, content=content, headers={"content-type": "application/csv"})
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        snapshot = fetch_macro(claims_spec(), client=http)
+    assert seen == [seen[0], "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA"] and "cosd=" in seen[0]
+    assert len(snapshot.observations) == 104 and snapshot.observations[-1].period == "2026-09-26"
+    assert snapshot.raw_payload["source_url"] == seen[1]
+    assert "1999-01-02" not in snapshot.raw_payload["csv"] and snapshot.raw_payload["csv"].startswith("observation_date,ICSA")
 
 
 def test_parse_fred_csv_keeps_missing_values_raw():

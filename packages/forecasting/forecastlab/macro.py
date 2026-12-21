@@ -8,6 +8,7 @@ import re
 import threading
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
+from time import sleep as _sleep
 from typing import Literal
 from zoneinfo import ZoneInfo
 
@@ -579,6 +580,44 @@ def parse_fred_csv(text: str, value_column: str) -> list[tuple[str, str]]:
     return output
 
 
+# Since 2026-12-21 FRED's CDN (Akamai) refuses some requests from GitHub's runners with 403 "Access Denied", not all:
+# in one probe the ICSA file from a start date was refused while the whole ICSA file came back, and a series that came
+# back in one run was refused in the next. So a refused request is tried again as the series' whole file, then after a
+# pause both are tried once more; the whole file is cut back to the same start date before it is used or stored.
+FRED_RETRY_STATUSES = frozenset({403, 429, 500, 502, 503, 504})
+FRED_RETRY_PAUSES = (3.0, 8.0)
+
+
+def _cut_fred_csv(text: str, start: date) -> str:
+    lines = text.splitlines()
+    if not lines:
+        return text
+    first = start.isoformat()
+    kept = [line for line in lines[1:] if line.split(",", 1)[0] >= first]
+    return "\n".join([lines[0], *kept]) + "\n"
+
+
+def _get_fred_csv(http: httpx.Client, fred_id: str, start: date) -> tuple[str, httpx.Response, str]:
+    """(url, response, csv text) for ``fred_id`` from ``start``; raises ``httpx.HTTPStatusError`` when every try fails."""
+    dated = f"{FRED_GRAPH_CSV}?id={fred_id}&cosd={start.isoformat()}"
+    whole = f"{FRED_GRAPH_CSV}?id={fred_id}"
+    refused: httpx.Response | None = None
+    for pause in (0.0, *FRED_RETRY_PAUSES):
+        if pause:
+            _sleep(pause)
+        for url in (dated, whole):
+            response = http.get(url)
+            if response.status_code in FRED_RETRY_STATUSES:
+                refused = response
+                continue
+            response.raise_for_status()
+            text = response.content.decode("utf-8")
+            return url, response, (text if url == dated else _cut_fred_csv(text, start))
+    assert refused is not None
+    refused.raise_for_status()
+    raise AssertionError("unreachable: a refused response raises")
+
+
 def fetch_fred_snapshot(indicator: str, *, before: date | None = None, client: httpx.Client | None = None,
                         now: datetime | None = None, history_limit: int | None = None,
                         lookback_days: int | None = None) -> MacroSnapshot:
@@ -602,10 +641,7 @@ def fetch_fred_snapshot(indicator: str, *, before: date | None = None, client: h
     lookback = _FRED_LOOKBACK_DAYS[cadence] if lookback_days is None else lookback_days
     start = min(before or now.date(), now.date()) - timedelta(days=lookback)
     try:
-        url = f"{FRED_GRAPH_CSV}?id={fred_id}&cosd={start.isoformat()}"
-        response = http.get(url)
-        response.raise_for_status()
-        text = response.content.decode("utf-8")
+        url, response, text = _get_fred_csv(http, fred_id, start)
         values: dict[str, float] = {}
         for day, raw in parse_fred_csv(text, fred_id):
             if raw in {"", "."}:
