@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "packages" / "forecasting"))
 
+from forecastlab.macro import FRED_GRAPH_CSV, SERIES  # noqa: E402
 from forecastlab.market_questions import (  # noqa: E402
     GAMMA,
     KALSHI,
@@ -72,11 +73,46 @@ def probe(url: str, headers: dict[str, str]) -> str:
         return f"{type(exc).__name__}: {exc}"
 
 
+def fred_targets() -> dict[str, str]:
+    start = (utcnow() - timedelta(days=60)).date().isoformat()
+    return {f"fred {name}": f"{FRED_GRAPH_CSV}?id={SERIES[name]['fred']}&cosd={start}" for name in ("jobless_claims", "treasury_10y")}
+
+
+# FRED (2026-12-21: the FRED prepare failed twice with HTTPStatusError). The pipeline reads it with httpx, its default
+# agent and no redirects, so ask the way it does and say where a redirect points; a CSV that came back is not printed.
+FRED_HEADER_SETS: dict[str, dict[str, str]] = {
+    "pipeline (httpx default)": {},
+    "named agent": {"User-Agent": USER_AGENT},
+    "browser-like agent": {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)", "Accept": "text/csv,*/*"},
+}
+
+
+def probe_fred(url: str, headers: dict[str, str]) -> str:
+    import httpx
+
+    try:
+        with httpx.Client(timeout=20, follow_redirects=False, headers=headers) as client:
+            response = client.get(url)
+    except Exception as exc:  # noqa: BLE001 - the point is to see what fails
+        return f"{type(exc).__name__}: {exc}"
+    kind = response.headers.get("content-type", "no content type")
+    if response.is_redirect:
+        return f"HTTP {response.status_code}, redirect to {response.headers.get('location', '?')}"
+    if response.is_success:
+        return f"HTTP {response.status_code}, {kind}, {len(response.content)} bytes"
+    server = response.headers.get("server", "?")
+    return f"HTTP {response.status_code}, {kind}, server {server}: {response.text[:200]!r}"
+
+
 def main() -> int:
     for name, url in targets().items():
         print(f"{name}: {url.split('?')[0]}")
         for label, headers in HEADER_SETS.items():
             print(f"    {label:22} {probe(url, headers)}")
+    for name, url in fred_targets().items():
+        print(f"{name}: {url}")
+        for label, headers in FRED_HEADER_SETS.items():
+            print(f"    {label:26} {probe_fred(url, headers)}")
     return 0
 
 

@@ -631,7 +631,9 @@ def fetch_fred_snapshot(indicator: str, *, before: date | None = None, client: h
     except (httpx.HTTPError, KeyError, TypeError, ValueError) as exc:
         if isinstance(exc, MacroDataError):
             raise
-        raise MacroDataError(f"macro_request_failed:{type(exc).__name__}") from None
+        # The status code says which kind of refusal it was (2026-12-21: two failures that named none).
+        status = f":{exc.response.status_code}" if isinstance(exc, httpx.HTTPStatusError) else ""
+        raise MacroDataError(f"macro_request_failed:{type(exc).__name__}{status}") from None
     finally:
         if owned:
             http.close()
