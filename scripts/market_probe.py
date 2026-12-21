@@ -75,7 +75,16 @@ def probe(url: str, headers: dict[str, str]) -> str:
 
 def fred_targets() -> dict[str, str]:
     start = (utcnow() - timedelta(days=60)).date().isoformat()
-    return {f"fred {name}": f"{FRED_GRAPH_CSV}?id={SERIES[name]['fred']}&cosd={start}" for name in ("jobless_claims", "treasury_10y")}
+    found = {f"fred {name}": f"{FRED_GRAPH_CSV}?id={SERIES[name]['fred']}&cosd={start}" for name in ("jobless_claims", "treasury_10y")}
+    # 2026-12-21: ICSA was refused (403 from FRED's CDN) while DGS10 came back. Other ways to the same series:
+    return found | {
+        "fred ICSA without a start date": f"{FRED_GRAPH_CSV}?id=ICSA",
+        "fred IC4WSA (four-week average)": f"{FRED_GRAPH_CSV}?id=IC4WSA&cosd={start}",
+        "fred ICNSA (not seasonally adjusted)": f"{FRED_GRAPH_CSV}?id=ICNSA&cosd={start}",
+        "fred ICSA text file": "https://fred.stlouisfed.org/data/ICSA.txt",
+        "fred ICSA download": "https://fred.stlouisfed.org/series/ICSA/downloaddata/ICSA.csv",
+        "dol weekly claims (ar539)": "https://oui.doleta.gov/unemploy/csv/ar539.csv",
+    }
 
 
 # FRED (2026-12-21: the FRED prepare failed twice with HTTPStatusError). The pipeline reads it with httpx, its default
