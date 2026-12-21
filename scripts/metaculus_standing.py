@@ -21,6 +21,9 @@ WATCH = ("preseen",)  # bots we compare with (Preseen-Atlas, Preseen-Chestnut)
 PAGE = 100
 
 
+TOURNAMENT_WORDS = ("minibench", "futureeval", "bot", "aib", "benchmark")
+
+
 def entry_name(entry: dict[str, Any]) -> str:
     user = entry.get("user")
     if isinstance(user, dict):
@@ -162,9 +165,54 @@ def main(argv: list[str] | None = None) -> int:
         me_name = body.get("username")
     print(f"me: status={response.status_code} id={me_id} name={me_name}")
 
+    # Which bot tournaments exist and what they hold now (all questions, not only ours): a new season or MiniBench
+    # round shows here before the bot's default list knows it.
+    response = get("/projects/tournaments/")
+    print(f"tournaments list: status={response.status_code}")
+    if response.status_code == 200:
+        try:
+            listing = response.json()
+        except ValueError:
+            listing = []
+        items = listing.get("results", []) if isinstance(listing, dict) else listing
+        for item in items if isinstance(items, list) else []:
+            if not isinstance(item, dict):
+                continue
+            label = f"{item.get('slug')} {item.get('name')}".lower()
+            if any(word in label for word in TOURNAMENT_WORDS):
+                print(
+                    f"  tournament: id={item.get('id')} slug={item.get('slug')} name={item.get('name')!r} "
+                    f"start={item.get('start_date')} close={item.get('close_date')} "
+                    f"forecasting_end={item.get('forecasting_end_date')} questions={item.get('questions_count')}"
+                )
+
     project_ids: dict[str, int] = {}
     for tournament in args.tournament or DEFAULT_TOURNAMENTS:
         print(f"== tournament {tournament}")
+        for status in ("open", "upcoming"):
+            response = get("/posts/", params={"tournaments": tournament, "statuses": status, "limit": PAGE})
+            if response.status_code == 200:
+                body = response.json()
+                results = body.get("results") or []
+                times = sorted(str(post.get("open_time") or "")[:16] for post in results if isinstance(post, dict))
+                print(
+                    f"all {status} questions: {body.get('count', len(results))} "
+                    f"open_time first={times[0] if times else None} last={times[-1] if times else None}"
+                )
+                for post in results[:10]:
+                    if not isinstance(post, dict):
+                        continue
+                    raw = post.get("question")
+                    question: dict[str, Any] = raw if isinstance(raw, dict) else {}
+                    kinds = [
+                        key for key in ("question", "group_of_questions", "conditional", "notebook") if post.get(key)
+                    ]
+                    print(
+                        f"  {status}: post {post.get('id')} kinds={kinds} type={question.get('type')} "
+                        f"close={str(question.get('scheduled_close_time') or '')[:10]} {str(post.get('title') or '')[:80]!r}"
+                    )
+            else:
+                print(f"all {status} questions: status={response.status_code}")
         if tournament.isdigit():
             print_leaderboard(f"/leaderboards/project/{tournament}/")
         counts: dict[str, int] = {}
