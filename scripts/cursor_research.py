@@ -1,14 +1,13 @@
 """The ForecastLab research job on Nico's Mac (see forecastlab.cursor_research).
 
     cursor_research.py daily [--dry-run] [--branch claude/daily-forecasts-YYYYMMDD[-suffix]]
-    cursor_research.py fill [--branch claude/daily-forecasts-YYYYMMDD]
+    cursor_research.py fill [--branch claude/daily-forecasts-YYYYMMDD] [--here]
     cursor_research.py digest artifacts/<dir> [...]
 
 Since 2026-11-10 (configs/research.json provider "claude") ``daily`` researches on the Mac with the ``claude``
 CLI (Claude Haiku, full web access, the owner's Max subscription): the same steps as below, with claude_agent
 instead of cursor-agent. If the CLI is not found it logs that and exits 0. The cloud routine's ``fill`` is the
-fallback for questions the Mac did not research (it cannot open web pages, so expect no checked quotes from it).
-The steps below are the same for both providers.
+backup for questions the Mac did not research. The steps below are the same for both providers.
 
 ``daily`` is what the LaunchAgent ai.forecastlab.research runs every 30 minutes through
 scripts/mac_research.sh. On weekdays inside the configured window (Pacific time), once per day, it:
@@ -23,10 +22,12 @@ forecast from it. Agent runs (one per pass) are counted against daily and weekly
 instead of using up Nico's Cursor allowance; the CLI cannot read Cursor's own usage meter.
 
 ``--dry-run`` is a hand test: at most 3 questions from an existing ``--branch``, nothing pushed.
-``fill`` researches with Claude every question that still has no research on a daily branch: with provider
-"claude" using the main model, passes and timeout of configs/research.json (it also creates and prepares the
-branch if needed); with provider "cursor" using ``fallback`` (one combined pass unless that says otherwise).
-The daily routine runs it.
+``fill`` is the backup when the Mac has not delivered; the daily routine runs it. A cloud session cannot open web
+pages (on the five days it researched there, no page was opened and the forecasts scored worse than a coin flip),
+so ``fill`` does not research where it runs: it asks the "Daily run steps" workflow for its ``research`` step and
+says where things stand each time it is run again. That step runs ``fill --here`` on a GitHub machine, which can
+open pages: Claude with the main model, passes and timeout of configs/research.json (provider "cursor": its
+``fallback``), paid from ANTHROPIC_API_KEY and capped by ``cloud_run_cap``. One backup round per day.
 ``digest`` prints the forecaster's own record so far (calibration, topics, latest misses), then each
 question's evidence the way the forecaster reads it, followed by the forecaster's own earlier calls on related
 questions (same topic, a shared name or word; pending or decided in the last 30 days) so answers stay coherent.
@@ -71,6 +72,8 @@ WORK = STATE / "work"  # a git worktree of the daily branch, so the job never to
 LEDGER = STATE / "ledger.json"
 REQUEST = "daily-run-request.json"
 PREPARE_WAIT_S = 15 * 60
+BACKUP_COMMIT = "Daily run: research"  # what the workflow commits when its research step ends
+BACKUP_STALE_S = 90 * 60  # a research request older than this was lost (the job timed out or crashed): ask again
 PUSH_TRIES = 3  # a refused push is redone on top of the branch at most this many times
 HAND_TEST_QUESTIONS = 3  # a hand test researches at most this many questions, whatever their passes
 
@@ -288,6 +291,12 @@ def daily(args: argparse.Namespace) -> None:  # noqa: C901, PLR0912, PLR0915
     marker.touch()
 
 
+def day_dirs(root: Path, day: str) -> list[Path]:
+    """The question directories of ``day`` under ``root``."""
+    return [d for d in sorted((root / "artifacts").glob(f"prospective_*_{day}"))
+            if (d / "questions.json").exists() or (d / "forecasts.json").exists()]
+
+
 def question_dirs(branch: str, day: str, base_branch: str, *, create: bool) -> list[Path]:
     """The branch's question directories for ``day`` in a fresh worktree, creating and preparing it if needed."""
     git("fetch", "-q", "origin", base_branch)
@@ -303,9 +312,7 @@ def question_dirs(branch: str, day: str, base_branch: str, *, create: bool) -> l
             log(f"{branch}: Actions has not prepared the questions yet; trying again next run")
             return []
         time.sleep(30)
-    work = checkout(f"origin/{branch}")
-    dirs = [d for d in sorted((work / "artifacts").glob(f"prospective_*_{day}"))
-            if (d / "questions.json").exists() or (d / "forecasts.json").exists()]
+    dirs = day_dirs(checkout(f"origin/{branch}"), day)
     if not dirs:
         log(f"{branch}: no questions to research yet; trying again next run")
     return dirs
@@ -322,26 +329,72 @@ def fill_plan(settings: Any) -> tuple[Any, str, int, str]:
             settings.fallback_passes, settings.fallback_model)
 
 
-def fill(args: argparse.Namespace) -> None:
-    """Research with Claude every question on a daily branch that has no research yet.
+def pending_request(branch: str) -> dict[str, Any]:
+    """The request waiting on the branch for the workflow, {} when there is none (or no branch yet)."""
+    if not on_origin(branch):
+        return {}
+    git("fetch", "-q", "origin", branch)
+    shown = git("show", f"origin/{branch}:{REQUEST}", check=False)
+    try:
+        found: dict[str, Any] = json.loads(shown.stdout) if shown.returncode == 0 else {}
+    except ValueError:
+        return {}
+    return found
 
-    This is the daily research step when ``provider`` is claude (the cloud routine runs it; it also creates the
-    branch and asks Actions to prepare the questions if nobody has). With provider cursor it fills what the Mac left.
-    """
+
+def backup_ran(branch: str) -> bool:
+    """Whether the workflow's research step has already ended on this branch (it commits BACKUP_COMMIT)."""
+    return BACKUP_COMMIT in git("log", "--format=%s", "-200", f"origin/{branch}").stdout.splitlines()
+
+
+def unresearched(directory: Path) -> int:
+    """How many of the directory's questions have no findings."""
+    done = set(_read_json(directory / RESEARCH_FILE).get("findings", {}))
+    return sum(task["id"] not in done for task in tasks(directory))
+
+
+def fill(args: argparse.Namespace) -> None:
+    """The backup research: ask Actions for it and report where it stands (``--here``: do it, in this checkout)."""
     settings = load_settings(ROOT / CONFIG_FILE)
-    agent, by, passes, label = fill_plan(settings)
     now = datetime.now(UTC)
     branch = args.branch or f"claude/daily-forecasts-{now:%Y%m%d}" + ("-dryrun" if settings.mode == "dry_run" else "")
     found = re.search(r"claude/daily-forecasts-(\d{8})", branch)
     if not found:
         raise SystemExit(f"{branch} is not a daily branch")
+    if args.here:
+        fill_here(day_dirs(ROOT, found.group(1)), settings, now)
+        return
+    pending = pending_request(branch)
+    asked = pending.get("requested_at", "")
+    if pending and not (pending.get("step") == "research" and asked
+                        and (now - datetime.fromisoformat(asked)).total_seconds() > BACKUP_STALE_S):
+        log(f"{branch}: Actions is still working on '{pending.get('step')}'; run fill again in 5 minutes")
+        return
     dirs = question_dirs(branch, found.group(1), settings.base_branch, create=True)
+    if not dirs:
+        return
+    waiting = sum(unresearched(d) for d in dirs)
+    if not waiting:
+        log(f"{branch}: research is on the branch for every question; pull and read the digest")
+    elif backup_ran(branch):
+        log(f"{branch}: the backup research has run; {waiting} question(s) still have none and are not forecast")
+    else:
+        push_request(branch, "research", [], "Daily run: request research")
+        log(f"{branch}: asked Actions to research {waiting} question(s) where web pages can be opened; "
+            "run fill again in 10 minutes")
+
+
+def fill_here(dirs: list[Path], settings: Any, now: datetime) -> None:
+    """Research with Claude every question in ``dirs`` that has no findings yet, and save research.json.
+
+    Run by the workflow's research step, which then downloads the cited pages and commits. The cap is per run:
+    cloud_run_cap (the paid backup's budget) wins over daily_run_cap.
+    """
+    agent, by, passes, label = fill_plan(settings)
     checklists = load_checklists(ROOT / CHECKLIST_FILE)
     each = runs_per_question(passes)
-    # the cloud has no ledger: the cap is per fill, and cloud_run_cap (the paid fallback's budget) wins over daily_run_cap
     cap = settings.cloud_run_cap if settings.cloud_run_cap is not None else settings.daily_run_cap
     left = cap if settings.provider == "claude" else None
-    changed = []
     for directory in dirs:
         path = directory / RESEARCH_FILE
         saved = json.loads(path.read_text()) if path.exists() else {}
@@ -362,19 +415,13 @@ def fill(args: argparse.Namespace) -> None:
         result.update(model=saved.get("model", settings.model), model_family=saved.get("model_family", settings.model_family),
                       mode=settings.mode)
         path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-        changed.append(f"artifacts/{directory.name}")
         log(f"{directory.name}: {len(result['findings'])} researched, {len(result['failed'])} failed "
-            f"({result['runs']} Claude runs, ${sum(result['cost_usd'].values()):.2f})")
+            f"({result['runs']} Claude {label} runs, ${sum(result['cost_usd'].values()):.2f})")
         for qid, reason in sorted(result["failed"].items()):
             log(f"  {qid}: {reason}")
         bare = sorted(qid for qid, reason in result["failed"].items() if reason == NO_QUOTES)
         if bare:
-            log(f"WARNING: no page could be opened for {', '.join(bare)} (network policy of this environment?): "
-                "they are not forecast")
-    if changed:
-        pushed = push_request(branch, "download", changed, f"Research: Claude {label} ({passes} passes)")
-        if pushed:
-            log(f"{branch}: pushed research for {', '.join(pushed)}; Actions now downloads the cited pages")
+            log(f"WARNING: no page could be opened for {', '.join(bare)}: they are not forecast")
 
 
 def show_digest(directories: list[str]) -> None:
@@ -400,6 +447,7 @@ def main(argv: list[str]) -> None:
     run.add_argument("--branch")
     gaps = sub.add_parser("fill")
     gaps.add_argument("--branch")
+    gaps.add_argument("--here", action="store_true", help="research in this checkout (the workflow's research step)")
     show = sub.add_parser("digest")
     show.add_argument("dirs", nargs="+")
     args = parser.parse_args(argv)

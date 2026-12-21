@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -1510,7 +1510,7 @@ def test_the_claude_prompt_is_never_a_positional_argument_after_allowed_tools(tm
 
 def fill_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, config: dict[str, Any],
                count: int = 1) -> tuple[list[dict[str, Any]], Path]:
-    """Run ``fill`` on a daily directory with a stub agent factory; returns the claude_agent calls and the directory."""
+    """Set up ``fill --here`` on a daily directory with a stub agent factory; returns the claude_agent calls and the directory."""
     directory = rates_dir(tmp_path, count)
     calls: list[dict[str, Any]] = []
     prompts: list[str] = []
@@ -1521,16 +1521,97 @@ def fill_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, config: dict[str
 
     monkeypatch.setattr(research_script, "claude_agent", fake_claude)
     monkeypatch.setattr(research_script, "load_settings", lambda path: cr.load_settings(write_config(config)))
-    monkeypatch.setattr(research_script, "question_dirs", lambda *a, **k: [directory])
-    monkeypatch.setattr(research_script, "push_request", lambda *a, **k: ["x"])
+    monkeypatch.setattr(research_script, "day_dirs", lambda *a, **k: [directory])
     return calls, directory
+
+
+HERE = type("Args", (), {"branch": "claude/daily-forecasts-20261031", "here": True})()
+ASK = type("Args", (), {"branch": "claude/daily-forecasts-20261031", "here": False})()
+
+
+def ask_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, pending: dict[str, Any], ran: bool) -> tuple[list[Any], Path]:
+    """Set up ``fill`` as the cloud routine runs it, with the branch's state stubbed; returns the pushed requests."""
+    calls, directory = fill_setup(tmp_path, monkeypatch, json.loads((ROOT / cr.CONFIG_FILE).read_text()), count=2)
+    pushed: list[Any] = []
+    monkeypatch.setattr(research_script, "pending_request", lambda branch: pending)
+    monkeypatch.setattr(research_script, "backup_ran", lambda branch: ran)
+    monkeypatch.setattr(research_script, "question_dirs", lambda *a, **k: [directory])
+    monkeypatch.setattr(research_script, "push_request", lambda branch, step, dirs, message: pushed.append((step, dirs)) or [])
+    monkeypatch.setattr(research_script, "claude_agent", lambda *a, **k: pytest.fail("the cloud session must not research"))
+    return pushed, directory
+
+
+def test_fill_in_the_cloud_asks_actions_to_research_and_researches_nothing_itself(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    pushed, directory = ask_setup(tmp_path, monkeypatch, pending={}, ran=False)
+    research_script.fill(ASK)
+    assert pushed == [("research", [])] and not (directory / "research.json").exists()
+    assert "asked Actions to research 2 question(s)" in capsys.readouterr().out
+
+
+def test_fill_waits_while_a_request_is_on_the_branch_and_asks_again_only_when_it_went_stale(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    fresh = {"step": "research", "requested_at": datetime.now(UTC).isoformat()}
+    pushed, _ = ask_setup(tmp_path / "fresh", monkeypatch, pending=fresh, ran=False)
+    research_script.fill(ASK)
+    assert pushed == [] and "still working on 'research'" in capsys.readouterr().out
+    lost = {"step": "research", "requested_at": (datetime.now(UTC) - timedelta(hours=2)).isoformat()}
+    pushed, _ = ask_setup(tmp_path / "lost", monkeypatch, pending=lost, ran=False)
+    research_script.fill(ASK)
+    assert pushed == [("research", [])]
+    other = {"step": "download", "requested_at": (datetime.now(UTC) - timedelta(hours=2)).isoformat()}
+    pushed, _ = ask_setup(tmp_path / "other", monkeypatch, pending=other, ran=False)
+    research_script.fill(ASK)
+    assert pushed == [] and "still working on 'download'" in capsys.readouterr().out
+
+
+def test_fill_asks_for_one_backup_round_a_day_and_says_when_the_research_is_there(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    pushed, directory = ask_setup(tmp_path / "ran", monkeypatch, pending={}, ran=True)
+    research_script.fill(ASK)
+    assert pushed == [] and "the backup research has run; 2 question(s) still have none" in capsys.readouterr().out
+    pushed, directory = ask_setup(tmp_path / "done", monkeypatch, pending={}, ran=False)
+    (directory / "research.json").write_text(json.dumps({"provider": "cursor", "findings": {"q1": {}, "q2": {}}}))
+    research_script.fill(ASK)
+    assert pushed == [] and "research is on the branch for every question" in capsys.readouterr().out
+
+
+def test_the_branch_itself_says_whether_a_request_is_waiting_and_whether_the_backup_has_run(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    origin, clone, branch = tmp_path / "origin.git", tmp_path / "clone", "claude/daily-forecasts-20261104"
+    subprocess.run(["git", "init", "-q", "--bare", str(origin)], check=True)
+    subprocess.run(["git", "clone", "-q", str(origin), str(clone)], check=True, capture_output=True)
+    monkeypatch.setattr(research_script.git, "__kwdefaults__", {"cwd": clone, "check": True})
+    assert research_script.pending_request(branch) == {}  # no branch yet
+
+    def push(message: str, request: str | None) -> None:
+        if request is None:
+            (clone / research_script.REQUEST).unlink()
+        else:
+            (clone / research_script.REQUEST).write_text(request)
+        _git(clone, "add", "-A"), _git(clone, "commit", "-q", "-m", message)
+        _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
+
+    push("Daily run: request research", '{"step": "research", "requested_at": "2026-11-04T12:40:00+00:00"}')
+    assert research_script.pending_request(branch)["step"] == "research"
+    assert not research_script.backup_ran(branch)  # asking is not having run
+    push(research_script.BACKUP_COMMIT, None)
+    assert research_script.pending_request(branch) == {} and research_script.backup_ran(branch)
+
+
+def test_the_daily_workflow_has_a_research_step_that_runs_fill_here_with_the_claude_key() -> None:
+    workflow = (ROOT / ".github" / "workflows" / "daily-run.yml").read_text()
+    assert "prepare|research|pool|probe|download|finish" in workflow
+    assert 'scripts/cursor_research.py fill --here --branch "$BRANCH"' in workflow
+    assert "ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}" in workflow
+    assert f'"{research_script.BACKUP_COMMIT.removesuffix("research")}$STEP"' in workflow  # the commit backup_ran looks for
 
 
 def test_fill_uses_the_main_model_five_passes_and_the_timeout_when_claude_researches(
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     live = json.loads((ROOT / cr.CONFIG_FILE).read_text())
     calls, directory = fill_setup(tmp_path, monkeypatch, live)
-    research_script.fill(type("Args", (), {"branch": "claude/daily-forecasts-20261031"})())
+    research_script.fill(HERE)
     assert calls[0]["model"] == "haiku" and calls[0]["timeout_s"] == 600
     data = json.loads((directory / "research.json").read_text())
     assert data["researched_by"]["q1"] == "claude-haiku" and data["passes"] == 5
@@ -1550,7 +1631,7 @@ def test_fill_honours_the_cloud_run_cap_and_falls_back_to_the_daily_cap(
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     live = json.loads((ROOT / cr.CONFIG_FILE).read_text())
     each = cr.runs_per_question(live["passes"])
-    args = type("Args", (), {"branch": "claude/daily-forecasts-20261031"})()
+    args = HERE
     # cloud_run_cap allows two questions although daily_run_cap would allow all four
     calls, directory = fill_setup(tmp_path / "capped", monkeypatch, {**live, "daily_run_cap": 200, "cloud_run_cap": 2 * each}, count=4)
     research_script.fill(args)
@@ -1566,7 +1647,7 @@ def test_fill_honours_the_cloud_run_cap_and_falls_back_to_the_daily_cap(
 
 def test_fill_with_cursor_still_uses_the_sonnet_fallback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     calls, directory = fill_setup(tmp_path, monkeypatch, cursor_config())
-    research_script.fill(type("Args", (), {"branch": "claude/daily-forecasts-20261031"})())
+    research_script.fill(HERE)
     assert calls[0]["model"] == "sonnet" and json.loads((directory / "research.json").read_text())["passes"] == 1
 
 
