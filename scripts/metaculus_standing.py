@@ -202,7 +202,8 @@ def main(argv: list[str] | None = None) -> int:
                 for post in results[:10]:
                     if not isinstance(post, dict):
                         continue
-                    question = post.get("question") if isinstance(post.get("question"), dict) else {}
+                    raw = post.get("question")
+                    question: dict[str, Any] = raw if isinstance(raw, dict) else {}
                     kinds = [
                         key for key in ("question", "group_of_questions", "conditional", "notebook") if post.get(key)
                     ]
