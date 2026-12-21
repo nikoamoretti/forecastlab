@@ -199,6 +199,17 @@ def main(argv: list[str] | None = None) -> int:
                     f"all {status} questions: {body.get('count', len(results))} "
                     f"open_time first={times[0] if times else None} last={times[-1] if times else None}"
                 )
+                for post in results[:10]:
+                    if not isinstance(post, dict):
+                        continue
+                    question = post.get("question") if isinstance(post.get("question"), dict) else {}
+                    kinds = [
+                        key for key in ("question", "group_of_questions", "conditional", "notebook") if post.get(key)
+                    ]
+                    print(
+                        f"  {status}: post {post.get('id')} kinds={kinds} type={question.get('type')} "
+                        f"close={str(question.get('scheduled_close_time') or '')[:10]} {str(post.get('title') or '')[:80]!r}"
+                    )
             else:
                 print(f"all {status} questions: status={response.status_code}")
         if tournament.isdigit():
