@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -1421,18 +1421,23 @@ def write_config(data: dict[str, Any]) -> Path:
 
 def test_provider_claude_is_accepted_and_cursor_still_loads() -> None:
     live = json.loads((ROOT / cr.CONFIG_FILE).read_text())
-    assert cr.load_settings(write_config({**live, "provider": "claude", "model": "sonnet"})).model == "sonnet"
-    assert cr.load_settings(write_config({**live, "provider": "cursor", "model": "grok-4.7-low", "model_family": "grok"})).provider == "cursor"
+    assert cr.load_settings(write_config({**no_trial(live), "provider": "claude", "model": "sonnet"})).model == "sonnet"
+    assert cr.load_settings(write_config({**no_trial(live), "provider": "cursor", "model": "grok-4.7-low", "model_family": "grok"})).provider == "cursor"
     with pytest.raises(ValueError, match="provider must be"):
         cr.load_settings(write_config({**live, "provider": "grok"}))
     with pytest.raises(ValueError, match="needs no fallback"):
         cr.load_settings(write_config({**live, "fallback": {"provider": "claude", "model": "sonnet"}}))
 
 
+def no_trial(config: dict[str, Any]) -> dict[str, Any]:
+    """The committed research config without its dated model trial, so a test does not depend on today's date."""
+    return {key: value for key, value in config.items() if key != "trial"}
+
+
 def mac_daily_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, binary: str | None,
-                    config: dict[str, Any] | None = None) -> dict[str, Any]:
+                    config: dict[str, Any] | None = None, count: int = 1) -> dict[str, Any]:
     """Run-ready ``daily`` on a stub branch: records the claude_agent binary, the push message and the prompts."""
-    directory = rates_dir(tmp_path)
+    directory = rates_dir(tmp_path, count)
     seen: dict[str, Any] = {"prompts": [], "pushes": [], "directory": directory, "agents": []}
 
     def fake_claude(model: str, timeout_s: int, binary: str = "claude") -> Any:
@@ -1442,7 +1447,7 @@ def mac_daily_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, binary: str
     def forbidden(*args: object, **kwargs: object) -> None:
         raise AssertionError("cursor-agent must not run when claude researches")
 
-    live = config or json.loads((ROOT / cr.CONFIG_FILE).read_text())
+    live = config or no_trial(json.loads((ROOT / cr.CONFIG_FILE).read_text()))
     monkeypatch.setattr(research_script, "claude_agent", fake_claude)
     monkeypatch.setattr(research_script, "cursor_agent", forbidden)
     monkeypatch.setattr(research_script, "load_settings", lambda path: cr.load_settings(write_config(live)))
@@ -1472,6 +1477,35 @@ def test_the_mac_daily_command_researches_with_claude_when_the_provider_is_claud
     assert (tmp_path / "state" / "done2-claude_daily-forecasts-20261031").exists()
     research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])  # the marker stops a second run
     assert len(seen["pushes"]) == 1
+
+
+def test_a_model_trial_gives_the_trial_model_the_questions_picked_by_id_until_its_end_date(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    live = no_trial(json.loads((ROOT / cr.CONFIG_FILE).read_text()))
+    running = {**live, "daily_run_cap": 500, "trial": {"model": "sonnet", "one_in": 3, "until": "2999-01-01"}}
+    seen = mac_daily_setup(tmp_path / "on", monkeypatch, "/opt/bin/claude", running, count=12)
+    research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])
+    assert [a["model"] for a in seen["agents"]] == ["haiku", "sonnet"]
+    by = json.loads((seen["directory"] / "research.json").read_text())["researched_by"]
+    picked = {qid for qid in by if cr.Trial(lambda text: text, "", 3).takes(qid)}
+    assert picked and len(picked) < len(by) == 12  # some questions each, chosen by the id alone
+    assert {qid for qid, who in by.items() if who == "claude-sonnet"} == picked
+    assert {who for qid, who in by.items() if qid not in picked} == {"claude-haiku"}
+    over = {**live, "daily_run_cap": 500, "trial": {"model": "sonnet", "one_in": 3, "until": "2026-01-01"}}
+    seen = mac_daily_setup(tmp_path / "over", monkeypatch, "/opt/bin/claude", over, count=12)
+    research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])
+    assert [a["model"] for a in seen["agents"]] == ["haiku"]
+    assert set(json.loads((seen["directory"] / "research.json").read_text())["researched_by"].values()) == {"claude-haiku"}
+    with pytest.raises(ValueError, match="trial needs"):
+        cr.load_settings(write_config({**live, "trial": {"model": "haiku", "one_in": 3, "until": "2999-01-01"}}))
+    with pytest.raises(ValueError, match="trial needs"):
+        cr.load_settings(write_config({**live, "trial": {"model": "sonnet", "one_in": 1, "until": "2999-01-01"}}))
+
+
+def test_the_committed_trial_is_sonnet_on_one_question_in_three_and_ends_by_itself() -> None:
+    settings = cr.load_settings(ROOT / cr.CONFIG_FILE)
+    assert (settings.trial_model, settings.trial_one_in, settings.trial_until) == ("sonnet", 3, date(2027, 1, 16))
+    assert settings.trial_on(date(2027, 1, 16)) and not settings.trial_on(date(2027, 1, 17))
 
 
 def test_the_mac_daily_command_respects_the_run_cap_and_the_window(

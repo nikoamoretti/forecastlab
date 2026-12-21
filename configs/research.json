@@ -8,6 +8,7 @@
   "timeout_s": 600,
   "daily_run_cap": 200,
   "cloud_run_cap": 110,
+  "trial": {"model": "sonnet", "one_in": 3, "until": "2027-01-16"},
   "weekly_run_cap": 1000,
   "window_hours": [2, 8],
   "window_tz": "America/Los_Angeles",

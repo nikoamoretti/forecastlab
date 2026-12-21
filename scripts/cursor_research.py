@@ -53,6 +53,7 @@ from forecastlab.cursor_research import (  # noqa: E402
     CHECKLIST_FILE,
     CONFIG_FILE,
     NO_QUOTES,
+    Trial,
     claude_agent,
     cursor_agent,
     digest,
@@ -262,10 +263,14 @@ def daily(args: argparse.Namespace) -> None:  # noqa: C901, PLR0912, PLR0915
         agent = cursor_agent(settings.model, settings.timeout_s)
         by, label = settings.model, "cursor-agent"
     checklists = load_checklists(ROOT / CHECKLIST_FILE)
+    trial = None
+    if binary and settings.trial_on(now.date()):  # the model under test takes its share of the questions
+        trial = Trial(claude_agent(settings.trial_model, settings.timeout_s, binary=binary),
+                      f"claude-{settings.trial_model}", settings.trial_one_in)
     runs, changed = 0, []
     for directory in dirs:
         result = research(directory, agent, f"{now:%Y-%m-%d}", parallel=settings.parallel, budget=budget - runs,
-                          by=by, passes=settings.passes, checklists=checklists)
+                          by=by, passes=settings.passes, checklists=checklists, trial=trial)
         runs += result["runs"]
         if not result["runs"]:
             continue
