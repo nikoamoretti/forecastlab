@@ -1,35 +1,35 @@
 {
   "calibration": {
     "as_of": "2026-12-22",
-    "intercept": 0.155813,
-    "results": 415,
-    "slope": 0.654323
+    "intercept": 0.165832,
+    "results": 417,
+    "slope": 0.657202
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20420470700655724,
+      "brier": 0.20404259939041242,
       "coin_flip_brier": 0.25,
       "forecasts": 609,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-22",
       "method": "combined_median_v1",
-      "resolved": 420,
-      "right": 288,
-      "toss_ups": 9,
+      "resolved": 422,
+      "right": 289,
+      "toss_ups": 10,
       "wrong": 123
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.2022665060240964,
+      "brier": 0.2021117505995204,
       "coin_flip_brier": 0.25,
       "forecasts": 604,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-22",
       "method": "claude_code_forecaster_v1",
-      "resolved": 415,
-      "right": 279,
-      "toss_ups": 13,
+      "resolved": 417,
+      "right": 280,
+      "toss_ups": 14,
       "wrong": 123
     },
     {
@@ -47,16 +47,16 @@
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.16568593245466456,
+      "brier": 0.16622292146398127,
       "coin_flip_brier": 0.25,
       "forecasts": 324,
       "label": "Learned model",
       "last_forecast_on": "2026-12-22",
       "method": "learned_model_v1",
-      "resolved": 158,
-      "right": 117,
+      "resolved": 160,
+      "right": 118,
       "toss_ups": 0,
-      "wrong": 41
+      "wrong": 42
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -216,27 +216,27 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.1968351840852864,
+      "brier": 0.19644962642729807,
       "coin_flip_brier": 0.25,
       "forecasts": 379,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-22",
       "method": "claude_calibrated_v1",
-      "resolved": 206,
-      "right": 152,
+      "resolved": 208,
+      "right": 154,
       "toss_ups": 0,
       "wrong": 54
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.1684027962382445,
+      "brier": 0.16852777881619938,
       "coin_flip_brier": 0.25,
       "forecasts": 461,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-22",
       "method": "market_price_v1",
-      "resolved": 319,
-      "right": 238,
+      "resolved": 321,
+      "right": 240,
       "toss_ups": 0,
       "wrong": 81
     },
@@ -270,16 +270,16 @@
   "generated_on": "2026-12-22",
   "learned_model": {
     "as_of": "2026-12-22",
-    "intercept": -0.053683,
-    "results": 383,
-    "slope": 0.949358,
+    "intercept": -0.035757,
+    "results": 385,
+    "slope": 0.952958,
     "weights": {
-      "Crypto": -0.415355,
-      "Economy": -0.30444,
-      "Politics": -0.205077,
-      "Science": -0.047419,
-      "Tech": 0.504766,
-      "World": -0.323216
+      "Crypto": -0.410797,
+      "Economy": -0.283692,
+      "Politics": -0.199985,
+      "Science": -0.047889,
+      "Tech": 0.510559,
+      "World": -0.321167
     }
   },
   "learning": {
@@ -451,6 +451,127 @@
       "status": "resolved",
       "title": "Will Bitcoin dip to $44,000 December 14-20?",
       "topic": "Crypto",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.5
+      },
+      "detail": "This market will resolve to \u201cYes\u201d if the total number of transit calls through the Strait of Hormuz from December 14, 2026 to December 20, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe total is the sum of the daily figures for every date in the period. Daily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Strait of Hormuz at https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-18T12:41:21+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.5,
+          "rationale": "The PortWatch page could not be read, so the weekly sum for 14-20 Dec is unknown; threshold 22 is about 3.1 a day. PortWatch-labelled figures quoted for Sundays (1 on 13 Dec, 2 on 6 Dec, 3 on 29 Nov; https://straits.live/briefs/2026-12-17) are low, but 7+ and 14+ questions for the week of Dec 7 and 4+ for Nov 30 all resolved yes, implying weekly sums near or above the threshold. Other trackers show far more traffic (UKMTO ~23/day, https://www.tehrantimes.com/news/533048/; hormuz.now 11.2/day, https://hormuz.now/traffic/2026-12), but their definitions differ from PortWatch.",
+          "sources": [
+            "https://straits.live/briefs/2026-12-17",
+            "https://www.tehrantimes.com/news/533048/",
+            "https://hormuz.now/traffic/2026-12",
+            "https://thehormuzstrait.com/strait-of-hormuz-sitrep-16-dec-2026/"
+          ]
+        },
+        {
+          "as_of": "2026-12-18",
+          "claude": 0.5,
+          "claude_weight": -0.293077,
+          "intercept": -0.013021,
+          "market": 0.605,
+          "method": "learned_model_v1",
+          "probability": 0.627388,
+          "results": 372,
+          "slope": 0.959551
+        },
+        {
+          "as_of": "2026-12-18",
+          "intercept": 0.175126,
+          "method": "claude_calibrated_v1",
+          "probability": 0.54367,
+          "raw": 0.5,
+          "results": 404,
+          "slope": 0.659138
+        },
+        {
+          "made_at": "2026-12-18T10:25:52.028227+00:00",
+          "method": "market_price_v1",
+          "probability": 0.605
+        }
+      ],
+      "id": "polymarket-7741650",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-21",
+      "scored": true,
+      "source": "prospective_markets_20261218",
+      "source_url": "https://polymarket.com/event/ship-traffic-through-the-strait-of-hormuz-week-of-december-14",
+      "status": "resolved",
+      "title": "Will 22+ ships transit the Strait of Hormuz week of December 14?",
+      "topic": "Economy",
+      "verdict": "toss_up"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.7
+      },
+      "detail": "This market will resolve to \u201cYes\u201d if the number of transit calls through the Strait of Hormuz on any single date from December 14, 2026 to December 20, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nDaily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Strait of Hormuz at https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-18T12:41:21+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.7,
+          "rationale": "Only one day of seven needs 7+ PortWatch transit calls. The quoted PortWatch-labelled prints (1 on 13 Dec, 2 on 6 Dec; https://straits.live/briefs/2026-12-17, https://straits.live/briefs/2026-12-07) are low, but the same 7+ question for the week of Dec 7 resolved yes, and other trackers show 11-23 a day (https://www.tehrantimes.com/news/533048/, https://hormuz.now/traffic/2026-12). Unverified PortWatch data and a possible definition gap keep this from being high; I placed it above my 22+ weekly forecast since a single peak day is easier than a weekly sum.",
+          "sources": [
+            "https://straits.live/briefs/2026-12-17",
+            "https://straits.live/briefs/2026-12-07",
+            "https://www.tehrantimes.com/news/533048/",
+            "https://hormuz.now/traffic/2026-12",
+            "https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026"
+          ]
+        },
+        {
+          "as_of": "2026-12-18",
+          "claude": 0.7,
+          "claude_weight": -0.293077,
+          "intercept": -0.013021,
+          "market": 0.53,
+          "method": "learned_model_v1",
+          "probability": 0.472316,
+          "results": 372,
+          "slope": 0.959551
+        },
+        {
+          "as_of": "2026-12-18",
+          "intercept": 0.175126,
+          "method": "claude_calibrated_v1",
+          "probability": 0.675597,
+          "raw": 0.7,
+          "results": 404,
+          "slope": 0.659138
+        },
+        {
+          "made_at": "2026-12-18T10:25:52.028227+00:00",
+          "method": "market_price_v1",
+          "probability": 0.53
+        }
+      ],
+      "id": "polymarket-7741702",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-21",
+      "scored": true,
+      "source": "prospective_markets_20261218",
+      "source_url": "https://polymarket.com/event/peak-daily-ship-traffic-through-the-strait-of-hormuz-week-of-december-14",
+      "status": "resolved",
+      "title": "Will 7+ ships transit the Strait of Hormuz on any day week of December 14?",
+      "topic": "Economy",
       "verdict": "right"
     },
     {
@@ -27580,127 +27701,6 @@
     {
       "actual": null,
       "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.5
-      },
-      "detail": "This market will resolve to \u201cYes\u201d if the total number of transit calls through the Strait of Hormuz from December 14, 2026 to December 20, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe total is the sum of the daily figures for every date in the period. Daily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Strait of Hormuz at https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-18T12:41:21+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.5,
-          "rationale": "The PortWatch page could not be read, so the weekly sum for 14-20 Dec is unknown; threshold 22 is about 3.1 a day. PortWatch-labelled figures quoted for Sundays (1 on 13 Dec, 2 on 6 Dec, 3 on 29 Nov; https://straits.live/briefs/2026-12-17) are low, but 7+ and 14+ questions for the week of Dec 7 and 4+ for Nov 30 all resolved yes, implying weekly sums near or above the threshold. Other trackers show far more traffic (UKMTO ~23/day, https://www.tehrantimes.com/news/533048/; hormuz.now 11.2/day, https://hormuz.now/traffic/2026-12), but their definitions differ from PortWatch.",
-          "sources": [
-            "https://straits.live/briefs/2026-12-17",
-            "https://www.tehrantimes.com/news/533048/",
-            "https://hormuz.now/traffic/2026-12",
-            "https://thehormuzstrait.com/strait-of-hormuz-sitrep-16-dec-2026/"
-          ]
-        },
-        {
-          "as_of": "2026-12-18",
-          "claude": 0.5,
-          "claude_weight": -0.293077,
-          "intercept": -0.013021,
-          "market": 0.605,
-          "method": "learned_model_v1",
-          "probability": 0.627388,
-          "results": 372,
-          "slope": 0.959551
-        },
-        {
-          "as_of": "2026-12-18",
-          "intercept": 0.175126,
-          "method": "claude_calibrated_v1",
-          "probability": 0.54367,
-          "raw": 0.5,
-          "results": 404,
-          "slope": 0.659138
-        },
-        {
-          "made_at": "2026-12-18T10:25:52.028227+00:00",
-          "method": "market_price_v1",
-          "probability": 0.605
-        }
-      ],
-      "id": "polymarket-7741650",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-21",
-      "scored": true,
-      "source": "prospective_markets_20261218",
-      "source_url": "https://polymarket.com/event/ship-traffic-through-the-strait-of-hormuz-week-of-december-14",
-      "status": "pending",
-      "title": "Will 22+ ships transit the Strait of Hormuz week of December 14?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.7
-      },
-      "detail": "This market will resolve to \u201cYes\u201d if the number of transit calls through the Strait of Hormuz on any single date from December 14, 2026 to December 20, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nDaily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Strait of Hormuz at https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-18T12:41:21+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.7,
-          "rationale": "Only one day of seven needs 7+ PortWatch transit calls. The quoted PortWatch-labelled prints (1 on 13 Dec, 2 on 6 Dec; https://straits.live/briefs/2026-12-17, https://straits.live/briefs/2026-12-07) are low, but the same 7+ question for the week of Dec 7 resolved yes, and other trackers show 11-23 a day (https://www.tehrantimes.com/news/533048/, https://hormuz.now/traffic/2026-12). Unverified PortWatch data and a possible definition gap keep this from being high; I placed it above my 22+ weekly forecast since a single peak day is easier than a weekly sum.",
-          "sources": [
-            "https://straits.live/briefs/2026-12-17",
-            "https://straits.live/briefs/2026-12-07",
-            "https://www.tehrantimes.com/news/533048/",
-            "https://hormuz.now/traffic/2026-12",
-            "https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026"
-          ]
-        },
-        {
-          "as_of": "2026-12-18",
-          "claude": 0.7,
-          "claude_weight": -0.293077,
-          "intercept": -0.013021,
-          "market": 0.53,
-          "method": "learned_model_v1",
-          "probability": 0.472316,
-          "results": 372,
-          "slope": 0.959551
-        },
-        {
-          "as_of": "2026-12-18",
-          "intercept": 0.175126,
-          "method": "claude_calibrated_v1",
-          "probability": 0.675597,
-          "raw": 0.7,
-          "results": 404,
-          "slope": 0.659138
-        },
-        {
-          "made_at": "2026-12-18T10:25:52.028227+00:00",
-          "method": "market_price_v1",
-          "probability": 0.53
-        }
-      ],
-      "id": "polymarket-7741702",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-21",
-      "scored": true,
-      "source": "prospective_markets_20261218",
-      "source_url": "https://polymarket.com/event/peak-daily-ship-traffic-through-the-strait-of-hormuz-week-of-december-14",
-      "status": "pending",
-      "title": "Will 7+ ships transit the Strait of Hormuz on any day week of December 14?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
         "claude": 0.36,
         "market": 0.61,
         "members": 1,
@@ -38521,7 +38521,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20420470700655724,
+    "brier": 0.20404259939041242,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -38583,15 +38583,15 @@
         },
         "counted": {
           "dates": 37,
-          "difference": -0.001830151646341427,
+          "difference": -0.0018081016265059924,
           "interval": [
-            -0.006576,
-            0.003026
+            -0.006493,
+            0.002972
           ],
-          "market": 0.17651074792682925,
+          "market": 0.17665474493975902,
           "meets_bar": false,
-          "questions": 164,
-          "rule": 0.17468059628048782
+          "questions": 166,
+          "rule": 0.17484664331325303
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -38637,15 +38637,15 @@
         },
         "counted": {
           "dates": 36,
-          "difference": 0.0009387261797088875,
+          "difference": 0.0009269921024624983,
           "interval": [
-            -0.004504,
-            0.00567
+            -0.004421,
+            0.00559
           ],
-          "market": 0.1710375785443038,
+          "market": 0.1712553900625,
           "meets_bar": false,
-          "questions": 158,
-          "rule": 0.17197630472401268
+          "questions": 160,
+          "rule": 0.1721823821649625
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -38653,7 +38653,7 @@
         "status": "testing"
       }
     ],
-    "pending": 184,
+    "pending": 182,
     "progress": {
       "changes": [
         {
@@ -38699,10 +38699,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.2142740740740741,
-          "market": 0.1728227962962963,
-          "ours": 0.20581944444444444,
-          "questions": 108
+          "claude": 0.21346909090909091,
+          "market": 0.17310715454545453,
+          "ours": 0.20516818181818183,
+          "questions": 110
         },
         "before": {
           "claude": 0.19615854545454547,
@@ -38804,19 +38804,19 @@
           "wrong": 6
         },
         {
-          "claude": 0.248325,
-          "market": 0.21516875,
-          "ours": 0.22952499999999998,
-          "questions": 8,
-          "right": 5,
+          "claude": 0.23266,
+          "market": 0.2098275,
+          "ours": 0.21761999999999998,
+          "questions": 10,
+          "right": 6,
           "start": "2026-12-14",
           "wrong": 3
         }
       ]
     },
     "research_models": [],
-    "resolved": 420,
-    "right": 288,
+    "resolved": 422,
+    "right": 289,
     "second_look_check": {
       "call": 0.26437142857142854,
       "claude": 0.39481428571428573,
@@ -38824,21 +38824,21 @@
       "market": 0.2523071428571429,
       "questions": 7
     },
-    "toss_ups": 9,
+    "toss_ups": 10,
     "total": 613,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.20126684073107048,
-      "claude_questions": 383,
-      "market": 0.1614162265013055,
-      "ours": 0.1994155088048042,
-      "questions": 383,
+      "claude": 0.2011044155844156,
+      "claude_questions": 385,
+      "market": 0.1615567266233766,
+      "ours": 0.19926270096685716,
+      "questions": 385,
       "since_anchored": {
-        "claude": 0.2073871951219512,
+        "claude": 0.2069367469879518,
         "date": "2026-11-10",
-        "market": 0.17651074792682925,
-        "ours": 0.19824024792682926,
-        "questions": 164
+        "market": 0.17665474493975902,
+        "ours": 0.19790000397590363,
+        "questions": 166
       }
     },
     "wrong": 123
