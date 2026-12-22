@@ -1,0 +1,23 @@
+{
+  "cells": [
+    {
+      "computed_at": "2026-12-22T12:40:10+00:00",
+      "entry_id": "c0199821c3a630aa",
+      "probability": 0.41,
+      "rationale": "The latest print equals the threshold (4.98 on 2026-12-18, page updated 2026-12-21, https://fred.stlouisfed.org/series/DGS10), so a YES needs a net rise by Dec 24 and a tie counts as NO. No Dec 21-24 values were visible; the series rose from 4.84 to 4.98 over Dec 15-18 and printed 4.99 on Dec 17 (https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10, 2026-12-21). With no major release located before the observation date, I set this somewhat under even odds for the strict threshold and a possible holiday-week drift back after the recent jump.",
+      "release_event": "dgs10-2026-12-24",
+      "sources": [
+        "https://fred.stlouisfed.org/series/DGS10",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+        "https://www.federalreserve.gov/releases/h15/",
+        "https://www.bls.gov/schedule/news_release/cpi.htm"
+      ],
+      "status": "forecasted"
+    }
+  ],
+  "cohort_id": "prospective_daily_20261222",
+  "generated_at": "2026-12-22T12:40:10+00:00",
+  "manifest_hash": "7b17110696fa41791ea02ce70dc489ef4fac4ecf5defa7061c982d16d48a0558",
+  "method": "claude_code_forecaster_v1",
+  "note": "Recorded before every entry's cutoff; scored as a separate method."
+}
