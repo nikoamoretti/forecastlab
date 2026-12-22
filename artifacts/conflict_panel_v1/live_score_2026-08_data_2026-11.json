@@ -1,0 +1,198 @@
+{
+ "kind": "conflict_panel_live_score",
+ "forecast_origin": "2026-08",
+ "scored_at": "2026-12-22T15:02:28+00:00",
+ "scoring_data_vintage": {
+  "last_month": "2026-11",
+  "built_at": "2026-12-22T15:02:28+00:00",
+  "candidate_status_policy": "all",
+  "releases": [
+   {
+    "first_month": "1989-01",
+    "kind": "ged_final",
+    "last_month": "2025-12",
+    "sha256": "8c941d84954e555ee2e54f40fa04d9203bf1e2f962203d0a9930966c4947c667",
+    "url": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip",
+    "version": "26.1"
+   },
+   {
+    "first_month": "2026-01",
+    "kind": "candidate_cumulative",
+    "last_month": "2026-09",
+    "sha256": "134da9b3df08b65266802c4b662e572f396c70c92ab62297319be657540bcede",
+    "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_01_26_09.csv",
+    "version": "26.01.26.09"
+   },
+   {
+    "first_month": "2026-10",
+    "kind": "candidate_monthly",
+    "last_month": "2026-10",
+    "sha256": "4f985429c1c16cc06e9246f61a3c3e2950b6a5549c59d93813cd6b8723fbc7e0",
+    "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_10.csv",
+    "version": "26.0.10"
+   },
+   {
+    "first_month": "2026-11",
+    "kind": "candidate_monthly",
+    "last_month": "2026-11",
+    "sha256": "fb4ec92dc52f051eba663e5ca859feb33dc528166ec304ae88ea5041897e955b",
+    "url": "https://ucdp.uu.se/downloads/candidateged/GEDEvent_v26_0_11.csv",
+    "version": "26.0.11"
+   }
+  ]
+ },
+ "scored_horizons": {
+  "1": {
+   "target_month": "2026-09",
+   "n": 130,
+   "thresholds": {
+    "1": {
+     "events": 43,
+     "brier": {
+      "logit": 0.0271198,
+      "climatology": 0.0976877,
+      "persistence": 0.107692
+     },
+     "log_loss": {
+      "logit": 0.120013,
+      "climatology": 0.299473,
+      "persistence": 0.991972
+     },
+     "brier_skill_vs_climatology": {
+      "logit": 0.722383,
+      "persistence": -0.102414
+     }
+    },
+    "25": {
+     "events": 27,
+     "brier": {
+      "logit": 0.0360841,
+      "climatology": 0.104633,
+      "persistence": 0.0461538
+     },
+     "log_loss": {
+      "logit": 0.139079,
+      "climatology": 0.315073,
+      "persistence": 0.425188
+     },
+     "brier_skill_vs_climatology": {
+      "logit": 0.655135,
+      "persistence": 0.558897
+     }
+    },
+    "100": {
+     "events": 14,
+     "brier": {
+      "logit": 0.0245747,
+      "climatology": 0.0555829,
+      "persistence": 0.0307692
+     },
+     "log_loss": {
+      "logit": 0.0823422,
+      "climatology": 0.166996,
+      "persistence": 0.283492
+     },
+     "brier_skill_vs_climatology": {
+      "logit": 0.557873,
+      "persistence": 0.446427
+     }
+    }
+   },
+   "count_log1p": {
+    "logit": {
+     "mae_median": 0.254114,
+     "mse_mean": 0.367569,
+     "crps": 0.206274
+    },
+    "climatology": {
+     "mae_median": 0.843064,
+     "mse_mean": 2.14815
+    },
+    "persistence": {
+     "mae_median": 0.33046,
+     "mse_mean": 0.519074,
+     "crps": 0.33046
+    }
+   }
+  },
+  "3": {
+   "target_month": "2026-11",
+   "n": 130,
+   "thresholds": {
+    "1": {
+     "events": 48,
+     "brier": {
+      "logit": 0.0557775,
+      "climatology": 0.139302,
+      "persistence": 0.130769
+     },
+     "log_loss": {
+      "logit": 0.203652,
+      "climatology": 0.447608,
+      "persistence": 1.20452
+     },
+     "brier_skill_vs_climatology": {
+      "logit": 0.599594,
+      "persistence": 0.0612559
+     }
+    },
+    "25": {
+     "events": 27,
+     "brier": {
+      "logit": 0.0537806,
+      "climatology": 0.117154,
+      "persistence": 0.0615385
+     },
+     "log_loss": {
+      "logit": 0.18445,
+      "climatology": 0.348188,
+      "persistence": 0.566884
+     },
+     "brier_skill_vs_climatology": {
+      "logit": 0.540941,
+      "persistence": 0.474722
+     }
+    },
+    "100": {
+     "events": 16,
+     "brier": {
+      "logit": 0.0270362,
+      "climatology": 0.0777599,
+      "persistence": 0.0307692
+     },
+     "log_loss": {
+      "logit": 0.0907703,
+      "climatology": 0.230687,
+      "persistence": 0.283492
+     },
+     "brier_skill_vs_climatology": {
+      "logit": 0.652312,
+      "persistence": 0.604305
+     }
+    }
+   },
+   "count_log1p": {
+    "logit": {
+     "mae_median": 0.376488,
+     "mse_mean": 0.616508,
+     "crps": 0.285822
+    },
+    "climatology": {
+     "mae_median": 0.983182,
+     "mse_mean": 2.51206
+    },
+    "persistence": {
+     "mae_median": 0.428487,
+     "mse_mean": 0.758279,
+     "crps": 0.428487
+    }
+   }
+  }
+ },
+ "pending_target_months": [
+  "2027-02",
+  "2027-08"
+ ],
+ "note": "Outcomes from UCDP Candidate files are preliminary and can change in the final GED release.",
+ "forecast_artifact": "live_forecast_2026-08.json"
+}
