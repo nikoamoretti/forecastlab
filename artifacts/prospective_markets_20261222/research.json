@@ -1,0 +1,1062 @@
+{
+  "cost_usd": {
+    "polymarket-1132823": 0.3558,
+    "polymarket-3358974": 0.2392,
+    "polymarket-7908758": 1.1094,
+    "polymarket-7911515": 0.3365,
+    "polymarket-7928617": 1.4551,
+    "polymarket-7928752": 0.0729
+  },
+  "failed": {
+    "polymarket-7928752": "ValueError: only 1 usable facts"
+  },
+  "findings": {
+    "polymarket-1132823": {
+      "against": "Outcome: the December 2026 year-on-year CPI printing below 30.0%, the downside edge of the band.\nThe strongest evidence for it is the pace of the decline.\nYear-on-year fell 1.2 points in one month, from 33.1% in October 2026 to 31.9% in November 2026 (INDEC, 15 Dec 2026).\nThe November monthly rise was 1.5% (INDEC, 15 Dec 2026).\nBy my arithmetic, a December monthly rise under about 1.3% would take year-on-year under 30.0%, so a print below the band needs only a modest further slowdown in the monthly rate.\nThe rules pass also cites a BCRA REM for November 2026 (published 4 Dec 2026) that expected 1.8% monthly, against INDEC's 1.5%; that is a second month of data coming in under expectations, though I could not open the REM PDF in this pass.\nA search snippet gave a REM December 2026 year-on-year median of 19.6%, dated neither in the snippet nor in any page I opened, so I have not used it.\nT",
+      "base_rate": "Not established.\nI could not open INDEC's own monthly CPI series, so I have not counted how often a year-on-year print in this 30\u201334.9% band was followed by a print in the same band.\nWhat I have is a short run of primary-press figures: year-on-year fell from 33.1% (Oct 2026) to 31.9% (Nov 2026), and the 2025 close was 31.5%.\nThe reference class is consecutive monthly INDEC year-on-year prints, but the count needs the INDEC series table, which I did not reach.",
+      "different_now": "The release timing is the main issue.\nThe resolution date (11 Jan 2027) falls before INDEC's scheduled December CPI release (14 Jan 2027, per the calendar and a secondary note), and the rule does not say what happens in that gap.\nThe rule's fallback ('data from the last available month') would then point to November's 31.9%, which is in the band's 30.0\u201334.9 range only if it is carried over; the rules do not say so explicitly.\nOn the level: with November at 31.9% year-on-year and December 2025 monthly at 2.8% (the base month dropping out), the band maps to a December 2026 monthly rate of about ",
+      "facts": [
+        {
+          "fact": "INDEC's November 2026 CPI release, dated Buenos Aires 15 December 2026, reports a national year-on-year (Variaci\u00f3n % interanual, Total nacional) change of 31,9%, with monthly change 1,5% and cumulative 2026 change 28,3%.",
+          "source": 0
+        },
+        {
+          "fact": "The national year-on-year CPI series in INDEC's 2026 chart was 31,5 (Dec 2025), 32,4 (Jan), 33,1 (Feb), 32,6 (Mar), 32,4 (Apr), 33,2 (May), 33,5 (Jun), 33,8 (Jul), 33,5 (Aug), 33,4 (Sep), 33,1 (Oct), 31,9 (Nov 2026).",
+          "source": 0
+        },
+        {
+          "fact": "INDEC's listing of the Precios section shows the November 2026 IPC item dated 15/12/2026, with the November monthly variation of 1,5%.",
+          "source": 1
+        },
+        {
+          "fact": "The November 2026 release points to INDEC's advance annual release calendar at http://www.indec.gob.ar/indec/web/Calendario-Fecha-0; I did not open it, so the January 2027 release date and time are not confirmed.",
+          "source": 0
+        },
+        {
+          "fact": "INDEC's November 2026 CPI, released 15 Dec 2026: monthly 1.5%, year-on-year 31.9%, cumulative January to November 2026 28.3%.",
+          "source": 2
+        },
+        {
+          "fact": "Year-on-year CPI for October 2026 was 33.1%, per calcularsueldo.com.ar citing INDEC; not opened by me, so this rests on a search snippet.",
+          "source": 2
+        },
+        {
+          "fact": "INDEC's December 2025 CPI, released 13 Jan 2026: monthly 2.8%, and 2025 closed with a cumulative 31.5%, the lowest annual figure in eight years.",
+          "source": 3
+        },
+        {
+          "fact": "The INDEC home page was opened but shows no latest IPC release, figure or date; the Precios section is only a menu link.",
+          "source": 4
+        },
+        {
+          "fact": "INDEC's first-semester 2027 release calendar, PDF last updated 6 Nov 2026, lists the December 2026 national CPI for Thursday 14 January 2027, which is three days after the 11 January 2027 resolution date.\nThis came from a search snippet; I could not extract the table rows from the PDF.",
+          "source": 5
+        },
+        {
+          "fact": "A Canal 26 note dated 6 Dec 2026 says the December CPI will be published Thursday 14 January 2027 at 16:00, and advises checking INDEC's site before relying on it.\nSnippet only; I did not open the page.",
+          "source": 7
+        },
+        {
+          "fact": "The BCRA's REM for November 2026, published 4 Dec 2026 (survey 26\u201330 Nov, 45 participants), gave a monthly CPI expectation of 1.8% for November 2026.\nINDEC's actual November monthly figure was 1.5%, below that expectation.\nThe page gives no December 2026 year-on-year CPI median; the full REM PDF (relevamiento-expectativas-mercado-2026-11.pdf) was linked but not read.",
+          "source": 6
+        },
+        {
+          "fact": "Searches for private-consultancy estimates of December 2026 CPI returned nothing dated December 2026; results were 2025 forecasts and 2026 annual forecasts (about 20\u201324%), so no current December 2026 consensus was found.",
+          "source": 5
+        },
+        {
+          "fact": "INDEC's November 2026 national CPI release, dated Buenos Aires 15 December 2026, shows a 1.5% monthly rise and 31.9% year-on-year, with 28.3% cumulative for January to November.",
+          "source": 0
+        },
+        {
+          "fact": "INDEC's year-on-year series for the national CPI in the November 2026 release runs from 33.1 in October 2026 to 31.9 in November 2026, a one-month fall of 1.2 points.",
+          "source": 0
+        },
+        {
+          "fact": "INDEC's first-semester 2027 calendar lists the national CPI for December 2026 under January, on Thursday 14 January 2027, three days after the question's 11 January 2027 resolution date.",
+          "source": 5
+        },
+        {
+          "fact": "By my arithmetic from INDEC's November year-on-year figure (31.9%), December 2026 year-on-year would fall below 30.0% only if the December 2026 monthly rise is below about 1.3%.\nThis uses the December 2025 base that the rules pass gave as 2.8% monthly; I did not re-check that base on an INDEC page in this pass.",
+          "source": 0
+        },
+        {
+          "fact": "INDEC's first-semester 2027 release calendar lists the national CPI (IPC, cobertura nacional) for December 2026 on day 14 in the January 2027 column, with 'JU' (Thursday) marked, i.e.\nThursday 14 January 2027, three days after the question's 11 January 2027 resolution date.",
+          "source": 5
+        },
+        {
+          "fact": "The BCRA REM for November 2026 was published on 4 December 2026, based on a survey of 26\u201330 November 2026 with 45 participants, and its panel estimated November 2026 monthly CPI at 1.8% (INDEC printed 1.5%).",
+          "source": 8
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 5,
+      "resolution": {
+        "criteria": "Percentage change in the national CPI (IPC) over the 12 months ending December 2026, not seasonally adjusted, as stated in the INDEC monthly report, to one decimal place.",
+        "current_status": "Latest official value: November 2026 year-on-year national CPI 31,9%, monthly 1,5%, cumulative Jan\u2013Nov 28,3%, released 15 December 2026 (INDEC report ipc_12_26).\nThe December 2026 figure is not yet published.",
+        "edge_cases": [
+          "Release date and time for the December 2026 index are not confirmed: the advance calendar (Calendario-Fecha-0) was linked but not opened; the question's resolution date is 2027-01-11, which may fall before or after INDEC's release.",
+          "Time zone: INDEC publishes in Argentina time (UTC-3); the question does not state a time zone for the cutoff.",
+          "Precision: the market uses the one-decimal figure as printed (e.g.\n31.9%), so the 30.0\u201334.9 band is inclusive at both ends as printed; no tie handling is needed at one decimal.",
+          "Revisions: the question does not say whether a later-corrected or revised value counts; the figure to use is the one in the first December 2026 release, and any revision to earlier months does not change the December year-on-year figure unless INDEC "
+        ],
+        "settling_source": "INDEC (Instituto Nacional de Estad\u00edstica y Censos), \u00cdndice de precios al consumidor release for December 2026, https://www.indec.gob.ar/ (Precios al consumidor; figure under 'Variaci\u00f3n % interanual Total nacional')"
+      },
+      "uncertainties": [
+        "The 14 Jan 2027 release date rests on a search snippet and a secondary note; I could not open the INDEC calendar table to confirm it.",
+        "Whether the 11 Jan 2027 resolution date should be read as a fixed cutoff (so a 14 Jan release would leave the market unresolved or resolved on November's 31.9%) is not stated in the rules.",
+        "No REM December 2026 year-on-year CPI expectation was found; the full REM November PDF was not opened.",
+        "No private consultancy forecast for December 2026 monthly CPI was found in the last 7 days.",
+        "The December 2025 base (2.8% monthly) used in the band arithmetic comes from the rules pass and is not re-checked on an INDEC page in this pass.",
+        "The INDEC monthly series table for December 2025 (the base month) was not re-read this pass; the 2.8% figure comes from the rules pass and the band arithmetic depends on it."
+      ]
+    },
+    "polymarket-3358974": {
+      "against": "For the 'at or above $4.00T' outcome, the case rests on the price move being large enough.\nThe 10-Q cover (filed 2026-12-09) shows 24.0 billion shares as of 2026-12-07, so the line sits near $166.67, not the $4.00T figure's naive 24.1 billion count.\nYahoo's 2026-12-21 close of 141.44 is about $25 below that line, so the outcome needs a rally of roughly 18% in seven sessions.\nYahoo's intraday market cap of 3.395T on the same page is not a close and was not checked against Nasdaq.\nRepurchases shrink the count, which lowers the price needed, but the reduction from 24.2 billion (May 2026) to 24.0 billion is small.\nSecondary search snippets (not opened, no quotes) describe a 52-week high near $243 and a low near $119, which would mean the stock has moved far more than 18% within a year.\nThat is a volatility argument, not a dated 2026-12 price fact.",
+      "base_rate": "No count made yet.\nThe reference class would be NVIDIA's own history of market-cap changes over the roughly 8 trading days from 2026-12-22 to 2026-12-31 (or a longer window), read from primary price data, and the share count is stable (about 24.1B, falling slowly through buybacks), so the market cap moves almost one-for-one with the price.\nSecondary search results disagree on recent levels (one reports about $3.1T on 2026-12-12, another about $4.0T with an undated page), and an October 2026 peak above $5.8T was reported without a primary source.\nNone of these were verified, so no frequency is ",
+      "different_now": "The share count is now a newer official figure (24.0B as of 2026-12-07), not the 24.1B used in the rules pass.\nThat lowers the price needed for $4.00T to about $166.67, so the 24.0B count pushes the bracket toward 'below $4.00T' further than the 24.1B count did.\nPrice needs about +18% from the last cited close over about 7 trading days to reach the line.\nSecondary reports describe very large recent swings (a 52-week high near $243 and a low near $119 in mid-December), so realised volatility is high and the tail is wider than usual; this is secondhand and unverified.\nNo NVIDIA earnings or 10-K/",
+      "facts": [
+        {
+          "fact": "NVIDIA's Q2 FY2027 Form 10-Q reports 24.1 billion shares of common stock outstanding as of August 21, 2026 (cover page, per the mirror; the SEC directory was opened but does not show the sentence).",
+          "source": 0
+        },
+        {
+          "fact": "The Q2 FY2027 10-Q filing was dated August 26, 2026 (4:36 PM EDT per the mirror; SEC directory file timestamps agree on the date).",
+          "source": 3
+        },
+        {
+          "fact": "NVIDIA returned $41.1 billion to shareholders in fiscal 2026 through share repurchases and cash dividends, per the release dated February 25, 2026.",
+          "source": 1
+        },
+        {
+          "fact": "At the end of Q4 FY2026, NVIDIA had $58.5 billion remaining under its share repurchase authorization, per the February 25, 2026 release.",
+          "source": 1
+        },
+        {
+          "fact": "Yahoo Finance's quote page (undated, read via a summarizing tool, so secondhand) shows NVDA closed at 141.44 USD on December 21, 2026 at 4:00 PM EST, and an intraday market cap of 3.395T with no date.",
+          "source": 2
+        },
+        {
+          "fact": "NVIDIA reported 24.1 billion common shares outstanding as of August 21, 2026, in its Q2 FY2027 10-Q (filed August 26, 2026), down from about 24.2 billion in May 2026 per a secondary search summary (not opened).",
+          "source": 0
+        },
+        {
+          "fact": "NVIDIA's Q2 FY2027 results were published on August 26, 2026, but the press release itself gives no share-count figure; the share count comes from the 10-Q cover page.",
+          "source": 4
+        },
+        {
+          "fact": "On Dec 21, 2026, companiesmarketcap.com reported NVIDIA's market cap at $3.394 trillion, with a share price of about $141.44 (no timestamp shown on the page).\nThe implied share count, $3.394T / $141.44, is about 24.0 billion, consistent with the 10-Q figure.",
+          "source": 5
+        },
+        {
+          "fact": "NVIDIA's 10-Q for the quarter ended October 25, 2026 was filed 2026-12-09 and its cover page reports 24.0 billion common shares outstanding as of December 7, 2026, the newest official share count found, down from 24.2 billion as of May 15, 2026.",
+          "source": 6
+        },
+        {
+          "fact": "At 24.0 billion shares, a $4.00T market cap requires a share price of about $166.67, roughly 18% above the $141.44 close on 2026-12-21 cited in the rules pass.",
+          "source": 6
+        },
+        {
+          "fact": "EDGAR lists NVIDIA 10-Q filings on 2026-12-09, 2026-08-26 and 2026-05-20, and 8-K filings on 2026-12-09, 2026-11-23, 2026-11-17 and 2026-11-12, so no later periodic report is listed before 2026-12-22.",
+          "source": 7
+        },
+        {
+          "fact": "A secondary summary dated around 2026-12-18 says NVIDIA closed the week at $141.22, a 52-week high of $243.37 and a low of $119.22 on 2026-12-15; these figures are secondhand and unverified against Nasdaq.",
+          "source": 8
+        },
+        {
+          "fact": "NVIDIA's 10-Q for the quarter ended October 25, 2026 gives 24.0 billion common shares outstanding as of December 7, 2026, rounded to 0.1 billion on the cover.",
+          "source": 6
+        },
+        {
+          "fact": "Yahoo Finance shows NVDA closed at 141.44 USD at 4:00 PM EST on December 21, 2026, a +0.22 (+0.16%) move that day.",
+          "source": 2
+        },
+        {
+          "fact": "The Yahoo page's intraday market cap of 3.395T, divided by the 141.44 close, implies about 24.0 billion shares, consistent with the 10-Q cover count.",
+          "source": 2
+        },
+        {
+          "fact": "The EDGAR 10-Q list shows NVIDIA filings dated 2026-12-09, 2026-08-26 and 2026-05-20, and no later periodic report before 2026-12-22.",
+          "source": 7
+        },
+        {
+          "fact": "At 24.0 billion shares, a $4.00T market cap needs about $166.67 per share, roughly 17.8% above the 141.44 close of December 21, 2026.\nSeven trading days remain before December 31 (December 25 is a holiday).",
+          "source": 2
+        },
+        {
+          "fact": "NVIDIA's Form 10-Q equity statement shows 24,063 million shares (24.063 billion) outstanding as of October 25, 2026, the unrounded quarter-end count; at that count a $4.00T market cap needs about $166.21 per share.",
+          "source": 6
+        },
+        {
+          "fact": "In the quarter ended October 25, 2026, NVIDIA repurchased 100 million shares for $22,212 million in total equity reduction, and in the nine months to that date it repurchased 303 million shares for $62,056 million.",
+          "source": 6
+        },
+        {
+          "fact": "The 10-Q cover reports 24.0 billion shares outstanding as of December 7, 2026, rounded to 0.1 billion; the Q3 repurchase pace of about 100 million shares per quarter implies the Dec 7 count is near 24.0 billion, so the $4.00T line is about $166.67 at 24.0 billion.",
+          "source": 6
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 2,
+      "resolution": {
+        "criteria": "Market cap = final official regular-hours closing price on the last trading day of 2026 x total shares outstanding at the relevant time, from official filings; all share classes counted; ties or exact boundary resolve to the higher bracket; resolves on 2026-12-31.\nBracket in question: market cap below $4.00T.",
+        "current_status": "Latest price found: $141.44 close on 2026-12-21 (Yahoo, secondhand, not verified against Nasdaq).\nLatest official share count found: 24.1 billion as of 2026-08-21 (Q2 FY2027 10-Q, filed 2026-08-26).\nImplied market cap at that close: about $3.41T (141.44 x 24.1B).\nA Q3 FY2027 10-Q (quarter ended about late October 2026, normally filed late November) was not found in searches and may exist; if so it",
+        "edge_cases": [
+          "Last trading day of 2026: 2026-12-31 is a Thursday, so it should be a normal full trading day; confirm the exchange calendar for any early close.",
+          "Close time: 4:00 PM US Eastern (regular session close); after-hours prices must not count.",
+          "Share count date is ambiguous: 'at the relevant time' could mean the latest 10-Q/10-K cover count, the count on 2026-12-31, or a later filing; a Q3 10-Q filed after 2026-08-21 would change the count.",
+          "Share count basis: cover-page count (24.1B, rounded to 0.1B) versus exact figure or balance-sheet count; rounding can move the result near the $4.00T line."
+        ],
+        "settling_source": "No source is named in the question.\nIts own terms point to official exchange closing prices (NVDA, primary listing Nasdaq) and share counts from official company filings or SEC filings: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0"
+      },
+      "uncertainties": [
+        "The 24.0B cover count is rounded to 0.1B; the true figure could be about 23.95B to 24.05B, which moves the $4.00T price line between about $166.25 and $167.08.",
+        "No primary Nasdaq close for any day after 2026-12-21 was opened; the $141.44 close, the $141.22 weekly close and the $119.22 low come from secondary pages that conflict with each other.",
+        "The Q3 10-Q's buyback activity (a September 2026 authorization increase and about $227.3B remaining, per a search snippet) was not confirmed by opening the press release or 10-Q text, so the size of any further share reduction before year-end is unknown.",
+        "The resolver may use the cover count (24.0B as of 2026-12-07) or the count at 2026-12-31; a later filing before resolution is unlikely but not checked.",
+        "The exchange calendar for 2026-12-31 was not confirmed; an early close would not change the final regular-session close logic but was not verified.",
+        "The Nasdaq historical page failed to open (timeouts), so the 141.44 close is unverified against the exchange."
+      ]
+    },
+    "polymarket-7908758": {
+      "against": "The case for 7 or more in the window is mostly the base rate.\nOver 2016 to 2025 the mean is about 8.8 per week, and as of 2026-12-22 about 10:07 UTC the USGS pace was 10 events in the week 15 to 21 Dec.\nThe Erci\u015f M5.8 (19 Dec) and M5.3 (21 Dec) pair is a live shallow sequence.\nAn M5.5 or larger event there would add to the count.\nThe Atka M5.5 is the only event logged so far, and the USGS M5.3 at Erci\u015f sits just under the threshold.\nMagnitude revisions of a few tenths can move events across the 5.5 line either way.\nA larger mainshock within the remaining days could add aftershocks and push the count above 6.",
+      "base_rate": "Reference class: 7-day windows of worldwide USGS M5.5+ earthquake counts.\nOver 2016 to 22 Dec 2026, 192 of 571 consecutive 7-day blocks (about 34%) had 6 or fewer events.\nThe 2016-2025 mean is about 8.8 per week.\nCounts of 0 to 6 were seen in 10, 6, 9, 21, 32, 46 and 68 blocks respectively.\nFor the same calendar window (Dec 21-27) in 2016-2025, 2 of 10 years had 6 or fewer events (4 in 2017, 6 in 2022); the others had 7 to 12.\nThese are counts from the live USGS catalogue, which can later revise magnitudes slightly.\nAftershock clustering makes the distribution overdispersed relative to Poisson",
+      "different_now": "The recent weekly pace is about 7.5 per week over 4 weeks (30 events from 23 Nov to 21 Dec), with the latest week at 10.\nThat is near or slightly below the 2016-2025 mean of about 8.8, so it does not point strongly either way.\nThe year-to-date count of 461 is higher than average, but the last 4 weeks do not show an aftershock surge.\nThe window is about 1/3 elapsed with only 1 event logged, so the run rate so far is low (1 in about 2.4 days).\nRoughly 5.6 days remain, and a count of 6 or fewer needs at most 5 more events.\nThat pushes toward the 'yes' side compared with the unconditional base rat",
+      "facts": [
+        {
+          "fact": "As of 2026-12-22 about 10:06 UTC, the USGS catalog lists 1 earthquake of M5.5 or above in the window so far (21 Dec 00:00 UTC to 22 Dec).\nIt is M5.5, 54 km W of Atka, Alaska, at 2026-12-21T20:47:04Z, id us7000u7qu, last updated 2026-12-22T08:57Z.",
+          "source": 1
+        },
+        {
+          "fact": "The USGS API treats times without a time zone as UTC.\nA query with starttime=2026-12-21 starts at 00:00:00 UTC.",
+          "source": 0
+        },
+        {
+          "fact": "The USGS count API returned 4,584 earthquakes of M5.5 or higher worldwide from 2016-01-01 to 2025-12-31, about 8.8 per 7 days.",
+          "source": 2
+        },
+        {
+          "fact": "For Dec 21-27 in each year from 2016 to 2025, the USGS M5.5+ counts were 7, 4, 12, 10, 8, 9, 6, 10, 7 and 10.\nTwo of the 10 years (2017 with 4 and 2022 with 6) were at or below 6.",
+          "source": 2
+        },
+        {
+          "fact": "I split the USGS M5.5+ catalogue into consecutive 7-day blocks from 1 Jan of each year, 2016 to 22 Dec 2026, giving 571 blocks.\n192 blocks (33.6%) had 6 or fewer events.\nThe most common counts were 6 and 7 (68 and 69 blocks).\nThe distribution has a long upper tail, with a maximum of 46 in a block holding a large aftershock sequence.",
+          "source": 3
+        },
+        {
+          "fact": "The USGS catalogue returned 461 M5.5+ events from 1 Jan to 22 Dec 2026.\nThis is a higher pace than 2016-2025 and may include the effect of aftershock sequences.",
+          "source": 3
+        },
+        {
+          "fact": "As of 2026-12-22 about 10:07 UTC, the USGS query for M5.5+ from 21 Dec lists a single event, the M5.5 Atka event (depth about 118.5 km, last updated 2026-12-22T08:57Z).\nNo other event has been added since the earlier pass.",
+          "source": 4
+        },
+        {
+          "fact": "The USGS count for the 7 days 2026-12-15 to 2026-12-21 (end date taken as the start of 21 Dec) is 10 M5.5+ events.\nThe count from 2026-11-23 to 2026-12-21 is 30, which is about 7.5 per week over the last four weeks.",
+          "source": 5
+        },
+        {
+          "fact": "The USGS catalogue lists an M7.1 earthquake East of Hokkaido at 2026-12-18T12:54:45Z, depth about 80 km.\nIt is the largest event since 10 Dec.",
+          "source": 6
+        },
+        {
+          "fact": "A shallow M5.8 near Erci\u015f, Turkey (2026-12-19T21:36Z) was followed by an M5.3 at the same spot (38.87N, 43.68E) on 2026-12-21T12:40Z.\nThis suggests an active sequence close to the window, though the M5.3 is below 5.5.",
+          "source": 7
+        },
+        {
+          "fact": "M5.7 to M5.9 events were logged on 2026-12-18 (Flores), 12-19 (Banda Sea) and 12-20 (South Sandwich Islands).\nThe pace of M5.7+ events was steady in the days just before the window.",
+          "source": 6
+        },
+        {
+          "fact": "A query for M4.5+ in a box around the Hokkaido M7.1 (40 to 48N, 143 to 153E) since 2026-12-18 returned only the mainshock, so there is no visible aftershock sequence from it.",
+          "source": 6
+        },
+        {
+          "fact": "As of about 10:07 UTC on 2026-12-22, the USGS catalog (M5.0+ since 21 Dec) lists five events.\nOnly one is M5.5 or above: the Atka M5.5.\nThe others are M5.3 (Erci\u015f), M5.1 (Izu/Bonin area), M5.0 (Sunda Strait, 22 Dec 09:30 UTC) and M5.0 (Argentina).\nThe count at or above 5.5 is therefore still 1.",
+          "source": 8
+        },
+        {
+          "fact": "The Atka M5.5 (id us7000u7qu) was last updated 2026-12-22T08:57Z and is still listed at exactly 5.5, so a revision is still possible.\nThe new M5.0 near the Sunda Strait (id us7000u7v7, depth about 31 km) is 0.5 below the threshold.",
+          "source": 8
+        },
+        {
+          "fact": "The system clock read 10:07:44 UTC on 2026-12-22, so I found no events after about 10:07 UTC.\nThe 'events after 10:07 UTC' gap remains open.",
+          "source": 8
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 3,
+      "resolution": {
+        "criteria": "Count of earthquakes of M5.5 or above worldwide from 2026-12-21 00:00 UTC to 2026-12-27 23:59 UTC, per the USGS search with minimum magnitude 5.5.\nThe market covers the bracket 6 or fewer.\nI could not open the market page itself, so its wording comes from the question text.",
+        "current_status": "1 event of M5.5 or above so far, as of 2026-12-22 about 10:06 UTC.\nThe window has about 5.6 days left.\nThe USGS magnitude for that one event is exactly 5.5 and could still be revised.",
+        "edge_cases": [
+          "The window is 7 days: 21 Dec 00:00 UTC to 27 Dec 23:59 UTC.\nThe market is 'Dec 21 12:00 AM UTC', so there is no time zone ambiguity, and local-time dates do not count.",
+          "The USGS 'minimum magnitude 5.5' filter is inclusive.\nEvents at exactly M5.5.0 count, so the Atka M5.5 qualifies only if it stays at 5.5 or higher.\nA revision to 5.4 would remove it, and a revision up from 5.4 would add one.",
+          "Magnitudes are revised and can change after the first report.\nThe market may stay open 24 hours after close for revisions to events on the final day, and then resolves on the latest data.\nIt may stay open up to 48 hours for an event not yet listed.",
+          "If a substantial quake has not appeared on USGS by 48 hours after close, another credible source is used.\nIf no data at all is published by then, the market resolves to the lowest bracket."
+        ],
+        "settling_source": "USGS Earthquake Hazards Program catalog (earthquake.usgs.gov/earthquakes/search/ and the FDSN event API)"
+      },
+      "uncertainties": [
+        "Whether a large mainshock with aftershocks occurs in the remaining 5.6 days; this is the main upside risk to the count.",
+        "The Atka event is exactly M5.5, so a downward revision to 5.4 would remove it.",
+        "The weekly counts were taken from the live catalogue, which can revise magnitudes slightly.",
+        "I did not check news reports or the USGS significant-earthquake feed for ongoing sequences in the last 7 days.",
+        "Events between 10:07 UTC on 22 Dec and now were not seen.",
+        "Events after 10:07 UTC on 22 Dec are not seen."
+      ]
+    },
+    "polymarket-7911515": {
+      "against": "The outcome that most needs to be tested is a 12-month rate below 30.0%.\nUnder the band arithmetic in the prior pass, that requires a December 2026 monthly print below about 1.3%.\nThe November print of 1.5% (15 Dec 2026, press-reported) was already the lowest monthly reading of 2026 and came in 0.3 points under the 1.8% REM median (BCRA, 4 Dec 2026).\nIf December repeats that softness, the 12-month rate would drop under 30.0%.\nI could not open the INDEC or REM pages to quote them, so the monthly figure and REM median are unverified beyond secondhand reporting.\nThe Cronista and Dolarhoy pages I opened this pass are from January 2026 and contain no December 2026 forecast.",
+      "base_rate": "Reference class: month-to-month changes in INDEC's national 12-month CPI rate.\nI could not open INDEC's own release PDFs (sh_ipc_12_25, sh_ipc_11_26, sh_ipc_01_26 returned site shells), and TheGlobalEconomy returned HTTP 429, so no full primary series was counted.\nThe counts below are therefore partial.\nFrom opened sources: Dec 2025 31.5% to Jan 2026 32.4% (+0.9 pp).\nFrom search snippets, not opened pages (treat as unverified): May 2026 33.2% (Ita\u00fa), July 2026 33.8% (Rio Times), October 2026 33.1%, and November 2026 31.9% (Forbes, confirmed above).\nA TheGlobalEconomy snippet gives May at 33.65",
+      "different_now": "Nov 2026 came in at 1.5% m/m against a 1.8% REM median, a downside surprise.\nBecause the December 2025 monthly rate was 2.8%, the 12-month rate in December 2026 will fall unless the December 2026 monthly print exceeds 2.8%; the 30\u201332.9% band is reached with a December monthly print of roughly 1.3%\u20133.6%.\nSo the outcome is driven almost entirely by the December monthly figure, which is unpublished.\nScheduled before resolution: the December REM (date not found, typically early January), and the INDEC December IPC on 14 Jan 2027 (from the earlier-read calendar PDF).\nThe direction of pressure: a mo",
+      "facts": [
+        {
+          "fact": "INDEC's November 2026 national CPI showed monthly inflation of 1.5% and year-on-year inflation of 31.9%, published Tuesday 15 December 2026.",
+          "source": 2
+        },
+        {
+          "fact": "Cumulative January\u2013November 2026 inflation was 28.3%.",
+          "source": 2
+        },
+        {
+          "fact": "Per the INDEC calendar as reported in a search result (not opened), the December 2026 national IPC is scheduled for Thursday 14 January 2027.",
+          "source": 3
+        },
+        {
+          "fact": "INDEC announced in a press release dated 14 October 2025 that the new CPI, based on the 2017\u20132018 household expenditure survey, would begin publication with January 2026 results (the release was read as a paraphrase, not quoted).",
+          "source": 1
+        },
+        {
+          "fact": "Search reports indicate year-on-year inflation was 33.1% in October 2026 (not verified on a primary page).",
+          "source": 3
+        },
+        {
+          "fact": "INDEC's November 2026 national CPI rose 1.5% month on month, the lowest monthly reading of 2026, and the year-over-year rate was 31.9%.",
+          "source": 4
+        },
+        {
+          "fact": "INDEC's 2025 CPI closed at 31.5% cumulative for the year, which equals the December 2025 year-over-year rate; the December 2025 monthly rate was 2.8%.",
+          "source": 5
+        },
+        {
+          "fact": "INDEC's January 2026 CPI rose 2.9% month on month and the 12-month rate was 32.4%, with the monthly rate 0.1 percentage points above December.",
+          "source": 6
+        },
+        {
+          "fact": "The BCRA's REM for November 2026, published 4 Dec 2026 (survey run 26-30 Nov), estimated monthly inflation of 1.8% for November, 0.1 pp above the previous REM.",
+          "source": 8
+        },
+        {
+          "fact": "INDEC's November 2026 national CPI printed 1.5% month on month, below the 1.8% REM median for that month, so the monthly print came in 0.3 pp under expectations.",
+          "source": 2
+        },
+        {
+          "fact": "The November 2026 REM was the most recent survey as of 22 Dec 2026; the December 2026 REM had not been published, so no fresh analyst median for December's monthly or year-end CPI was found.",
+          "source": 8
+        },
+        {
+          "fact": "The INDEC home page as opened on this pass showed navigation and a 'Calendario de difusi\u00f3n' link but no announcement of the December 2026 CPI date; the date of 14 Jan 2027 rests on the INDEC calendar PDF read in the earlier pass.",
+          "source": 7
+        },
+        {
+          "fact": "Arithmetic from the published figures: the 12-month rate ending December 2026 equals (1.319 \u00d7 (1 + m) / 1.028) \u2212 1, where m is the December 2026 monthly CPI and 1.319 is the index implied by the 31.9% November y/y, and 1.028 is the December 2025 monthly rate.\nInside the 30.0%\u201332.9% band corresponds to a December monthly print of roughly 1.3% to 3.6%.\nThis uses rounded inputs, so the edges can shift by a few tenths of a point.",
+          "source": 2
+        },
+        {
+          "fact": "INDEC's November 2026 national CPI showed monthly inflation of 1.5% and 12-month inflation of 31.9%, published 15 December 2026 (secondhand via press; INDEC PDF not opened).",
+          "source": 2
+        },
+        {
+          "fact": "The November 2026 monthly print of 1.5% was the lowest monthly reading of 2026 and came in below the 1.8% REM median for November (survey run 26\u201330 Nov 2026, published 4 Dec 2026).",
+          "source": 8
+        },
+        {
+          "fact": "INDEC's calendar lists the December 2026 national IPC for Thursday 14 January 2027 (calendar PDF read in an earlier pass; no date found on the INDEC home page this pass).",
+          "source": 0
+        },
+        {
+          "fact": "The BCRA REM for November 2026 was published on 4 Dec 2026 (survey run 26\u201330 Nov) and gave a November monthly inflation median of 1.8%; it contains no 12-month forecast and no December 2026 median.",
+          "source": 8
+        },
+        {
+          "fact": "As of 22 Dec 2026 no December 2026 REM had been published, so the latest official analyst median is the November REM.",
+          "source": 8
+        },
+        {
+          "fact": "Press coverage dated about 16 Dec 2026 reported that INDEC's November 2026 monthly CPI was 1.5%, the lowest of the year and the lowest since May 2025.",
+          "source": 9
+        },
+        {
+          "fact": "Press coverage around 16 Dec 2026 reported Eco Go's December 2026 monthly inflation forecast at 1.7%, against 1.9% that the REM had expected, Analytica at 1.9%, and a market consensus of about 1.8%\u20131.9% monthly.",
+          "source": 9
+        },
+        {
+          "fact": "INDEC's press release dated 14 October 2025 says the new CPI would begin publication with the January 2026 results.",
+          "source": 1
+        },
+        {
+          "fact": "The BCRA's REM for November 2026, published 4 December 2026, estimated November 2026 monthly inflation at 1.8%, 0.1 percentage point above the previous REM.",
+          "source": 8
+        },
+        {
+          "fact": "As opened on 22 December 2026, the INDEC home page showed only site navigation and footer content and no announcement of the December 2026 CPI release date or figure.",
+          "source": 7
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap",
+        "primary"
+      ],
+      "primary_sources": 2,
+      "resolution": {
+        "criteria": "Annual (12-month, ending December 2026) national CPI variation, before seasonal adjustment, as printed in INDEC's monthly IPC report, to one decimal; the market resolves on whether that figure falls between 30% and 32.9% inclusive as printed.",
+        "current_status": "Latest official value found: November 2026 year-on-year 31.9% (monthly 1.5%), reported 15 Dec 2026 via Buenos Aires Herald; INDEC PDF itself could not be read, so it is secondhand.\nDecember 2026 figure not yet published; scheduled 14 Jan 2027 per search result.",
+        "edge_cases": [
+          "Printed precision is one decimal: a true value of 32.95 or 32.96 prints as 33.0 and falls outside; 32.9 printed counts; confirm whether 30.0 counts as inside the band (the wording 'between 30% and 32.9%' suggests yes).",
+          "The 12-month figure is the 'Total nacional' line, not regional, core, or seasonally adjusted series, and not the monthly or cumulative figure.",
+          "Release timing: scheduled 14 Jan 2027 per search snippet; the release-time zone (Buenos Aires, UTC-3) was not verified on a primary page.",
+          "If INDEC has not published the December 2026 report by 31 Jan 2027, the market resolves on the last figure published, which would be the most recent monthly print at that date."
+        ],
+        "settling_source": "INDEC (Instituto Nacional de Estad\u00edstica y Censos), Precios al consumidor release, https://www.indec.gob.ar/ (report line 'Variaci\u00f3n % interanual Total nacional')"
+      },
+      "uncertainties": [
+        "December 2026 monthly CPI is unpublished; the 12-month result depends on it.",
+        "No current analyst median for December 2026 monthly or year-end CPI was found, since the December REM was not yet out.",
+        "The INDEC PDF for the November 2026 release could not be read in either pass; the 31.9% figure is secondhand from press coverage.",
+        "The exact INDEC release time (Buenos Aires time) and the date of the next REM were not verified on a primary page.",
+        "The band arithmetic uses rounded published inputs (31.9%, 2.8%) and may be off by a few tenths of a point at the edges.",
+        "The December 2026 monthly CPI is unpublished, and the 12-month result depends on it entirely."
+      ]
+    },
+    "polymarket-7928617": {
+      "against": "The strongest case is for No, meaning a total below 22 for 21\u201327 Dec.\nIn the DataHub mirror of PortWatch data, December's daily counts are mostly 0\u20132.\nThe 1\u20137 Dec window sums to 20, and the 8\u201313 Dec window sums to 18 over six days.\nThe week of 7 Dec reached 26 only because of a single 12-call day.\nFour of the five sub-22 weeks since August came in a row (9 Nov to 30 Nov, with totals 16, 19, 12, 19), so a sub-22 week is not rare in the recent regime.\nThe window includes Christmas week, which could lower commercial calls.\nA Gulf News maritime-monitor report from December 2026 describes shipping as subdued with IRGC harassment persisting.\nThe higher UKMTO and US-escorted counts do not feed PortWatch, which only counts AIS-visible calls.\nThey are therefore weak evidence for a Yes total.\nA sum of exactly 22 needs only about 3.1 calls a day, but a low-spike week would fall short.",
+      "base_rate": "Reference class: Monday\u2013Sunday weekly totals of Strait of Hormuz transit calls (total_ships) in the PortWatch data, taken from the datahub.io copy through 13 Dec 2026.\nSince the traffic collapse in March 2026, I used the 19 complete weeks from 3 Aug to 7 Dec 2026.\nIn 14 of them (74%) the total was at least 22, and in 5 (26%) it was below 22 (the weeks of Sep 28, Nov 9, Nov 16, Nov 23 and Nov 30).\nIn the last 8 weeks (19 Oct to 7 Dec), 4 weeks reached 22 or more (23, 31, 27, 26) and 4 did not (16, 19, 12, 19).\nThe four weeks from 9 Nov to 30 Nov were all below 22 and the latest week (7 Dec) was",
+      "different_now": "Real traffic in mid-December looks steady or slightly rising in the UKMTO and US-escorted counts (about 160\u2013175 verified crossings a week, about 33 US-facilitated transits a day), with no sign of a collapse or a reopening.\nThat leans neutral to slightly toward Yes.\nPortWatch's own count of AIS-visible calls stays low and noisy (daily values of 0\u201312 in early December), so the weekly sum is near the 22 threshold.\nMany escorted or AIS-dark ships may not appear in PortWatch.\nIran's ban on ships calling at Israeli ports starts 1 Jan 2027, after the period.\nI found no scheduled event inside 21\u201327 De",
+      "facts": [
+        {
+          "fact": "The settling page is IMF PortWatch's Strait of Hormuz chokepoint page.\nI opened it, but it loads dynamically, so the daily values did not appear in the fetched text.",
+          "source": 0
+        },
+        {
+          "fact": "The DataHub mirror of PortWatch data was last updated 18 Dec 2026.\nIt says Hormuz traffic fell from about 90 ships a day in 2023-25 to about 3 a day in March 2026.\nIts December chart covers only the first 13 days of the month.",
+          "source": 1
+        },
+        {
+          "fact": "Search summaries, not pages I opened, say PortWatch counts a transit when an AIS signal crosses the chokepoint boundary and counts the same ship again only after 48 hours.\nThey also say PortWatch updates weekly, with a typical 5-7 day lag.",
+          "source": 1
+        },
+        {
+          "fact": "The datahub.io copy of PortWatch data (daily.csv, fetched 2026-12-22) covers the Strait of Hormuz through 2026-12-13.\nIts total_ships column is the sum of container, dry bulk, general cargo, roro and tanker ships.\nI summed it over Monday\u2013Sunday weeks.",
+          "source": 1
+        },
+        {
+          "fact": "Pre-war weeks in February 2026 had 425, 535, 659 and 543 transit calls.\nThe week of 2 Mar 2026 had 18, and weekly totals stayed between 10 and 86 from March to mid-June.",
+          "source": 1
+        },
+        {
+          "fact": "The weeks of 22 Jun and 29 Jun 2026 had 213 and 162 transit calls, and the week of 6 Jul had 98.\nTotals then fell back to 25\u201344 per week from mid-July.",
+          "source": 1
+        },
+        {
+          "fact": "Weekly totals from 3 Aug to 7 Dec 2026 were: Aug 3: 39; Aug 10: 31; Aug 17: 35; Aug 24: 30; Aug 31: 22; Sep 7: 37; Sep 14: 22; Sep 21: 22; Sep 28: 20; Oct 5: 29; Oct 12: 26; Oct 19: 23; Oct 26: 31; Nov 2: 27; Nov 9: 16; Nov 16: 19; Nov 23: 12; Nov 30: 19; Dec 7: 26.",
+          "source": 1
+        },
+        {
+          "fact": "Daily totals from 1 Dec to 13 Dec 2026 were 1, 1, 6, 0, 2, 2, 8, 1, 12, 1, 1, 2, 1.\nThe week of 7 Dec totalled 26.\nThe week of 14 Dec is incomplete (only 13 Dec is in the file, and it is a Sunday that belongs to the week of 7 Dec).",
+          "source": 1
+        },
+        {
+          "fact": "The question's threshold of 22 or more for the 7 days from 21 to 27 Dec is a Monday\u2013Sunday week.\nIt sits near the median of recent weekly totals.",
+          "source": 1
+        },
+        {
+          "fact": "Search summaries (pages not opened) say UKMTO counted 174 corroborated Hormuz crossings for 10\u201316 Dec 2026 and 161 for 3\u20139 Dec.\nUKMTO says these are minimums and that traffic is about 80% below pre-conflict levels.\nThese counts are far above PortWatch's 20\u201330 a week, so many crossings are likely not captured by PortWatch (for example, AIS-off ships).",
+          "source": 3
+        },
+        {
+          "fact": "Search summaries (pages not opened) say US Navy data cited by JMIC showed about 33 US-facilitated transits a day on 17\u201319 Dec, up from 32 a day on 13\u201316 Dec.\nThe JMIC threat level stayed at SEVERE, with IRGC harassment persisting.",
+          "source": 2
+        },
+        {
+          "fact": "The PortWatch page needs JavaScript to show its data.\nI could not read any PortWatch daily values for 14\u201322 Dec.",
+          "source": 0
+        },
+        {
+          "fact": "In the DataHub mirror's daily figures for 1\u20137 Dec 2026 (1, 1, 6, 0, 2, 2, 8), the seven days sum to 20, below 22.\nThe 7-day window ending 7 Dec would therefore have resolved No.\nThe week of 7 Dec reached 26 only because of one 12-call day on 9 Dec.",
+          "source": 1
+        },
+        {
+          "fact": "Five of the 19 Monday\u2013Sunday weeks from 3 Aug to 7 Dec 2026 were below 22 (weeks of 28 Sep, 9 Nov, 16 Nov, 23 Nov, 30 Nov).\nFour of those five came consecutively just before December.\nThe weekly totals in that run were 16, 19, 12 and 19.",
+          "source": 1
+        },
+        {
+          "fact": "Typical daily PortWatch counts in December were 0\u20132, with isolated spikes (6, 8, 12).\nA 7-day sum of 22 or more therefore usually depends on one or two spike days.\nFor 8\u201313 Dec the six days sum to 18.",
+          "source": 1
+        },
+        {
+          "fact": "The Gulf News maritime-monitor report from December 2026 describes Hormuz shipping as subdued with IRGC harassment persisting.",
+          "source": 2
+        },
+        {
+          "fact": "The PortWatch page loads its data dynamically.\nI could not read any official values for 14\u201322 Dec.\nRepeated ArcGIS queries returned 429 rate-limit errors on 22 Dec, including after a 65-second wait.",
+          "source": 0
+        },
+        {
+          "fact": "On 2026-12-22 the DataHub daily.csv mirror of PortWatch data still ends at 2026-12-13 for the Strait of Hormuz.\nIts last row shows total_ships of 1.\nIt has no values for 14\u201322 Dec, so this pass found no newer official reading.",
+          "source": 1
+        },
+        {
+          "fact": "The ArcGIS Daily_Chokepoints_Data query endpoint returned HTTP 429 on 2026-12-22 on three further attempts, spaced 60\u201390 seconds apart.\nThe message said the shared quota was exceeded (6000 request units per minute, about 14,000\u201332,000 requested).\nThe PortWatch daily values for 14\u201322 Dec therefore remain unread.",
+          "source": 0
+        },
+        {
+          "fact": "The 7\u201313 Dec rows in the DataHub copy have total_ships of 8, 1, 12, 1, 1, 2, 1, which sum to 26.\nThe 12 comes from a single day (9 Dec).\nThe other six days sum to 14, about 2.3 a day.\nThis confirms that a 22-call week depends on spike days.",
+          "source": 1
+        },
+        {
+          "fact": "The settling page, the IMF PortWatch Strait of Hormuz page, loads its data with JavaScript.\nThe fetched HTML held only browser-check scripts and no daily values.\nPortWatch daily values for 14\u201322 Dec 2026 therefore remain unread.",
+          "source": 0
+        },
+        {
+          "fact": "On 2026-12-22 the ArcGIS Daily_Chokepoints_Data query endpoint, which sits behind PortWatch, again returned HTTP 429.\nThe message said the quota of 6000 request units per minute had been exceeded.\nNo official daily values could be retrieved.",
+          "source": 0
+        },
+        {
+          "fact": "The DataHub copy of the PortWatch Daily Chokepoints Data runs to 13 December 2026.\nIts description says recorded Hormuz traffic collapsed in March 2026, from about 90 ships a day in 2023-25 to about 3.\nThe data comes from AIS ship tracking.",
+          "source": 1
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap",
+        "primary"
+      ],
+      "primary_sources": 1,
+      "resolution": {
+        "criteria": "Add up the daily total transit calls (container, dry bulk, roll-on/roll-off, general cargo and tanker) for every date from 2026-12-21 to 2026-12-27.\nYes if the sum is at least 22.\nThe market resolves once PortWatch has published every date, or on the latest data 14 days after 12-27.",
+        "current_status": "I could not read the latest official daily values as of 2026-12-22.\nThe ArcGIS query API returned 429 rate-limit errors on every attempt, and the PortWatch page needs JavaScript to show its data.\nThe only dated figure I have is secondary: the DataHub mirror, last updated 2026-12-18, shows recorded Hormuz traffic of about 3 ships a day in March 2026, against about 90 a day in 2023-25.\nThe period's ",
+        "edge_cases": [
+          "The threshold is on the weekly sum of daily figures, not a 7-day average, and 'at least 22' means exactly 22 counts as Yes.\nA sum of 22 over 7 days is about 3.1 calls a day.",
+          "The period is 2026-12-21 to 2026-12-27 inclusive, which is 7 dates.\nPortWatch dates are on a UTC day basis; this is not confirmed on the page, so check the methodology.",
+          "Only container, dry bulk, roll-on/roll-off, general cargo and tanker ships count.\nOther vessel types and ships with AIS off are not counted.",
+          "Revisions after the first full publication are ignored, unless the data is clearly erroneous from a technical error or interference.\nIn that case the market may stay open up to 7 days (ET) for a correction, and a corrected value in that window counts"
+        ],
+        "settling_source": "IMF PortWatch, Strait of Hormuz Transit Calls: https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730 (the data sits behind an ArcGIS Daily_Chokepoints_Data feature service)"
+      },
+      "uncertainties": [
+        "The PortWatch values for 14\u201322 Dec are unread.",
+        "Why PortWatch counts about 25 a week while UKMTO counts about 170 is unclear, and could be AIS-dark ships or a methodology difference.",
+        "The Christmas holiday week may reduce traffic.",
+        "Any escalation or incident (IRGC harassment, strikes) during 21\u201327 Dec could change traffic.",
+        "The two pages I cite for traffic were not opened, so I have no verbatim quotes.",
+        "PortWatch values for 14\u201322 Dec are unread, so the latest weekly run rate is unknown."
+      ],
+      "warnings": [
+        "only 1 primary source(s) with quotes (need 2): rely on the facts less than on official data"
+      ]
+    }
+  },
+  "mode": "live",
+  "model": "haiku",
+  "model_family": "claude",
+  "passes": 5,
+  "provider": "cursor",
+  "researched_at": "2026-12-22T10:33:50+00:00",
+  "researched_by": {
+    "polymarket-1132823": "claude-haiku",
+    "polymarket-3358974": "claude-haiku",
+    "polymarket-7908758": "claude-sonnet",
+    "polymarket-7911515": "claude-haiku",
+    "polymarket-7928617": "claude-sonnet"
+  },
+  "runs": 29,
+  "seconds": {
+    "polymarket-1132823": 464.9,
+    "polymarket-3358974": 264.6,
+    "polymarket-7908758": 99.4,
+    "polymarket-7911515": 354.9,
+    "polymarket-7928617": 1559.1,
+    "polymarket-7928752": 79.0
+  },
+  "sources": {
+    "polymarket-1132823": [
+      {
+        "primary": true,
+        "published": "2026-12-15",
+        "quotes": [
+          "El nivel general del \u00cdndice de precios al consumidor registr\u00f3 un alza mensual de 1,5% en noviembre de 2026, y acumul\u00f3 en el a\u00f1o una variaci\u00f3n de 28,3%.",
+          "Calendario anual anticipado de informes: http://www.indec.gob.ar/indec/web/Calendario-Fecha-0",
+          "El nivel general del \u00cdndice de precios al consumidor registr\u00f3 un alza mensual de 1,5% en noviembre de 2026,",
+          "y acumul\u00f3 en el a\u00f1o una variaci\u00f3n de 28,3%."
+        ],
+        "text": "El nivel general del \u00cdndice de precios al consumidor registr\u00f3 un alza mensual de 1,5% en noviembre de 2026, y acumul\u00f3 en el a\u00f1o una variaci\u00f3n de 28,3%.\nCalendario anual anticipado de informes: http://www.indec.gob.ar/indec/web/Calendario-Fecha-0\nEl nivel general del \u00cdndice de precios al consumidor registr\u00f3 un alza mensual de 1,5% en noviembre de 2026,\ny acumul\u00f3 en el a\u00f1o una variaci\u00f3n de 28,3%.",
+        "title": "\u00cdndice de precios al consumidor.\nCobertura nacional.\nNoviembre de 2026 (INDEC, Informes t\u00e9cnicos Vol.\n10 n\u00b0 306)",
+        "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_12_26B18011914A.pdf",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-15",
+        "quotes": [
+          "registr\u00f3 en noviembre una variaci\u00f3n de 1,5% con relaci\u00f3n al mes anterior."
+        ],
+        "text": "registr\u00f3 en noviembre una variaci\u00f3n de 1,5% con relaci\u00f3n al mes anterior.",
+        "title": "INDEC, Secci\u00f3n Precios: \u00cdndice de Precios al Consumidor (listing)",
+        "url": "https://www.indec.gob.ar/Nivel3/Tema/3/5",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-15",
+        "quotes": [
+          "La inflaci\u00f3n de noviembre fue del 1,5%",
+          "la variaci\u00f3n interanual se ubic\u00f3 en el 31,9%"
+        ],
+        "text": "La inflaci\u00f3n de noviembre fue del 1,5%\nla variaci\u00f3n interanual se ubic\u00f3 en el 31,9%",
+        "title": "La inflaci\u00f3n se desplom\u00f3 al 1,5% en noviembre y registr\u00f3 su menor nivel del a\u00f1o",
+        "url": "https://www.forbesargentina.com/money/la-inflacion-desplomo-15-noviembre-registro-su-menor-nivel-ano-n104645",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-01-13",
+        "quotes": [
+          "En t\u00e9rminos interanuales, la inflaci\u00f3n trep\u00f3 a 31,5%",
+          "el 2025 cerr\u00f3 con una inflaci\u00f3n acumulada de 31,5%"
+        ],
+        "text": "En t\u00e9rminos interanuales, la inflaci\u00f3n trep\u00f3 a 31,5%\nel 2025 cerr\u00f3 con una inflaci\u00f3n acumulada de 31,5%",
+        "title": "La inflaci\u00f3n de diciembre fue 2,8% y 2025 cerr\u00f3 con el menor IPC en ocho a\u00f1os",
+        "url": "https://www.iprofesional.com/economia/445967-la-inflacion-de-diciembre-fue-28-y-2025-cerro-con-el-menor-ipc-en-7-anos",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "INDEC, home page (Precios al consumidor section)",
+        "url": "https://www.indec.gob.ar/",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-11-06",
+        "quotes": [
+          "14 JU \u00cdndice de precios al consumidor (IPC).\nCobertura nacional.\nDiciembre de 2026",
+          "CALENDARIO DE DIFUSI\u00d3N.\nPrimer semestre de 2027"
+        ],
+        "text": "14 JU \u00cdndice de precios al consumidor (IPC).\nCobertura nacional.\nDiciembre de 2026\nCALENDARIO DE DIFUSI\u00d3N.\nPrimer semestre de 2027",
+        "title": "INDEC calendario 1er semestre 2027 (PDF)",
+        "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_1sem2027.pdf",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-04",
+        "quotes": [
+          "Publicado el 4 Dic 2026."
+        ],
+        "text": "Publicado el 4 Dic 2026.",
+        "title": "BCRA - Relevamiento de Expectativas de Mercado (REM) noviembre 2026",
+        "url": "https://www.bcra.gob.ar/publicaciones/relevamiento-de-expectativas-de-mercado-rem-noviembre",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-06",
+        "quotes": [],
+        "text": "",
+        "title": "Canal 26: el INDEC se prepara para difundir la inflaci\u00f3n de noviembre",
+        "url": "https://www.canal26.com/economia/2026/12/06/tras-el-22-de-octubre-el-indec-se-prepara-para-difundir-la-inflacion-de-noviembre-que-estiman-los-analistas/",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-04",
+        "quotes": [
+          "En el presente informe, publicado el d\u00eda 4 de diciembre de 2026, se difunden los resultados del relevamiento realizado entre el 26 y el 30 de noviembre de 2026, contemplando a 45 participantes, entre 33 consultoras y centros de investigaci\u00f3n locales e internacionales y 12 entidades financieras de Argentina.",
+          "En el ante\u00faltimo relevamiento del a\u00f1o, quienes participaron del REM estimaron una inflaci\u00f3n mensual de 1,8% para noviembre (+0,1 p.p.\nque el REM anterior)."
+        ],
+        "text": "En el presente informe, publicado el d\u00eda 4 de diciembre de 2026, se difunden los resultados del relevamiento realizado entre el 26 y el 30 de noviembre de 2026, contemplando a 45 participantes, entre 33 consultoras y centros de investigaci\u00f3n locales e internacionales y 12 entidades financieras de Argentina.\nEn el ante\u00faltimo relevamiento del a\u00f1o, quienes participaron del REM estimaron una inflaci\u00f3n mensual de 1,8% para noviembre (+0,1 p.p.\nque el REM anterior).",
+        "title": "BCRA Relevamiento de Expectativas de Mercado (REM), noviembre de 2026",
+        "url": "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/relevamiento-expectativas-mercado-2026-11.pdf",
+        "verified": null
+      }
+    ],
+    "polymarket-3358974": [
+      {
+        "primary": false,
+        "published": "2026-08-26",
+        "quotes": [
+          "The number of shares of common stock, $0.001 par value, outstanding as of August 21, 2026, was 24.1 billion."
+        ],
+        "text": "The number of shares of common stock, $0.001 par value, outstanding as of August 21, 2026, was 24.1 billion.",
+        "title": "NVIDIA (NVDA) 10-Q SEC filing, Q2 FY2027 (third-party mirror of accession 0001045810-26-000075)",
+        "url": "https://www.opencapital.sh/filings/0001045810-26-000075.md",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-02-25",
+        "quotes": [
+          "During fiscal 2026, NVIDIA returned $41.1 billion to shareholders in the form of shares repurchased and cash dividends.",
+          "As of the end of the fourth quarter, the company had $58.5 billion remaining under its share repurchase authorization."
+        ],
+        "text": "During fiscal 2026, NVIDIA returned $41.1 billion to shareholders in the form of shares repurchased and cash dividends.\nAs of the end of the fourth quarter, the company had $58.5 billion remaining under its share repurchase authorization.",
+        "title": "NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2026",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [
+          "141.44 +0.22 (+0.16%)",
+          "At close: December 21 at 4:00:00 PM EST"
+        ],
+        "text": "141.44 +0.22 (+0.16%)\nAt close: December 21 at 4:00:00 PM EST",
+        "title": "NVIDIA Corporation (NVDA) stock quote, Yahoo Finance",
+        "url": "https://finance.yahoo.com/quote/nvda?p=nvda",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-08-26",
+        "quotes": [],
+        "text": "",
+        "title": "SEC EDGAR filing directory, NVIDIA (CIK 1045810), accession 0001045810-26-000075",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-08-26",
+        "quotes": [],
+        "text": "",
+        "title": "NVIDIA Announces Financial Results for Second Quarter Fiscal 2027",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [
+          "As of December 2026 NVIDIA has a market cap of $3.394 Trillion USD.",
+          "On Dec 21st, 2026 the market cap of NVIDIA was reported to be:"
+        ],
+        "text": "As of December 2026 NVIDIA has a market cap of $3.394 Trillion USD.\nOn Dec 21st, 2026 the market cap of NVIDIA was reported to be:",
+        "title": "NVIDIA market capitalization (companiesmarketcap.com)",
+        "url": "https://www.companiesmarketcap.com/nvidia/marketcap/",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-09",
+        "quotes": [
+          "The number of shares of common stock, $0.001 par value, outstanding as of December 7, 2026, was 24.0 billion.",
+          "For the quarterly period ended October 25, 2026.",
+          "Balances as of Oct 25, 2026",
+          "Shares repurchased"
+        ],
+        "text": "The number of shares of common stock, $0.001 par value, outstanding as of December 7, 2026, was 24.0 billion.\nFor the quarterly period ended October 25, 2026.\nBalances as of Oct 25, 2026\nShares repurchased",
+        "title": "NVIDIA Form 10-Q for quarterly period ended October 25, 2026 (accession 0001045810-26-000101)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-09",
+        "quotes": [],
+        "text": "",
+        "title": "SEC EDGAR filing index for NVIDIA (CIK 0001045810), 10-Q filings",
+        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-Q&dateb=&owner=include&count=40",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Nvidia Adds $329B This Week, 5.0x Its Quarterly Profit (search summary, page not opened)",
+        "url": "https://fourweekmba.com/ai-nvidia-adds-329b-this-week-5-0x-its-quarterly-profit/",
+        "verified": null
+      }
+    ],
+    "polymarket-7908758": [
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "All times use ISO8601 Date/Time format.\nUnless a timezone is specified, UTC is assumed."
+        ],
+        "text": "All times use ISO8601 Date/Time format.\nUnless a timezone is specified, UTC is assumed.",
+        "title": "USGS FDSN Event Web Service documentation",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-22",
+        "quotes": [],
+        "text": "",
+        "title": "USGS event query, M5.5+, 21\u201322 Dec 2026 (live data)",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-12-21&endtime=2026-12-22T23:59:59&minmagnitude=5.5",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "USGS FDSN Event API, count of M5.5+ events, 2016-2025",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/count?starttime=2016-01-01&endtime=2025-12-31T23:59:59&minmagnitude=5.5",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "USGS FDSN Event API, M5.5+ catalogue (CSV), 2016 to 22 Dec 2026",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&minmagnitude=5.5",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-22",
+        "quotes": [
+          "2026-12-21T20:47:04.311Z,52.2169,-174.9995,118.503,5.5,us7000u7qu,2026-12-22T08:57:13.618Z,\"54 km W of Atka"
+        ],
+        "text": "2026-12-21T20:47:04.311Z,52.2169,-174.9995,118.503,5.5,us7000u7qu,2026-12-22T08:57:13.618Z,\"54 km W of Atka",
+        "title": "USGS FDSN event query, M5.5+ from 2026-12-21 (CSV)",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-12-21&minmagnitude=5.5&orderby=time",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-22",
+        "quotes": [],
+        "text": "",
+        "title": "USGS FDSN count, M5.5+ 23 Nov to 21 Dec 2026",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/count?starttime=2026-11-23&endtime=2026-12-21&minmagnitude=5.5",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-22",
+        "quotes": [],
+        "text": "",
+        "title": "USGS FDSN event query, M5.0+ since 10 Dec 2026, by magnitude",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-12-10&minmagnitude=5.0&orderby=magnitude&limit=8",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-22",
+        "quotes": [],
+        "text": "",
+        "title": "USGS FDSN event query, M5.3+ since 21 Dec 2026",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-12-21&minmagnitude=5.3&orderby=time",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-22",
+        "quotes": [
+          "2026-12-21T20:47:04.311Z,52.2169,-174.9995,118.503,5.5,us7000u7qu,2026-12-22T08:57:13.618Z",
+          "2026-12-22T09:30:13.456Z,-6.0516,104.4741,30.82,5,us7000u7v7,2026-12-22T09:57:49.040Z"
+        ],
+        "text": "2026-12-21T20:47:04.311Z,52.2169,-174.9995,118.503,5.5,us7000u7qu,2026-12-22T08:57:13.618Z\n2026-12-22T09:30:13.456Z,-6.0516,104.4741,30.82,5,us7000u7v7,2026-12-22T09:57:49.040Z",
+        "title": "USGS FDSN event query, M5.0+ since 2026-12-21 (CSV)",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2026-12-21&minmagnitude=5.0&orderby=time",
+        "verified": null
+      }
+    ],
+    "polymarket-7911515": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "INDEC calendario 2do semestre 2026 (calendar of releases)",
+        "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/calendario_2sem2026.pdf",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2025-10-14",
+        "quotes": [
+          "se comenzar\u00e1 a difundir con los resultados de las variaciones de enero de 2026."
+        ],
+        "text": "se comenzar\u00e1 a difundir con los resultados de las variaciones de enero de 2026.",
+        "title": "INDEC gacetilla: Implementaci\u00f3n del nuevo \u00cdndice de Precios al Consumidor",
+        "url": "https://www.indec.gob.ar/Institucional/GacetillaCompleta/509",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-15",
+        "quotes": [
+          "Inflation in Argentina in November slowed to 1.5%, according to a report published on Tuesday by the National Institute of Statistics and Censuses (INDEC).",
+          "Prices rose by 28.3% from January to November, and by 31.9% year-on-year."
+        ],
+        "text": "Inflation in Argentina in November slowed to 1.5%, according to a report published on Tuesday by the National Institute of Statistics and Censuses (INDEC).\nPrices rose by 28.3% from January to November, and by 31.9% year-on-year.",
+        "title": "Buenos Aires Herald: Inflation drops to 1.5% in November, matching Milei-era low",
+        "url": "https://buenosairesherald.com/economics/inflation-drops-to-1-5-in-november-matching-milei-era-low",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "iProUP: lista de pr\u00f3ximas publicaciones incl.\nIPC de diciembre (search snippet only, page not opened)",
+        "url": "https://www.iproup.com/finanzas/65534-el-indec-confirma-el-ipc-de-febrero-a-cuanto-llego-la-inflacion",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-15",
+        "quotes": [
+          "La inflaci\u00f3n de noviembre fue del 1,5% y marc\u00f3 el registro mensual m\u00e1s bajo de 2026",
+          "la variaci\u00f3n interanual se ubic\u00f3 en el 31,9%"
+        ],
+        "text": "La inflaci\u00f3n de noviembre fue del 1,5% y marc\u00f3 el registro mensual m\u00e1s bajo de 2026\nla variaci\u00f3n interanual se ubic\u00f3 en el 31,9%",
+        "title": "La inflaci\u00f3n se desplom\u00f3 al 1,5% en noviembre y registr\u00f3 su menor nivel del a\u00f1o (Forbes Argentina)",
+        "url": "https://www.forbesargentina.com/money/la-inflacion-desplomo-15-noviembre-registro-su-menor-nivel-ano-n104645",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-01-13",
+        "quotes": [
+          "el 2025 cerr\u00f3 con una inflaci\u00f3n acumulada de 31,5%",
+          "En t\u00e9rminos interanuales, la inflaci\u00f3n trep\u00f3 a 31,5%"
+        ],
+        "text": "el 2025 cerr\u00f3 con una inflaci\u00f3n acumulada de 31,5%\nEn t\u00e9rminos interanuales, la inflaci\u00f3n trep\u00f3 a 31,5%",
+        "title": "La inflaci\u00f3n de diciembre fue 2,8% y 2025 cerr\u00f3 con el menor IPC en ocho a\u00f1os (iProfesional)",
+        "url": "https://www.iprofesional.com/economia/445967-la-inflacion-de-diciembre-fue-28-y-2025-cerro-con-el-menor-ipc-en-7-anos",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-02-10",
+        "quotes": [
+          "Argentina's inflation came in at 2.9% in January, taking the 12-month rate to 32.4%",
+          "The reading marked an acceleration of 0.1 percentage points from December."
+        ],
+        "text": "Argentina's inflation came in at 2.9% in January, taking the 12-month rate to 32.4%\nThe reading marked an acceleration of 0.1 percentage points from December.",
+        "title": "Argentina January inflation hits 2.9% and 12-month rate reaches 32.4%, INDEC says (MercoPress)",
+        "url": "http://en.mercopress.com/2026/02/10/argentina-january-inflation-hits-2.9-and-12-month-rate-reaches-32.4-indec-says",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "INDEC, Instituto Nacional de Estad\u00edstica y Censos (home page, resolution source)",
+        "url": "https://www.indec.gob.ar/",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-04",
+        "quotes": [
+          "In the eleventh survey of 2026, analysts estimated a monthly inflation rate of 1.8% for November (+0.1 p.p.\nagainst the previous REM).",
+          "analysts estimated a monthly inflation rate of 1.8% for November (+0.1 p.p.\nagainst the previous REM)."
+        ],
+        "text": "In the eleventh survey of 2026, analysts estimated a monthly inflation rate of 1.8% for November (+0.1 p.p.\nagainst the previous REM).\nanalysts estimated a monthly inflation rate of 1.8% for November (+0.1 p.p.\nagainst the previous REM).",
+        "title": "Market Expectations Survey (REM) November 2026, BCRA",
+        "url": "https://www.bcra.gob.ar/en/publicaciones/market-expectations-survey-rem-november/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [
+          "El INDEC inform\u00f3 que la inflaci\u00f3n de noviembre fue del 1,5%, la m\u00e1s baja del a\u00f1o y la menor desde mayo de 2025.",
+          "Con esos datos, Eco Go proyecta una inflaci\u00f3n de 1,7% para diciembre, por debajo del 1,9% que esperaba el REM.",
+          "Analytica calcula 1,9%.\nEl consenso del mercado se ubica en torno a 1,8%-1,9%."
+        ],
+        "text": "El INDEC inform\u00f3 que la inflaci\u00f3n de noviembre fue del 1,5%, la m\u00e1s baja del a\u00f1o y la menor desde mayo de 2025.\nCon esos datos, Eco Go proyecta una inflaci\u00f3n de 1,7% para diciembre, por debajo del 1,9% que esperaba el REM.\nAnalytica calcula 1,9%.\nEl consenso del mercado se ubica en torno a 1,8%-1,9%.",
+        "title": "Qu\u00e9 esperan las consultoras privadas para el dato de inflaci\u00f3n de diciembre (DolarHoy)",
+        "url": "https://dolarhoy.com/economia/que-esperan-las-consultoras-privadas-para-el-dato-de-inflacion-de-diciembre-202612161680",
+        "verified": null
+      }
+    ],
+    "polymarket-7928617": [
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Chokepoint Page: chokepoint6 Strait of Hormuz"
+        ],
+        "text": "Chokepoint Page: chokepoint6 Strait of Hormuz",
+        "title": "chokepoint6 (IMF PortWatch, Strait of Hormuz page)",
+        "url": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-18",
+        "quotes": [
+          "Recorded traffic through Hormuz collapsed in March 2026, from about 90 ships a day in 2023-25 to 3; since 2024 Red Sea attacks have halved traffic through Bab el-Mandeb and sent ships round the Cape of Good Hope.",
+          "Ships with transponders switched off are not counted.",
+          "2026-12-13,6,Strait of Hormuz,0,1,0,0,0,1,1,0,76934,0,0,0,76934,76934",
+          "2026-12-09,6,Strait of Hormuz,0,2,4,0,6,6,12,0,100409,369,0,10927,100779,111707",
+          "IMF PortWatch, Daily Chokepoints Data (ArcGIS feature layer), all 81,312 rows, 1 January 2019 to 13 December 2026"
+        ],
+        "text": "Recorded traffic through Hormuz collapsed in March 2026, from about 90 ships a day in 2023-25 to 3; since 2024 Red Sea attacks have halved traffic through Bab el-Mandeb and sent ships round the Cape of Good Hope.\nShips with transponders switched off are not counted.\n2026-12-13,6,Strait of Hormuz,0,1,0,0,0,1,1,0,76934,0,0,0,76934,76934\n2026-12-09,6,Strait of Hormuz,0,2,4,0,6,6,12,0,100409,369,0,10927,100779,111707\nIMF PortWatch, Daily Chokepoints Data (ArcGIS feature layer), all 81,312 rows, 1 January 2019 to 13 December 2026",
+        "title": "Daily Ship Transits through 28 Maritime Chokepoints since 2019 (DataHub, from IMF PortWatch)",
+        "url": "https://datahub.io/core/shipping-chokepoints",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "IRGC harassment 'persists' in Hormuz, shipping remains subdued: maritime monitor says",
+        "url": "https://gulfnews.com/world/mena/irgc-harassment-persists-in-hormuz-shipping-remains-subdued-maritime-monitor-says-1.500790651",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "UKMTO: Strait of Hormuz traffic remains 80% below pre-conflict levels",
+        "url": "https://www.tehrantimes.com/news/533048",
+        "verified": null
+      }
+    ]
+  }
+}

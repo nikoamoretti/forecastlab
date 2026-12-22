@@ -1,0 +1,202 @@
+{
+  "cost_usd": {
+    "c0199821c3a630aa": 0.1757
+  },
+  "failed": {},
+  "findings": {
+    "c0199821c3a630aa": {
+      "against": "The outcome 'above 4.98' is supported by the most recent prints: DGS10 was 4.99 on 2026-12-17 (FRED CSV, updated Dec 21), so the threshold sits within 0.01 of a print two trading days before the last observation.\nWithin the visible tail, the series moved from 4.84 (Dec 15) to 4.98 (Dec 18), a rise of 14 bp in three sessions, so a further net rise to 4.99 or more by Dec 24 is within the recent range.\nThe H.15 page states a 4:15pm daily posting Monday through Friday, which points to the Dec 24 value being published on Dec 24 rather than slipping past the holiday, which removes the publication-delay risk for the 'above 4.98' side.",
+      "base_rate": "Reference class: day-to-day DGS10 prints, asking whether the value about four trading days ahead (2026-12-18 to 2026-12-24) is strictly above the latest print.\nThe threshold 4.98 equals the 2026-12-18 value, so 'above 4.98' means a net rise.\nI could not complete a full-history count: the CSV fetch returned only the start (1962 to about 1981) and the tail (about 2026), and the 1981 to 2017 middle was not read, so no count over 1962 to 2026 is given.\nOver the ten available tail rows, the value four rows later was higher in 2 of 5 pairs (4.88 to 4.98 and 4.93 to 4.99) and lower in 3 of 5.\nThat sa",
+      "different_now": "Official sources give few scheduled market-moving events between the last known print (Dec 18) and the Dec 24 observation: the FRED H.15 release is listed for Dec 22, Dec 23 and 24 are ordinary trading days, and the next BLS CPI releases are Jan 13 and Feb 11, 2027, both after resolution.\nDec 25 is a holiday, so the H.15 print for Dec 24 may be published late, which could push the first published value past the resolution date.\nThe Fed hiked 25 bp on Dec 9 (unanimous, per search summary), which means policy has tightened recently; the unconfirmed secondary reports of mid-December levels near 4",
+      "facts": [
+        {
+          "fact": "FRED's DGS10 series shows 4.98 percent for 2026-12-18, the latest observation on the page as of its 2026-12-21 update.",
+          "source": 0
+        },
+        {
+          "fact": "The FRED DGS10 page lists its source as the Board of Governors of the Federal Reserve System, release H.15 Selected Interest Rates, with the next release date given as Dec 22, 2026.",
+          "source": 0
+        },
+        {
+          "fact": "The Treasury December 2026 yield-curve page, as fetched, showed placeholder rows for Monday Dec 21, 2026 with no 10-year values rendered, so no Treasury figure for that date could be read.",
+          "source": 1
+        },
+        {
+          "fact": "Treasury's par yields come from indicative bid-side quotations obtained by the Federal Reserve Bank of New York at or near 3:30 PM each trading day, not from actual transactions.",
+          "source": 1
+        },
+        {
+          "fact": "The latest DGS10 observation on the FRED series page, updated 2026-12-21, is 4.98 percent for 2026-12-18.",
+          "source": 0
+        },
+        {
+          "fact": "The FRED series page lists the next release date as 2026-12-22.",
+          "source": 0
+        },
+        {
+          "fact": "DGS10 for 2026-12-17 was 4.99 and for 2026-12-18 was 4.98 in the FRED CSV.",
+          "source": 2
+        },
+        {
+          "fact": "The DGS10 series starts 1962-01-02 at 4.06 percent in the FRED CSV.",
+          "source": 2
+        },
+        {
+          "fact": "In the last ten CSV rows (2026-12-07 to 2026-12-18) DGS10 ranged from 4.84 to 5.01 percent, with 2026-12-18 at 4.98.",
+          "source": 2
+        },
+        {
+          "fact": "FRED's DGS10 series shows 4.98 percent for 2026-12-18, updated Dec 21, 2026 3:17 PM CST, with the next FRED release date listed as Dec 22, 2026.",
+          "source": 0
+        },
+        {
+          "fact": "The Treasury December 2026 daily par yield curve page did not render any 10-year values; it showed only the Monday Dec 21, 2026 date cell with 'Rows 0', so no Treasury 10-year value for Dec 19-24 could be read from the official page.",
+          "source": 1
+        },
+        {
+          "fact": "BLS lists the December 2026 CPI release for Jan.\n13, 2027 at 08:30 AM and the January 2027 CPI release for Feb.\n11, 2027 at 08:30 AM; both fall after the 2026-12-24 observation date.",
+          "source": 3
+        },
+        {
+          "fact": "The Federal Reserve raised the federal funds target range by 25 basis points to 4.00-4.25 percent at its December 9, 2026 meeting by a 12-0 vote, according to a search-result summary of the Fed's press release; the page itself was not opened, so this is unverified against the primary text.",
+          "source": 4
+        },
+        {
+          "fact": "A secondary news search summary reported the 10-year yield at about 4.84 percent on Dec 16, 2026 and 4.85 percent on Dec 14, and one report put it at 5.01 percent on Dec 8, 2026; these conflict with the FRED 4.98 print for Dec 18 and were not checked against an opened page.",
+          "source": 0
+        },
+        {
+          "fact": "FRED's DGS10 page, updated Dec 21, 2026, shows 4.98 percent for 2026-12-18 and lists the next release date as Dec 22, 2026.",
+          "source": 0
+        },
+        {
+          "fact": "The DGS10 CSV shows 4.99 for 2026-12-17 and 4.98 for 2026-12-18; in the same tail, 2026-12-15 was 4.84 and 2026-12-16 was 4.90.",
+          "source": 2
+        },
+        {
+          "fact": "The Fed's H.15 page, last updated Dec 21, 2026, says the release is posted Monday through Friday at 4:15pm, so the Dec 24 (Thursday) value would normally post the same day, before the Dec 25 holiday.",
+          "source": 5
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against"
+      ],
+      "passes_failed": {
+        "gap": "ValueError: the reply is not valid JSON: Invalid control character at"
+      },
+      "primary_sources": 5,
+      "resolution": {
+        "criteria": "The first published DGS10 value for 2026-12-24 counts; the question asks whether it is above 4.98 percent, so exactly 4.98 does not resolve YES.\nLater revisions do not count.",
+        "current_status": "Latest FRED observation read: 4.98 percent for 2026-12-18, page updated Dec 21, 2026 3:17 PM CST.\nNo 2026-12-21 or later value was visible on the pages read.\nTreasury's December table did not render values when fetched.",
+        "edge_cases": [
+          "Threshold is strict: a print of exactly 4.98 is a tie and does not satisfy 'above 4.98'.",
+          "2026-12-24 is a Thursday before the Friday 2026-12-25 Christmas holiday; if the H.15 release is delayed past the holiday, the first published value may appear after the stated resolution date of 2026-12-25.",
+          "The question says the value is released around 2026-12-25, but FRED publishes H.15 data on the release schedule; a holiday shift could move the first publication date.",
+          "Time zone: DGS10 is a daily date-stamped value, and Treasury/NY Fed quotes are taken at or near 3:30 PM Eastern on each trading day, so the stamp refers to the New York trading day, not UTC."
+        ],
+        "settling_source": "FRED series DGS10 (Federal Reserve Bank of St.\nLouis), https://fred.stlouisfed.org/series/DGS10, whose values come from the Board of Governors H.15 Selected Interest Rates release"
+      },
+      "uncertainties": [
+        "The Dec 21 DGS10 value and any Dec 22 to Dec 24 values were not visible in any opened official page; the Treasury table did not render.",
+        "The FRED 4.98 print for Dec 18 conflicts with secondary reports of about 4.84 on Dec 16 to 18; the cause is unresolved and the official Treasury values could not be read.",
+        "The requested statistics were not computed: no 20-day standard deviation of daily changes, no count of the last 12 monthly windows that ended higher, and no full-history count.\nOnly the rows from the earlier pass were available.",
+        "The Fed press release page for Dec 9 was not opened (the earlier fetch returned HTTP 404 for the Dec 10 URL), so the vote and rate are from a search summary only; the next FOMC meeting date could not be confirmed because the FOMC calendar page was truncated before the 2027 section.",
+        "No consensus forecasts for any rate-moving release before Dec 24 were found on an opened page; no economists' survey was located for the bank's last six meetings.",
+        "No DGS10 values for 2026-12-19 through 2026-12-24 were visible on any opened page; the FRED page only shows the Dec 18 print as latest."
+      ]
+    }
+  },
+  "mode": "live",
+  "model": "haiku",
+  "model_family": "claude",
+  "passes": 5,
+  "provider": "cursor",
+  "researched_at": "2026-12-22T10:06:11+00:00",
+  "researched_by": {
+    "c0199821c3a630aa": "claude-haiku"
+  },
+  "runs": 5,
+  "seconds": {
+    "c0199821c3a630aa": 279.6
+  },
+  "sources": {
+    "c0199821c3a630aa": [
+      {
+        "primary": true,
+        "published": "2026-12-21",
+        "quotes": [
+          "All data are subject to revision.",
+          "2026-12-18: 4.98 | Percent, Not Seasonally Adjusted | Daily",
+          "Next Release Date: Dec 22, 2026",
+          "Updated: Dec 21, 2026 3:17 PM CST",
+          "Next Release Date: Dec 22, 2026."
+        ],
+        "text": "All data are subject to revision.\n2026-12-18: 4.98 | Percent, Not Seasonally Adjusted | Daily\nNext Release Date: Dec 22, 2026\nUpdated: Dec 21, 2026 3:17 PM CST\nNext Release Date: Dec 22, 2026.",
+        "title": "Market Yield on U.S.\nTreasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis (DGS10), FRED",
+        "url": "https://fred.stlouisfed.org/series/DGS10",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "These par yields are derived from indicative, bid-side market price quotations (not actual transactions) obtained by the Federal Reserve Bank of New York at or near 3:30 PM each trading day."
+        ],
+        "text": "These par yields are derived from indicative, bid-side market price quotations (not actual transactions) obtained by the Federal Reserve Bank of New York at or near 3:30 PM each trading day.",
+        "title": "Daily Treasury Par Yield Curve Rates, U.S.\nDepartment of the Treasury (December 2026 view)",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-21",
+        "quotes": [
+          "2026-12-17,4.99",
+          "2026-12-18,4.98",
+          "1962-01-02,4.06",
+          "2026-12-15,4.84"
+        ],
+        "text": "2026-12-17,4.99\n2026-12-18,4.98\n1962-01-02,4.06\n2026-12-15,4.84",
+        "title": "DGS10 full series CSV (observation_date, DGS10), FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "December 2026 | Jan.\n13, 2027 | 08:30 AM",
+          "January 2027 | Feb.\n11, 2027 | 08:30 AM"
+        ],
+        "text": "December 2026 | Jan.\n13, 2027 | 08:30 AM\nJanuary 2027 | Feb.\n11, 2027 | 08:30 AM",
+        "title": "BLS Schedule of CPI News Releases",
+        "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-09",
+        "quotes": [],
+        "text": "",
+        "title": "Federal Reserve press release, December 9, 2026 (FOMC statement)",
+        "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-21",
+        "quotes": [
+          "The release is posted daily Monday through Friday at 4:15pm.",
+          "Release date: December 21, 2026"
+        ],
+        "text": "The release is posted daily Monday through Friday at 4:15pm.\nRelease date: December 21, 2026",
+        "title": "Federal Reserve Board - H.15 - Selected Interest Rates (Daily)",
+        "url": "https://www.federalreserve.gov/releases/h15/",
+        "verified": null
+      }
+    ]
+  }
+}
