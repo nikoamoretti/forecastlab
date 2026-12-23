@@ -1,0 +1,165 @@
+{
+  "note": "Questions borrowed from a prediction market (Polymarket, Manifold or Kalshi) and resolved by it. The market price at selection is a benchmark, not part of our call; our forecasters did not look at it.",
+  "questions": [
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-23T10:20:29.402815+00:00",
+          "method": "market_price_v1",
+          "probability": 0.12
+        },
+        {
+          "created_at": "2026-12-23T12:39:37+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.03,
+          "rationale": "Glean's last priced round was $7.2B on 2025-06-10 (https://www.glean.com/blog/glean-series-f-announcement), well above the $5B line, and the latest NPM price opened was $39.38, up 14.09% on 2026-12-09 (https://www.nasdaqprivatemarket.com/company/glean). Reaching the line would take a sharp markdown within about nine days, with no event in the research that would cause one. The residual risk comes from the unread NPM valuation series and the missing per-share-to-valuation conversion.",
+          "sources": [
+            "https://www.glean.com/blog/glean-series-f-announcement",
+            "https://www.nasdaqprivatemarket.com/company/glean",
+            "https://www.nasdaqprivatemarket.com/data-intelligence/"
+          ]
+        }
+      ],
+      "id": "polymarket-2759175",
+      "market_id": "2759175",
+      "outcome": null,
+      "question": "Will Glean's valuation hit (LOW) $5B by December 31?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if Glean's private market valuation, as measured by the NPM Price reported by Nasdaq Private Market, LLC (NPM) for any date between market creation and December 31, 2026, is equal to or beyond (equal to or above for \u2191 HIGH valuations, equal to or below for \u2193 LOW valuations) the listed amount. Otherwise, this market will resolve to \"No\".\n\nNPM Prices are published for trading days only and are updated once daily at 1:00 PM ET on the following calendar day.\n\nIf NPM has not published relevant data for all business dates in the specified period by 1:00 PM ET on January 1, 2027, this market may remain open until 11:59 PM ET on January 1, 2027. If no further data is released by that time, the market will resolve according to the data available.\n\nIf NPM ceases publishing relevant data prior to the end of the specified period, this market will resolve based on the NPM data published for the period prior to the cessation of coverage, as well as any applicable public market capitalization data following an IPO or direct listing.\n\nIf the company completes an IPO or direct listing before the end of the specified period, this market will consider, in addition to the relevant NPM valuations published between market creation and the IPO or direct listing date, the valuation implied by the official IPO or direct listing price, and the company\u2019s public market capitalization between the IPO or direct listing date and the end of the specified period.\n\nPublic market capitalization will be determined using the highest/lowest official regular-hours trading price published for the company\u2019s primary listed common equity on its primary exchange for any trading day during the specified period, multiplied by the company\u2019s total outstanding common shares at the relevant time.\n\nIf the listed company merges with or acquires another entity and remains the parent company, no change to resolution methodology applies.\n\nIf the listed company is acquired, merges into another entity and is no longer the surviving parent company, or otherwise ceases to exist as an independent entity prior to the end of the period, only NPM valuations and applicable public market capitalizations achieved prior to completion of the transaction will be considered for resolution. No transaction, acquisition, or merger consideration will be considered for resolution.\n\nThe resolution source for this market is NPM data published here: (https://fe.secondmarket.com/companies/company-77127aa8-38b7-4737-b764-a5024345b19b/data). The resolution source for any period following an IPO, direct listing, or relevant corporate action, will be official exchange trading data and publicly reported share counts.\n\nRevisions to previously published NPM data made after their initial release will not be considered, unless made to correct clearly erroneous data.",
+      "resolution_date": "2027-01-02",
+      "resolution_source": "https://polymarket.com/event/will-gleans-valuation-hit-by-december-31-20260701011238536",
+      "topic": "Economy",
+      "volume": 17130.269302,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-23T10:20:29.402815+00:00",
+          "method": "market_price_v1",
+          "probability": 0.56
+        },
+        {
+          "created_at": "2026-12-23T12:39:37+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.11,
+          "rationale": "The bill passed the Senate by unanimous consent on 2026-12-20 and the House 331-0 on 2026-12-21 (https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml, 2026-12-22), so a signature within the 10-day window is the usual path. The remaining risk is presentment slipping past about December 28, a deliberate unsigned enactment as with the July 2026 housing bill (https://www.foxnews.com/politics/trump-takes-unusual-step-lets-bipartisan-housing-bill-become-law-unsigned-amid-save-pressure-campaign, 2026-07-11), or a pocket veto once Congress ends on January 3. No White House statement of intent to sign was found (https://www.washingtonexaminer.com/news/house/4841960/house-ai-chip-smuggling-crackdown-trump/, 2026-12-21).",
+          "sources": [
+            "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+            "https://www.inquirer.com/news/nation-world/house-unanimous-vote-export-control-advanced-computer-chips-nvidia-huang-lutnick-trump-20261221.html",
+            "https://www.law.cornell.edu/constitution-conan/article-1/section-7/clause-2/overview-of-presidential-approval-or-veto-of-bills",
+            "https://www.foxnews.com/politics/trump-takes-unusual-step-lets-bipartisan-housing-bill-become-law-unsigned-amid-save-pressure-campaign",
+            "https://www.washingtonexaminer.com/news/house/4841960/house-ai-chip-smuggling-crackdown-trump/"
+          ]
+        }
+      ],
+      "id": "polymarket-7987148",
+      "market_id": "7987148",
+      "outcome": null,
+      "question": "Will Trump not sign the chip export bill by January 8?",
+      "resolution_criteria": "This market will resolve according to the date (ET) on which Donald Trump signs the Export Controls Modernization Act of 2026 (S. 6088) into law. The bill passed the Senate on December 20, 2026 and the House on December 21, 2026.\n\nIf Trump has not signed S. 6088 into law by January 8, 2027, 11:59 PM ET, this market will resolve to \"Not signed by January 8\". This includes if the bill becomes law without his signature, is vetoed, is pocket vetoed, or is still awaiting action.\n\nOnly Trump's signature on S. 6088 will count. Announcements that he intends to sign it, a public ceremony held on a later date than the signature, and the signing of any other bill will not count.\n\nThe date of the signature governs, not the date it is announced. If the White House has announced a signature but its date is unclear or disputed, the date of approval shown on Congress.gov will be used, and this market may remain open until January 22, 2027, 11:59 PM ET for that date to be published. A signature that has not been publicly confirmed by January 22, 2027, 11:59 PM ET will not count.\n\nThe primary resolution source for this market will be official information from the US federal government, including Congress.gov (https://www.congress.gov/bill/119th-congress/senate-bill/6088) and the White House; however, a consensus of credible reporting may also be used.",
+      "resolution_date": "2027-01-09",
+      "resolution_source": "https://polymarket.com/event/when-will-trump-sign-the-chip-export-bill",
+      "topic": "Politics",
+      "volume": 2584.241674,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-23T10:20:29.402815+00:00",
+          "method": "market_price_v1",
+          "probability": 0.9315
+        },
+        {
+          "created_at": "2026-12-23T12:39:37+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.84,
+          "rationale": "SPCX closed at 150.35 on 2026-12-22, about 3.6% above the line, and showed 152.98 pre-market on December 23 (https://stockanalysis.com/stocks/spcx/, 2026-12-23). Only one full session and a half-day ending 1:00 p.m. on December 24 remain (https://www.nyse.com/trade/hours-calendars), so a close at or below 145 needs an unusually large fall for that span, though this stock has had moves of that size.",
+          "sources": [
+            "https://stockanalysis.com/stocks/spcx/",
+            "https://www.nyse.com/trade/hours-calendars",
+            "https://uk.investing.com/equities/spacex-historical-data"
+          ]
+        }
+      ],
+      "id": "polymarket-7913014",
+      "market_id": "7913014",
+      "outcome": null,
+      "question": "Will SpaceX (SPCX) finish week of December 21 above $145?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if the Close price for SpaceX (SPCX) on the final day of trading of the week specified in the title (normally Friday) is higher than the listed price. Otherwise, this market will resolve to \"No.\"\n\nIf the two specified prices are exactly equal, this market will resolve to \"No\".\n\nClosing prices will be used exactly as published by Pyth, without rounding.\n\nIf SpaceX (SPCX) does not trade at all during the regular session of the final trading day of the week, the market will resolve 50-50.\n\nFor a standard full trading session, the closing price refers to the Pyth \"Close\" value of the 1-minute candle corresponding to the final minute of regular trading hours on the primary exchange. If the relevant session is shortened (for example, due to a market-holiday schedule), the Pyth \"Close\" value of the 1-minute candle corresponding to the final minute of that shortened session will be used.\n\nIf the relevant day has no valid Pyth Close value for the 1-minute candle corresponding to the end of regular trading hours on the primary exchange, the market will use the last valid Pyth price achieved during the regular trading hours of the primary exchange as the effective closing price. If no valid Pyth price exists for that trading day due to a system outage, data failure, or other technical disruption, the official closing price published by the primary exchange on which the listed security trades will be used to determine the closing price for that day.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed security during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth. The target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market will be Pyth, specifically the \"Close\" values for the relevant 1-minute candle for SpaceX (SPCX) available at https://pythdata.app/explore/Equity.US.SPCX%2FUSD.",
+      "resolution_date": "2026-12-25",
+      "resolution_source": "https://polymarket.com/event/spcx-above-on-december-25-2026",
+      "topic": "Economy",
+      "volume": 6722.845,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-23T10:20:29.402815+00:00",
+          "method": "market_price_v1",
+          "probability": 0.615
+        },
+        {
+          "created_at": "2026-12-23T12:39:37+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.41,
+          "rationale": "The newest RCP figure in the research is 37.7 on a 'Wednesday' that is most likely December 16 (https://newsweek.com/every-pollster-showing-donald-trumps-approval-rating-at-a-record-low-12831639), after 38.2 through December 9 (https://newsweek.com/donald-trump-ends-year-record-low-approval-rating-12815638, 2026-12-11). It sits mid-bucket, but the bucket is only 0.5 wide and about nine days of poll turnover can easily move the average out, with recent record-low polls making a slip below 37.5 a real possibility. This fits my earlier call on at least 38.0 on December 18, which resolved no.",
+          "sources": [
+            "https://newsweek.com/every-pollster-showing-donald-trumps-approval-rating-at-a-record-low-12831639",
+            "https://newsweek.com/donald-trump-ends-year-record-low-approval-rating-12815638",
+            "https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating"
+          ]
+        }
+      ],
+      "id": "polymarket-7928724",
+      "market_id": "7928724",
+      "outcome": null,
+      "question": "Will Trump's approval rating be between 37.5 and 37.9 on December 25, 2026?",
+      "resolution_criteria": "This market will resolve according to Donald Trump's approval rating as reported by RealClearPolling at 5:00 PM ET on December 25, 2026.\n\nThis market's resolution source will be RealClearPolling's presidential job approval poll average, https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating, specifically the value in the \"Approve\" column of the \"RCP Average\" row of the table titled \"President Trump Job Approval\" as displayed at 5:00 PM ET on the resolution date. Any updates or revisions to the RCP Average published after this time will not be considered, except for corrections of data integrity issues as described below. Changes in the methodology by which RealClearPolling calculates its average will have no bearing on the resolution of this market.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after the date on which such data is first released to allow for corrections. Data integrity issues refer only to clerical or other similar errors in the underlying data, and do not include cases where RealClearPolling differs from alternative sources.\n\nIf the RCP Average is unavailable at 5:00 PM ET on the resolution date, this market may remain open until the end of the third calendar day (ET) after the resolution date. If the RCP Average has not been updated by then, the most recent RCP Average published prior to 5:00 PM ET on the resolution date will be used.\n\nThe resolution source reports the rating value to only one decimal point (e.g., 42.8%, 33.9%, etc.). Thus, this is the level of precision that will be used when resolving the market.",
+      "resolution_date": "2026-12-26",
+      "resolution_source": "https://polymarket.com/event/trump-approval-rating-on-december-25",
+      "topic": "Politics",
+      "volume": 2510.752183,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-23T10:20:29.402815+00:00",
+          "method": "market_price_v1",
+          "probability": 0.635
+        },
+        {
+          "created_at": "2026-12-23T12:39:37+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.98,
+          "rationale": "The Monday December 21 regular session shows open 154.92 and high 156.76 (https://stockanalysis.com/stocks/SPCX/history/, 2026-12-22), matched by a second table (https://www.financialcontent.com/quote/NQ%3ASPCX/historical). That is about 1.1% above $155, far more than the usual gap between Pyth and exchange prints, although the Pyth 1-minute series itself was not read.",
+          "sources": [
+            "https://stockanalysis.com/stocks/SPCX/history/",
+            "https://www.financialcontent.com/quote/NQ%3ASPCX/historical",
+            "https://app.pyth.com/explore/Equity.US.SPCX%2FUSD"
+          ]
+        }
+      ],
+      "id": "polymarket-7966848",
+      "market_id": "7966848",
+      "outcome": null,
+      "question": "Will SpaceX (SPCX) hit (HIGH) $155 Week of December 21 2026?",
+      "resolution_criteria": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of December 21 2026, any 1-minute candle for SpaceX (SPCX) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the SpaceX (SPCX) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.SPCX%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.SPCX%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
+      "resolution_date": "2026-12-25",
+      "resolution_source": "https://polymarket.com/event/will-spcx-hit-week-of-december-21-2026",
+      "topic": "Economy",
+      "volume": 6314.49631,
+      "volume_floor": 2500
+    }
+  ],
+  "schema": "market_questions_v1",
+  "selection": "polymarket_selection_v12+manifold_selection_v6+kalshi_selection_v4",
+  "skipped": [
+    {
+      "id": "polymarket-7912636",
+      "reason": "no research"
+    }
+  ]
+}
