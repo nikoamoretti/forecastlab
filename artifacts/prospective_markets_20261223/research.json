@@ -1,0 +1,1002 @@
+{
+  "cost_usd": {
+    "polymarket-2759175": 0.2567,
+    "polymarket-7912636": 0.4214,
+    "polymarket-7913014": 0.2823,
+    "polymarket-7928724": 1.5369,
+    "polymarket-7966848": 0.1907,
+    "polymarket-7987148": 0.3068
+  },
+  "failed": {
+    "polymarket-7912636": "ValueError: only 1 usable sources"
+  },
+  "findings": {
+    "polymarket-2759175": {
+      "against": "The evidence most against YES (NPM at or below $5B on some date through 2026-12-31) is the last priced primary round: Glean's Series F of $150M at a $7.2B valuation was announced on 2025-06-10, roughly six months before the question window, and the NPM Price methodology says it draws on primary financing rounds.\nGlean's own release is the only primary-source valuation in the set.\nA $7.2B primary mark sits about 44% above the $5B line, and NPM's stated inputs give that round weight in the daily estimate.\nThird-party secondary estimates reported in search snippets, which I could not open, put Glean near $5.9B on 2026-11-21 and $6.3B on 2026-10-31; those are above the line too.\nThe only NPM per-share print I could open is $39.38 on 2026-12-09, but without a share count it cannot be converted to a dollar valuation.",
+      "base_rate": "No count could be made.\nI could not open the NPM price history (the resolution source returned 403, and the company page gates history behind sign-up), so I have no series of past NPM values to count how often a move of this size or a threshold crossing happened in a comparable window.\nOnly two dated NPM points are known: $39.38 on 2026-12-09 and the Series F round on 2025-06-10 at $7.2B.\nThe NPM price is quoted per share and the share count needed to convert it to a valuation was not found, so the price cannot be checked against the $5B line directly.\nThird-party trackers (DefiLlama, Forge, S",
+      "different_now": "The only NPM print I could open is $39.38 per share as of 2026-12-09.\nNo share count was found, so it cannot be converted to a dollar valuation to compare with the $5B line.\nSearch snippets I could not open or quote report an NPM print of $39.59 as of 2026-11-16, DefiLlama's estimated valuation of $5.93B as of 2026-11-21, TrueUp's secondary valuation of $6.3B as of 2026-10-31, and a third-party NPM figure of $52.89 per share as of 2026-05-21.\nIf those snippets are accurate, the secondary series fell through 2026 from May to November, toward the $5B line, but the per-share and valuation series ",
+      "facts": [
+        {
+          "fact": "The NPM company page for Glean shows a price per share of $39.38, up 14.09%, updated December 09, 2026.\nThe page title reads $39.18, which conflicts with the body figure.",
+          "source": 0
+        },
+        {
+          "fact": "Glean's last priced round was a $150M Series F at a $7.2B valuation, announced June 10, 2025.",
+          "source": 1
+        },
+        {
+          "fact": "The NPM resolution data page (fe.secondmarket.com, Glean data) returned HTTP 403 when opened, so its current values and publication schedule could not be read.",
+          "source": 2
+        },
+        {
+          "fact": "Nasdaq Private Market's Glean company page shows an NPM price of $39.38 per share as of 2026-12-09 (the page header reads $39.18, a conflict within the page).",
+          "source": 0
+        },
+        {
+          "fact": "Glean's Series F of $150M was announced on 2025-06-10 at a $7.2B valuation, its most recent priced round found.",
+          "source": 1
+        },
+        {
+          "fact": "The Series F valuation of $7.2B on 2025-06-10 is reported as having grown from $2.2B since early 2024.",
+          "source": 3
+        },
+        {
+          "fact": "The NPM data page named as the resolution source returned HTTP 403 when opened, so no NPM price history or valuation series could be read from it.",
+          "source": 2
+        },
+        {
+          "fact": "Nasdaq Private Market's Glean page gives an NPM price of $39.38 per share as of 2026-12-09; the page header reads $39.18, a conflict within the page.",
+          "source": 0
+        },
+        {
+          "fact": "Glean's $150M Series F was announced on 2025-06-10 at a $7.2B valuation, its most recent priced primary round found.",
+          "source": 1
+        },
+        {
+          "fact": "Glean announced $150M in Series F funding at a $7.2B valuation on 2025-06-10, the last priced primary round found in the sources.",
+          "source": 1
+        },
+        {
+          "fact": "As of the NPM data-intelligence page, the NPM Price is a proprietary daily estimate updated once per business day.\nIts listed inputs include primary financing rounds, executed secondary trades, bid and ask activity, 409A valuations, and mutual fund marks.",
+          "source": 4
+        },
+        {
+          "fact": "The NPM company page shows a Glean price per share of $39.38 (+14.09%), updated Dec 09, 2026; its title reads $39.18, a conflict within the page.",
+          "source": 0
+        },
+        {
+          "fact": "The NPM company page's funding history valuation and price-per-share cells are masked as \"XXXXX\", and the page directs users to sign up for valuation details, so no dollar valuation is visible on the free page.",
+          "source": 0
+        },
+        {
+          "fact": "The NPM company page also shows an undated Highest Bid of $260.80, Lowest Offer of $188.50 and Last Trade of $234.00, which cannot be reconciled with the $39.38 per-share NPM print on the same page.",
+          "source": 0
+        },
+        {
+          "fact": "The NPM funding history on the company page lists a Series F of $150M dated Jun 10, 2025, the most recent priced round shown.",
+          "source": 0
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 3,
+      "resolution": {
+        "criteria": "YES if the NPM Price for Glean, for any date from market creation through Dec 31, 2026, is at or below $5B (LOW).\nNPM Prices are published for trading days only, once daily at 1:00 PM ET on the following calendar day.\nRevisions count only to correct clearly erroneous data.\nPost-IPO public market cap applies if an IPO occurs; none found.",
+        "current_status": "Latest NPM price I could open: $39.38 per share as of December 09, 2026 (NPM company page, opened Dec 23, 2026).\nThe resolution data page itself was not readable (HTTP 403).\nThe rules page does not state a valuation in dollars; converting per-share price to the $5B threshold is not stated in what I could read.",
+        "edge_cases": [
+          "The NPM data page returned 403, so the official daily series and its dates could not be verified; the company page's Dec 9 print is the latest I could open.",
+          "The NPM company page title ($39.18) and body ($39.38) disagree for the same price; which figure NPM publishes as the official print is unresolved.",
+          "NPM prices are per share, while the question is phrased in valuation terms; the rules I could read give no per-share-to-valuation conversion.",
+          "Publication lag: prints are released the next calendar day at 1:00 PM ET, so a value dated Dec 31 may not appear until Jan 1, 2027; the market may stay open to 11:59 PM ET Jan 1, 2027."
+        ],
+        "settling_source": "Nasdaq Private Market (NPM) Glean data page: https://fe.secondmarket.com/companies/company-77127aa8-38b7-4737-b764-a5024345b19b/data"
+      },
+      "uncertainties": [
+        "The NPM resolution data page (fe.secondmarket.com) returned HTTP 403 and the NPM company page gates price history behind sign-up, so the official daily series and its dates could not be read.",
+        "The NPM company page title ($39.18) and body ($39.38) conflict; which figure is the official print is unresolved.",
+        "No Glean share count was found, so the per-share price cannot be converted to a valuation and checked against $5B.",
+        "The DefiLlama and TrueUp pages returned HTTP 403, so their valuation figures ($5.93B as of 2026-11-21; $6.3B as of 2026-10-31) are unverified search snippets only.",
+        "The $39.59 print for 2026-11-16 and the $52.89 print for 2026-05-21 come from search snippets, not opened pages; the quote for the NPM page was returned by a subagent's fetch, not read directly by me.",
+        "The NPM resolution data page (fe.secondmarket.com) returned HTTP 403, so the official daily series and any dates at or below $5B could not be checked."
+      ]
+    },
+    "polymarket-7913014": {
+      "against": "Strongest evidence for NO: BNP Paribas Exane initiated SpaceX at Underperform with a $100 target on a Wednesday in December 2026 (TIKR, updated Dec 15, 2026).\nThat target is about 31% below the 145 threshold, and it is the most recent bearish rating in the sources I opened.\nSecond, the settling candle is the 1:00 p.m.\nET print on Thursday, Dec 24, 2026 (NYSE calendar), a shortened session, so the close is set earlier in the day and the 4:00 p.m.\nmove that lifted SPCX from 144.76 to 154.00 across the week is not captured.\nThird, the last official close found, 150.35 on Dec 22, 2026, is only about 3.6% above 145, so a modest decline would settle the market at NO.\nExact equality at 145.00 also resolves NO.",
+      "base_rate": "Reference class: SPCX's own closes since listing, using only the window I could open (23 Nov to 22 Dec 2026, Investing.com table).\nWeekly closes on the last trading day of each week: 27 Nov $133.59 (below 145), 4 Dec $132.01 (below), 11 Dec $144.76 (below, by $0.24), 18 Dec $154.00 (above): 1 of 4 above $145.\nDaily closes: 7 of 21 trading days above $145 (all 7 from 14 Dec to 22 Dec).\nPeriod covered: 23 Nov to 22 Dec 2026, about one month, so the sample is small.\nI did not open the June to November 2026 price history, so the counts cover only the post-lockup-era window.\nCaveats: a 21/12 close ",
+      "different_now": "",
+      "facts": [
+        {
+          "fact": "Pyth's SPCX feed is labelled Equity.US.SPCX/USD and describes itself as a live SPCX price updated in real time on Pyth Network; the page's data-coverage section lists coverage as 24/5 with time zone America/New_York.",
+          "source": 0
+        },
+        {
+          "fact": "The Pyth page's regular-session row (9:30 AM-4:00 PM) is described as Mon-Fri opening and closing auctions on the primary listing exchange; the page has no labelled 'Close' field, and its last price was 151.80 at 05:21:52 UTC-5 with no date shown.",
+          "source": 0
+        },
+        {
+          "fact": "SPCX's most recent official close on StockAnalysis was 150.35 USD at Dec 22, 2026, 4:00 PM EST, down 1.42 (-0.94%); the page was last checked Dec 23, 2026, and showed a pre-market price of 152.98 for Dec 23 at 5:19 AM EST, which is not a close.",
+          "source": 1
+        },
+        {
+          "fact": "SPCX's IPO date on Nasdaq is Jun 12, 2026.",
+          "source": 1
+        },
+        {
+          "fact": "NYSE schedules an early close at 1:00 p.m.\nET on Thursday, December 24, 2026, and is closed on Friday, December 25, 2026 (Christmas Day); this came from search-result snippets, not a page I opened, so no quote is given.",
+          "source": 2
+        },
+        {
+          "fact": "SpaceX (SPCX) was expected to begin trading on the Nasdaq on June 12, 2026, per the Nasdaq Trader notice of June 8, 2026.",
+          "source": 3
+        },
+        {
+          "fact": "SPCX closed at $135.13 on Tuesday, December 8, 2026, up 5.40%.",
+          "source": 5
+        },
+        {
+          "fact": "Daily closes on the Investing.com table (23 Nov to 22 Dec 2026) include 14/12 $146.95, 15/12 $149.25, 16/12 $147.21, 17/12 $152.41, 18/12 $154.00, 21/12 $151.77, 22/12 $150.35; 11/12 $144.76 and 04/12 $132.01 are below $145.",
+          "source": 4
+        },
+        {
+          "fact": "BNP Paribas Exane initiated coverage of SpaceX with an Underperform rating and a $100 price target on a Wednesday in December 2026; the TIKR page was last updated Dec 15, 2026, and the stated weekday implies Dec 9.",
+          "source": 6
+        },
+        {
+          "fact": "The NYSE calendar sets the Thursday, December 24, 2026 session to close at 1:00 p.m.\nET, so the settling 1-minute candle is at about 1:00 p.m.\nET rather than 4:00 p.m.",
+          "source": 2
+        },
+        {
+          "fact": "NYSE says each market closes early at 1:00 p.m.\nET (1:15 p.m.\nfor eligible options) on Thursday, December 24, 2026, so the settling session for the Dec 21 week ends at 1:00 p.m.\nET on Dec 24.",
+          "source": 2
+        },
+        {
+          "fact": "The NYSE holiday table's 2026 Christmas row is internally ambiguous: it lists Friday, December 25 and also a column reading Friday, December 24 (Christmas Day observed); the page's footnote confirms a 1:00 p.m.\nearly close on Thursday, December 24, so a Dec 24 session is expected to trade.",
+          "source": 2
+        },
+        {
+          "fact": "BNP Paribas initiated SpaceX (NASDAQ:SPCX) at Underperform with a $100 price target; the Finviz article is dated December 9, 2026, 9:39 AM, and compares the target with the December 7 close of $128.20.",
+          "source": 7
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "against",
+        "gap"
+      ],
+      "passes_failed": {
+        "inside": "ValueError: only 0 usable facts"
+      },
+      "primary_sources": 3,
+      "resolution": {
+        "criteria": "YES if the Pyth 1-minute Close for the final minute of regular trading hours on the final trading day of the week of Dec 21 is strictly above 145; NO if equal or below.\nNo trade in that session = 50-50.\nPrices are unrounded and split-adjusted.",
+        "current_status": "Last official close found: 150.35 USD, Dec 22, 2026 4:00 PM EST (StockAnalysis, last checked Dec 23, 2026).\nPyth's own last shown price: 151.80, time 05:21:52 UTC-5, date not shown.\nThe Pyth page does not show a dated close value.",
+        "edge_cases": [
+          "Final trading day is likely Thursday Dec 24, 2026, not Friday: NYSE closes Dec 25 for Christmas, and the early close is 1:00 p.m.\nET on Dec 24, so the 'final minute' is the shortened session's last minute (about 1:00 p.m.\nET), not 4:00 p.m.",
+          "The question's resolution date is Dec 25, 2026, which is a market holiday; resolution relies on the Dec 24 candle.",
+          "Pyth's SPCX feed is 24/5 (with overnight and pre/post sessions, and a weekend void from Fri 8:00 PM to Sun 8:00 PM ET), so the 1-minute candle must be the regular-session one at the shortened close, not a pre- or post-market print.",
+          "Exact ties count as No: a Close of exactly 145.00 resolves No."
+        ],
+        "settling_source": "Pyth Network, 'Close' values of the 1-minute candle for SPCX/USD at https://pythdata.app/explore/Equity.US.SPCX%2FUSD (redirects to https://app.pyth.com/explore/Equity.US.SPCX%2FUSD)"
+      },
+      "uncertainties": [
+        "The BNP initiation date is inferred from the word 'Wednesday' and the page's Dec 15 update, not from a dated publication; the TIKR page shows no publication date.",
+        "The Piper Sandler Barchart article returned an empty page (HTTP 202), so no fetched text supports its price target.",
+        "No source opened here gives a SPCX price for Dec 23, 2026 or later; the latest close is Dec 22 and could move before the Dec 24 settlement.",
+        "The NYSE page does not show a publication date, and the Dec 25 holiday was confirmed only through search snippets, not a page I could quote cleanly.",
+        "Pyth's 1-minute Close at about 1:00 p.m.\nET on Dec 24 is not verified; the fallback rule (last valid Pyth price during regular hours) could change which print is used if the candle is missing.",
+        "No source opened in this pass gives an SPCX price for Dec 23, 2026 or later; the latest official close remains Dec 22 (150.35 per the earlier pass), and the Dec 24 1:00 p.m.\nET print is unverified."
+      ]
+    },
+    "polymarket-7928724": {
+      "against": "The outcome that looks less likely is a Dec 25 RCP Approve value of 37.5 to 37.9.\nThe only RCP readings I found are 38.1 and 38.2 in early December, both above the bucket and both slightly higher than the reading a week earlier.\nThe Newsweek item (undated, not opened) says the net improved from -21.7 to -21.4.\nThat is a small upward move, not a slide toward 37.9 or lower.\nBallotpedia's 37% second-term low (reported Dec 8, not opened) is a floor that the bucket would sit just above.\nThis search found no RCP reading dated after about Dec 11.\nIt found no sign that the average dropped 0.3 to 0.7 points in the following two weeks.\nIn the holiday weeks, fewer polls come in, and that tends to leave the average where it was.\nStaying at 38.0 or above is therefore the path with the most support, but it rests on stale secondary figures.",
+      "base_rate": "I could not do a primary-data count.\nThe RCP page was blocked (403), and I did not find the daily RCP history.\nThe few data points I found: the RCP average was about 43.4% at the end of 2025 and was reported as roughly 38% in November and early December 2026.\nBallotpedia gives 37% as the second-term low.\nThe window of 37.5 to 37.9 is 0.5 points wide.\nIt lies 0.3 to 0.7 points below the last known reading of 38.2, and the reading is 2 weeks old.\nA proper base rate needs the RCP daily series.\nThat series would give how often the average moved down by 0.3 to 0.7 points, or landed in a given 0.5-p",
+      "different_now": "The average has slid from about 41% in August and early September 2026 to about 38% in late November and December.\nIt sits just above the bucket, in a window that Newsweek described as a second-term low.\nTwo secondary readings in early December, 38.1 and 38.2, were nearly flat.\nA drift of 0.3 to 0.7 points down by Dec 25 would put the average in the bucket, but I have no evidence either way.\nThe holiday period usually has few new polls, so the RCP average tends to move little.\nPolls that drop out of the window and new releases can still shift it by a few tenths.\nI found no scheduled event (pol",
+      "facts": [
+        {
+          "fact": "The RCP page returned HTTP 403 Forbidden to an automated fetch on 2026-12-23, so the live RCP Average could not be read directly.",
+          "source": 0
+        },
+        {
+          "fact": "Per a web-search summary (the article was not opened), Newsweek reported an RCP average of 38.2% approve and 58.6% disapprove, covering polls from Oct 28 to Dec 9, 2026.\nThat is a secondary, early-December figure and falls outside the 37.5-37.9 bucket.",
+          "source": 1
+        },
+        {
+          "fact": "The same search summary mentioned an undated Newsweek item putting the RCP average at 38.1% approve and 59.5% disapprove.\nNo RCP reading later than early December was found.",
+          "source": 1
+        },
+        {
+          "fact": "The RCP average covering surveys from Oct 28 to Dec 9, 2026 was 38.2% approve and 58.6% disapprove, which Newsweek described as a low for his second term.\nThe article's publication date was inferred as about Dec 11, 2026.",
+          "source": 1
+        },
+        {
+          "fact": "Ballotpedia reported on 2026-12-08 that Trump ended November 2026 with an average approval of about 38%, and said the second-term low was 37%.\nI could not open this page, so the claim comes from a search summary.",
+          "source": 2
+        },
+        {
+          "fact": "The RCP page returned HTTP 403 when fetched, so the live Approve value for Dec 23 could not be read directly.",
+          "source": 0
+        },
+        {
+          "fact": "A web-search summary of a Newsweek item, which I did not open, gave an RCP average of 38.1% approve and 59.5% disapprove, a net of -21.4.\nThat was reported as slightly better than the -21.7 net of one week earlier.\nThe item is undated but appears to be from early December 2026.",
+          "source": 3
+        },
+        {
+          "fact": "The Newsweek item reported by a search summary (not opened, published around Dec 11) gave an RCP average of 38.2% approve and 58.6% disapprove, covering polls from Oct 28 to Dec 9, 2026.\nThis is the only reading I found from the RCP series in December.\nIt is 0.3 to 0.7 points above the 37.5-37.9 bucket.",
+          "source": 1
+        },
+        {
+          "fact": "The RCP page could not be read directly (HTTP 403 in the earlier pass).\nMy two searches found no RCP reading dated after about Dec 11, 2026, and no other reporting from the last 7 days on the average.",
+          "source": 0
+        },
+        {
+          "fact": "A search summary of this Newsweek item (page not opened, undated, probably early December 2026) put the RCP average at 38.1% approve and 59.5% disapprove, a net of -21.4.\nThe week before it was -21.7.\nIts approval figure is slightly higher than the week before.",
+          "source": 3
+        },
+        {
+          "fact": "A Newsweek article, undated but written after the Dec 2\u20139 polls, reports that RealClearPolitics's average on 'Wednesday' had Trump at 37.7% approve and 60.1% disapprove (net -22.4).\nThe Wednesday is probably Dec 17 (it could be Dec 10 or Dec 24, but the article is already published, so not Dec 24).\nThis falls inside the 37.5\u201337.9 bucket.\nThe article calls the source 'RealClearPolitics' and gives no date range, so its match to the RCP page in the rules is likely but not confirmed.",
+          "source": 4
+        },
+        {
+          "fact": "The same article cites these recent polls: Marquette (Dec 2\u20139) 32% approve; Emerson (Dec 6\u20137) 35%; AP-NORC (Dec 4\u20137) 30%; TIPP (Nov 23\u201325) 37%.\nAll are well below the earlier 38.2% average and fit a drift down from 38.2.",
+          "source": 4
+        },
+        {
+          "fact": "The article also gives earlier RCP readings: 43.4% approve on Jan 1, 38.2% approve on Oct 3 (net -22), and 39.1% approve on Election Day.",
+          "source": 4
+        },
+        {
+          "fact": "The RCP page itself returned HTTP 403 to automated fetches, so the live Dec 23 value was not read directly.",
+          "source": 0
+        },
+        {
+          "fact": "The RealClearPolling approval page, which settles the question, returned HTTP 403 to an automated fetch on 2026-12-23, so the live RCP Average could not be read.",
+          "source": 0
+        },
+        {
+          "fact": "Ballotpedia's own polling index (not RCP) put Trump's average approval at 38% at the end of November 2026, with 37% as the second-term low, last seen on Oct.\n22, 2026.",
+          "source": 2
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap",
+        "primary"
+      ],
+      "primary_sources": 0,
+      "resolution": {
+        "criteria": "The 'Approve' value in the 'RCP Average' row of the 'President Trump Job Approval' table, as displayed at 5:00 PM ET on Dec 25, 2026, reported to one decimal.\nThe bucket is 37.5 to 37.9.",
+        "current_status": "Not read directly (403 error).\nThe last secondary figure is about 38.2% approve (Newsweek, polls Oct 28 to Dec 9, 2026), so the Dec 23 value is unverified.",
+        "edge_cases": [
+          "Only the display at 5:00 PM ET on Dec 25 counts.\nLater updates or revisions are ignored, except corrections for clerical or erroneous-data errors.",
+          "If erroneous data appears, the market may stay open until the end of the third calendar day (ET) after the data is first released.",
+          "If the RCP Average is unavailable at 5:00 PM ET, the market may stay open to the end of the third calendar day after Dec 25.\nIf there is still no update, the latest average published before 5:00 PM ET on Dec 25 is used.",
+          "RCP shows one decimal only, so 37.5 and 37.9 are included in the bucket.\n37.4 and 38.0 are outside it.\nNo finer precision is used."
+        ],
+        "settling_source": "RealClearPolling presidential job approval page, https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating"
+      },
+      "tally": {
+        "cumulative": false,
+        "earlier_at": "2026-12-09T00:00 UTC",
+        "earlier_value": 38.2,
+        "read_at": "2026-12-23T00:00 UTC",
+        "source_url": "https://newsweek.com/every-pollster-showing-donald-trumps-approval-rating-at-a-record-low-12831639",
+        "unit": "RCP Average approve %, secondary report ",
+        "value": 37.7
+      },
+      "uncertainties": [
+        "I have no RCP reading after about Dec 11, so the Dec 23 value is unknown.",
+        "The 38.1 and 38.2 figures come from search summaries, not from pages I opened.\nTheir dates are inferred.",
+        "I found no daily RCP history, so I cannot say how often the average moves 0.3 to 0.7 points in two days.",
+        "I did not check which polls will enter or leave the RCP window by Dec 25.",
+        "I did not find the checklist items on race ratings, model forecasts, the generic ballot or special elections, since this is an approval question, not a race.",
+        "The live RCP value on Dec 23 and Dec 25 was not read.\nThe page returned a 403, and every figure found is a secondary report from early December."
+      ],
+      "warnings": [
+        "only 0 primary source(s) with quotes (need 2): rely on the facts less than on official data"
+      ]
+    },
+    "polymarket-7966848": {
+      "against": "The strongest case for No rests on the verification gap rather than on price data.\nThe only Dec 21 high above $155 (156.76) comes from stockanalysis.com, not from the Pyth 1-minute series that resolves the question, so the Yes trigger is unconfirmed.\nThe Pyth page I could open shows 151.80 with no capture date, so it cannot establish where the stock stood on Dec 22 or 23.\nThe exchange calendar confirms only about 2.5 to 3 usable sessions after Dec 21 (Dec 22, Dec 23, and a short Dec 24), which leaves little room for a late move to 155.\nI could not open a Piper Sandler article, so its cut to a $140 target is not verified here and is not cited as evidence.",
+      "base_rate": "No primary archive of SPCX resolution data was opened: the Pyth 1-minute candles could not be read, so every high below is a daily high from stockanalysis.com (S&P Global data), not the resolution series.\nReference class used: SPCX's own Monday-to-Friday weeks in the 50 daily rows I could read (Oct 13 to Dec 22, 2026).\nI counted 9 complete weeks, measuring each week's highest daily high against the prior Friday's close.\nWeeks whose high reached at least +0% over the prior close: 9 of 9.\nAt least +5%: 8 of 9 (the exception was the week of Oct 26, at +2.6%).\nAt least +10%: 3 of 9 (weeks of Oct 1",
+      "different_now": "The window already includes Monday Dec 21, a regular session whose daily high of 156.76 is above $155 on the secondary daily-data source, so if the Pyth 1-minute High series confirms any candle at or above 155.00 between 9:30 and 16:00 ET that day, the question resolves Yes regardless of the later sessions.\nTuesday Dec 22 peaked at 152.60, below the threshold.\nRemaining regular sessions are Wed Dec 23 and possibly Thu Dec 24 (early-close status not checked on an exchange page); Dec 25 is the Christmas holiday and no trading is expected.\nThe Dec 21 check is the decisive item: the daily high is ",
+      "facts": [
+        {
+          "fact": "The Pyth explore page for Equity.US.SPCX/USD describes the feed as delivering a live SPCX price, updated in real time on Pyth Network.",
+          "source": 0
+        },
+        {
+          "fact": "The Pyth SPCX page lists regular trading hours as 9:30 AM to 4:00 PM, Monday to Friday, and says the regular-session feed produces no new prices when the market is closed.",
+          "source": 0
+        },
+        {
+          "fact": "The Pyth SPCX page showed a price of 151.80 (24h change -0.54%, status 'Stable'), but the page gives no capture time for that price; the page's own metadata says Hermes metadata was 'checked 2026-11-11'.",
+          "source": 0
+        },
+        {
+          "fact": "On 2026-06-26 Cryptowisser reported that Pyth had made $SPCH and $SSPC feeds live on Pyth Pro; that article covers those leveraged ETF-type tickers, not Equity.US.SPCX/USD.",
+          "source": 1
+        },
+        {
+          "fact": "The Pyth SPCX page does not show 1-minute High/Low candle data; its chart controls offer 5m, Candles/Line, and ranges 1H, 1D, 1W, 1M, 3M, 1Y.",
+          "source": 0
+        },
+        {
+          "fact": "SPCX closed at $135.13 on Tuesday, December 8, 2026, the final day of the main lock-up; the restriction lifted after that close.",
+          "source": 3
+        },
+        {
+          "fact": "On Wednesday, December 9, 2026, the first session in which locked-up shares could be sold, SPCX traded 130.78 to 139.34 and closed at 137.98.",
+          "source": 2
+        },
+        {
+          "fact": "On Friday, December 18, 2026, SPCX had a daily high of 156.97, a low of 148.48 and a close of 154.00 (daily data, not 1-minute Pyth candles).",
+          "source": 2
+        },
+        {
+          "fact": "On Monday, December 21, 2026, SPCX had a daily high of 156.76, a low of 150.83 and a close of 151.77 (daily data, not 1-minute Pyth candles).",
+          "source": 2
+        },
+        {
+          "fact": "On Tuesday, December 22, 2026, SPCX had a daily high of 152.60, a low of 146.95 and a close of 150.35; the page was last updated Dec 22, 2026.",
+          "source": 2
+        },
+        {
+          "fact": "The stockanalysis.com daily row for Monday, Dec 21, 2026 (regular session) shows open 154.92, high 156.76, low 150.83, close 151.77.\nThe high is above the $155 threshold, but this is a consolidated daily high, not a Pyth 1-minute candle.",
+          "source": 2
+        },
+        {
+          "fact": "The stockanalysis.com daily row for Tuesday, Dec 22, 2026 shows open 151.10, high 152.60, low 146.95, close 150.35.\nIts high is below $155.",
+          "source": 2
+        },
+        {
+          "fact": "The stockanalysis.com history page was last updated Dec 22, 2026 and has no row for Dec 23, 2026, so Dec 23 and Dec 24 are not verified.",
+          "source": 2
+        },
+        {
+          "fact": "The Pyth explore page I could open shows a price of 151.80 with a 24h change of -0.54% and a clock of 05:28:50 UTC-5.\nIt has no High/Low figures and no date for the chart, so it cannot be tied to Dec 21, 22 or 23.",
+          "source": 5
+        },
+        {
+          "fact": "The NYSE calendar sets an early close at 1:00 p.m.\nET on Thursday, December 24, 2026, so the Dec 24 regular session is about 3.5 hours shorter than the usual 9:30 AM to 4:00 PM ET window.",
+          "source": 6
+        },
+        {
+          "fact": "The NYSE calendar lists Christmas Day as Friday, December 25, 2026 in its holiday table, but the page gives no sentence stating the hours for Dec 25 and carries no publication date.",
+          "source": 6
+        },
+        {
+          "fact": "As of 5:29 AM EST on Dec 23, 2026 (before that day's open), the financialcontent SPCX quote page showed a last trade at 150.35, matching the Dec 22 close in the daily table.",
+          "source": 7
+        },
+        {
+          "fact": "On Monday Dec 21, 2026 the financialcontent daily table shows SPCX high 156.76, low 150.83, close 151.77; Tuesday Dec 22 shows high 152.60, low 146.95, close 150.35; no Dec 23 row exists yet.",
+          "source": 7
+        },
+        {
+          "fact": "SPCX closed at $154.00 on Friday Dec 18, 2026, with a daily range of 148.48 to 156.97 (daily data, not Pyth 1-minute candles).",
+          "source": 8
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 3,
+      "resolution": {
+        "criteria": "YES if any 1-minute candle's High (at or above $155) or Low (at or below the listed price) occurs during regular trading hours (9:30 AM-4:00 PM ET) in the week of Dec 21, 2026; pre-market and after-hours do not count; prices used as published by Pyth without rounding; split-adjusted.",
+        "current_status": "Latest value I could open: Price 151.80, 24h change -0.54%, status 'Stable' on the Pyth page; the page shows no capture date, so this is undated and may not be current as of 2026-12-23.\nNo official 2026-12-22 or 2026-12-23 print was verified.\nBybit's SPCX page timed out and was not read.",
+        "edge_cases": [
+          "Week of Dec 21 2026 ends Friday Dec 25, which is the Christmas holiday, when US equity markets are normally closed; the effective window is Mon Dec 21 to Wed/Thu Dec 23-24 (check exchange calendar; Dec 24 may be a shortened session).",
+          "All times are US Eastern; a candle at 9:30-16:00 ET only; a 16:00 close candle and 9:29 pre-market candles are ambiguous at the boundaries.",
+          "'Equal to or beyond' is inclusive: a High of exactly 155.00 or a Low of exactly the listed price counts as Yes.",
+          "Pyth prints a 1-minute candle's High/Low from its own feed; these can differ from the consolidated exchange high/low, and the page's 1-minute High/Low view was not visible in the page text I opened."
+        ],
+        "settling_source": "Pyth Network SPCX/USD 1-minute High/Low candles at https://pythdata.app/explore/Equity.US.SPCX%2FUSD (redirects to https://app.pyth.com/explore/Equity.US.SPCX%2FUSD); fallback is the primary exchange's official daily high/low if Pyth data is unavaila"
+      },
+      "uncertainties": [
+        "The Pyth 1-minute High series for Dec 21, 2026 was not read; the 156.76 high is from stockanalysis.com (S&P Global data) and Pyth's own feed could print a lower high, so the Yes condition is unverified.",
+        "Pyth candle timestamps: the t= parameter for Dec 21 regular hours (for example 1797861600, 10:00 ET) was not converted or opened on a page that shows candle data.",
+        "The exchange calendar for Dec 24 (early close or full session) and Dec 25 (closed) was not checked on a primary exchange page.",
+        "No Dec 23 or Dec 24 price data was found, so those sessions are unknown.",
+        "The Pyth price of 151.80 has no capture date, so it cannot be used as a current quote.",
+        "The Pyth 1-minute High series for Dec 21, 2026 was not read, so whether any regular-session candle reached 155.00 is unverified."
+      ]
+    },
+    "polymarket-7987148": {
+      "against": "Evidence for 'not signed by January 8': the administration has favored chip sales to China, with the H200 licenses approved on Dec 20, 2025 (Bloomberg Law), so a bill tightening export controls and raising penalties may not be a priority for the President.\nNeither the AP report of Dec 21, 2026 nor the Al Jazeera report of the same day records any Trump or White House statement of intent to sign.\nThe one comparable 2026 case, the housing bill, became law unsigned on July 11, 2026 after the 10-day clock (excluding Sundays) ran from presentment, so a similar unsigned outcome is a documented path.\nBecause the clock runs from presentment, a delayed transmittal could push any deadline past January 8, 2027.\nThe Congress.gov record was not readable, so no presentment date is confirmed.",
+      "base_rate": "No count was completed.\nThe reference class (bills passed by both chambers in the 119th Congress, and their time from passage to signature, veto, or becoming law without signature) was not compiled from Congress.gov or the White House signing notices, because Congress.gov was blocked.\nThe only comparable 2026 case I opened is the housing bill: passed in late June, presented after a late-June transmittal, and became law unsigned on July 11, 2026 after 10 days.\nThe Trump signing notices found in search (e.g.\nJune 10, 2026 immigration bill, signed the day after House passage) are leads with no op",
+      "different_now": "The bill is already at the stage where the 10-day clock (Sundays excepted) runs once it is presented, and the clock is set by when Congress presents it, not by passage.\nMy own count, not a sourced figure: if it were presented on Dec 22, the 10 days, excluding Sundays, would end around Jan 2, 2027, inside the Jan 8 window.\nPresentment could be delayed, which would push the deadline past Jan 8.\nThe 119th Congress ends when the new Congress convenes on Jan 3, 2027 (per the AP report), so the usual pocket-veto question at the end of a session is live, though a pocket veto is unlikely while Congres",
+      "facts": [
+        {
+          "fact": "The Senate passed S.\n6088 without amendment by unanimous consent on December 20, 2026 (one outlet dates it to December 19).",
+          "source": 1
+        },
+        {
+          "fact": "The House passed the bill 331-0 on Monday, December 21, 2026, and it was reported as going to the President for signature.\nThe article does not name S.\n6088; that link comes from search results only.",
+          "source": 2
+        },
+        {
+          "fact": "Congress.gov could not be opened (HTTP 403), so the bill's official latest action, presentment date and any signature entry could not be verified as of 2026-12-23.",
+          "source": 0
+        },
+        {
+          "fact": "The Senate passed S.\n6088 without amendment by unanimous consent on Dec.\n19, 2026, per TechTarget; the question says Dec.\n20, so the two dates conflict.",
+          "source": 3
+        },
+        {
+          "fact": "The House passed S.\n6088 by 331-0 on Dec.\n21, 2026 and sent it to President Trump, per TechTarget's article dated Dec.\n21, 2026.",
+          "source": 3
+        },
+        {
+          "fact": "Under the Constitution the President has 10 days, Sundays excepted, after presentment to sign or veto a bill; the clock runs from presentment, not from passage.",
+          "source": 5
+        },
+        {
+          "fact": "In July 2026 the 21st Century ROAD to Housing Act became law without Trump's signature: he declined to sign it, and it became law after the 10-day window (Sundays excluded) following the House's late-June transmittal to the White House.",
+          "source": 4
+        },
+        {
+          "fact": "The Congress.gov page for S.\n6088 returned HTTP 403 to the fetch tool, so its latest action, presentment date and sponsor could not be read.",
+          "source": 0
+        },
+        {
+          "fact": "The House passed the bill 331-0 on Monday, December 21, 2026, on the final day lawmakers were expected to be in session before the new Congress, which is controlled by Democrats, begins on January 3, 2027.",
+          "source": 6
+        },
+        {
+          "fact": "As of the Washington Examiner's December 21, 2026 report (4:49pm ET), the bill had been sent to Trump's desk for signature; the article reports no White House confirmation that he will sign it.",
+          "source": 7
+        },
+        {
+          "fact": "The Congress.gov all-actions page for S.6088 returned HTTP 403, so the presentment date, any signature entry and the latest action could not be verified as of 2026-12-23.",
+          "source": 8
+        },
+        {
+          "fact": "On Monday, December 21, 2026, the House passed the bill 331-0, and AP reported that it now goes to Trump to be signed into law; the article reports no statement from Trump or the White House on whether he will sign.",
+          "source": 2
+        },
+        {
+          "fact": "On July 11, 2026, the 21st Century ROAD to Housing bill became law without Trump's signature after he declined to sign it; Fox reported the 10-day clock, excluding Sundays.",
+          "source": 4
+        },
+        {
+          "fact": "On December 20, 2025, Bloomberg Law reported the Trump administration moving to approve licenses for Nvidia to ship H200 chips to China, a year before this bill's passage.",
+          "source": 10
+        },
+        {
+          "fact": "On December 21, 2026, Al Jazeera reported the bill came amid a widening congressional investigation into the administration's handling of chip exports.",
+          "source": 9
+        },
+        {
+          "fact": "The Congress.gov all-actions page for S.6088 could not be opened (HTTP 403), so the presentment date and any signature entry remain unverified as of 2026-12-23.",
+          "source": 8
+        },
+        {
+          "fact": "The official bill status record for S.6088, last updated 2026-12-22 11:58 UTC, shows the Senate passed the bill without amendment by unanimous consent on 2026-12-20, which resolves the Dec 19 vs Dec 20 conflict in favor of Dec 20.",
+          "source": 11
+        },
+        {
+          "fact": "The same record shows the House passed S.6088 on 2026-12-21 by 331-0 (Roll no.\n382), with the vote at 16:34 ET, and the latest recorded action is a 2026-12-21 motion to reconsider laid on the table.",
+          "source": 11
+        },
+        {
+          "fact": "As of the 2026-12-22 11:58 UTC update, the record contains no presentment-to-President, enrollment, or signature action for S.6088, so no presentment date is confirmed by any official record I could read.",
+          "source": 11
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 2,
+      "resolution": {
+        "criteria": "Resolves to the date (ET) on which Trump signs S.\n6088 into law.\n'Not signed by January 8' if not signed by Jan 8, 2027 11:59 PM ET, including becoming law without signature, veto, pocket veto, or still awaiting action.\nOnly his signature on S.\n6088 counts; announcements, later ceremonies and other bills do not.\nIf the signature date is unclear, the approval date on Congress.gov is used, with the market open to Jan 22, 2027 11:59 PM ET for it to be published.",
+        "current_status": "As of 2026-12-23: passed Senate by unanimous consent on 2026-12-20 without amendment (per Neoteo, 2026-12-20); passed House 331-0 on 2026-12-21 and reported as sent to the President (AP via Inquirer, 2026-12-21).\nNo signature found in reporting; Congress.gov status not verified.",
+        "edge_cases": [
+          "Senate passage date conflicts across sources: December 20 (most) vs December 19 (one outlet); Congress.gov action date should govern.",
+          "Date of signature is ET-based and governed by the signature date, not the announcement or a later public ceremony.",
+          "If the White House announces a signing whose date is unclear, the Congress.gov approval date is used, and resolution may wait until Jan 22, 2027 for it to be published.",
+          "A signature not publicly confirmed by Jan 22, 2027 11:59 PM ET does not count."
+        ],
+        "settling_source": "Congress.gov, https://www.congress.gov/bill/119th-congress/senate-bill/6088 (the signature date on the bill's action record, with the White House as a secondary source; a consensus of credible reporting may be used).\nNot opened: HTTP 403 for the agen"
+      },
+      "uncertainties": [
+        "Whether and when the enrolled bill was presented to Trump; no source I could open shows a presentment date.",
+        "Congress.gov could not be opened (HTTP 403), so the official latest action and any signature entry are unverified.",
+        "Senate passage date conflicts across sources (Dec 19 vs Dec 20); the question uses Dec 20.",
+        "Whether the White House has said Trump will sign; the sources I opened say only that the bill goes to his desk.",
+        "Search snippets (not opened pages) mention a plan to sign before the holiday recess; I could not confirm this from a fetched source.",
+        "Congress.gov (S.6088 all actions) returned HTTP 403, so the presentment date, latest action and any signature entry are unverified."
+      ]
+    }
+  },
+  "mode": "live",
+  "model": "haiku",
+  "model_family": "claude",
+  "passes": 5,
+  "provider": "cursor",
+  "researched_at": "2026-12-23T10:29:57+00:00",
+  "researched_by": {
+    "polymarket-2759175": "claude-haiku",
+    "polymarket-7913014": "claude-haiku",
+    "polymarket-7928724": "claude-sonnet",
+    "polymarket-7966848": "claude-haiku",
+    "polymarket-7987148": "claude-haiku"
+  },
+  "runs": 28,
+  "seconds": {
+    "polymarket-2759175": 154.6,
+    "polymarket-7912636": 50.5,
+    "polymarket-7913014": 243.3,
+    "polymarket-7928724": 143.4,
+    "polymarket-7966848": 296.4,
+    "polymarket-7987148": 205.3
+  },
+  "sources": {
+    "polymarket-2759175": [
+      {
+        "primary": true,
+        "published": "2026-12-09",
+        "quotes": [
+          "Nasdaq Private Market estimates that Glean price per share was $39.38 as of December 09, 2026.",
+          "Access the PPS, Valuation details, and a wealth of other data by signing up."
+        ],
+        "text": "Nasdaq Private Market estimates that Glean price per share was $39.38 as of December 09, 2026.\nAccess the PPS, Valuation details, and a wealth of other data by signing up.",
+        "title": "Glean Stock: NPM Price (Nasdaq Private Market)",
+        "url": "https://www.nasdaqprivatemarket.com/company/glean",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2025-06-10",
+        "quotes": [
+          "$150M in Series F funding at a $7.2B valuation",
+          "Today, Glean announces $150M in Series F funding at a $7.2B valuation"
+        ],
+        "text": "$150M in Series F funding at a $7.2B valuation\nToday, Glean announces $150M in Series F funding at a $7.2B valuation",
+        "title": "Glean raises $150M Series F at $7.2B valuation",
+        "url": "https://www.glean.com/blog/glean-series-f-announcement",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Nasdaq Private Market (NPM) Glean data page, the resolution source",
+        "url": "https://fe.secondmarket.com/companies/company-77127aa8-38b7-4737-b764-a5024345b19b/data",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2025-06-10",
+        "quotes": [
+          "Since early 2024, Glean has raised $610 million and grown its valuation from $2.2 billion to $7.2 billion."
+        ],
+        "text": "Since early 2024, Glean has raised $610 million and grown its valuation from $2.2 billion to $7.2 billion.",
+        "title": "Enterprise AI startup Glean lands a $7.2B valuation",
+        "url": "https://techcrunch.com/2025/06/10/enterprise-ai-startup-glean-lands-a-7-2b-valuation",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "The NPM Price is updated once per business day, with prices published at the same time each day to ensure consistency."
+        ],
+        "text": "The NPM Price is updated once per business day, with prices published at the same time each day to ensure consistency.",
+        "title": "Nasdaq Private Market, Data & Intelligence",
+        "url": "https://www.nasdaqprivatemarket.com/data-intelligence/",
+        "verified": null
+      }
+    ],
+    "polymarket-7913014": [
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "The SPACE EXPLORATION TECHNOLOGY CORP / US DOLLAR (Equity.US.SPCX/USD) price feed delivers a live SPCX price, updated in real time on Pyth Network.",
+          "Regular session: \"Mon-Fri.\nOpening and closing auctions on the primary listing exchange.\nTypically the deepest liquidity and tightest spreads of the day.\"",
+          "delivers a live SPCX price, updated in real time on Pyth Network"
+        ],
+        "text": "The SPACE EXPLORATION TECHNOLOGY CORP / US DOLLAR (Equity.US.SPCX/USD) price feed delivers a live SPCX price, updated in real time on Pyth Network.\nRegular session: \"Mon-Fri.\nOpening and closing auctions on the primary listing exchange.\nTypically the deepest liquidity and tightest spreads of the day.\"\ndelivers a live SPCX price, updated in real time on Pyth Network",
+        "title": "Pyth Network price feed page: SPACE EXPLORATION TECHNOLOGY CORP / US DOLLAR (Equity.US.SPCX/USD).\nReached via pythdata.app, which redirects here.",
+        "url": "https://app.pyth.com/explore/Equity.US.SPCX%2FUSD",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-23",
+        "quotes": [
+          "At close: Dec 22, 2026, 4:00 PM EST",
+          "IPO Date Jun 12, 2026"
+        ],
+        "text": "At close: Dec 22, 2026, 4:00 PM EST\nIPO Date Jun 12, 2026",
+        "title": "Space Exploration Technologies Corp.\n(SPCX) quote page, StockAnalysis",
+        "url": "https://stockanalysis.com/stocks/spcx/",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Each market will close early at 1:00 p.m.\n(1:15 p.m.\nfor eligible options) on Thursday, December 24, 2026.",
+          "Christmas Day | Friday, December 257 | Friday, December 248 (Christmas Day observed) | Monday, December 25 |"
+        ],
+        "text": "Each market will close early at 1:00 p.m.\n(1:15 p.m.\nfor eligible options) on Thursday, December 24, 2026.\nChristmas Day | Friday, December 257 | Friday, December 248 (Christmas Day observed) | Monday, December 25 |",
+        "title": "NYSE Holidays & Trading Hours calendar",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-06-08",
+        "quotes": [
+          "expects to begin publicly trading on June 12, 2026",
+          "under the ticker symbol SPCX"
+        ],
+        "text": "expects to begin publicly trading on June 12, 2026\nunder the ticker symbol SPCX",
+        "title": "Nasdaq Trader Data Technical News 2026-8",
+        "url": "https://nasdaqtrader.com/TraderNews.aspx?id=DTN2026-8",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "SpaceX (SPCX) historical data, Investing.com",
+        "url": "https://uk.investing.com/equities/spacex-historical-data",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-09",
+        "quotes": [
+          "SpaceX ([NASDAQ:SPCX] | [SPCX Price Prediction]) closed at $135.13 on Tuesday, December 8, 2026, up $6.93, or 5.40%, on 79.7 million shares."
+        ],
+        "text": "SpaceX ([NASDAQ:SPCX] | [SPCX Price Prediction]) closed at $135.13 on Tuesday, December 8, 2026, up $6.93, or 5.40%, on 79.7 million shares.",
+        "title": "SpaceX Stock Rallied Into Its Lockup Expiration, Just Like It Did in August",
+        "url": "https://247wallst.com/investing/2026/12/09/spacex-stock-rallied-into-its-lockup-expiration-just-like-it-did-in-august/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [
+          "BNP Paribas Exane initiated coverage of SpaceX with an Underperform rating and a $100 price target",
+          "BNP Paribas Exane initiated coverage of SpaceX on Wednesday"
+        ],
+        "text": "BNP Paribas Exane initiated coverage of SpaceX with an Underperform rating and a $100 price target\nBNP Paribas Exane initiated coverage of SpaceX on Wednesday",
+        "title": "BNP Paribas Exane sees 28% downside in SpaceX, and it's mostly about Starlink (TIKR)",
+        "url": "https://www.tikr.com/blog/bnp-paribas-exane-spacex-underperform-starlink",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-09",
+        "quotes": [
+          "By Fiona Craig | December 09, 2026, 9:39 AM"
+        ],
+        "text": "By Fiona Craig | December 09, 2026, 9:39 AM",
+        "title": "BNP Paribas initiates SpaceX coverage with Underperform rating and $100 price target",
+        "url": "https://finviz.com/news/431818/bnp-paribas-initiates-spacex-coverage-with-underperform-rating-and-100-price-target",
+        "verified": null
+      }
+    ],
+    "polymarket-7928724": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "RealClearPolling: President Trump Job Approval (resolution source)",
+        "url": "https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-11",
+        "quotes": [
+          "covering surveys conducted between October 28 and December 9, showed 38.2 percent approving and 58.6 percent disapproving"
+        ],
+        "text": "covering surveys conducted between October 28 and December 9, showed 38.2 percent approving and 58.6 percent disapproving",
+        "title": "Newsweek: Donald Trump ends year at record low approval rating",
+        "url": "https://newsweek.com/donald-trump-ends-year-record-low-approval-rating-12815638",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-08",
+        "quotes": [
+          "At the end of November, approval polling averages showed President Donald Trump (R) at 38% approval.",
+          "The lowest average approval rating of his second term was 37%, last seen on Oct.\n22, 2026."
+        ],
+        "text": "At the end of November, approval polling averages showed President Donald Trump (R) at 38% approval.\nThe lowest average approval rating of his second term was 37%, last seen on Oct.\n22, 2026.",
+        "title": "Trump ended November with a 38% average approval rating (Ballotpedia News)",
+        "url": "https://news.ballotpedia.org/2026/12/08/trump-ended-november-with-a-38-average-approval-rating/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Newsweek: Trump's approval rating, 4 weeks after the midterm loss",
+        "url": "https://newsweek.com/trumps-approval-rating-changed-4-weeks-historic-midterm-loss-12783991",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [
+          "But as of Wednesday, his polling had again fallen to -22.4 points, 37.7 percent approving, and 60.1 percent disapproving."
+        ],
+        "text": "But as of Wednesday, his polling had again fallen to -22.4 points, 37.7 percent approving, and 60.1 percent disapproving.",
+        "title": "Every pollster showing Donald Trump's approval rating at a record low (Newsweek)",
+        "url": "https://newsweek.com/every-pollster-showing-donald-trumps-approval-rating-at-a-record-low-12831639",
+        "verified": null
+      }
+    ],
+    "polymarket-7966848": [
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "The SPACE EXPLORATION TECHNOLOGY CORP / US DOLLAR (Equity.US.SPCX/USD) price feed delivers a live SPCX price, updated in real time on Pyth Network.",
+          "Regular (RTH) 9:30 AM-4:00 PM Mon-Fri",
+          "when the market is closed the regular-session feed produces no new prices."
+        ],
+        "text": "The SPACE EXPLORATION TECHNOLOGY CORP / US DOLLAR (Equity.US.SPCX/USD) price feed delivers a live SPCX price, updated in real time on Pyth Network.\nRegular (RTH) 9:30 AM-4:00 PM Mon-Fri\nwhen the market is closed the regular-session feed produces no new prices.",
+        "title": "Pyth Network explore page: Equity.US.SPCX/USD (SPACE EXPLORATION TECHNOLOGY CORP / US DOLLAR), reached via pythdata.app redirect",
+        "url": "https://app.pyth.com/explore/Equity.US.SPCX%2FUSD",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-06-26",
+        "quotes": [
+          "On Thursday, the Pyth Network announced via X that $SPCH and $SSPC price feeds are now live on Pyth Pro."
+        ],
+        "text": "On Thursday, the Pyth Network announced via X that $SPCH and $SSPC price feeds are now live on Pyth Pro.",
+        "title": "Cryptowisser: $SPCH and $SSPC price feeds are now live on Pyth Network",
+        "url": "https://www.cryptowisser.com/news/spch-and-sspc-price-feeds-are-now-live-on-pyth-network/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-22",
+        "quotes": [
+          "Historical price data is provided by S&P Global Market Intelligence.",
+          "Dec 18, 2026 | 151.58 | 156.97 | 148.48 | 154.00",
+          "| Dec 21, 2026 | 154.92 | 156.76 | 150.83 | 151.77 |",
+          "| Dec 22, 2026 | 151.10 | 152.60 | 146.95 | 150.35 |",
+          "Last updated: Dec 22, 2026"
+        ],
+        "text": "Historical price data is provided by S&P Global Market Intelligence.\nDec 18, 2026 | 151.58 | 156.97 | 148.48 | 154.00\n| Dec 21, 2026 | 154.92 | 156.76 | 150.83 | 151.77 |\n| Dec 22, 2026 | 151.10 | 152.60 | 146.95 | 150.35 |\nLast updated: Dec 22, 2026",
+        "title": "Space Exploration Technologies Corp.\n(SPCX) Historical Data",
+        "url": "https://stockanalysis.com/stocks/SPCX/history/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-09",
+        "quotes": [
+          "SpaceX (NASDAQ:SPCX) closed at $135.13 on Tuesday, December 8, 2026, up $6.93, or 5.40%, on 79.7 million shares.",
+          "The restriction lifts after Tuesday\u2019s close, so Wednesday, December 9, is the first session in which those shares can be sold."
+        ],
+        "text": "SpaceX (NASDAQ:SPCX) closed at $135.13 on Tuesday, December 8, 2026, up $6.93, or 5.40%, on 79.7 million shares.\nThe restriction lifts after Tuesday\u2019s close, so Wednesday, December 9, is the first session in which those shares can be sold.",
+        "title": "SpaceX Stock Rallied Into Its Lockup Expiration, Just Like It Did in August",
+        "url": "https://247wallst.com/investing/2026/12/09/spacex-stock-rallied-into-its-lockup-expiration-just-like-it-did-in-august/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "Pyth Data Explorer: SpaceX (SPCX), the resolution source (not opened; no quotes)",
+        "url": "https://pythdata.app/explore/Equity.US.SPCX%2FUSD",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "151.80151.80",
+          "-0.54%",
+          "05:28:50 UTC-5"
+        ],
+        "text": "151.80151.80\n-0.54%\n05:28:50 UTC-5",
+        "title": "Pyth Network explore page, Equity.US.SPCX/USD (reached via pythdata.app redirect)",
+        "url": "https://app.pyth.com/explore/Equity.US.SPCX%2FUSD?t=1797861600",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "Each market will close early at 1:00 p.m.\n(1:15 p.m.\nfor eligible options) on Thursday, December 24, 2026."
+        ],
+        "text": "Each market will close early at 1:00 p.m.\n(1:15 p.m.\nfor eligible options) on Thursday, December 24, 2026.",
+        "title": "NYSE Holidays & Trading Hours (2026 calendar)",
+        "url": "https://www.nyse.com/trade/hours-calendars",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [
+          "NASDAQ \u00b7 Last Trade: Dec 23rd, 5:29 AM EST."
+        ],
+        "text": "NASDAQ \u00b7 Last Trade: Dec 23rd, 5:29 AM EST.",
+        "title": "Space Exploration Technologies Corp.\n- Class A Common Stock (SPCX) historical prices, financialcontent",
+        "url": "https://www.financialcontent.com/quote/NQ%3ASPCX/historical",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-21",
+        "quotes": [
+          "SpaceX (SPCX) closed at $154.00 on Friday, December 18, 2026, a change of +$1.59 (+1.04%), trailing QQQ (Nasdaq-100 ETF), which rose +1.57%."
+        ],
+        "text": "SpaceX (SPCX) closed at $154.00 on Friday, December 18, 2026, a change of +$1.59 (+1.04%), trailing QQQ (Nasdaq-100 ETF), which rose +1.57%.",
+        "title": "SpaceX Stock (SPCX) Rises 1.0% to $154.00 (Dec 18), heygotrade",
+        "url": "https://www.heygotrade.com/en/news/spacex-spcx-stock-news-december-21-2026/",
+        "verified": null
+      }
+    ],
+    "polymarket-7987148": [
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "S.6088 - 119th Congress (Congress.gov)",
+        "url": "https://www.congress.gov/bill/119th-congress/senate-bill/6088",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-20",
+        "quotes": [
+          "passed S.\n6088 without amendment by unanimous consent on December 20, 2026",
+          "the House was expected to consider the bill on December 21"
+        ],
+        "text": "passed S.\n6088 without amendment by unanimous consent on December 20, 2026\nthe House was expected to consider the bill on December 21",
+        "title": "Senate passes S.\n6088 on chip export controls",
+        "url": "https://www.neoteo.com/en/senate-passes-s-6088-on-chip-export-controls",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-21",
+        "quotes": [
+          "The 331-0 passage of the legislation came on the final day that House lawmakers are expected to be in session",
+          "now goes to President Donald Trump to be signed into law."
+        ],
+        "text": "The 331-0 passage of the legislation came on the final day that House lawmakers are expected to be in session\nnow goes to President Donald Trump to be signed into law.",
+        "title": "House passes bill to tighten AI export controls in aftermath of Nvidia hearings (AP)",
+        "url": "https://www.inquirer.com/news/nation-world/house-unanimous-vote-export-control-advanced-computer-chips-nvidia-huang-lutnick-trump-20261221.html",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-21",
+        "quotes": [
+          "The Senate passed the measure without amendment by unanimous consent Dec.\n19."
+        ],
+        "text": "The Senate passed the measure without amendment by unanimous consent Dec.\n19.",
+        "title": "Senate passes sweeping expansion of AI chip export controls (TechTarget)",
+        "url": "https://www.techtarget.com/news/senate-passes-sweeping-expansion-of-ai-chip-export-controls/886481/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-07-11",
+        "quotes": [
+          "A bipartisan housing bill became law Saturday at midnight after President Donald Trump declined to sign it",
+          "The president ultimately chose neither option, allowing the measure to become law without his signature.",
+          "Under the U.S.\nConstitution, Trump had 10 days, not including Sundays, to sign or veto the housing measure"
+        ],
+        "text": "A bipartisan housing bill became law Saturday at midnight after President Donald Trump declined to sign it\nThe president ultimately chose neither option, allowing the measure to become law without his signature.\nUnder the U.S.\nConstitution, Trump had 10 days, not including Sundays, to sign or veto the housing measure",
+        "title": "Trump takes unusual step, lets bipartisan housing bill become law unsigned amid SAVE pressure campaign (Fox News)",
+        "url": "https://www.foxnews.com/politics/trump-takes-unusual-step-lets-bipartisan-housing-bill-become-law-unsigned-amid-save-pressure-campaign",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "If the President does not sign a bill within ten days of presentment while Congress is in session"
+        ],
+        "text": "If the President does not sign a bill within ten days of presentment while Congress is in session",
+        "title": "Overview of Presidential Approval or Veto of Bills (Cornell Law School, Constitution Annotated)",
+        "url": "https://www.law.cornell.edu/constitution-conan/article-1/section-7/clause-2/overview-of-presidential-approval-or-veto-of-bills",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-21",
+        "quotes": [
+          "The 331-0 passage of the legislation came on the final day that House lawmakers are expected to be in session before a new Congress controlled by Democrats begins on Jan.\n3."
+        ],
+        "text": "The 331-0 passage of the legislation came on the final day that House lawmakers are expected to be in session before a new Congress controlled by Democrats begins on Jan.\n3.",
+        "title": "Congress AI export controls votes (AP via Spectrum News)",
+        "url": "https://spectrumlocalnews.com/us/snplus/politics/2026/12/21/congress-ai-export-controls-votes",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-21",
+        "quotes": [
+          "The House passed a sweeping crackdown on advanced artificial intelligence chip exports Monday",
+          "It now heads to Trump's desk for signature."
+        ],
+        "text": "The House passed a sweeping crackdown on advanced artificial intelligence chip exports Monday\nIt now heads to Trump's desk for signature.",
+        "title": "House sends crackdown on AI chip smuggling to Trump's desk",
+        "url": "https://www.washingtonexaminer.com/news/house/4841960/house-ai-chip-smuggling-crackdown-trump/",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "",
+        "title": "S.6088 all actions, Congress.gov (not opened: HTTP 403)",
+        "url": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2026-12-21",
+        "quotes": [
+          "comes amid a widening congressional investigation into President Donald Trump's administration's handling of exports."
+        ],
+        "text": "comes amid a widening congressional investigation into President Donald Trump's administration's handling of exports.",
+        "title": "US Senate passes chip export controls amid Nvidia scandal (Al Jazeera)",
+        "url": "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2025-12-20",
+        "quotes": [
+          "the Trump administration moves to approve licenses for Nvidia Corp.\nto ship its H200 processor to China"
+        ],
+        "text": "the Trump administration moves to approve licenses for Nvidia Corp.\nto ship its H200 processor to China",
+        "title": "Congress Revisits Export Curbs After Trump's H200 Approval (Bloomberg Law, paywalled)",
+        "url": "https://news.bgov.com/tech-and-telecom-law/congress-revisits-export-curbs-in-wake-of-trumps-h200-approval",
+        "verified": null
+      },
+      {
+        "primary": true,
+        "published": "2026-12-22",
+        "quotes": [
+          "Passed Senate: Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent.",
+          "Passed House: On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 331 - 0 (Roll no.\n382).",
+          "Message on Senate action sent to the House."
+        ],
+        "text": "Passed Senate: Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent.\nPassed House: On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 331 - 0 (Roll no.\n382).\nMessage on Senate action sent to the House.",
+        "title": "GovInfo bulk bill status XML for S.6088 (119th Congress)",
+        "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+        "verified": null
+      }
+    ]
+  }
+}
