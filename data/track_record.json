@@ -8,55 +8,55 @@
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20404259939041242,
+      "brier": 0.2044585339829507,
       "coin_flip_brier": 0.25,
       "forecasts": 614,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-23",
       "method": "combined_median_v1",
-      "resolved": 422,
-      "right": 289,
-      "toss_ups": 10,
-      "wrong": 123
+      "resolved": 425,
+      "right": 290,
+      "toss_ups": 11,
+      "wrong": 124
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.2021117505995204,
+      "brier": 0.2029264285714286,
       "coin_flip_brier": 0.25,
       "forecasts": 609,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-23",
       "method": "claude_code_forecaster_v1",
-      "resolved": 417,
-      "right": 280,
+      "resolved": 420,
+      "right": 281,
       "toss_ups": 14,
-      "wrong": 123
+      "wrong": 125
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
-      "brier": 0.15718611111111114,
+      "brier": 0.15969459459459462,
       "coin_flip_brier": 0.25,
       "forecasts": 162,
       "label": "Claude, second look",
       "last_forecast_on": "2026-12-23",
       "method": "claude_second_look_v1",
-      "resolved": 36,
+      "resolved": 37,
       "right": 26,
-      "toss_ups": 2,
+      "toss_ups": 3,
       "wrong": 8
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.16622292146398127,
+      "brier": 0.16817557872558284,
       "coin_flip_brier": 0.25,
       "forecasts": 329,
       "label": "Learned model",
       "last_forecast_on": "2026-12-23",
       "method": "learned_model_v1",
-      "resolved": 160,
-      "right": 118,
+      "resolved": 163,
+      "right": 119,
       "toss_ups": 0,
-      "wrong": 42
+      "wrong": 44
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -216,29 +216,29 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.19644962642729807,
+      "brier": 0.19717512964938388,
       "coin_flip_brier": 0.25,
       "forecasts": 384,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-23",
       "method": "claude_calibrated_v1",
-      "resolved": 208,
-      "right": 154,
+      "resolved": 211,
+      "right": 155,
       "toss_ups": 0,
-      "wrong": 54
+      "wrong": 56
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16852777881619938,
+      "brier": 0.16951718209876543,
       "coin_flip_brier": 0.25,
       "forecasts": 466,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-23",
       "method": "market_price_v1",
-      "resolved": 321,
-      "right": 240,
+      "resolved": 324,
+      "right": 242,
       "toss_ups": 0,
-      "wrong": 81
+      "wrong": 82
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
@@ -394,6 +394,192 @@
     "reviews": 9
   },
   "questions": [
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "claude": 0.36,
+        "market": 0.61,
+        "members": 1,
+        "method": "claude_second_look_call_v1",
+        "probability": 0.5
+      },
+      "detail": "This is a market about core inflation (excluding food and energy) over the 1-month period ending November 2026, seasonally adjusted, as reported by the Bureau of Economic Analysis.\n\nThis market will resolve to the percentage change in the Personal Consumption Expenditures Price Index excluding food and energy (Core PCE) over the 1-month period ending in November 2026 according to the monthly Bureau of Economic Analysis (BEA) report.\n\nThe resolution source for this market will be the BEA Personal Income and Outlays report for November 2026 (https://www.bea.gov/data/personal-consumption-expenditures-price-index), currently scheduled to be released on December 23, 2026, at 8:30 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly BEA Personal Income and Outlays news release, which reports core inflation (all items less food and energy) over 1-month periods to only one decimal point (e.g., 0.2%). Thus, this is the level of precision that will be used when resolving the market. For the avoidance of doubt, this market resolves on the core PCE figure \u2014 the PCE price index excluding food and energy \u2014 not the headline all-items (total) PCE price index figure.\n\nIf the BEA does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next Personal Income and Outlays report (https://www.bea.gov/news/schedule). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.36,
+          "rationale": "Core PCE ran 0.3% in October and in September (https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026), and the Cleveland Fed row for November shows about 0.25 (https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting, updated 2026-12-11, column mapping inferred). November core CPI was 0.2% with an unrounded value near 0.245 (https://investinglive.com/news/us-november-core-cpi-vs-0-2-expected/, 2026-12-10). A 0.25 estimate sits on the rounding line, so 0.2 and 0.3 are close, with 0.3 slightly favoured given the 2023-2026 base rate of 30% for 0.2 and none in 2026.",
+          "sources": [
+            "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+            "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+            "https://investinglive.com/news/us-november-core-cpi-vs-0-2-expected/",
+            "https://fred.stlouisfed.org/data/PCEPILFE.txt"
+          ]
+        },
+        {
+          "made_at": "2026-12-14T12:48:15.621149+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.5,
+          "rationale": "Core CPI printed 0.2 (unrounded ~0.245) and Cleveland Fed row shows ~0.25 right on the rounding line; but core PCE ran 0.3 in Sep/Oct and 0 of 10 months in 2026 were 0.2, so near a coin flip below market."
+        },
+        {
+          "as_of": "2026-12-14",
+          "claude": 0.36,
+          "claude_weight": -0.179408,
+          "intercept": 0.006036,
+          "market": 0.61,
+          "method": "learned_model_v1",
+          "probability": 0.649054,
+          "results": 356,
+          "slope": 0.950948
+        },
+        {
+          "as_of": "2026-12-14",
+          "intercept": 0.171675,
+          "method": "claude_calibrated_v1",
+          "probability": 0.449074,
+          "raw": 0.36,
+          "results": 388,
+          "slope": 0.65365
+        },
+        {
+          "made_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.61
+        }
+      ],
+      "id": "polymarket-7359595",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-23",
+      "scored": true,
+      "source": "prospective_markets_20261214",
+      "source_url": "https://polymarket.com/event/core-pce-mom-november-2026",
+      "status": "resolved",
+      "title": "Will Core PCE MoM be 0.2% in November?",
+      "topic": "Economy",
+      "verdict": "toss_up"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.42
+      },
+      "detail": "This is a market about percentage change in the Personal Consumption Expenditures Price Index excluding food and energy (Core PCE) over the 12-month period ending November 2026, seasonally adjusted, as reported by the Bureau of Economic Analysis.\n\nThis market will resolve to the percentage change in the Personal Consumption Expenditures Price Index excluding food and energy (Core PCE) over the 12-month period ending in November 2026 according to the monthly Bureau of Economic Analysis (BEA) report.\n\nThe resolution source for this market will be the BEA Personal Income and Outlays report for November 2026 (https://www.bea.gov/data/personal-consumption-expenditures-price-index), currently scheduled to be released on December 23, 2026, at 8:30 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly BEA Personal Income and Outlays news release, which reports core inflation (all items less food and energy) over 12-month periods to only one decimal point (e.g., 3.7%). Thus, this is the level of precision that will be used when resolving the market. For the avoidance of doubt, this market resolves on the core PCE figure \u2014 the PCE price index excluding food and energy \u2014 not the headline all-items (total) PCE price index figure.\n\nIf the BEA does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next Personal Income and Outlays report (https://www.bea.gov/news/schedule). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.42,
+          "rationale": "October core PCE was 3.3% year over year (https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026). The Cleveland Fed page updated 2026-12-11 shows 3.36 for November, 0.01 above the 3.35 rounding line (https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting), while snippets give 3.32 and 3.38, and the column mapping is inferred. A monthly core near 0.25 leaves the year-over-year print between 3.3 and 3.4, so I stay below even odds and keep it coherent with my 36% on a 0.2% monthly print.",
+          "sources": [
+            "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+            "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
+            "https://fred.stlouisfed.org/series/PCEPILFE"
+          ]
+        },
+        {
+          "as_of": "2026-12-14",
+          "claude": 0.42,
+          "claude_weight": -0.179408,
+          "intercept": 0.006036,
+          "market": 0.345,
+          "method": "learned_model_v1",
+          "probability": 0.340579,
+          "results": 356,
+          "slope": 0.950948
+        },
+        {
+          "as_of": "2026-12-14",
+          "intercept": 0.171675,
+          "method": "claude_calibrated_v1",
+          "probability": 0.490175,
+          "raw": 0.42,
+          "results": 388,
+          "slope": 0.65365
+        },
+        {
+          "made_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.345
+        }
+      ],
+      "id": "polymarket-7359670",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-23",
+      "scored": true,
+      "source": "prospective_markets_20261214",
+      "source_url": "https://polymarket.com/event/core-pce-yoy-november-2026",
+      "status": "resolved",
+      "title": "Will Core PCE YoY be 3.4% in November?",
+      "topic": "Economy",
+      "verdict": "wrong"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.55
+      },
+      "detail": "This market will resolve according to Canada\u2019s gross domestic product growth rate over the one-month period ending October 2026 (Real GDP monthly change, %), as reported by Statistics Canada\u2019s (StatCan) \u201cGross domestic product by industry\u201d release for October 2026, scheduled for release on December 23, 2026.\n\nThe GDP release and relevant statistics are expected to be made available here: https://www150.statcan.gc.ca/n1/dai-quo/ind1-eng.htm\n\nIf the specified release is not published, this market will resolve based on the first published figure for the specified month\u2019s GDP growth rate compared to the prior month. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports GDP growth rates compared to the prior month to only one decimal point (e.g. 0.8%). Thus, this is the level of precision that will be used when resolving the market.\n\nNote: data from the initial release of the referenced GDP report is what will be used to resolve this market. Data may be revised during the following month or as a part of the next estimate's publication, however any revisions to GDP report data made after the initial release will not be considered for this market's resolution. For the full release schedule, see: https://www150.statcan.gc.ca/n1/dai-quo/cal1-eng.htm?sk=3569.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-17T12:41:04+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.55,
+          "rationale": "StatCan's advance estimate for October real GDP is +0.2% (https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130b-eng.htm, 2026-11-30), sitting at the lower edge of the 0.2-0.3 band, and October real manufacturing sales rose 1.1% (https://www.advisor.ca/economy/manufacturing-sales-hit-record-high-in-october/, 2026-12-14), a mild upside signal. The September advance was cut from -0.1% to -0.3% (https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.htm, 2026-10-30), so a 0.1-point miss either way is plausible; 0.2 or 0.3 captures the central outcomes, and 0.1 or lower and 0.4 or higher are the tails.",
+          "sources": [
+            "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130b-eng.htm",
+            "https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.htm",
+            "https://www.advisor.ca/economy/manufacturing-sales-hit-record-high-in-october/"
+          ]
+        },
+        {
+          "as_of": "2026-12-17",
+          "claude": 0.55,
+          "claude_weight": -0.28304,
+          "intercept": -0.003581,
+          "market": 0.505,
+          "method": "learned_model_v1",
+          "probability": 0.491126,
+          "results": 370,
+          "slope": 0.960804
+        },
+        {
+          "as_of": "2026-12-17",
+          "intercept": 0.178045,
+          "method": "claude_calibrated_v1",
+          "probability": 0.576929,
+          "raw": 0.55,
+          "results": 402,
+          "slope": 0.658457
+        },
+        {
+          "made_at": "2026-12-17T10:13:05.734598+00:00",
+          "method": "market_price_v1",
+          "probability": 0.505
+        }
+      ],
+      "id": "polymarket-7735540",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-23",
+      "scored": true,
+      "source": "prospective_markets_20261217",
+      "source_url": "https://polymarket.com/event/canada-gdp-october-2026-mom",
+      "status": "resolved",
+      "title": "Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
     {
       "actual": "Polymarket: Yes",
       "call": {
@@ -27700,192 +27886,6 @@
     },
     {
       "actual": null,
-      "call": {
-        "claude": 0.36,
-        "market": 0.61,
-        "members": 1,
-        "method": "claude_second_look_call_v1",
-        "probability": 0.5
-      },
-      "detail": "This is a market about core inflation (excluding food and energy) over the 1-month period ending November 2026, seasonally adjusted, as reported by the Bureau of Economic Analysis.\n\nThis market will resolve to the percentage change in the Personal Consumption Expenditures Price Index excluding food and energy (Core PCE) over the 1-month period ending in November 2026 according to the monthly Bureau of Economic Analysis (BEA) report.\n\nThe resolution source for this market will be the BEA Personal Income and Outlays report for November 2026 (https://www.bea.gov/data/personal-consumption-expenditures-price-index), currently scheduled to be released on December 23, 2026, at 8:30 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly BEA Personal Income and Outlays news release, which reports core inflation (all items less food and energy) over 1-month periods to only one decimal point (e.g., 0.2%). Thus, this is the level of precision that will be used when resolving the market. For the avoidance of doubt, this market resolves on the core PCE figure \u2014 the PCE price index excluding food and energy \u2014 not the headline all-items (total) PCE price index figure.\n\nIf the BEA does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next Personal Income and Outlays report (https://www.bea.gov/news/schedule). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-14T12:42:17+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.36,
-          "rationale": "Core PCE ran 0.3% in October and in September (https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026), and the Cleveland Fed row for November shows about 0.25 (https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting, updated 2026-12-11, column mapping inferred). November core CPI was 0.2% with an unrounded value near 0.245 (https://investinglive.com/news/us-november-core-cpi-vs-0-2-expected/, 2026-12-10). A 0.25 estimate sits on the rounding line, so 0.2 and 0.3 are close, with 0.3 slightly favoured given the 2023-2026 base rate of 30% for 0.2 and none in 2026.",
-          "sources": [
-            "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
-            "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-            "https://investinglive.com/news/us-november-core-cpi-vs-0-2-expected/",
-            "https://fred.stlouisfed.org/data/PCEPILFE.txt"
-          ]
-        },
-        {
-          "made_at": "2026-12-14T12:48:15.621149+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.5,
-          "rationale": "Core CPI printed 0.2 (unrounded ~0.245) and Cleveland Fed row shows ~0.25 right on the rounding line; but core PCE ran 0.3 in Sep/Oct and 0 of 10 months in 2026 were 0.2, so near a coin flip below market."
-        },
-        {
-          "as_of": "2026-12-14",
-          "claude": 0.36,
-          "claude_weight": -0.179408,
-          "intercept": 0.006036,
-          "market": 0.61,
-          "method": "learned_model_v1",
-          "probability": 0.649054,
-          "results": 356,
-          "slope": 0.950948
-        },
-        {
-          "as_of": "2026-12-14",
-          "intercept": 0.171675,
-          "method": "claude_calibrated_v1",
-          "probability": 0.449074,
-          "raw": 0.36,
-          "results": 388,
-          "slope": 0.65365
-        },
-        {
-          "made_at": "2026-12-14T10:09:51.974125+00:00",
-          "method": "market_price_v1",
-          "probability": 0.61
-        }
-      ],
-      "id": "polymarket-7359595",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-23",
-      "scored": true,
-      "source": "prospective_markets_20261214",
-      "source_url": "https://polymarket.com/event/core-pce-mom-november-2026",
-      "status": "pending",
-      "title": "Will Core PCE MoM be 0.2% in November?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.42
-      },
-      "detail": "This is a market about percentage change in the Personal Consumption Expenditures Price Index excluding food and energy (Core PCE) over the 12-month period ending November 2026, seasonally adjusted, as reported by the Bureau of Economic Analysis.\n\nThis market will resolve to the percentage change in the Personal Consumption Expenditures Price Index excluding food and energy (Core PCE) over the 12-month period ending in November 2026 according to the monthly Bureau of Economic Analysis (BEA) report.\n\nThe resolution source for this market will be the BEA Personal Income and Outlays report for November 2026 (https://www.bea.gov/data/personal-consumption-expenditures-price-index), currently scheduled to be released on December 23, 2026, at 8:30 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly BEA Personal Income and Outlays news release, which reports core inflation (all items less food and energy) over 12-month periods to only one decimal point (e.g., 3.7%). Thus, this is the level of precision that will be used when resolving the market. For the avoidance of doubt, this market resolves on the core PCE figure \u2014 the PCE price index excluding food and energy \u2014 not the headline all-items (total) PCE price index figure.\n\nIf the BEA does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next Personal Income and Outlays report (https://www.bea.gov/news/schedule). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-14T12:42:17+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.42,
-          "rationale": "October core PCE was 3.3% year over year (https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026). The Cleveland Fed page updated 2026-12-11 shows 3.36 for November, 0.01 above the 3.35 rounding line (https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting), while snippets give 3.32 and 3.38, and the column mapping is inferred. A monthly core near 0.25 leaves the year-over-year print between 3.3 and 3.4, so I stay below even odds and keep it coherent with my 36% on a 0.2% monthly print.",
-          "sources": [
-            "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
-            "https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting",
-            "https://fred.stlouisfed.org/series/PCEPILFE"
-          ]
-        },
-        {
-          "as_of": "2026-12-14",
-          "claude": 0.42,
-          "claude_weight": -0.179408,
-          "intercept": 0.006036,
-          "market": 0.345,
-          "method": "learned_model_v1",
-          "probability": 0.340579,
-          "results": 356,
-          "slope": 0.950948
-        },
-        {
-          "as_of": "2026-12-14",
-          "intercept": 0.171675,
-          "method": "claude_calibrated_v1",
-          "probability": 0.490175,
-          "raw": 0.42,
-          "results": 388,
-          "slope": 0.65365
-        },
-        {
-          "made_at": "2026-12-14T10:09:51.974125+00:00",
-          "method": "market_price_v1",
-          "probability": 0.345
-        }
-      ],
-      "id": "polymarket-7359670",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-23",
-      "scored": true,
-      "source": "prospective_markets_20261214",
-      "source_url": "https://polymarket.com/event/core-pce-yoy-november-2026",
-      "status": "pending",
-      "title": "Will Core PCE YoY be 3.4% in November?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.55
-      },
-      "detail": "This market will resolve according to Canada\u2019s gross domestic product growth rate over the one-month period ending October 2026 (Real GDP monthly change, %), as reported by Statistics Canada\u2019s (StatCan) \u201cGross domestic product by industry\u201d release for October 2026, scheduled for release on December 23, 2026.\n\nThe GDP release and relevant statistics are expected to be made available here: https://www150.statcan.gc.ca/n1/dai-quo/ind1-eng.htm\n\nIf the specified release is not published, this market will resolve based on the first published figure for the specified month\u2019s GDP growth rate compared to the prior month. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports GDP growth rates compared to the prior month to only one decimal point (e.g. 0.8%). Thus, this is the level of precision that will be used when resolving the market.\n\nNote: data from the initial release of the referenced GDP report is what will be used to resolve this market. Data may be revised during the following month or as a part of the next estimate's publication, however any revisions to GDP report data made after the initial release will not be considered for this market's resolution. For the full release schedule, see: https://www150.statcan.gc.ca/n1/dai-quo/cal1-eng.htm?sk=3569.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-17T12:41:04+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.55,
-          "rationale": "StatCan's advance estimate for October real GDP is +0.2% (https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130b-eng.htm, 2026-11-30), sitting at the lower edge of the 0.2-0.3 band, and October real manufacturing sales rose 1.1% (https://www.advisor.ca/economy/manufacturing-sales-hit-record-high-in-october/, 2026-12-14), a mild upside signal. The September advance was cut from -0.1% to -0.3% (https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.htm, 2026-10-30), so a 0.1-point miss either way is plausible; 0.2 or 0.3 captures the central outcomes, and 0.1 or lower and 0.4 or higher are the tails.",
-          "sources": [
-            "https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130b-eng.htm",
-            "https://www150.statcan.gc.ca/n1/daily-quotidien/261030/dq261030a-eng.htm",
-            "https://www.advisor.ca/economy/manufacturing-sales-hit-record-high-in-october/"
-          ]
-        },
-        {
-          "as_of": "2026-12-17",
-          "claude": 0.55,
-          "claude_weight": -0.28304,
-          "intercept": -0.003581,
-          "market": 0.505,
-          "method": "learned_model_v1",
-          "probability": 0.491126,
-          "results": 370,
-          "slope": 0.960804
-        },
-        {
-          "as_of": "2026-12-17",
-          "intercept": 0.178045,
-          "method": "claude_calibrated_v1",
-          "probability": 0.576929,
-          "raw": 0.55,
-          "results": 402,
-          "slope": 0.658457
-        },
-        {
-          "made_at": "2026-12-17T10:13:05.734598+00:00",
-          "method": "market_price_v1",
-          "probability": 0.505
-        }
-      ],
-      "id": "polymarket-7735540",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-23",
-      "scored": true,
-      "source": "prospective_markets_20261217",
-      "source_url": "https://polymarket.com/event/canada-gdp-october-2026-mom",
-      "status": "pending",
-      "title": "Will Canada's GDP growth rate MoM in October 2026 be between 0.2% and 0.3%?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
       "call": null,
       "detail": "Will the first published U.S. initial jobless claims (FRED ICSA) for the week ending 2026-12-19 be above 181,000 claims?",
       "forecasts": [
@@ -38842,7 +38842,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20404259939041242,
+    "brier": 0.2044585339829507,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -38903,16 +38903,16 @@
           "rule": 0.16315806337899544
         },
         "counted": {
-          "dates": 37,
-          "difference": -0.0018081016265059924,
+          "dates": 38,
+          "difference": -0.002054999230769239,
           "interval": [
-            -0.006493,
-            0.002972
+            -0.00702,
+            0.00287
           ],
-          "market": 0.17665474493975902,
+          "market": 0.17840732343195267,
           "meets_bar": false,
-          "questions": 166,
-          "rule": 0.17484664331325303
+          "questions": 169,
+          "rule": 0.17635232420118344
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -38957,16 +38957,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 36,
-          "difference": 0.0009269921024624983,
+          "dates": 37,
+          "difference": 0.0008535008247055331,
           "interval": [
-            -0.004421,
-            0.00559
+            -0.004725,
+            0.005414
           ],
-          "market": 0.1712553900625,
+          "market": 0.17317185527607362,
           "meets_bar": false,
-          "questions": 160,
-          "rule": 0.1721823821649625
+          "questions": 163,
+          "rule": 0.17402535610077915
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -38974,7 +38974,7 @@
         "status": "testing"
       }
     ],
-    "pending": 187,
+    "pending": 184,
     "progress": {
       "changes": [
         {
@@ -39020,10 +39020,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.21346909090909091,
-          "market": 0.17310715454545453,
-          "ours": 0.20516818181818183,
-          "questions": 110
+          "claude": 0.21619557522123894,
+          "market": 0.17582245132743363,
+          "ours": 0.20670265486725664,
+          "questions": 113
         },
         "before": {
           "claude": 0.19615854545454547,
@@ -39125,44 +39125,44 @@
           "wrong": 6
         },
         {
-          "claude": 0.23266,
-          "market": 0.2098275,
-          "ours": 0.21761999999999998,
-          "questions": 10,
-          "right": 6,
+          "claude": 0.25193076923076924,
+          "market": 0.22495576923076926,
+          "ours": 0.22808461538461539,
+          "questions": 13,
+          "right": 7,
           "start": "2026-12-14",
-          "wrong": 3
+          "wrong": 4
         }
       ]
     },
     "research_models": [],
-    "resolved": 422,
-    "right": 289,
+    "resolved": 425,
+    "right": 290,
     "second_look_check": {
-      "call": 0.26437142857142854,
-      "claude": 0.39481428571428573,
-      "dates": 5,
-      "market": 0.2523071428571429,
-      "questions": 7
+      "call": 0.262575,
+      "claude": 0.3966625,
+      "dates": 6,
+      "market": 0.23978125000000003,
+      "questions": 8
     },
-    "toss_ups": 10,
+    "toss_ups": 11,
     "total": 618,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.2011044155844156,
-      "claude_questions": 385,
-      "market": 0.1615567266233766,
-      "ours": 0.19926270096685716,
-      "questions": 385,
+      "claude": 0.20199407216494844,
+      "claude_questions": 388,
+      "market": 0.16243682925257732,
+      "ours": 0.19975525740268044,
+      "questions": 388,
       "since_anchored": {
-        "claude": 0.2069367469879518,
+        "claude": 0.2088757396449704,
         "date": "2026-11-10",
-        "market": 0.17665474493975902,
-        "ours": 0.19790000397590363,
-        "questions": 166
+        "market": 0.17840732343195267,
+        "ours": 0.19905503349112427,
+        "questions": 169
       }
     },
-    "wrong": 123
+    "wrong": 124
   },
   "version": "track_record_v2"
 }
