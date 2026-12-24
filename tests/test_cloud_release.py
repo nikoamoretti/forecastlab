@@ -4,6 +4,7 @@ from pathlib import Path
 
 import httpx
 import pytest
+import yaml
 
 
 @pytest.mark.parametrize("name", [".env", "apps/api/.env.production", "data/local/credentials.json", "data/forecastlab.db", "tests/test_api.py"])
@@ -193,3 +194,28 @@ def test_a_failed_staged_check_leaves_production_as_it_was():
     with pytest.raises(RuntimeError, match="staged_smoke_failed"):
         release_with_clients(_FakeProject("api", log), _FakeProject("web", log, fail_smoke="/api/track-record"))
     assert not [step for step in log if step.endswith(":promote")]
+
+
+def _workflow(name):
+    return yaml.safe_load((Path(__file__).resolve().parents[1] / ".github" / "workflows" / name).read_text())
+
+
+def test_ci_skips_default_branch_pushes_only_because_the_release_runs_the_same_checks():
+    ci, release = _workflow("ci.yml"), _workflow("release.yml")
+    events = ci[True]  # YAML reads the key `on` as true
+    assert events["push"]["branches-ignore"] == release[True]["push"]["branches"] == ["grok/forecastlab-mvp"]
+    assert release["jobs"]["checks"]["uses"] == "./.github/workflows/ci.yml"
+    assert release["jobs"]["release"]["needs"] == "checks"
+    # Pull requests and calls keep running on everything, and a release's own checks are never cancelled.
+    assert events["pull_request"] is None and "workflow_call" in events and "workflow_dispatch" in events
+    assert ci["concurrency"]["cancel-in-progress"] == (
+        "${{ github.ref != format('refs/heads/{0}', github.event.repository.default_branch) }}")
+    assert ci["concurrency"]["group"] != release["concurrency"]["group"]
+
+
+def test_ci_skips_exactly_what_a_daily_run_commits_and_the_finish_step_starts_it():
+    steps = {step.get("name"): step for step in _workflow("daily-run.yml")["jobs"]["step"]["steps"]}
+    added = next(line.split()[2:] for line in steps["Commit and push"]["run"].splitlines() if line.strip().startswith("git add "))
+    ignored = _workflow("ci.yml")[True]["push"]["paths-ignore"]
+    assert {path.removesuffix("/**") for path in ignored} == {"daily-run-request.json", *added}
+    assert "gh workflow run ci.yml" in steps["Run CI on the branch"]["run"]

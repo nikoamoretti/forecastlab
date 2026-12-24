@@ -1,11 +1,25 @@
 name: CI
 
 on:
+  # Pushes to the default branch are left out because release.yml runs these checks on the same commit before it
+  # releases. A daily branch's data-only pushes are left out because its finish step and its pull request start CI.
   push:
+    branches-ignore: [grok/forecastlab-mvp]
+    paths-ignore:
+      - daily-run-request.json
+      - 'artifacts/**'
+      - 'data/research/**'
+      - data/track_record.json
   pull_request:
   workflow_call:
   # Lets the daily run's score step start CI on a branch it pushed with GITHUB_TOKEN.
   workflow_dispatch:
+
+# A newer push stops the older run on the same branch. When release.yml calls this file, the ref is the default
+# branch, and a release's checks are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != format('refs/heads/{0}', github.event.repository.default_branch) }}
 
 jobs:
   verify:
