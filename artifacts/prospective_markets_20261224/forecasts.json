@@ -1,0 +1,74 @@
+{
+  "note": "Questions borrowed from a prediction market (Polymarket, Manifold or Kalshi) and resolved by it. The market price at selection is a benchmark, not part of our call; our forecasters did not look at it.",
+  "questions": [
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-24T10:01:51.211916+00:00",
+          "method": "market_price_v1",
+          "probability": 0.68
+        },
+        {
+          "created_at": "2026-12-24T12:39:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.36,
+          "rationale": "The Suez Canal Authority counted 726 all-type transits in December 1-15, 2026 (about 48 a day) and 1,550 in November (https://www.maritimegateway.com/suez-canal-revenue-projected-to-reach-us6-4-billion-in-2026-as-shipping-lines-return/, 2026-12-18), while 310 needs 44.3 a day of PortWatch's five cargo and tanker types, which I expect to run somewhat below the all-vessel figure. The older PortWatch-based average of about 39 a day predates the recent recovery (https://datahub.io/core/shipping-chokepoints, 2026-12-18), and renewed attacks around December 18-21 add some downside (https://www.rivieramm.com/news-content-hub/attacks-on-commercial-ships-again-spread-across-middle-eastern-waters-90947, 2026-12-21). No recent PortWatch Suez count was readable, so the lean toward No is modest.",
+          "sources": [
+            "https://www.maritimegateway.com/suez-canal-revenue-projected-to-reach-us6-4-billion-in-2026-as-shipping-lines-return/",
+            "https://datahub.io/core/shipping-chokepoints",
+            "https://www.rivieramm.com/news-content-hub/attacks-on-commercial-ships-again-spread-across-middle-eastern-waters-90947"
+          ]
+        },
+        {
+          "created_at": "2026-12-24T12:41:16.576602+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.65,
+          "rationale": "The market can weigh the actual recent PortWatch counts that the digest lacks, and the digest's Suez Canal Authority rates (51.7 a day in November, 48.4 in December 1-15, against 44.3 needed) make a market near 0.68 plausible; the 39-a-day baseline ends in December 2025 and is stale. Shaded slightly below because the five-type PortWatch count may run under the all-vessel figure and attacks were reported December 18-21.",
+          "saw_market_price": true
+        }
+      ],
+      "id": "polymarket-7928631",
+      "market_id": "7928631",
+      "outcome": null,
+      "question": "Will 310+ ships transit the Suez Canal week of December 21?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if the total number of transit calls through the Suez Canal from December 21, 2026 to December 27, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe total is the sum of the daily figures for every date in the period. Daily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Suez Canal at https://portwatch.imf.org/pages/c57c79bf612b4372b08a9c6ea9c97ef0.",
+      "resolution_date": "2026-12-28",
+      "resolution_source": "https://polymarket.com/event/ship-traffic-through-the-suez-canal-week-of-december-21",
+      "topic": "Economy",
+      "volume": 5301.315755,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-24T10:01:51.211916+00:00",
+          "method": "market_price_v1",
+          "probability": 0.54
+        },
+        {
+          "created_at": "2026-12-24T12:39:56+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.69,
+          "rationale": "PortWatch's feature service showed 35, 26, 24, 28 and 34 transits for December 16-20, 2026, about 29.4 a day or 206 a week, against the 27.9 a day that 195 requires (https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=portname%3D%27Bab%20el-Mandeb%20Strait%27&outFields=*&orderByFields=date%20DESC&resultRecordCount=30&f=json). The margin is thin, and the December 16 sinking (https://www.aljazeera.com/amp/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti) and the December 19 Houthi threat to Saudi ports (https://www.gcaptain.com/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation/) could trim traffic. The 16-20 values already include days after the sinking and were not independently checked.",
+          "sources": [
+            "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=portname%3D%27Bab%20el-Mandeb%20Strait%27&outFields=*&orderByFields=date%20DESC&resultRecordCount=30&f=json",
+            "https://www.aljazeera.com/amp/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti",
+            "https://www.gcaptain.com/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation/"
+          ]
+        }
+      ],
+      "id": "polymarket-7928626",
+      "market_id": "7928626",
+      "outcome": null,
+      "question": "Will 195+ ships transit the Bab el-Mandeb Strait week of December 21?",
+      "resolution_criteria": "This market will resolve to \u201cYes\u201d if the total number of transit calls through the Bab el-Mandeb Strait from December 21, 2026 to December 27, 2026, according to IMF PortWatch, is at least the number specified in the title. Otherwise, this market will resolve to \u201cNo\u201d.\n\nThe total is the sum of the daily figures for every date in the period. Daily figures are the total transit calls by container, dry bulk, roll-on/roll-off, general cargo, and tanker ships that IMF PortWatch publishes for each date.\n\nThis market will resolve once IMF PortWatch has published data for every date in the period. Revisions made after that point will not be considered, unless subject to the data integrity clause below. If any data is still unpublished 14 calendar days after the period\u2019s final date, this market will resolve on the most recent data published at that time.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.\n\nThe resolution source for this market will be IMF PortWatch, specifically the Transit Calls data published for the Bab el-Mandeb Strait at https://portwatch.imf.org/pages/6b1814d64903461b98144a6cc25eb79c.",
+      "resolution_date": "2026-12-28",
+      "resolution_source": "https://polymarket.com/event/ship-traffic-through-the-bab-el-mandeb-strait-week-of-december-21",
+      "topic": "Economy",
+      "volume": 3648.45085,
+      "volume_floor": 2500
+    }
+  ],
+  "schema": "market_questions_v1",
+  "selection": "polymarket_selection_v12+manifold_selection_v6+kalshi_selection_v4"
+}

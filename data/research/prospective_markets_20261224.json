@@ -1,0 +1,518 @@
+{
+ "polymarket-7928626": {
+  "against": "The Al Jazeera piece of 5 Dec 2026 says the November 2026 count (1,380 transits, about 46 a day) is a Lloyd's-based figure, not PortWatch, and that Saudi-owned and Saudi-linked ships are excluded and are Houthi targets, so any Saudi-bound or Saudi-linked traffic that is avoided lowers counts.\nThe IMF blog of 29 Apr 2026 put transits at roughly half their pre-attack level, which is far from the roughly 28-a-day pace the 195 threshold implies only if the strait stays at that depressed level.\nSeparately, the Houthis' threat against Saudi ports is reported in news coverage from 20 Dec 2026 but I could not open a primary page for it, so its effect on traffic is unverified.",
+  "base_rate": "Not completed.\nI could not retrieve PortWatch's own weekly or daily series for Bab el-Mandeb, so I cannot count how often a 7-day window reached 195 transit calls.\nWhat I have is thin: (1) Lloyd's List 320 transits for 9\u201315 Nov 2026 (AIS-based, not PortWatch); (2) a long-run average of about 33 ships a day (about 231 per week) for Mar 2024\u2013Dec 2025 from the datahub mirror; (3) unopened search-snippet figures I did not verify: about 24.7 a day (about 173 per week) for the seven days to 20 Sep 2026, and 200 transits for 3\u20139 Aug 2026 described by Lloyd's as the lowest weekly count in a year.\nThos",
+  "brief": "The question is whether IMF PortWatch's daily Bab el-Mandeb transit calls for container, dry bulk, ro-ro, general cargo and tanker ships sum to at least 195 over December 21-27, 2026 (https://portwatch.imf.org/pages/6b1814d64903461b98144a6cc25eb79c). That threshold works out to about 27.9 transit calls a day. PortWatch's feature service showed 35, 26, 24, 28 and 34 transits for December 16-20, a total of 147 or about 29.4 a day (https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=portname%3D%27Bab%20el-Mandeb%20Strait%27&outFields=*&orderByFields=date%20DESC&resultRecordCount=30&f=json). Those values were not independently checked. A PortWatch-based mirror gives a long-run average of about 33 a day for March 2024 to December 2025, or about 231 a week (https://datahub.io/core/shipping-chokepoints, 2026-12-18). A count of how often seven-day windows reached 195 was not completed, so these two reference points stand in for a base rate. Lloyd's-based counts, which are not PortWatch figures, showed 1,380 transits in November 2026, the highest monthly level since December 2023 (https://aljazeera.com/news/2026/12/5/how-are-ships-getting-through-bab-al-mandeb-despite-houthi-threat, 2026-12-05). A tanker was struck northeast of Djibouti and sank on December 16, with four crew reported missing (https://www.aljazeera.com/amp/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti). On December 19 the Houthis threatened to strike Saudi Arabia's Red Sea ports (https://www.gcaptain.com/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation/). Before that, no confirmed attack on commercial shipping in the southern Red Sea had been reported since August 24, as of December 13 (https://gulfnews.com/world/mena/us-iran-blockade-how-risky-is-the-strait-of-hormuz-gulf-shipping-threat-levels-revealed-1.500782368). Ships switching off their tracking signals can lower any signal-based count. The answer would turn on whether operators pull back from the strait after the latest incidents, on the effect of the Christmas period, and on any revision to the daily values before the week is fully published.",
+  "brief_written_at": "2026-12-24T12:40:04+00:00",
+  "different_now": "Compared with the usual quiet-period reference class, the security picture has turned sharply worse in the last week before the window: a Saudi-linked tanker sank off Djibouti on 16 Dec 2026, and on 19 Dec the Houthis threatened Saudi Red Sea ports.\nCalls for shipping firms to withdraw vessels from Saudi Red Sea ports would tend to push counts down.\nThe offsetting factor is that Gulf and Saudi crude has been routed through the strait, which keeps tanker traffic high.\nDark transits by AIS-off ships also tend to lower any AIS-based count, which pushes toward No.\nThe window also falls over the Ch",
+  "facts": [
+   {
+    "fact": "The IMF PortWatch Bab el-Mandeb transit-calls page could not be read: WebFetch returned only a JavaScript shell (text 'chokepoint4'), so its daily figures, last-updated date and methodology text were not confirmed.",
+    "source": 0
+   },
+   {
+    "fact": "The World Bank Data Lab's chokepoints notebook, last updated 2026-04-01, states that the Data Lab used IMF PortWatch as its data source, and its code pulls daily transit calls and estimated volume for Bab el-Mandeb since 2019 from PortWatch's ArcGIS Daily_Chokepoints_Data feature service.",
+    "source": 1
+   },
+   {
+    "fact": "A search snippet (not opened) attributes 1,380 Bab el-Mandeb transits in November 2026 to Lloyd's List data, with October at 1,363; this is not an IMF PortWatch figure.",
+    "source": 2
+   },
+   {
+    "fact": "PortWatch's Bab el-Mandeb page (portwatch.imf.org) returned no readable count or update date when opened, so no PortWatch figure for any date in 2026 was retrieved.",
+    "source": 0
+   },
+   {
+    "fact": "The datahub mirror of PortWatch data was last updated 18 Dec 2026 with data to 13 Dec 2026 and states PortWatch updates weekly, so the Dec 21\u201327 daily figures would not be in the mirror.",
+    "source": 3
+   },
+   {
+    "fact": "Lloyd's List reported 320 Bab el-Mandeb transits (28.4m dwt) for 9\u201315 Nov 2026, a weekly count that excludes some recent weeks because of dark transits.\nThis is a Lloyd's count, not PortWatch.",
+    "source": 4
+   },
+   {
+    "fact": "The datahub summary gives a long-run average of about 33 ships a day for Bab el-Mandeb from March 2024 to December 2025, about 231 per week for seven days.",
+    "source": 3
+   },
+   {
+    "fact": "On 16 Dec 2026 (Wednesday 16 Dec), a tanker was struck by an unknown projectile about 33 nautical miles northeast of Djibouti, sank, and four crew were reported missing.",
+    "source": 6
+   },
+   {
+    "fact": "On 19 Dec 2026 the Houthis threatened to strike Saudi Arabia's Red Sea ports, after a Saudi-led coalition action against vessels bound for Ras Isa.",
+    "source": 5
+   },
+   {
+    "fact": "On 5 Dec 2026, Al Jazeera reported 1,380 vessel transits through Bab al-Mandeb in November 2026 (a Lloyd's-based count, not PortWatch) and said no merchant ship had been confirmed hit since the summer.",
+    "source": 7
+   },
+   {
+    "fact": "On 26 Nov 2026, Lloyd's List Intelligence reported 320 transits (28.4m dwt) for 9\u201315 November, noting this was the last complete week because of dark activity, and that the Houthis explicitly threaten Saudi Red Sea ports.",
+    "source": 4
+   },
+   {
+    "fact": "Al Jazeera, published 5 Dec 2026, reported 1,380 vessel transits through Bab al-Mandeb in November 2026, the highest monthly level since December 2023, and said Saudi-owned and Saudi-linked ships remain shut out and are Houthi targets.",
+    "source": 7
+   },
+   {
+    "fact": "The IMF blog published 29 Apr 2026 said Bab el-Mandeb transits were at roughly half their pre-attack level.",
+    "source": 8
+   },
+   {
+    "fact": "The PortWatch Daily_Chokepoints_Data feature service has a Bab el-Mandeb Strait record for 2026-12-20 with n_total 34 (container 5, dry bulk 9, general cargo 8, roro 2, tanker 10), so PortWatch data for this chokepoint runs at least to 2026-12-20.",
+    "source": 9
+   },
+   {
+    "fact": "Per the same feature service, Bab el-Mandeb n_total was 35 on 2026-12-16, 26 on 12-17, 24 on 12-18, 28 on 12-19 and 34 on 12-20, a five-day sum of 147 (about 29.4 a day).\nThese values were read through a subagent and were not checked by me.",
+    "source": 9
+   },
+   {
+    "fact": "On or before 2026-12-13, JMIC reported no confirmed attack on commercial shipping in the southern Red Sea/Bab el-Mandeb area since 24 August, while Houthi threats against Saudi-linked interests remained a concern.",
+    "source": 10
+   },
+   {
+    "fact": "On 2026-11-25, Lloyd's List reported that Houthi threats had expanded from Saudi-linked ships to Saudi Red Sea ports, with shipping companies told to withdraw vessels as Saudi strikes hit Hodeidah.",
+    "source": 11
+   },
+   {
+    "fact": "The IMF PortWatch Bab el-Mandeb transit-calls page returned only a placeholder ('chokepoint4') when opened, so no PortWatch daily or weekly count, update date or methodology text was confirmed from that page.",
+    "source": 0
+   },
+   {
+    "fact": "The PortWatch Daily_Chokepoints_Data feature service lists Bab el-Mandeb Strait n_total values of 35 on 2026-12-16, 26 on 2026-12-17, 24 on 2026-12-18, 28 on 2026-12-19 and 34 on 2026-12-20, a five-day sum of 147 for 16\u201320 Dec.\nThe values were read by a subagent from the JSON and were not checked by me.",
+    "source": 9
+   },
+   {
+    "fact": "The IMF stated on 29 April 2026 that Bab el-Mandeb transits remain stuck at roughly half their pre-attack level.",
+    "source": 8
+   },
+   {
+    "fact": "On Saturday 19 December 2026 the Houthis threatened to strike Saudi Arabia's Red Sea ports.",
+    "source": 5
+   },
+   {
+    "fact": "On 25 November 2026 Lloyd's List reported that Houthi threats had expanded from Saudi-linked ships to Saudi Red Sea ports.",
+    "source": 11
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against",
+   "gap",
+   "primary"
+  ],
+  "quotes_checked_at": "2026-12-24T10:07:18.866572+00:00",
+  "research_cost_usd": 0.2856,
+  "research_failed": null,
+  "research_seconds": 232.9,
+  "researched_at": "2026-12-24T10:06:23+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "",
+    "quotes": [],
+    "title": "IMF PortWatch: Bab el-Mandeb Strait, Transit Calls (resolution source page)",
+    "url": "https://portwatch.imf.org/pages/6b1814d64903461b98144a6cc25eb79c",
+    "verified": null
+   },
+   {
+    "published": "2026-04-01",
+    "quotes": [
+     "The Data Lab at the World Bank used IMF PortWatch to study the Red Sea shipping crisis.",
+     "Last updated on Apr 01, 2026."
+    ],
+    "title": "World Bank Data Lab: Chokepoints Monitor, methodology notebook",
+    "url": "https://worldbank.github.io/alternative-data-for-crisis/notebooks/disruptions-business-trade/chokepoints-monitor.html",
+    "verified": false
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "Lloyd's List: Bab el Mandeb transits hit highest level in nearly two years (search result, not opened)",
+    "url": "https://www.lloydslist.com/LL1155761/Bab-el-Mandeb-transits-hit-highest-level-in-nearly-two-years",
+    "verified": null
+   },
+   {
+    "published": "2026-12-18",
+    "quotes": [
+     "PortWatch updates the data weekly.",
+     "Frozen snapshot of all rows, retrieved on 19 December 2026 (data to 13 December 2026).",
+     "traffic through Bab el-Mandeb fell from about 75 ships a day to about 33 (March 2024 to December 2025)"
+    ],
+    "title": "Daily Ship Transits through 28 Maritime Chokepoints since 2019 (datahub.io mirror of PortWatch data)",
+    "url": "https://datahub.io/core/shipping-chokepoints",
+    "verified": true
+   },
+   {
+    "published": "2026-11-26",
+    "quotes": [
+     "9-15 November (last complete week due to dark transit activity): 320 transits/28.4m dwt",
+     "the Red Sea Brief will now be published fortnightly unless there is a change in circumstances.",
+     "Transits from 9-15 November, the last complete week due to dark activity, hit 320 (28.4m dwt).",
+     "Houthis explicitly threaten Saudi Red Sea ports."
+    ],
+    "title": "Red Sea Brief - 26 November 2026 (Lloyd's List Intelligence)",
+    "url": "https://www.lloydslistintelligence.com/resources/blog/red-sea-brief---26-november-2026",
+    "verified": true
+   },
+   {
+    "published": "2026-12-19",
+    "quotes": [
+     "Yemen's Iran-aligned Houthis threatened to strike Saudi Arabia's Red Sea ports on Saturday",
+     "a key global shipping route for Gulf oil producers"
+    ],
+    "title": "Yemen's Houthis threaten Saudi ports after Ras Isa operation (Reuters via gCaptain)",
+    "url": "https://www.gcaptain.com/yemens-houthis-threaten-saudi-ports-after-ras-isa-operation/",
+    "verified": true
+   },
+   {
+    "published": "2026-12-16",
+    "quotes": [
+     "The vessel sustained major damage and sank after being struck by an unknown projectile on Wednesday, the UKMTO said",
+     "has attacked Saudi tankers after announcing a maritime blockade of its powerful foe"
+    ],
+    "title": "Oil tanker sunk, four crew missing after attack off Djibouti (Al Jazeera)",
+    "url": "https://www.aljazeera.com/amp/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti",
+    "verified": true
+   },
+   {
+    "published": "2026-12-05",
+    "quotes": [
+     "1,380 vessels transited the narrow waterway between Yemen and the Horn of Africa during November",
+     "has not been confirmed to have hit a merchant ship since the summer there",
+     "The number of ships passing through the Bab al-Mandeb strait was higher last month than at any point since December 2023",
+     "1,380 vessels transited the narrow waterway between Yemen and the Horn of Africa during November.",
+     "One group is completely shut out: Saudi-owned and Saudi-linked ships, which the Houthis say remain targets."
+    ],
+    "title": "How are ships getting through Bab al-Mandeb despite Houthi threat?\n(Al Jazeera)",
+    "url": "https://aljazeera.com/news/2026/12/5/how-are-ships-getting-through-bab-al-mandeb-despite-houthi-threat",
+    "verified": true
+   },
+   {
+    "published": "2026-04-29",
+    "quotes": [
+     "remain stuck at roughly half their pre-attack level",
+     "are at roughly half their pre-attack level",
+     "More than two years on, transits through the Bab el-Mandeb strait between Yemen and Djibouti remain stuck at roughly half their pre-attack level."
+    ],
+    "title": "Global Disruptions Are Testing How the World Moves Goods and People",
+    "url": "https://www.imf.org/en/blogs/articles/2026/04/29/global-disruptions-are-testing-how-the-world-moves-goods-and-people",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "PortWatch Daily_Chokepoints_Data feature service, portname = Bab el-Mandeb Strait (JSON query)",
+    "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=portname%3D%27Bab%20el-Mandeb%20Strait%27&outFields=*&orderByFields=date%20DESC&resultRecordCount=30&f=json",
+    "verified": null
+   },
+   {
+    "published": "2026-12-13",
+    "quotes": [
+     "However, JMIC reported no confirmed attack on commercial shipping in the area since August 24.",
+     "Houthi activity and threats against Saudi-linked interests remain a concern."
+    ],
+    "title": "US-Iran blockade: How risky is the Strait of Hormuz?\nGulf shipping threat levels revealed",
+    "url": "https://gulfnews.com/world/mena/us-iran-blockade-how-risky-is-the-strait-of-hormuz-gulf-shipping-threat-levels-revealed-1.500782368",
+    "verified": true
+   },
+   {
+    "published": "2026-11-25",
+    "quotes": [
+     "Houthi threats have expanded from Saudi-linked ships to the kingdom\u2019s Red Sea ports themselves",
+     "Houthi threats have expanded from Saudi-linked ships to the kingdom's Red Sea ports themselves"
+    ],
+    "title": "Houthis explicitly threaten Saudi Red Sea ports as conflict escalates",
+    "url": "https://www.lloydslist.com/LL1159335/Houthis-explicitly-threaten-Saudi-Red-Sea-ports-as-conflict-escalates",
+    "verified": true
+   }
+  ],
+  "unknowns": [
+   "The IMF PortWatch Bab el-Mandeb transit-calls page could not be read, so no PortWatch daily or weekly figure for any 2026 date was confirmed; the 195 threshold cannot be checked against PortWatch's own recent series.",
+   "The only PortWatch-based figures found are unverified third-party snippets (about 24.7 a day for the seven days to 20 Sep 2026; about 24 transits on 8 Nov 2026), so the recent PortWatch weekly level is unknown.",
+   "A search snippet says the Joint Maritime Information Center issued an advisory on 20 Dec 2026 and that seven new attacks were reported since then; I did not open that page, so this is unverified.",
+   "A search snippet says JMIC's 10 Dec assessment found no corroborated attack on commercial shipping since 24 Aug; not opened, so unverified.",
+   "Whether the Saudi-Houthi escalation will reduce Bab el-Mandeb transits during 21\u201327 Dec, or whether Saudi-bound tanker traffic keeps counts up, is unknown.",
+   "The IMF PortWatch Bab el-Mandeb transit-calls page could not be read, so no PortWatch daily or weekly figure for any 2026 date was confirmed, and the 195 threshold cannot be checked against PortWatch's own series."
+  ]
+ },
+ "polymarket-7928631": {
+  "against": "The strongest case for a No outcome, meaning fewer than 310 transit calls over 21 to 27 December, rests on rising security risk and on the PortWatch-based baseline.\nOn 2026-12-16 Al Jazeera reported an oil tanker sunk off Djibouti with four crew missing.\nRiviera Maritime reported on a 19 December 2026 strike at Ras Isa and attacks across the Red Sea from 18 to 21 December, and Africa Center counted 12 Houthi attacks on commercial vessels since July 2026.\nAfrica Center also reported shipping at 25 weekly transits after the July resumption, though that figure likely uses a narrower definition than the Suez Canal Authority count.\nThe only PortWatch-based figure I could read, about 39 transits a day for March 2024 to December 2025 (roughly 273 a week), sits below the 310 threshold, which needs about 44.3 a day for seven days.\nThe five PortWatch ship types also exclude LNG, LPG, passenger and",
+  "base_rate": "Not established by counting.\nI could not open the PortWatch Suez transit series, so I have no weekly counts from it.\nIndirect figures: Datahub's PortWatch-based copy gives about 39 Suez transits per day for March 2024 to December 2025 (roughly 273 per week, below 310), and the 2026 first-half-December figure of 726 vessel transits (15 days, about 48 per day, roughly 340 per week) is from an unopened trade-press page and may use a different ship definition.\nPre-crisis levels were higher, but I have no PortWatch count for them.\nThe reference class of weeks at or above 310 in the PortWatch series",
+  "brief": "The question is whether IMF PortWatch's daily Suez Canal transit calls for container, dry bulk, ro-ro, general cargo and tanker ships sum to at least 310 over December 21-27, 2026 (https://portwatch.imf.org/datasets/imf-dataviz::daily-chokepoints-data). That threshold works out to about 44.3 transit calls a day. No PortWatch value for any December 2026 week could be read, because the resolution pages returned no text (https://portwatch.imf.org/pages/c57c79bf612b4372b08a9c6ea9c97ef0). The Suez Canal Authority reported 726 vessel transits in December 1-15, 2026, against 531 a year earlier, which is about 48 a day (https://www.maritimegateway.com/suez-canal-revenue-projected-to-reach-us6-4-billion-in-2026-as-shipping-lines-return/, 2026-12-18). The same report gives 1,550 transits in November 2026, up 33.6% year on year, or about 52 a day (https://www.maritimegateway.com/suez-canal-revenue-projected-to-reach-us6-4-billion-in-2026-as-shipping-lines-return/). Those authority figures cover all vessel types, so they cannot be read directly against the PortWatch five-type count. A PortWatch-based mirror gives about 39 Suez transits a day for March 2024 to December 2025, or roughly 273 a week (https://datahub.io/core/shipping-chokepoints, 2026-12-18). A base rate of weeks at or above 310 was not established by counting, since the recent PortWatch series was unavailable, and the older average predates the recent recovery in traffic. Maersk is reported to be targeting a full return of its services through the canal during the first quarter of 2027 (https://www.maritimegateway.com/suez-canal-revenue-projected-to-reach-us6-4-billion-in-2026-as-shipping-lines-return/). On the risk side, a tanker was sunk off Djibouti (https://aljazeera.com/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti, 2026-12-16), and attacks on commercial shipping were reported between December 18 and 21 (https://www.rivieramm.com/news-content-hub/attacks-on-commercial-ships-again-spread-across-middle-eastern-waters-90947, 2026-12-21). The effect of the Christmas week on transits is unknown. The answer would turn on the actual PortWatch daily values, on how far the five-type count sits below the authority's all-vessel count, and on any diversion by carriers or tanker operators during the week.",
+  "brief_written_at": "2026-12-24T12:40:04+00:00",
+  "different_now": "The only recent counts are Suez Canal Authority vessel transits of all types, not PortWatch's five listed types, so they cannot be read directly against the 310 threshold.\nUsing the SCA figures, the first fortnight of December averaged about 48 transits a day (726 in 15 days), and November 2026 averaged about 52 a day (1,550 in 30 days), against the threshold's 44.3 a day.\nThe five-type share of total transits is unknown, so the gap between these rates and the threshold cannot be translated into a PortWatch count.\nDirection: year-on-year transits were rising (+33.6% in November, +36.7% in earl",
+  "facts": [
+   {
+    "fact": "The World Bank's chokepoints methodology notebook, last updated 2026-04-01, states that IMF PortWatch returns daily transit calls for Suez since 2019 and that PortWatch returns only 1000 records per call.",
+    "source": 1
+   },
+   {
+    "fact": "A third-party PortWatch-based repository (undated snapshot) states that all 28 chokepoints have a record for every day from 1 Jan 2019 to 11 Oct 2026, so its copy of the data ran only to 11 Oct 2026.",
+    "source": 2
+   },
+   {
+    "fact": "A third-party repository (undated) says PortWatch uses a 48-hour rule for counting the same ship again; the rule itself is not defined on the page.",
+    "source": 2
+   },
+   {
+    "fact": "The Datahub copy of PortWatch daily chokepoint transits covers 1 January 2019 to 13 December 2026 and was retrieved 19 December 2026; the page states PortWatch updates weekly.",
+    "source": 3
+   },
+   {
+    "fact": "The Datahub page states Suez traffic moved 'from 74 to 39' over the period March 2024 to December 2025, which is a daily-average-scale figure of roughly 39 transits per day, about 273 per week.",
+    "source": 3
+   },
+   {
+    "fact": "Drewry's tracker reports a one-year record of 68 containerships transiting Suez in either direction in the week ended 6 December; this covers container ships only, not the five PortWatch ship types.",
+    "source": 4
+   },
+   {
+    "fact": "A Container News report dated 17 December 2026 says Suez vessel transits in the first half of December 2026 were 726, up 36.7% from 531 in the same period of 2025 (page not opened; figure from search snippet).",
+    "source": 6
+   },
+   {
+    "fact": "The IMF PortWatch Suez page could not be read in full; the fetched copy showed no date or transit count.",
+    "source": 5
+   },
+   {
+    "fact": "Suez Canal vessel transits in November 2026 were 1,550, up 33.6% year-on-year from 1,160 in November 2025, per the Suez Canal Authority figures reported on 2026-12-18.",
+    "source": 7
+   },
+   {
+    "fact": "The Suez Canal Authority reported 726 vessel transits in the first fortnight of December 2026, compared with 531 in the same period of 2025 (reported 2026-12-18).",
+    "source": 7
+   },
+   {
+    "fact": "The Suez Canal Authority says Maersk is targeting a full return of its services through the canal during Q1 2027 (reported 2026-12-18).",
+    "source": 7
+   },
+   {
+    "fact": "As of 2026-09-15, Houthis had seized a strategic port and island on the Bab el-Mandeb Strait, and Sea Intelligence expected more than one-quarter of Asia-Europe capacity to transit the Red Sea in September 2026.",
+    "source": 8
+   },
+   {
+    "fact": "The PortWatch Suez page as opened returned no readable dates, weekly counts or transit figures, so no PortWatch value for December 2026 could be confirmed.",
+    "source": 5
+   },
+   {
+    "fact": "Container News' report dated 2026-12-17 could not be opened (redirect loop), so its 726 figure is confirmed only through the Maritime Gateway page.",
+    "source": 6
+   },
+   {
+    "fact": "On 2026-12-16 Al Jazeera reported an oil tanker sunk after an attack off Djibouti, with four crew missing.",
+    "source": 10
+   },
+   {
+    "fact": "Africa Center for Strategic Studies counted 12 Houthi attacks or attempted attacks on commercial vessels in the southern Red Sea since July 2026, and reported shipping at 25 weekly vessel transits after the July resumption, a count that does not match the Suez Canal Authority's 726 first-half-December figure and so likely uses a different definition.",
+    "source": 11
+   },
+   {
+    "fact": "Riviera Maritime reported that the tanker Anya was reportedly hit by missiles on 19 December 2026 at Ras Isa, Yemen, and that attacks on commercial shipping were reported across the Gulf and Red Sea between 18 and 21 December 2026 (snippet only, page not opened, no date shown).",
+    "source": 12
+   },
+   {
+    "fact": "The Datahub copy of PortWatch daily chokepoint transits gives about 39 Suez transits per day for March 2024 to December 2025, roughly 273 per week, below the 310 threshold for a full week.",
+    "source": 3
+   },
+   {
+    "fact": "The IMF PortWatch Suez transit calls dataset is the stated resolution source, but its page could not be read as text, so no December 2026 daily values were confirmed.",
+    "source": 0
+   },
+   {
+    "fact": "Riviera Maritime reported on 2026-12-21 that attacks on commercial shipping were reported across the Middle East Gulf and Red Sea region between 18 and 21 December 2026.",
+    "source": 12
+   },
+   {
+    "fact": "Riviera Maritime reported on 2026-12-21 that the tanker Anya was reportedly struck by missiles on 19 December 2026 while at Ras Isa, Yemen; the attribution is not stated on the page.",
+    "source": 12
+   },
+   {
+    "fact": "Maritime Gateway reported on 2026-12-18, citing the Suez Canal Authority, 726 vessel transits in the first fortnight of December 2026 versus 531 in the same period of 2025.",
+    "source": 7
+   },
+   {
+    "fact": "Maritime Gateway's November 2026 table, citing the Suez Canal Authority, lists average daily vessel transits of 51.7 for November 2026 versus 38.7 for November 2025 (all vessel types, not the five PortWatch types).",
+    "source": 7
+   },
+   {
+    "fact": "The IEA monitor (last updated 07 Oct 2026) draws on IMF PortWatch and says its figures are based on AIS transponder signals, which it notes can be switched off, so volumes likely understate true traffic.",
+    "source": 13
+   },
+   {
+    "fact": "The PortWatch FAQ page returned only its heading when opened, so PortWatch's transit-call definition (AIS boundary crossing, 48-hour rule) and ship-type scope could not be confirmed from a primary page.",
+    "source": 14
+   },
+   {
+    "fact": "The PortWatch Suez transit calls page is JavaScript-only and returned no text, so no December 2026 daily or weekly PortWatch value could be read.",
+    "source": 5
+   },
+   {
+    "fact": "Container News (dated 2026-12-17) reports 726 Suez Canal Authority vessel transits in the first 15 days of December 2026 versus 531 a year earlier, but the page could not be opened (redirect loop), so this figure is unverified and covers all vessel types, not PortWatch's five types.",
+    "source": 6
+   }
+  ],
+  "judges": [],
+  "passes_done": [
+   "rules",
+   "outside",
+   "inside",
+   "against",
+   "gap",
+   "primary"
+  ],
+  "quotes_checked_at": "2026-12-24T10:07:18.866572+00:00",
+  "research_cost_usd": 0.3193,
+  "research_failed": null,
+  "research_seconds": 233.3,
+  "researched_at": "2026-12-24T10:06:23+00:00",
+  "researched_by": "Claude Haiku",
+  "sources": [
+   {
+    "published": "",
+    "quotes": [],
+    "title": "Daily Chokepoints Data (IMF PortWatch)",
+    "url": "https://portwatch.imf.org/datasets/imf-dataviz::daily-chokepoints-data",
+    "verified": null
+   },
+   {
+    "published": "2026-04-01",
+    "quotes": [
+     "The example processes the daily transit calls and estimated volume (capacity) since 2019",
+     "The function also needs to take into account that IMF PortWatch only returns 1000 records per call."
+    ],
+    "title": "20.4.\nChokepoints Monitor - Methodology (World Bank notebook)",
+    "url": "https://worldbank.github.io/alternative-data-for-crisis/notebooks/disruptions-business-trade/chokepoints-monitor.html",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [
+     "all 28 chokepoints have a record for every day from 1 Jan 2019 to 11 Oct 2026",
+     "The definitions differ (PortWatch's 48-hour rule, cargo types only)"
+    ],
+    "title": "GitHub - 4MaxR/suez-portwatch: Suez Canal & Red Sea disruption 2019-2026 from IMF PortWatch AIS data",
+    "url": "https://github.com/4MaxR/suez-portwatch",
+    "verified": true
+   },
+   {
+    "published": "2026-12-18",
+    "quotes": [
+     "PortWatch updates the data weekly.",
+     "traffic through Suez from 74 to 39"
+    ],
+    "title": "Daily Ship Transits through 28 Maritime Chokepoints since 2019",
+    "url": "https://datahub.io/core/shipping-chokepoints",
+    "verified": false
+   },
+   {
+    "published": "",
+    "quotes": [
+     "a one-year record total of 68 containerships transited the Suez Canal (in either direction)",
+     "This tracker page is updated fortnightly (every other Tuesday)."
+    ],
+    "title": "Drewry Red Sea Diversion Tracker",
+    "url": "https://www.drewry.co.uk/supply-chain-advisors/red-sea-diversion-tracker",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "IMF PortWatch, Suez Canal chokepoint page (resolution source)",
+    "url": "https://portwatch.imf.org/pages/c57c79bf612b4372b08a9c6ea9c97ef0",
+    "verified": null
+   },
+   {
+    "published": "2026-12-17",
+    "quotes": [],
+    "title": "Suez Canal revenues double as vessel traffic surges in first half of December",
+    "url": "https://container-news.com/suez-canal-revenues-double-as-vessel-traffic-surges-in-first-half-of-december/",
+    "verified": null
+   },
+   {
+    "published": "2026-12-18",
+    "quotes": [
+     "The number of vessels transiting the canal increased by 33.6% year-on-year, while aggregate net tonnage nearly doubled.",
+     "According to the Suez Canal Authority, Maersk is targeting a full return of its services during the first quarter of 2027.",
+     "the canal recording 726 vessel transits during the first fortnight of the month, compared with 531 during the corresponding period in 2025.",
+     "the canal recording 726 vessel transits during the first fortnight of the month",
+     "compared with 531 during the corresponding period in 2025"
+    ],
+    "title": "Suez Canal revenue projected to reach US$6.4 billion in 2026 as shipping lines return (Maritime Gateway)",
+    "url": "https://www.maritimegateway.com/suez-canal-revenue-projected-to-reach-us6-4-billion-in-2026-as-shipping-lines-return/",
+    "verified": true
+   },
+   {
+    "published": "2026-09-15",
+    "quotes": [
+     "Container lines are restoring more Suez Canal and southern Red Sea capacity despite a widening Houthi threat on the Suez Canal route.",
+     "The Iran-backed Houthis movement recently seized a strategic port and island directly on the Bab el-Mandeb Strait at the south end of the Red Sea.",
+     "Sea Intelligence estimates that more than one-quarter of Asia-Europe capacity will transit the Red Sea in September."
+    ],
+    "title": "Houthi gains deepen risk as carriers restore Red Sea services (FreightWaves)",
+    "url": "https://www.freightwaves.com/news/houthi-gains-deepen-risk-as-carriers-restore-red-sea-services",
+    "verified": true
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "Full Suez return for container carriers expected by Q1 2027 (Seatrade Maritime)",
+    "url": "https://www.seatrade-maritime.com/containers/full-suez-return-for-container-carriers-expected-by-q1-2027",
+    "verified": null
+   },
+   {
+    "published": "2026-12-16",
+    "quotes": [],
+    "title": "Oil tanker sunk, four crew missing after attack off Djibouti",
+    "url": "https://aljazeera.com/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "2026 Houthi Red Sea threats",
+    "url": "https://africacenter.org/spotlight/2026-houthi-red-sea-threats/",
+    "verified": null
+   },
+   {
+    "published": "2026-12-21",
+    "quotes": [
+     "Attacks on commercial shipping have been reported across the Middle East Gulf and Red Sea region between 18-21 December",
+     "tanker _Anya_ was reportedly struck by missiles on 19 December while at Ras Isa, Yemen"
+    ],
+    "title": "Attacks on commercial ships again spread across Middle Eastern waters",
+    "url": "https://www.rivieramm.com/news-content-hub/attacks-on-commercial-ships-again-spread-across-middle-eastern-waters-90947",
+    "verified": false
+   },
+   {
+    "published": "2026-10-07",
+    "quotes": [
+     "These figures, which are based on ships\u2019 automatic identification system (AIS) transponders,",
+     "a large and growing share of tankers have been transiting the shipping chokepoints with their transponders switched off.",
+     "the volumes shown here are likely to understate the true level of traffic."
+    ],
+    "title": "IEA Middle East Maritime Chokepoints Shipping Monitor",
+    "url": "https://www.iea.org/data-and-statistics/data-tools/middle-east-maritime-chokepoints-shipping-monitor",
+    "verified": null
+   },
+   {
+    "published": "",
+    "quotes": [],
+    "title": "IMF PortWatch FAQs",
+    "url": "https://portwatch.imf.org/pages/faqs",
+    "verified": null
+   }
+  ],
+  "unknowns": [
+   "No PortWatch count for any December 2026 week could be read, so the ship-type scope and day-boundary definition remain unverified.",
+   "The share of the five PortWatch types within all-vessel SCA transits is unknown, and the Christmas period effect on transits is unknown.",
+   "Whether PortWatch revises recent days before the 14-day fallback, and by how much, is unknown.",
+   "Container News (2026-12-17) and Seatrade (Q1 2027 return) could not be opened, so their details are unconfirmed.",
+   "The Houthi security picture is only from a September 2026 article; no December 2026 security reporting was found.",
+   "No PortWatch count for any December 2026 week was read, so the weekly total could be far above or below the 39-a-day baseline."
+  ]
+ }
+}
