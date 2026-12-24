@@ -8,53 +8,53 @@
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.2044585339829507,
+      "brier": 0.20529900690787334,
       "coin_flip_brier": 0.25,
       "forecasts": 616,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-24",
       "method": "combined_median_v1",
-      "resolved": 425,
+      "resolved": 426,
       "right": 290,
       "toss_ups": 11,
-      "wrong": 124
+      "wrong": 125
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.2029264285714286,
+      "brier": 0.2040807600950119,
       "coin_flip_brier": 0.25,
       "forecasts": 611,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-24",
       "method": "claude_code_forecaster_v1",
-      "resolved": 420,
+      "resolved": 421,
       "right": 281,
       "toss_ups": 14,
-      "wrong": 125
+      "wrong": 126
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
-      "brier": 0.15969459459459462,
+      "brier": 0.17029473684210528,
       "coin_flip_brier": 0.25,
       "forecasts": 163,
       "label": "Claude, second look",
       "last_forecast_on": "2026-12-24",
       "method": "claude_second_look_v1",
-      "resolved": 37,
+      "resolved": 38,
       "right": 26,
       "toss_ups": 3,
-      "wrong": 8
+      "wrong": 9
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.16817557872558284,
+      "brier": 0.16832515491804267,
       "coin_flip_brier": 0.25,
       "forecasts": 331,
       "label": "Learned model",
       "last_forecast_on": "2026-12-24",
       "method": "learned_model_v1",
-      "resolved": 163,
-      "right": 119,
+      "resolved": 164,
+      "right": 120,
       "toss_ups": 0,
       "wrong": 44
     },
@@ -216,29 +216,29 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.19717512964938388,
+      "brier": 0.1985805854828113,
       "coin_flip_brier": 0.25,
       "forecasts": 386,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-24",
       "method": "claude_calibrated_v1",
-      "resolved": 211,
+      "resolved": 212,
       "right": 155,
       "toss_ups": 0,
-      "wrong": 56
+      "wrong": 57
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16951718209876543,
+      "brier": 0.16979589846153847,
       "coin_flip_brier": 0.25,
       "forecasts": 468,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-24",
       "method": "market_price_v1",
-      "resolved": 324,
+      "resolved": 325,
       "right": 242,
       "toss_ups": 0,
-      "wrong": 82
+      "wrong": 83
     },
     {
       "about": "Manifold's play-money price when we forecast (used when Polymarket has none). For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
@@ -394,6 +394,73 @@
     "reviews": 9
   },
   "questions": [
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "claude": 0.17,
+        "market": 0.49,
+        "members": 1,
+        "method": "claude_second_look_call_v1",
+        "probability": 0.25
+      },
+      "detail": "This market will resolve according to the unemployment rate (not seasonally adjusted, 15 years and over, total) reported by the Mexican National Institute of Statistics and Geography (INEGI) for November 2026. The seasonally adjusted rate published in the same release will not count.\n\nThe resolution source for this market is the National Survey of Occupation and Employment, published by INEGI every month at https://en.www.inegi.org.mx/programas/enoe/15ymas/\n\nThe next data release is scheduled for December 24, 2026. This market will resolve as soon as the relevant data is issued. Any revisions to the data after the first release will not count toward this market's resolution.\n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports unemployment to one decimal point. Thus, this is the level of precision that will be used when resolving the market.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.17,
+          "rationale": "INEGI put October 2026 unemployment at 3.0%, against 2.6% a year earlier (https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf, 2026-11-26), and the Q3 rate was 2.9% (https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf). Reaching 2.8% or lower needs a drop of 0.2 points in one month, whereas November 2025 was 2.7% versus 2.6% in October 2025 (https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/iooe/IOE2025_12.pdf). Strong formal hiring reported by IMSS is unverified, so a fall is possible but not expected.",
+          "sources": [
+            "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
+            "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf",
+            "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/iooe/IOE2025_12.pdf"
+          ]
+        },
+        {
+          "made_at": "2026-12-14T12:48:15.621149+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.25,
+          "rationale": "October was 3.0% and Q3 2.9%; hitting 2.8 or lower requires a 0.2 drop in one month with no clear seasonal fall (Nov 2025 rose to 2.7 from 2.6); strong IMSS formal hiring is unverified."
+        },
+        {
+          "as_of": "2026-12-14",
+          "claude": 0.17,
+          "claude_weight": -0.179408,
+          "intercept": 0.006036,
+          "market": 0.49,
+          "method": "learned_model_v1",
+          "probability": 0.561017,
+          "results": 356,
+          "slope": 0.950948
+        },
+        {
+          "as_of": "2026-12-14",
+          "intercept": 0.171675,
+          "method": "claude_calibrated_v1",
+          "probability": 0.296344,
+          "raw": 0.17,
+          "results": 388,
+          "slope": 0.65365
+        },
+        {
+          "made_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "market_price_v1",
+          "probability": 0.49
+        }
+      ],
+      "id": "polymarket-7751769",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-24",
+      "scored": true,
+      "source": "prospective_markets_20261214",
+      "source_url": "https://polymarket.com/event/november-unemployment-rate-mexico",
+      "status": "resolved",
+      "title": "Will Mexico\u2019s November unemployment rate be less than or equal to 2.8%?",
+      "topic": "Economy",
+      "verdict": "wrong"
+    },
     {
       "actual": "Polymarket: Yes",
       "call": {
@@ -27912,73 +27979,6 @@
     {
       "actual": null,
       "call": {
-        "claude": 0.17,
-        "market": 0.49,
-        "members": 1,
-        "method": "claude_second_look_call_v1",
-        "probability": 0.25
-      },
-      "detail": "This market will resolve according to the unemployment rate (not seasonally adjusted, 15 years and over, total) reported by the Mexican National Institute of Statistics and Geography (INEGI) for November 2026. The seasonally adjusted rate published in the same release will not count.\n\nThe resolution source for this market is the National Survey of Occupation and Employment, published by INEGI every month at https://en.www.inegi.org.mx/programas/enoe/15ymas/\n\nThe next data release is scheduled for December 24, 2026. This market will resolve as soon as the relevant data is issued. Any revisions to the data after the first release will not count toward this market's resolution.\n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports unemployment to one decimal point. Thus, this is the level of precision that will be used when resolving the market.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-14T12:42:17+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.17,
-          "rationale": "INEGI put October 2026 unemployment at 3.0%, against 2.6% a year earlier (https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf, 2026-11-26), and the Q3 rate was 2.9% (https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf). Reaching 2.8% or lower needs a drop of 0.2 points in one month, whereas November 2025 was 2.7% versus 2.6% in October 2025 (https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/iooe/IOE2025_12.pdf). Strong formal hiring reported by IMSS is unverified, so a fall is possible but not expected.",
-          "sources": [
-            "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/iooe/IOE2026_11.pdf",
-            "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf",
-            "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/iooe/IOE2025_12.pdf"
-          ]
-        },
-        {
-          "made_at": "2026-12-14T12:48:15.621149+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.25,
-          "rationale": "October was 3.0% and Q3 2.9%; hitting 2.8 or lower requires a 0.2 drop in one month with no clear seasonal fall (Nov 2025 rose to 2.7 from 2.6); strong IMSS formal hiring is unverified."
-        },
-        {
-          "as_of": "2026-12-14",
-          "claude": 0.17,
-          "claude_weight": -0.179408,
-          "intercept": 0.006036,
-          "market": 0.49,
-          "method": "learned_model_v1",
-          "probability": 0.561017,
-          "results": 356,
-          "slope": 0.950948
-        },
-        {
-          "as_of": "2026-12-14",
-          "intercept": 0.171675,
-          "method": "claude_calibrated_v1",
-          "probability": 0.296344,
-          "raw": 0.17,
-          "results": 388,
-          "slope": 0.65365
-        },
-        {
-          "made_at": "2026-12-14T10:09:51.974125+00:00",
-          "method": "market_price_v1",
-          "probability": 0.49
-        }
-      ],
-      "id": "polymarket-7751769",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-24",
-      "scored": true,
-      "source": "prospective_markets_20261214",
-      "source_url": "https://polymarket.com/event/november-unemployment-rate-mexico",
-      "status": "pending",
-      "title": "Will Mexico\u2019s November unemployment rate be less than or equal to 2.8%?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
         "members": 1,
         "method": "claude_call_v1",
         "probability": 0.41
@@ -38968,7 +38968,7 @@
     }
   ],
   "summary": {
-    "brier": 0.2044585339829507,
+    "brier": 0.20529900690787334,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -39029,16 +39029,16 @@
           "rule": 0.16315806337899544
         },
         "counted": {
-          "dates": 38,
-          "difference": -0.002054999230769239,
+          "dates": 39,
+          "difference": -0.0013840874705882411,
           "interval": [
-            -0.00702,
-            0.00287
+            -0.006176,
+            0.003621
           ],
-          "market": 0.17840732343195267,
+          "market": 0.1788878685882353,
           "meets_bar": false,
-          "questions": 169,
-          "rule": 0.17635232420118344
+          "questions": 170,
+          "rule": 0.17750378111764706
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -39083,16 +39083,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 37,
-          "difference": 0.0008535008247055331,
+          "dates": 38,
+          "difference": 0.0004373579799756,
           "interval": [
-            -0.004725,
-            0.005414
+            -0.004749,
+            0.005273
           ],
-          "market": 0.17317185527607362,
+          "market": 0.1737019049390244,
           "meets_bar": false,
-          "questions": 163,
-          "rule": 0.17402535610077915
+          "questions": 164,
+          "rule": 0.174139262919
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -39100,7 +39100,7 @@
         "status": "testing"
       }
     ],
-    "pending": 186,
+    "pending": 185,
     "progress": {
       "changes": [
         {
@@ -39146,10 +39146,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.21619557522123894,
-          "market": 0.17582245132743363,
-          "ours": 0.20670265486725664,
-          "questions": 113
+          "claude": 0.2203421052631579,
+          "market": 0.17656172807017542,
+          "ours": 0.20982368421052633,
+          "questions": 114
         },
         "before": {
           "claude": 0.19615854545454547,
@@ -39251,44 +39251,44 @@
           "wrong": 6
         },
         {
-          "claude": 0.25193076923076924,
-          "market": 0.22495576923076926,
-          "ours": 0.22808461538461539,
-          "questions": 13,
+          "claude": 0.28314285714285714,
+          "market": 0.22746607142857145,
+          "ours": 0.25197142857142857,
+          "questions": 14,
           "right": 7,
           "start": "2026-12-14",
-          "wrong": 4
+          "wrong": 5
         }
       ]
     },
     "research_models": [],
-    "resolved": 425,
+    "resolved": 426,
     "right": 290,
     "second_look_check": {
-      "call": 0.262575,
-      "claude": 0.3966625,
-      "dates": 6,
-      "market": 0.23978125000000003,
-      "questions": 8
+      "call": 0.2959,
+      "claude": 0.42913333333333337,
+      "dates": 7,
+      "market": 0.2420388888888889,
+      "questions": 9
     },
     "toss_ups": 11,
     "total": 620,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.20199407216494844,
-      "claude_questions": 388,
-      "market": 0.16243682925257732,
-      "ours": 0.19975525740268044,
-      "questions": 388,
+      "claude": 0.20324575835475578,
+      "claude_questions": 389,
+      "market": 0.1626878913881748,
+      "ours": 0.20068776316771209,
+      "questions": 389,
       "since_anchored": {
-        "claude": 0.2088757396449704,
+        "claude": 0.21169941176470589,
         "date": "2026-11-10",
-        "market": 0.17840732343195267,
-        "ours": 0.19905503349112427,
-        "questions": 169
+        "market": 0.1788878685882353,
+        "ours": 0.20119294505882354,
+        "questions": 170
       }
     },
-    "wrong": 124
+    "wrong": 125
   },
   "version": "track_record_v2"
 }
