@@ -1,20 +1,235 @@
 {
-  "cost_usd": {},
-  "downloaded_at": "2026-12-25T10:12:19.230895+00:00",
-  "failed": {
-    "9b4bf901f8dd374e": "RuntimeError: claude exited 1:  \u00b7 Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly), or use an Anthropic API key instead\",\"type\":\"result\",\"duration_ms\":472,\"uuid\":\"77f14a57-52bc-475e-8738-17e88067218d\",\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_"
+  "backup": [
+    "9b4bf901f8dd374e"
+  ],
+  "cost_usd": {
+    "9b4bf901f8dd374e": 0.128
   },
-  "findings": {},
+  "downloaded_at": "2026-12-25T14:54:31.385312+00:00",
+  "failed": {},
+  "findings": {
+    "9b4bf901f8dd374e": {
+      "against": "The case for NO (a first print of 181,000 or lower) rests on the level sitting exactly at the threshold: FRED shows 181,000 for the week ending 2026-12-19, so any flat or softer print resolves NO, and the 2026 series has been drifting down from the 181,000\u2013190,000 band since late April per the earlier tally.\nHoliday-week seasonal adjustment has been described as distorting claims at this time of year (2010 commentary), which adds noise but no clear direction.\nI could not open DOL's 2026 releases (oui.doleta.gov 2026-12-24 PDF returned HTTP 403), so I have no primary confirmation of the trend or of revisions.",
+      "base_rate": "Reference class: weekly FRED ICSA values (current-vintage, not first releases) in the recent regime.\nFrom 2025-01-04 to 2026-12-19 (103 weeks), 100 of 103 values (about 97%) were strictly above 181,000, 3 were exactly 181,000, and 0 were below.\nCalendar 2025 had 52 of 52 above 181,000; in 2026 the level dipped to 181,000\u2013190,000 from late April onward, with the last three weeks at 181,000.\nI did not complete a long-run count from 1967 because my bash counting script was blocked, so no full-history base rate is given.\nThe counts are hand tallies of the fetched data and were not computed by scri",
+      "different_now": "The threshold of 181,000 equals the latest published print (week ending 2026-12-19), so 'above 181,000' requires the first print for the week ending 2026-12-26 to be at least 182,000, a rise of 1,000 or more from the latest level; an exact 181,000 print resolves NO.\nPer the FRED page, the next release is Dec 31, 2026, so no intervening DOL release sits before resolution.\nThe reference class is mostly 2025 values well above 181,000, and 2026 values have been sitting at or near 181,000 in recent weeks, which is the main regime difference.\nThe week ends on the day after Christmas, and the Dec 31 ",
+      "facts": [
+        {
+          "fact": "FRED lists the most recent ICSA observation as week ending 2026-12-19 at 181,000 claims, seasonally adjusted, weekly, ending Saturday; the page was dated December 24, 2026, 7:34 AM CST.",
+          "source": 0
+        },
+        {
+          "fact": "A search result indicated DOL weekly jobless claims releases are issued Thursdays at 8:30 a.m.\nEastern, per the July 2, 2026 release embargo text; this was not confirmed by opening the PDF.",
+          "source": 1
+        },
+        {
+          "fact": "The latest FRED ICSA observation, as of the page update on 2026-12-24, is 181,000 initial claims for the week ending 2026-12-19.",
+          "source": 0
+        },
+        {
+          "fact": "ICSA was 181,000 for both the week ending 2026-12-12 and the week ending 2026-12-19.",
+          "source": 3
+        },
+        {
+          "fact": "In the FRED ICSA extract from 2025-01-04 to 2026-12-19 (103 weekly values), 100 values were strictly above 181,000, 3 were exactly 181,000 (weeks ending 2026-11-28, 2026-12-12, 2026-12-19), and none were below.\nThis is my manual tally of the fetched CSV, not a script count.",
+          "source": 4
+        },
+        {
+          "fact": "All 52 weekly ICSA values in calendar 2025 were at or above 203,000; the lowest was 203,000 for the week ending 2025-12-27.",
+          "source": 4
+        },
+        {
+          "fact": "FRED ICSA latest observation is 181,000 initial claims (seasonally adjusted) for the week ending 2026-12-19, as shown on a page updated Dec 24, 2026 at 7:34 AM CST.",
+          "source": 0
+        },
+        {
+          "fact": "FRED lists the next ICSA release date as Dec 31, 2026, which is the release that would carry the first print for the week ending 2026-12-26.",
+          "source": 0
+        },
+        {
+          "fact": "FRED's ICSA page, updated 2026-12-24, lists the latest seasonally adjusted observation as 181,000 for the week ending 2026-12-19 and the next release as 2026-12-31; the threshold equals this print, so a flat print resolves NO.",
+          "source": 0
+        },
+        {
+          "fact": "In a holiday-week commentary dated 2010-12-30, a market writer said seasonal adjustments were affecting the post-Christmas jobless claims readings and questioned their reliability at that time of year, which is a precedent for holiday-week noise that could push the print either way, including toward a flat or lower figure.",
+          "source": 7
+        },
+        {
+          "fact": "As of 2026-12-25, financecalendar.com lists a Thursday 31 December 2026 weekly jobless claims release with status \"Confirmed\", the next release after the 23 December 2026 one.",
+          "source": 8
+        },
+        {
+          "fact": "financecalendar.com lists the 23 December 2026 weekly claims release as \"Published\" and covering the week to 19 December 2026.",
+          "source": 8
+        },
+        {
+          "fact": "financecalendar.com lists weekly claims releases on Thursdays 7, 14, 21 and 28 January 2027 as \"Confirmed\", which indicates no schedule break around the 31 December 2026 release.",
+          "source": 8
+        },
+        {
+          "fact": "The DOL release page (dol.gov/newsroom/releases/eta) and the DOL 2026-12-24 claims PDF (oui.doleta.gov) both returned HTTP 403 when opened on 2026-12-25, so the 31 December release date and the 19 December value could not be confirmed from the primary source.",
+          "source": 5
+        }
+      ],
+      "passes_done": [
+        "rules",
+        "outside",
+        "inside",
+        "against",
+        "gap"
+      ],
+      "primary_sources": 3,
+      "resolution": {
+        "criteria": "First published value of seasonally adjusted initial claims (FRED ICSA) for the week ending 2026-12-26, to be compared against 181,000; resolves on that first print, released around 2026-12-31; later revisions do not count.",
+        "current_status": "Latest FRED ICSA observation as of 2026-12-24: 181,000 for the week ending 2026-12-19 (seasonally adjusted).\nNo value yet exists for the week ending 2026-12-26.",
+        "edge_cases": [
+          "Strict threshold: 'above 181,000' means 182,000 or higher; a first print of exactly 181,000 is a tie and would not satisfy 'above'.",
+          "Timing: the first print for the week ending Saturday 2026-12-26 should come on Thursday 2026-12-31 at 8:30 a.m.\nEastern (per the usual schedule, not confirmed for this date); a holiday-related shift to another day could move it, and a release after 2",
+          "Revisions: the prior week's figure is often revised in the same release; only the first published value for the 2026-12-26 week counts, not the revised 2026-12-19 value or later revisions.",
+          "Series identity: ICSA is seasonally adjusted; the non-seasonally adjusted series ICNSA is a different number and should not be substituted."
+        ],
+        "settling_source": "U.S.\nDepartment of Labor, Employment and Training Administration weekly claims release (dol.gov/newsroom/releases/eta), as republished in FRED series ICSA (https://fred.stlouisfed.org/series/ICSA)"
+      },
+      "uncertainties": [
+        "DOL pages (dol.gov/newsroom/releases/eta and oui.doleta.gov 2026-12-24 PDF) returned HTTP 403, and the 2026 weekly PDFs for 12-17 and 11-03 were binary and unreadable, so I could not confirm the first-print values for the last 8 weeks or any revision pattern.",
+        "I did not open a source confirming the week ending 2026-12-12 value of 181,000; the earlier pass's claim is unverified here.",
+        "No consensus forecast for the week ending 2026-12-26 was found; web searches returned only late-2025 figures, and the week-to-week change in 2026 first prints is therefore unknown from my own reading.",
+        "Whether the Dec 31 release will occur on schedule (holiday shift) is not confirmed by a DOL source; FRED's date is the only schedule source I opened.",
+        "The effect of the Christmas and New Year holiday period on seasonally adjusted initial claims in this week is unknown from the sources I could open.",
+        "The DOL 2026-12-24 release and the weekly ETA release could not be opened (HTTP 403), so first-print values and revision patterns for recent weeks are unverified."
+      ]
+    }
+  },
   "mode": "live",
   "model": "haiku",
   "model_family": "claude",
   "passes": 5,
   "provider": "cursor",
-  "researched_at": "2026-12-25T10:12:00+00:00",
-  "researched_by": {},
-  "runs": 2,
-  "seconds": {
-    "9b4bf901f8dd374e": 2.7
+  "researched_at": "2026-12-25T14:54:20+00:00",
+  "researched_by": {
+    "9b4bf901f8dd374e": "claude-haiku"
   },
-  "sources": {}
+  "runs": 5,
+  "seconds": {
+    "9b4bf901f8dd374e": 138.9
+  },
+  "sources": {
+    "9b4bf901f8dd374e": [
+      {
+        "primary": true,
+        "published": "2026-12-24",
+        "quotes": [
+          "An initial claim is a claim filed by an unemployed individual after a separation from an employer.",
+          "The claim requests a determination of basic eligibility for the Unemployment Insurance program.",
+          "Number, Seasonally Adjusted",
+          "2026-12-19: 181,000",
+          "Updated: Dec 24, 2026 7:34 AM CST"
+        ],
+        "text": "An initial claim is a claim filed by an unemployed individual after a separation from an employer.\nThe claim requests a determination of basic eligibility for the Unemployment Insurance program.\nNumber, Seasonally Adjusted\n2026-12-19: 181,000\nUpdated: Dec 24, 2026 7:34 AM CST\n\nObservations\n2026-12-19: 181,000 |\nNumber, Seasonally Adjusted |\nWeekly,\nEnding Saturday\nUpdated: Dec 24, 2026 7:34 AM CST\nObservations\n2026-12-19:\n181,000\nUpdated:\nDec 24, 2026\n7:34 AM CST\n| 2026-12-19: | 181,000 | |\n| 2026-12-12: | 181,000 | |\n| 2026-12-05: | 195,000 | |\n| 2026-11-28: | 181,000 | |\n| 2026-11-21: | 191,000 | |\n| View All | | |\nUnits:\nNumber,\nSeasonally Adjusted\nFrequency:\nWeekly,\nEnding Saturday\nFullscreen",
+        "title": "Initial Claims (ICSA), Federal Reserve Bank of St.\nLouis FRED",
+        "url": "https://fred.stlouisfed.org/series/ICSA",
+        "verified": false
+      },
+      {
+        "primary": false,
+        "published": "2026-07-02",
+        "quotes": [],
+        "text": "1\nNews Release\nConnect with DOL at\nhttps://blog.dol.gov\nTRANSMISSION OF MATERIALS IN THIS RELEASE IS EMBARGOED UNTIL\n8:30 A.M.\n(Eastern) Thursday, July 2, 2026\nUNEMPLOYMENT INSURANCE WEEKLY CLAIMS\nSEASONALLY ADJUSTED DATA\nIn the week ending June 27, the advance figure for seasonally adjusted initial claims was 215,000, a decrease of 1,000\nfrom the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 215,000 to 216,000.\nThe\n4-week moving average was 222,000, a decrease of 2,500 from the previous week's revised average.\nThe previous week's\naverage was revised up by 250 from 224,250 to 224,500.\nThe advance seasonally adjusted insured unemployment rate was 1.2 percent for the week ending June 20, unchanged\nfrom the previous week's unrevised rate.\nThe advance number for seasonally adjusted insured unemployment during the\nweek ending June 20 was 1,814,000, an increase of 2,000 from the previous week's revised level.\nThe previous week's\nlevel was revised down by 9,000 from 1,821,000 to 1,812,000.\nThe 4-week moving average was 1,803,000, an increase\nof 10,750 from the previous week's revised average.\nThe previous week's average was revised down by 2,250 from\n1,794,500 to 1,792,250.\n2\nUNADJUSTED DATA\nThe advance number of actual initial claims under state programs, unadjusted, totaled 213,550 in the week ending June\n27, an increase of 5,545 (or 2.7 percent) from the previous week.\nThe seasonal factors had expected an increase of 6,048\n(or 2.9 percent) from the previous week.\nThere were 230,392 initial claims in the comparable week in 2025.\nThe advance unadjusted insured unemployment rate was 1.1 percent during the week ending June 20, unchanged from\nthe prior week.\nThe advance unadjusted level of insured unemployment in state programs totaled 1,755,714, an increase\nof 34,778 (or 2.0 percent) from the preceding week.\nThe seasonal factors had expected an increase of 32,607 (or 1.9\npercent) from the previous week.\nA year earlier the rate was 1.2 percent and the volume was 1,900,787.\nThe total number of continued weeks claimed for benefits in all programs for the week ending June 13 was 1,747,639, an\nincrease of 44,874 from the previous week.\nThere were 1,890,670 weekly claims filed for benefits in all programs in the\ncomparable week in 2025.\nNo state was triggered \"on\" the Extended Benefits program during the week ending June 13.\nInitial claims for UI benefits filed by former Federal civilian employees totaled 444 in the week ending June 20, an\nincrease of 13 from the prior week.\nThere were 347 initial claims filed by newly discharged veterans, a decrease of 51\nfrom the preceding week.\nThere were 6,861 continued weeks claimed filed by former Federal civilian employees the week ending June 13, an\nincrease of 243 from the previous week.\nNewly discharged veterans claiming benefits totaled 4,789, an increase of 353\nfrom the prior week.\n3\nThe highest insured unemployment rates in the week ending June 13 were in Minnesota (2.1), Puerto Rico (2.1), New\nJersey (2.0), California (1.9), Washington (1.9), Massachusetts (1.8), Oregon (1.7), Illinois (1.6), Nevada (1.6), and\nRhode Island (1.6).\nThe largest increases in initial claims for the week ending June 20 were in New Jersey (+3,847), Oregon (+1,933),\nConnecticut (+1,585), Maryland (+1,025), and Wisconsin (+620), while the largest decreases were in Minnesota\n(-4,770), Pennsylvania (-3,303), Illinois (-2,629), Texas (-1,794), and Ohio (-1,459).\n4\nUNEMPLOYMENT INSURANCE DATA FOR REGULAR STATE PROGRAMS\nWEEK ENDING June 27 June 20 Change June 13 Prior Year1\nInitial Claims (SA) 215,000 216,000 -1,000 227,000 231,000\nInitial Claims (NSA) 213,550 208,005 +5,545 220,642 230,392\n4-Wk Moving Average (SA) 222,000 224,500 -2,500 223,500 239,000\nWEEK ENDING June 20 June 13 Change June 6 Prior Year1\nInsured Unemployment (SA) 1,814,000 1,812,000 +2,000 1,800,000 1,954,000\nInsured Unemployment (NSA) 1,755,714 1,720,936 +34,778 1,677,448 1,900,787\n4-Wk Moving Average (SA) 1,803,000 1,792,250 +10,750 1,785,500 1,949,000\nInsured Unemployment Rate (SA)2 1.2% 1.2% 0.0 1.2% 1.3%\nInsured Unemployment Rate (NSA)2 1.1% 1.1% 0.0 1.1% 1.2%\nINITIAL CLAIMS FILED IN FEDERAL PROGRAMS (UNADJUSTED)\nWEEK ENDING June 20 June 13 Change Prior Year1\nFederal Employees (UCFE) 444 431 +13 453\nNewly Discharged Veterans (UCX) 347 398 -51 351\nCONTINUED WEEKS CLAIMED FILED FOR UI BENEFITS IN ALL PROGRAMS (UNADJUSTED)\nWEEK ENDING June 13 June 6 Change Prior Year1\nRegular State 1,715,907 1,672,824 +43,083 1,856,437\nFederal Employees 6,861 6,618 +243 7,103\nNewly Discharged Veterans 4,789 4,436 +353 4,394\nExtended Benefits3 33 25 +8 36\nState Additional Benefits4 3,427 3,333 +94 2,773\nSTC / Workshare 5 16,622 15,529 +1,093 19,927\nTOTAL 1,747,639 1,702,765 +44,874 1,890,670\nFOOTNOTES\nSA - Seasonally Adjusted Data, NSA - Not Seasonally Adjusted Data Continued weeks claimed represent all weeks of benefits\nclaimed during the week being reported, and do not represent weeks claimed by unique individuals.\n1.\nPrior year is comparable to most recent data.\n2.\nMost recent week used covered employment of 153,547,535 as denominator.\n3.\nInformation on the EB program can be found here: EB Program information\n4.\nSome states maintain additional benefit programs for those claimants who exhaust regular benefits, and when\napplicable, extended benefits.\nInformation on states that participate, and the extent of benefits paid, can be found\nstarting on page 4-5 of this link: Extensions and Special Programs PDF\n5.\nInformation on STC/Worksharing can be found starting on page 4-11 of the following link: Extensions and Special\nPrograms PDF\n5\nAdvance State Claims - Not Seasonally Adjusted\nInitial Claims Filed During Week Ended June 27 Insured Unemployment For Week Ended June 20\nSTATE Advance Prior Wk Change Advance Prior Wk Change\nAlabama\n1,680 1,537 143\n7,783 8,433 -650\nAlaska\n420 428 -8\n3,330 3,486 -156\nArizona\n2,575 2,883 -308\n22,242 24,764 -2,522\nArkansas\n1,400 1,570 -170\n5,788 5,543 245\nCalifornia\n37,912 43,796 -5,884\n342,048 345,525 -3,477\nColorado\n2,862 2,591 271\n31,733 31,012 721\nConnecticut\n6,637 4,074 2,563\n23,965 21,054 2,911\nDelaware\n337 618 -281\n5,722 4,648 1,074\nDistrict of Columbia\n956 687 269\n7,058 6,947 111\nFlorida\n5,600 6,120 -520\n30,533 35,383 -4,850\nGeorgia\n4,399 3,478 921\n25,738 24,890 848\nHawaii\n887 1,115 -228\n6,231 6,291 -60\nIdaho\n768 635 133\n4,837 5,163 -326\nIllinois\n7,398 6,071 1,327\n95,341 92,834 2,507\nIndiana\n2,056 2,043 13\n18,113 18,019 94\nIowa\n1,634 1,593 41\n8,262 8,533 -271\nKansas\n1,096 816 280\n8,103 7,649 454\nKentucky\n1,383 1,564 -181\n10,472 11,031 -559\nLouisiana\n1,284 1,544 -260\n6,869 7,856 -987\nMaine\n684 546 138\n5,160 4,966 194\nMaryland\n3,126 3,261 -135\n23,397 22,129 1,268\nMassachusetts\n6,792 4,857 1,935\n67,925 66,259 1,666\nMichigan\n4,897 4,890 7\n46,298 46,813 -515\nMinnesota\n5,691 7,653 -1,962\n64,551 61,057 3,494\nMississippi\n994 982 12\n7,914 8,401 -487\nMissouri\n2,823 2,335 488\n18,180 17,768 412\nMontana\n401 455 -54\n4,650 4,697 -47\nNebraska\n948 571 377\n5,909 5,904 5\nNevada\n2,785 2,369 416\n25,111 25,149 -38\nNew Hampshire\n839 662 177\n3,224 3,450 -226\nNew Jersey\n19,342 12,192 7,150\n90,428 86,629 3,799\nNew Mexico\n898 738 160\n10,241 10,046 195\nNew York\n14,946 13,351 1,595\n148,342 146,918 1,424\nNorth Carolina\n3,044 3,110 -66\n18,899 19,235 -336\nNorth Dakota\n302 488 -186\n2,242 2,272 -30\nOhio\n4,302 4,135 167\n42,131 42,101 30\nOklahoma\n2,257 1,031 1,226\n11,147 11,117 30\nOregon\n8,630 8,238 392\n39,987 33,787 6,200\nPennsylvania\n11,483 14,560 -3,077\n96,862 89,995 6,867\nPuerto Rico *\n1,499 1,551 -52\n20,658 19,384 1,274\nRhode Island\n2,210 1,299 911\n8,961 7,955 1,006\nSouth Carolina\n1,933 2,254 -321\n16,504 16,879 -375\nSouth Dakota\n215 228 -13\n1,277 1,249 28\nTennessee\n2,889 2,660 229\n18,740 17,760 980\nTexas\n14,330 15,217 -887\n154,517 152,499 2,018\nUtah\n1,163 1,204 -41\n11,033 11,111 -78\nVermont\n545 638 -93\n2,738 2,339 399\nVirgin Islands\n31 35 -4\n244 250 -6\nVirginia\n2,403 2,872 -469\n22,400 19,935 2,465\nWashington\n5,629 5,328 301\n72,361 67,404 4,957\nWest ",
+        "title": "DOL Employment and Training Administration weekly jobless claims news release, July 2, 2026 (search result only, not opened)",
+        "url": "https://oui.doleta.gov/press/2026/070226.pdf",
+        "verified": null
+      },
+      {
+        "download_error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.dol.gov/newsroom/releases/eta/eta20260702'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+        "primary": false,
+        "published": "2026-07-02",
+        "quotes": [],
+        "text": "",
+        "title": "DOL newsroom, ETA weekly claims release, July 2, 2026 (returned HTTP 403, not opened)",
+        "url": "https://www.dol.gov/newsroom/releases/eta/eta20260702",
+        "verified": null
+      },
+      {
+        "download_error": "no readable text on the page",
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "observation_date,ICSA",
+          "2026-12-12,181000",
+          "2026-12-19,181000"
+        ],
+        "text": "observation_date,ICSA\n2026-12-12,181000\n2026-12-19,181000",
+        "title": "FRED ICSA full series CSV (1967-01-07 to 2026-12-19)",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA",
+        "verified": null
+      },
+      {
+        "download_error": "no readable text on the page",
+        "primary": true,
+        "published": "",
+        "quotes": [
+          "2025-12-27,203000",
+          "2026-11-28,181000",
+          "2026-12-19,181000"
+        ],
+        "text": "2025-12-27,203000\n2026-11-28,181000\n2026-12-19,181000",
+        "title": "FRED ICSA CSV extract from 2025-01-01",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA&cosd=2025-01-01",
+        "verified": null
+      },
+      {
+        "checked_via": "archive",
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "snapshot": "https://web.archive.org/web/20261224140721id_/https://www.dol.gov/newsroom/releases/eta",
+        "text": "December 23, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending December 19, the advance figure for seasonally adjusted initial claims was 181,000, unchanged from the previous week's unrevised level of 181,000.\nThe 4-week moving average was 184,500, a decrease of 2,500 from the previous week's unrevised average of 187,000.\nDecember 22, 2026\nUS Department of Labor launches 5 new Registered Apprenticeship innovation networks to drive engagement, program expansion\nWASHINGTON \u2013 The U.S.\nDecember 17, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending December 12, the advance figure for seasonally adjusted initial claims was 181,000, a decrease of 14,000 from the previous week's revised level.\nThe previous week's level was revised up by 2,000 from 193,000 to 195,000.\nThe 4-week moving average was 187,000, a decrease of 5,250 from the previous week's revised average.\nThe previous week's average was revised up by 500 from 191,750 to 192,250.\nDecember 14, 2026\nUS Department of Labor announces availability of $65M in grants to help community colleges build Workforce Pell programs\nWASHINGTON \u2013 The U.S.\nDepartment of Labor today announced the availability of $65 million in funding for programs that help community colleges rapidly and effectively meet the hiring needs of employers while also filling critical gaps in high-demand sectors, including nuclear energy and shipbuilding.\nDecember 11, 2026\nUS Department of Labor issues statement on cyber incident targeting state unemployment insurance systems\nWASHINGTON \u2013 The U.S.\nDepartment of Labor and its Office of Inspector General are coordinating with state workforce agencies and federal law enforcement in response to cyberattacks targeting state-administered unemployment insurance systems.\nNo federal cyber infrastructure has been compromised or made vulnerable.\nThe Office of Inspector General is now leading an active criminal investigation.\nDecember 11, 2026\nUS Department of Labor takes action following antisemitic event at Job Corps Center\nWASHINGTON \u2013 Following revelations of antisemitic acts by students from the Quentin N.\nBurdick Job Corps Center in Minot, North Dakota, the Department of Labor released the following statement:\nDecember 10, 2026\nUS Department of Labor publishes final H-1B wage rule, protecting American workers from cheap foreign labor\nWASHINGTON \u2013 The U.S.\nDepartment of Labor finalized a historic rule that updates the Office of Foreign Labor Certification\u2019s regulations governing prevailing wages for certain EB-2 and EB-3 employment-based immigrant visas under the permanent labor certification program, known as PERM, and for H-1B, H-1B1 and E-3 nonimmigrant visas through the labor condition application process.\nDecember 10, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending December 5, the advance figure for seasonally adjusted initial claims was 193,000, an increase of 12,000 from the previous week's unrevised level of 181,000.\nThe 4-week moving average was 191,750, a decrease of 2,250 from the previous week's unrevised average of 194,000.\nDecember 10, 2026\nUS Department of Labor suspends PERM processing for Kroger amid ongoing investigations into foreign labor practices\nWASHINGTON \u2013 The U.S.\nDepartment of Labor today suspended processing of Permanent Labor Certification applications for The Kroger Co.\namid ongoing investigations by the department related to wage payments and potential misrepresentations, fraud, and abuse involving Kroger\u2019s use of foreign labor programs.\nThese enforcement efforts reflect the department\u2019s ongoing coordination with the White House Task Force to Eliminate Fraud, chaired by Vice President JD Vance.\nDecember 3, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending November 28, the advance figure for seasonally adjusted initial claims was 181,000, a decrease of 10,000 from the previous week's revised level.\nThe previous week's level was revised up by 2,000 from 189,000 to 191,000.\nThe 4-week moving average was 194,000, a decrease of 2,500 from the previous week's revised average.\nThe previous week's average was revised up by 500 from 196,000 to 196,500.\nNovember 25, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending November 21, the advance figure for seasonally adjusted initial claims was 189,000, a decrease of 13,000 from the previous week's revised level.\nThe previous week's level was revised down by 1,000 from 203,000 to 202,000.\nThe 4-week moving average was 196,000, a decrease of 1,500 from the previous week's revised average.\nThe previous week's average was revised down by 250 from 197,750 to 197,500.\nNovember 19, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending November 14, the advance figure for seasonally adjusted initial claims was 203,000, an increase of 1,000 from the previous week's revised level.\nThe previous week's level was revised up by 2,000 from 200,000 to 202,000.\nThe 4-week moving average was 197,750, an increase of 2,000 from the previous week's revised average.\nThe previous week's average was revised up by 500 from 195,250 to 195,750.\nNovember 16, 2026\nUS Department of Labor proposes to modernize permanent labor certification recruitment, strengthening protections for American workers\nWASHINGTON \u2013 The U.S.\nDepartment of Labor today issued a proposed rule that would enhance American worker protections when employers apply for certification to hire foreign workers permanently in the United States.\nNovember 12, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending November 7, the advance figure for seasonally adjusted initial claims was 200,000, an increase of 9,000 from the previous week's revised level.\nThe previous week's level was revised up by 2,000 from 189,000 to 191,000.\nThe 4-week moving average was 195,250, unchanged from the previous week's revised average.\nThe previous week's average was revised up by 500 from 194,750 to 195,250.\nNovember 9, 2026\nUS Department of Labor publishes proposed rule setting national minimum weekly work search requirement for unemployment insurance\nWASHINGTON \u2013 The U.S.\nDepartment of Labor\u2019s Employment and Training Administration today announced a proposed rule designed to improve the integrity and accountability of the Federal-State Unemployment Insurance Program by establishing a national minimum weekly work search standard for individuals claiming unemployment insurance benefits.\nNovember 5, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending October 31, the advance figure for seasonally adjusted initial claims was 189,000, a decrease of 6,000 from the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 194,000 to 195,000.\nThe 4-week moving average was 194,750, a decrease of 2,250 from the previous week's revised average.\nThe previous week's average was revised up by 250 from 196,750 to 197,000.\nNovember 2, 2026\nUS Department of Labor launches Registered Apprenticeship incentive payments for high-growth industries\nWASHINGTON \u2013 The U.S.\nDepartment of Labor announced today that Registered Apprenticeship sponsors can begin applying for direct payments of up to $6,000 per apprentice through the Pay-for-Performance Incentive Payments Program.\nOctober 29, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending October 24, the advance figure for seasonally adjusted initial claims was 194,000, a decrease of 1,000 from the previous week's revised level.\nThe previous week's level was revised up by 1,000 from 194,000 to 195,000.\nThe 4-week moving average was 196,750, a decrease of 1,250 from the previous week's revised average.\nThe previous week's average was revised up by 250 from 197,750 to 198,000.\nOctober 22, 2026\nUnemployment Insurance Weekly Claims Report\nIn the week ending October 17, the advance figure for seasonally adjusted initial claims was 194,000, a decrease of 6,000 from the previous week's revised level.\nThe previous week's lev",
+        "title": "DOL Employment and Training Administration newsroom releases (weekly claims)",
+        "url": "https://www.dol.gov/newsroom/releases/eta",
+        "verified": null
+      },
+      {
+        "download_error": "HTTPStatusError: Client error '404 Not Found' for url 'https://oui.doleta.gov/press/2026/122426.pdf'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+        "primary": false,
+        "published": "2026-12-24",
+        "quotes": [],
+        "text": "",
+        "title": "DOL weekly claims press release PDF, 2026-12-24 (unreadable: HTTP 403)",
+        "url": "https://oui.doleta.gov/press/2026/122426.pdf",
+        "verified": null
+      },
+      {
+        "primary": false,
+        "published": "2010-12-30",
+        "quotes": [
+          "Maybe I should be asking...is this data reliable at this time of year?\nSeasonal adjustments are impacting the results."
+        ],
+        "text": "Maybe I should be asking...is this data reliable at this time of year?\nSeasonal adjustments are impacting the results.\n\nJobless Claims Distorted by Seasonal Adjustments.\n4-Week Trend Still Implies Improvement\nJobless Claims fell by 34,000 to 388,000 in the week ending December 25.\nWho wants to fire someone on Christmas?\nThis helped the 4-week new claims moving average dip from 426,500 to 414,000.\nMaybe Ebenezer Scrooge?\nContinued Claims jumped from 4.071 million to 4.128 million.\nMaybe I should be asking...is this data reliable at this time of year?\nSeasonal adjustments are impacting the results.\nThe unadjusted data says...\nThe advance number of actual initial claims under state programs, unadjusted, totaled 521,834 in the week ending Dec.\n25, an increase of 24,879 from the previous week.\nThere were 556,517 initial claims in the comparable week in 2009.\nPlain and Simple: So the seasonally adjusted initial claims number declined by 34,000 people while the unadjusted total climbed 24,879.\nI am taking this report with a grain of salt.\nEspecially after noticing this print was outside even the lowest consensus estimate taken down by Reuters.\nThe range of estimates was 430k to 395k.\nSounds a lot like the November NFP number (which was worse than even the worst forecast).\nEither way....\nJobless Claims are at their lowest level since July 12, 2008 and when you smooth out the data to remove seasonal distortions, the 4-week moving average is at its lowest level since July 26, 2008.We cannot ignore the general trend of improvements or the fact that we've settled in a range below 450,000 new initial claims.\nThis is great!\nNow if we could only find work for the 17 or so m",
+        "title": "Jobless Claims Distorted by Seasonal Adjustments.\n4-Week Trend Still Implies Improvement",
+        "url": "https://amp.mortgagenewsdaily.com/article/191634",
+        "verified": true
+      },
+      {
+        "primary": false,
+        "published": "2026-12-25",
+        "quotes": [
+          "\"31ThursdayDecember 2026\", status \"Confirmed\"",
+          "\"23WednesdayDecember 2026\", status \"Published\"",
+          "The results table lists \"Week to 19 Dec 2026\" for the 23 December release."
+        ],
+        "text": "\"31ThursdayDecember 2026\", status \"Confirmed\"\n\"23WednesdayDecember 2026\", status \"Published\"\nThe results table lists \"Week to 19 Dec 2026\" for the 23 December release.\n\nUS Initial Jobless Claims: release dates, times and results\nThe next US Initial Jobless Claims is on Thursday 31 December 2026 at 8:30 am New York (1:30 pm London).\nThe latest result was 181,000 claims for Week to 19 Dec 2026, published 23 December 2026.\n- Publisher\n- U.S.\nDepartment of Labor, Employment and Training Administration\n- Also called\n- Weekly unemployment claims\n- Country\n- United States\n- Impact\n- High\n- Measured in\n- claims\n- Last checked\n- 25 Dec 2026, 13:47 UTC\nResults, release by release\nResultMeasured in claims\nRecent results\n| Published | Period | Result (claims) | Forecast | Previous | Against forecast |\n|---|---|---|---|---|---|\n| 23 Dec 2026 | Week to 19 Dec 2026 | 181,000 | 190,000 | 181,000 | 9,000 below |\n| 17 Dec 2026 | Week to 12 Dec 2026 | 181,000 | With a plan | 195,000 | |\n| 10 Dec 2026 | | 193,000 | | 181,000 | |\n| 3 Dec 2026 | Week to 28 Nov 2026 | 181,000 | | 191,000 | |\n| 25 Nov 2026 | Week to 21 Nov 2026 | 191,000 | | 202,000 | |\n| 19 Nov 2026 | Week to 14 Nov 2026 | 202,000 | | 202,000 | |\nPast forecasts and the full history come with a plan.\nUS initial jobless claims since 2006\nHighest 6,137,000 claims in the week to 4 April 2020, lowest 181,000 claims in the week to 28 November 2026.\nLatest 181,000 claims for the week to 28 November 2026.\nThe chart is scaled to the usual range, so the most extreme weeks run off it.\nFigures as published today, 1 January 2006 to 28 November 2026.\nSource: U.S.\nDepartment of Labor, Employment and Training Administration.The full series comes as data: one year with Starter, 10 years with Build, everything with Scale.\nSee plans\nRelease schedule: 2026 and 2027 dates\n| Date | New York | London | Frankfurt | Tokyo | Status |\n|---|---|---|---|---|---|\n| 8ThursdayOctober 2026 | 8:30 am | 1:30 pm | 2:30 pm | 9:30 pm | Published |\n| 15ThursdayOctober 2026 | 8:30 am | 1:30 pm | 2:30 pm | 9:30 pm | Published |\n| 22ThursdayOctober 2026 | 8:30 am | 1:30 pm | 2:30 pm | 9:30 pm | Published |\n| 29ThursdayOctober 2026 | 8:30 am | 12:30 pm | 1:30 pm | 9:30 pm | Published |\n| 5ThursdayNovember 2026 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Published |\n| 12ThursdayNovember 2026 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Published |\n| 19ThursdayNovember 2026 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Published |\n| 25WednesdayNovember 2026 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Published |\n| 3ThursdayDecember 2026 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Published |\n| 10ThursdayDecember 2026 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Published |\n| 17ThursdayDecember 2026 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Published |\n| 23WednesdayDecember 2026 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Published |\n| 31ThursdayDecember 2026 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Confirmed |\n| 7ThursdayJanuary 2027 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Confirmed |\n| 14ThursdayJanuary 2027 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Confirmed |\n| 21ThursdayJanuary 2027 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Confirmed |\n| 28ThursdayJanuary 2027 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Confirmed |\n| 4ThursdayFebruary 2027 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Confirmed |\n| 11ThursdayFebruary 2027 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Confirmed |\n| 18ThursdayFebruary 2027 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Confirmed |\n| 25ThursdayFebruary 2027 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Confirmed |\n| 4ThursdayMarch 2027 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Confirmed |\n| 11ThursdayMarch 2027 | 8:30 am | 1:30 pm | 2:30 pm | 10:30 pm | Confirmed |\n| 18ThursdayMarch 2027 | 8:30 am | 12:30 pm | 1:30 pm | 9:30 pm | Confirmed |\n| 25ThursdayMarch 2027 | 8:30 am | 12:30 pm | 1:30 pm | 9:30 pm | Confirmed |\n| 1ThursdayApril 2027 | 8:30 am | 1:30 pm | 2:30 pm | 9:30 pm | Confirmed |\n| 8ThursdayApril 2027 | 8:30 am | 1:30 pm | 2:30 pm | 9:30 pm | Confirmed |\n| 15ThursdayApril 2027 | 8:30 am | 1:30 pm | 2:30 pm | 9:30 pm | Confirmed |\nLocal times are worked out for each date, so clock changes are already allowed for.\nSource: U.S.\nDepartment of Labor, Employment and Training Administration.\nEarlier dates: 1 Oct 2026, 24 Sep 2026, 17 Sep 2026, 10 Sep 2026, 3 Sep 2026, 27 Aug 2026\nWhat is US initial jobless claims data?\nInitial claims are administrative records rather than survey estimates.\nWhen a worker in the United States loses a job and applies for unemployment insurance for the first time, the state agency that handles the claim logs it.\nEach state reports its weekly totals to the Department of Labor, which adds them up and publishes a national figure.\nBecause the numbers come from real applications rather than a sample of households or firms, there is no sampling error and almost no lag: the report published on a Thursday describes claims filed only five days earlier.\nThe report contains several numbers.\n\"Initial claims\" is the headline, and it is a measure of new layoffs.\n\"Continuing claims\", also called insured unemployment, counts people who are still drawing benefits, and it is reported with an extra week's lag.\nContinuing claims say more about how easy it is to find a new job: when they rise while initial claims stay low, it usually means firms are not sacking people but are not hiring either.\nThe report also gives an \"insured unemployment rate\", the share of eligible workers claiming benefits, which stood at 1.2% in the week ending August 8, 2026, according to the Department of Labor.\nWeekly data is noisy.\nA single storm, a school holiday, a car plant shutdown or an awkward calendar can shift the number by 10,000 or more without saying anything about the underlying economy.\nThat is why analysts watch the four-week moving average, which smooths those bumps, and why they treat the direction of travel over a month or two as more informative than any one week.\nThrough 2026, claims have moved inside a range of roughly 189,000 to 230,000, according to Reuters, historically low levels that point to few layoffs even where hiring has been soft.\nThe series matters far beyond the United States.\nIt is one of the few real-time labour market indicators anywhere, so investors in London, Frankfurt and Tokyo use it to judge whether the world's largest economy is cooling.\nA sustained rise in claims tends to pull US Treasury yields lower, which drags on gilt and Bund yields as well, and shapes expectations for the Federal Reserve, which in turn influences what the Bank of England and the European Central Bank are expected to do.\nHow is the jobless claims figure calculated?\nState unemployment insurance agencies count the claims they take, regardless of where the claimant lives, and report them to the federal Employment and Training Administration on form ETA 538.\nThose state counts are the basis for the \"advance\" initial and continuing claims published each Thursday.\nSome state figures in the advance report are estimates, which is why the previous week's number is almost always revised in the following release.\nThe published headline is seasonally adjusted.\nClaims follow a strong annual pattern: filings spike after Christmas, around the July motor industry shutdowns, and at the end of school terms.\nSeasonal adjustment factors strip out that predictable rhythm so that a rise in the adjusted number signals something genuinely new.\nThe report also gives unadjusted claims and states what the seasonal factors had expected, which is useful when the adjusted and unadjusted figures tell different stories.\nIn the week ending August 15, 2026, for example, unadjusted claims fell by 17,123, or 9.1%, when the seasonal factors had expected a fall of 12,077, or 6.4%, which is why the adjusted figure came in lower on the week.\nRevisions are small but routine.\nThe advance number for the week ending August 8, 2026 was first reported as 209,000 and th",
+        "title": "Weekly jobless claims release calendar (financecalendar.com)",
+        "url": "https://www.financecalendar.com/weekly-jobless-claims/",
+        "verified": false
+      },
+      {
+        "primary": false,
+        "published": "",
+        "quotes": [],
+        "text": "Office of Unemployment Insurance\nWe are soliciting comments on the content and organization of the data on our website and any suggestions you have about improving the accessibility to the data.\nWe are also interested in your feedback on any data you would like summarized, e.g., benefits across all programs, that would eliminate the need for users to gather data from several reports and calculate the sum.\nYour input is important to us in improving the utility of our website as a tool for our customers.\nPlease email us with your questions and suggestions.\nThe most recent UI Weekly Claims News Release will always be available at the following URL:https://www.dol.gov/ui/data.pdf.\nPrior versions of the News Release are available through the application tool below.\nPublication Schedule: The UI Weekly Claims News Release is published each week on Thursday morning at 8:30am EST.\nExceptions to this schedule occur when a Thursday falls on a Federal Holiday.\nThe following is a list of dates when the weekly news release will be published on a day other than Thursday:\n| Release Date | Release Time |\n|---|---|\n| Wednesday, November 25, 2026 | 8:30 AM EST |\n| Wednesday, December 23rd, 2026 | 8:30 AM EST |\n| Wednesday, November 10, 2027 | 8:30 AM EST |\n| Wednesday, November 24, 2027 | 8:30 AM EST |\nUI Weekly Claims: Latest News Release\nWeekly Claims Data\nNews Release Archives for Employment and Training Administration",
+        "title": "DOL Office of Unemployment Insurance claims archive",
+        "url": "https://oui.doleta.gov/unemploy/claims_arch.asp",
+        "verified": null
+      }
+    ]
+  }
 }
