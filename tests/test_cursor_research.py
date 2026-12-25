@@ -1481,6 +1481,66 @@ def test_the_mac_daily_command_researches_with_claude_when_the_provider_is_claud
     assert len(seen["pushes"]) == 1
 
 
+@pytest.mark.parametrize(("billing", "already_ran", "expected"), [
+    (True, False, ["research"]), (True, True, []), (False, False, ["download"]),
+])
+def test_mac_billing_failure_requests_one_backup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                                billing: bool, already_ran: bool, expected: list[str]) -> None:
+    seen = mac_daily_setup(tmp_path, monkeypatch, "/opt/bin/claude")
+
+    def fail(_prompt: str) -> str:
+        raise RuntimeError("Pay or renew at https://claude.ai/settings/billing" if billing else "temporary error")
+
+    monkeypatch.setattr(research_script, "claude_agent", lambda *a, **k: fail)
+    monkeypatch.setattr(research_script, "backup_ran", lambda branch: already_ran)
+    for _ in range(2):
+        research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])
+    assert [step for step, _, _ in seen["pushes"]] == expected
+    if billing and not already_ran:
+        assert seen["pushes"][0][1] == []
+
+
+def test_refused_backup_push_can_retry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    real_push = research_script.push_request
+    seen = mac_daily_setup(tmp_path, monkeypatch, "/opt/bin/claude")
+    record = research_script.push_request
+
+    def fail(_prompt: str) -> str:
+        raise RuntimeError("Your credit balance is too low")
+
+    monkeypatch.setattr(research_script, "claude_agent", lambda *a, **k: fail)
+    monkeypatch.setattr(research_script, "backup_ran", lambda branch: False)
+    monkeypatch.setattr(research_script, "WORK", tmp_path)
+    monkeypatch.setattr(research_script, "git",
+                        lambda *a, **k: subprocess.CompletedProcess(a, int(a[0] == "push"), "", ""))
+    monkeypatch.setattr(research_script, "push_request", real_push)
+    args = ["daily", "--branch", "claude/daily-forecasts-20261031"]
+    with pytest.raises(RuntimeError, match="backup request push refused"):
+        research_script.main(args)
+    assert not list((tmp_path / "state").glob("done2-*"))
+    monkeypatch.setattr(research_script, "push_request", record)
+    research_script.main(args)
+    assert seen["pushes"][0][0] == "research"
+
+
+def test_partial_results_are_kept_for_download(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    seen = mac_daily_setup(tmp_path, monkeypatch, "/opt/bin/claude")
+    extra = rates_dir(tmp_path / "extra").rename(tmp_path / "prospective_daily_20261031")
+    agent = five_agent(seen["prompts"])
+
+    def partial(prompt: str) -> str:
+        if (seen["directory"] / "research.json").exists():
+            raise RuntimeError("Subscription expired")
+        return agent(prompt)
+
+    monkeypatch.setattr(research_script, "question_dirs", lambda *a, **k: [seen["directory"], extra])
+    monkeypatch.setattr(research_script, "claude_agent", lambda *a, **k: partial)
+    research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])
+    assert seen["pushes"][0][0] == "download"
+    assert json.loads((seen["directory"] / "research.json").read_text())["findings"]
+    assert json.loads((extra / "research.json").read_text())["failed"]
+
+
 def test_a_model_trial_gives_the_trial_model_the_questions_picked_by_id_until_its_end_date(
         tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     live = no_trial(json.loads((ROOT / cr.CONFIG_FILE).read_text()))
