@@ -42,6 +42,7 @@ uv run vulture            # code nothing calls
 cd apps/web && npm ci && npm run typecheck && npm run lint && npm run build
 ```
 
-Every push runs the same checks plus the browser tests (`.github/workflows/ci.yml`). A push to
-`grok/forecastlab-mvp` then releases the API and the site to Vercel: upload, stage, check, promote
-(`scripts/release_cloud.py`).
+Every pull request runs the same checks plus the browser tests (`.github/workflows/ci.yml`), and so does a push
+to any other branch unless it only adds daily-run data. A push to `grok/forecastlab-mvp` that changes more than
+documentation runs them as the first part of the release (`.github/workflows/release.yml`), which then puts the
+API and the site on Vercel: upload, stage, check, promote (`scripts/release_cloud.py`).
