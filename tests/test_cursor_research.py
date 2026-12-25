@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -237,26 +237,6 @@ def test_only_the_words_of_a_limit_count_as_one(text: str, expected: bool) -> No
     assert not cr.limit_reached(TimeoutError(text))  # a timed-out run never counts, whatever its text says
 
 
-def test_claude_agent_reads_the_prompt_on_stdin_with_only_the_research_tools(tmp_path: Path) -> None:
-    fake = tmp_path / "claude"
-    fake.write_text("#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$(dirname \"$0\")/args\"\ncat\n")
-    fake.chmod(0o755)
-    assert cr.claude_agent("sonnet", 30, binary=str(fake))("evidence please") == "evidence please"
-    args = (tmp_path / "args").read_text().split()
-    assert args[:3] == ["-p", "--model", "sonnet"] and args[-3:] == ["--allowedTools", "WebSearch", "WebFetch"]
-    # without these two, every request of the run also carries the machine's own Claude setup (about 40,000 tokens)
-    assert "--safe-mode" in args and args[args.index("--tools") + 1] == "WebSearch,WebFetch,Agent,Bash,Read"
-    failing = tmp_path / "broken"
-    failing.write_text("#!/bin/sh\necho 'usage limit' >&2\nexit 1\n")
-    failing.chmod(0o755)
-    with pytest.raises(RuntimeError, match="usage limit"):
-        cr.claude_agent("sonnet", 30, binary=str(failing))("x")
-    envelope = tmp_path / "envelope"
-    envelope.write_text("#!/bin/sh\necho '{\"type\": \"result\", \"result\": \"{}\", \"total_cost_usd\": 0.21}'\n")
-    envelope.chmod(0o755)
-    assert cr.claude_agent("sonnet", 30, binary=str(envelope))("x") == ("{}", 0.21)
-
-
 def test_download_checks_quotes_against_the_page(tmp_path: Path) -> None:
     directory = market_dir(tmp_path)
     evidence = cr.research(directory, lambda text: answer(), "2026-10-14", parallel=1, budget=5)
@@ -289,8 +269,8 @@ def cursor_config() -> dict[str, Any]:
 def test_research_settings_are_valid() -> None:
     settings = cr.load_settings(ROOT / cr.CONFIG_FILE)
     assert settings.mode in ("dry_run", "live")
-    assert (settings.provider, settings.model, settings.passes, settings.timeout_s, settings.parallel) == ("claude", "haiku", 5, 600, 3)
-    assert settings.families == ("haiku",) and settings.barred == ("haiku",) and not settings.fallback_model
+    assert (settings.provider, settings.model, settings.passes, settings.timeout_s, settings.parallel) == ("codex", "gpt-6.3-astra", 1, 600, 1)
+    assert settings.families == ("codex",) and settings.barred == ("codex",) and not settings.fallback_model
     old = write_config(cursor_config())
     cursor = cr.load_settings(old)
     assert cursor.provider == "cursor" and cursor.families == ("grok", "claude") and cursor.barred == ("grok",)
@@ -612,15 +592,10 @@ def test_questions_are_started_only_when_all_their_passes_fit_in_the_budget(tmp_
     assert len(result["findings"]) == 2 and result["runs"] == 6 == len(prompts)  # 8 runs buy two 3-pass questions
 
 
-def test_the_daily_cap_fits_twenty_five_pass_questions_with_the_primary_round() -> None:
+def test_codex_budget_limits_optional_research_to_one_pass() -> None:
     settings = cr.load_settings(ROOT / cr.CONFIG_FILE)
-    assert (settings.passes, settings.fallback_passes) == (5, 1)
-    assert settings.model == "haiku"
-    each = cr.runs_per_question(settings.passes)
-    assert each == 6  # five passes and, at most, the one extra primary-source round
-    assert (cr.runs_per_question(3), cr.runs_per_question(1)) == (3, 1)  # the older plans are unchanged
-    assert 10 * each == 60 <= settings.daily_run_cap and 20 * each <= settings.daily_run_cap  # ~10 a day, room for 20
-    assert 5 * settings.daily_run_cap <= settings.weekly_run_cap
+    assert cr.runs_per_question(settings.passes) == 1
+    assert settings.daily_run_cap == 20 and settings.weekly_run_cap == 100
 
 
 def test_two_passes_skip_the_other_side(tmp_path: Path) -> None:
@@ -1020,7 +995,7 @@ def test_cursor_agent_retries_a_timed_out_run_once(monkeypatch: pytest.MonkeyPat
     assert len(calls) == cr.TIMEOUT_TRIES
 
 
-def test_claude_agent_retries_a_timed_out_run_once_and_then_fails_without_its_command_line(
+def test_codex_agent_retries_a_timed_out_run_once_and_then_fails_without_its_command_line(
         monkeypatch: pytest.MonkeyPatch) -> None:
     calls: list[float] = []
 
@@ -1031,7 +1006,7 @@ def test_claude_agent_retries_a_timed_out_run_once_and_then_fails_without_its_co
         return subprocess.CompletedProcess(args[0], 0, stdout="found it", stderr="")
 
     monkeypatch.setattr(cr.subprocess, "run", fake_run)
-    assert cr.claude_agent("haiku", 600, binary="/Users/someone/.local/bin/claude")("q") == "found it"
+    assert cr.run_agent("codex", ["/Users/example/codex"], 600, stdin="q").stdout == "found it"
     assert calls == [600, 600]
 
     def hangs(*args: Any, **kwargs: Any) -> subprocess.CompletedProcess[str]:
@@ -1041,9 +1016,9 @@ def test_claude_agent_retries_a_timed_out_run_once_and_then_fails_without_its_co
     calls.clear()
     monkeypatch.setattr(cr.subprocess, "run", hangs)
     with pytest.raises(TimeoutError) as caught:
-        cr.claude_agent("haiku", 600, binary="/Users/someone/.local/bin/claude")("q")
+        cr.run_agent("codex", ["/Users/example/codex"], 600, stdin="q")
     text = str(caught.value)
-    assert len(calls) == cr.TIMEOUT_TRIES and "claude timed out after 600 seconds" in text
+    assert len(calls) == cr.TIMEOUT_TRIES and "codex timed out after 600 seconds" in text
     assert "/Users" not in text and "quotation" not in text and not cr.limit_reached(caught.value)
 
 
@@ -1421,340 +1396,13 @@ def write_config(data: dict[str, Any]) -> Path:
     return path
 
 
-def test_provider_claude_is_accepted_and_cursor_still_loads() -> None:
-    live = json.loads((ROOT / cr.CONFIG_FILE).read_text())
-    assert cr.load_settings(write_config({**no_trial(live), "provider": "claude", "model": "sonnet"})).model == "sonnet"
-    assert cr.load_settings(write_config({**no_trial(live), "provider": "cursor", "model": "grok-4.7-low", "model_family": "grok"})).provider == "cursor"
-    with pytest.raises(ValueError, match="provider must be"):
-        cr.load_settings(write_config({**live, "provider": "grok"}))
-    with pytest.raises(ValueError, match="needs no fallback"):
-        cr.load_settings(write_config({**live, "fallback": {"provider": "claude", "model": "sonnet"}}))
-
-
-def no_trial(config: dict[str, Any]) -> dict[str, Any]:
-    """The committed research config without its dated model trial, so a test does not depend on today's date."""
-    return {key: value for key, value in config.items() if key != "trial"}
-
-
-def mac_daily_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, binary: str | None,
-                    config: dict[str, Any] | None = None, count: int = 1) -> dict[str, Any]:
-    """Run-ready ``daily`` on a stub branch: records the claude_agent binary, the push message and the prompts."""
-    directory = rates_dir(tmp_path, count)
-    seen: dict[str, Any] = {"prompts": [], "pushes": [], "directory": directory, "agents": []}
-
-    def fake_claude(model: str, timeout_s: int, binary: str = "claude") -> Any:
-        seen["agents"].append({"model": model, "timeout_s": timeout_s, "binary": binary})
-        return five_agent(seen["prompts"])
-
-    def forbidden(*args: object, **kwargs: object) -> None:
-        raise AssertionError("cursor-agent must not run when claude researches")
-
-    live = config or no_trial(json.loads((ROOT / cr.CONFIG_FILE).read_text()))
-    monkeypatch.setattr(research_script, "claude_agent", fake_claude)
-    monkeypatch.setattr(research_script, "cursor_agent", forbidden)
-    monkeypatch.setattr(research_script, "load_settings", lambda path: cr.load_settings(write_config(live)))
-    monkeypatch.setattr(research_script, "question_dirs", lambda *a, **k: [directory])
-    monkeypatch.setattr(research_script, "push_request",
-                        lambda branch, step, dirs, message: seen["pushes"].append((step, dirs, message)) or dirs)
-    monkeypatch.setattr(research_script, "STATE", tmp_path / "state")
-    monkeypatch.setattr(research_script, "LEDGER", tmp_path / "state" / "ledger.json")
-    monkeypatch.setattr(research_script.shutil, "which", lambda name: binary)
-    monkeypatch.setattr(research_script.Path, "home", classmethod(lambda cls: tmp_path / "home"))
-    return seen
-
-
-def test_the_mac_daily_command_researches_with_claude_when_the_provider_is_claude(
-        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    seen = mac_daily_setup(tmp_path, monkeypatch, "/opt/bin/claude")
-    research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])
-    assert seen["agents"] == [{"model": "haiku", "timeout_s": 600, "binary": "/opt/bin/claude"}]
-    data = json.loads((seen["directory"] / "research.json").read_text())
-    assert data["researched_by"]["q1"] == "claude-haiku" and data["passes"] == 5
-    assert "primary_sources" in data["findings"]["q1"]  # the primary-source gate ran
-    ((step, dirs, message),) = seen["pushes"]
-    assert step == "download" and dirs == [f"artifacts/{seen['directory'].name}"]
-    assert message.startswith("Research: claude-haiku evidence (") and message.endswith(" runs)")
-    used = json.loads((tmp_path / "state" / "ledger.json").read_text())
-    assert max(used.values()) == len(seen["prompts"])
-    assert (tmp_path / "state" / "done2-claude_daily-forecasts-20261031").exists()
-    research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])  # the marker stops a second run
-    assert len(seen["pushes"]) == 1
-
-
-@pytest.mark.parametrize(("billing", "already_ran", "expected"), [
-    (True, False, ["research"]), (True, True, []), (False, False, ["download"]),
-])
-def test_mac_billing_failure_requests_one_backup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
-                                                billing: bool, already_ran: bool, expected: list[str]) -> None:
-    seen = mac_daily_setup(tmp_path, monkeypatch, "/opt/bin/claude")
-
-    def fail(_prompt: str) -> str:
-        raise RuntimeError("Pay or renew at https://claude.ai/settings/billing" if billing else "temporary error")
-
-    monkeypatch.setattr(research_script, "claude_agent", lambda *a, **k: fail)
-    monkeypatch.setattr(research_script, "backup_ran", lambda branch: already_ran)
-    for _ in range(2):
-        research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])
-    assert [step for step, _, _ in seen["pushes"]] == expected
-    if billing and not already_ran:
-        assert seen["pushes"][0][1] == []
-
-
-def test_refused_backup_push_can_retry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    real_push = research_script.push_request
-    seen = mac_daily_setup(tmp_path, monkeypatch, "/opt/bin/claude")
-    record = research_script.push_request
-
-    def fail(_prompt: str) -> str:
-        raise RuntimeError("Your credit balance is too low")
-
-    monkeypatch.setattr(research_script, "claude_agent", lambda *a, **k: fail)
-    monkeypatch.setattr(research_script, "backup_ran", lambda branch: False)
-    monkeypatch.setattr(research_script, "WORK", tmp_path)
-    monkeypatch.setattr(research_script, "git",
-                        lambda *a, **k: subprocess.CompletedProcess(a, int(a[0] == "push"), "", ""))
-    monkeypatch.setattr(research_script, "push_request", real_push)
-    args = ["daily", "--branch", "claude/daily-forecasts-20261031"]
-    with pytest.raises(RuntimeError, match="backup request push refused"):
-        research_script.main(args)
-    assert not list((tmp_path / "state").glob("done2-*"))
-    monkeypatch.setattr(research_script, "push_request", record)
-    research_script.main(args)
-    assert seen["pushes"][0][0] == "research"
-
-
-def test_partial_results_are_kept_for_download(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    seen = mac_daily_setup(tmp_path, monkeypatch, "/opt/bin/claude")
-    extra = rates_dir(tmp_path / "extra").rename(tmp_path / "prospective_daily_20261031")
-    agent = five_agent(seen["prompts"])
-
-    def partial(prompt: str) -> str:
-        if (seen["directory"] / "research.json").exists():
-            raise RuntimeError("Subscription expired")
-        return agent(prompt)
-
-    monkeypatch.setattr(research_script, "question_dirs", lambda *a, **k: [seen["directory"], extra])
-    monkeypatch.setattr(research_script, "claude_agent", lambda *a, **k: partial)
-    research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])
-    assert seen["pushes"][0][0] == "download"
-    assert json.loads((seen["directory"] / "research.json").read_text())["findings"]
-    assert json.loads((extra / "research.json").read_text())["failed"]
-
-
-def test_a_model_trial_gives_the_trial_model_the_questions_picked_by_id_until_its_end_date(
-        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    live = no_trial(json.loads((ROOT / cr.CONFIG_FILE).read_text()))
-    running = {**live, "daily_run_cap": 500, "trial": {"model": "sonnet", "one_in": 3, "until": "2999-01-01"}}
-    seen = mac_daily_setup(tmp_path / "on", monkeypatch, "/opt/bin/claude", running, count=12)
-    research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])
-    assert [a["model"] for a in seen["agents"]] == ["haiku", "sonnet"]
-    by = json.loads((seen["directory"] / "research.json").read_text())["researched_by"]
-    picked = {qid for qid in by if cr.Trial(lambda text: text, "", 3).takes(qid)}
-    assert picked and len(picked) < len(by) == 12  # some questions each, chosen by the id alone
-    assert {qid for qid, who in by.items() if who == "claude-sonnet"} == picked
-    assert {who for qid, who in by.items() if qid not in picked} == {"claude-haiku"}
-    over = {**live, "daily_run_cap": 500, "trial": {"model": "sonnet", "one_in": 3, "until": "2026-01-01"}}
-    seen = mac_daily_setup(tmp_path / "over", monkeypatch, "/opt/bin/claude", over, count=12)
-    research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])
-    assert [a["model"] for a in seen["agents"]] == ["haiku"]
-    assert set(json.loads((seen["directory"] / "research.json").read_text())["researched_by"].values()) == {"claude-haiku"}
-    with pytest.raises(ValueError, match="trial needs"):
-        cr.load_settings(write_config({**live, "trial": {"model": "haiku", "one_in": 3, "until": "2999-01-01"}}))
-    with pytest.raises(ValueError, match="trial needs"):
-        cr.load_settings(write_config({**live, "trial": {"model": "sonnet", "one_in": 1, "until": "2999-01-01"}}))
-
-
-def test_the_committed_trial_is_sonnet_on_one_question_in_three_and_ends_by_itself() -> None:
+def test_only_codex_research_is_enabled() -> None:
+    workflow = (ROOT / ".github/workflows/daily-run.yml").read_text()
+    assert "prepare|pool|probe|download|finish" in workflow
+    assert "codex/daily-forecasts-" in workflow
+    assert "anthropic" not in workflow.lower() and "claude" not in workflow.lower()
     settings = cr.load_settings(ROOT / cr.CONFIG_FILE)
-    assert (settings.trial_model, settings.trial_one_in, settings.trial_until) == ("sonnet", 3, date(2027, 1, 16))
-    assert settings.trial_on(date(2027, 1, 16)) and not settings.trial_on(date(2027, 1, 17))
-
-
-def test_the_mac_daily_command_respects_the_run_cap_and_the_window(
-        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    live = json.loads((ROOT / cr.CONFIG_FILE).read_text())
-    seen = mac_daily_setup(tmp_path, monkeypatch, "/opt/bin/claude", {**live, "daily_run_cap": 5})
-    research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])  # a question needs 6 runs
-    assert not seen["prompts"] and not seen["pushes"]
-    seen = mac_daily_setup(tmp_path / "w", monkeypatch, "/opt/bin/claude", {**live, "window_hours": [0, 0]})
-    research_script.main(["daily"])  # outside the window and no --branch: nothing happens
-    assert not seen["prompts"] and not seen["pushes"]
-
-
-def test_the_mac_daily_command_exits_zero_and_logs_when_there_is_no_claude_binary(
-        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    seen = mac_daily_setup(tmp_path, monkeypatch, None)
-    research_script.main(["daily", "--branch", "claude/daily-forecasts-20261031"])  # no SystemExit
-    assert "claude CLI not found" in capsys.readouterr().out
-    assert not seen["agents"] and not seen["pushes"] and not (tmp_path / "state").exists()
-    local = tmp_path / "home" / ".local" / "bin"
-    local.mkdir(parents=True)
-    (local / "claude").write_text("#!/bin/sh\n")
-    assert research_script.claude_binary() == str(local / "claude")  # found without PATH
-
-
-def test_the_claude_prompt_is_never_a_positional_argument_after_allowed_tools(tmp_path: Path) -> None:
-    fake = tmp_path / "claude"
-    fake.write_text("#!/bin/sh\nprintf '%s\\0' \"$@\" > \"$(dirname \"$0\")/args\"\ncat > \"$(dirname \"$0\")/stdin\"\n")
-    fake.chmod(0o755)
-    cr.claude_agent("haiku", 30, binary=str(fake))("SECRET PROMPT TEXT")
-    args = (tmp_path / "args").read_bytes().decode().split("\0")[:-1]
-    assert "SECRET PROMPT TEXT" not in " ".join(args) and (tmp_path / "stdin").read_text() == "SECRET PROMPT TEXT"
-    tail = args[args.index("--allowedTools") + 1:]
-    assert tail == ["WebSearch", "WebFetch"]  # --allowedTools is variadic: anything after the tools would be swallowed
-
-
-def fill_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, config: dict[str, Any],
-               count: int = 1) -> tuple[list[dict[str, Any]], Path]:
-    """Set up ``fill --here`` on a daily directory with a stub agent factory; returns the claude_agent calls and the directory."""
-    directory = rates_dir(tmp_path, count)
-    calls: list[dict[str, Any]] = []
-    prompts: list[str] = []
-
-    def fake_claude(model: str, timeout_s: int) -> Any:
-        calls.append({"model": model, "timeout_s": timeout_s, "prompts": prompts})
-        return five_agent(prompts)
-
-    monkeypatch.setattr(research_script, "claude_agent", fake_claude)
-    monkeypatch.setattr(research_script, "load_settings", lambda path: cr.load_settings(write_config(config)))
-    monkeypatch.setattr(research_script, "day_dirs", lambda *a, **k: [directory])
-    return calls, directory
-
-
-HERE = type("Args", (), {"branch": "claude/daily-forecasts-20261031", "here": True})()
-ASK = type("Args", (), {"branch": "claude/daily-forecasts-20261031", "here": False})()
-
-
-def ask_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, pending: dict[str, Any], ran: bool) -> tuple[list[Any], Path]:
-    """Set up ``fill`` as the cloud routine runs it, with the branch's state stubbed; returns the pushed requests."""
-    calls, directory = fill_setup(tmp_path, monkeypatch, json.loads((ROOT / cr.CONFIG_FILE).read_text()), count=2)
-    pushed: list[Any] = []
-    monkeypatch.setattr(research_script, "pending_request", lambda branch: pending)
-    monkeypatch.setattr(research_script, "backup_ran", lambda branch: ran)
-    monkeypatch.setattr(research_script, "question_dirs", lambda *a, **k: [directory])
-    monkeypatch.setattr(research_script, "push_request", lambda branch, step, dirs, message: pushed.append((step, dirs)) or [])
-    monkeypatch.setattr(research_script, "claude_agent", lambda *a, **k: pytest.fail("the cloud session must not research"))
-    return pushed, directory
-
-
-def test_fill_in_the_cloud_asks_actions_to_research_and_researches_nothing_itself(
-        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    pushed, directory = ask_setup(tmp_path, monkeypatch, pending={}, ran=False)
-    research_script.fill(ASK)
-    assert pushed == [("research", [])] and not (directory / "research.json").exists()
-    assert "asked Actions to research 2 question(s)" in capsys.readouterr().out
-
-
-def test_fill_waits_while_a_request_is_on_the_branch_and_asks_again_only_when_it_went_stale(
-        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    fresh = {"step": "research", "requested_at": datetime.now(UTC).isoformat()}
-    pushed, _ = ask_setup(tmp_path / "fresh", monkeypatch, pending=fresh, ran=False)
-    research_script.fill(ASK)
-    assert pushed == [] and "still working on 'research'" in capsys.readouterr().out
-    lost = {"step": "research", "requested_at": (datetime.now(UTC) - timedelta(hours=2)).isoformat()}
-    pushed, _ = ask_setup(tmp_path / "lost", monkeypatch, pending=lost, ran=False)
-    research_script.fill(ASK)
-    assert pushed == [("research", [])]
-    other = {"step": "download", "requested_at": (datetime.now(UTC) - timedelta(hours=2)).isoformat()}
-    pushed, _ = ask_setup(tmp_path / "other", monkeypatch, pending=other, ran=False)
-    research_script.fill(ASK)
-    assert pushed == [] and "still working on 'download'" in capsys.readouterr().out
-
-
-def test_fill_asks_for_one_backup_round_a_day_and_says_when_the_research_is_there(
-        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    pushed, directory = ask_setup(tmp_path / "ran", monkeypatch, pending={}, ran=True)
-    research_script.fill(ASK)
-    assert pushed == [] and "the backup research has run; 2 question(s) still have none" in capsys.readouterr().out
-    pushed, directory = ask_setup(tmp_path / "done", monkeypatch, pending={}, ran=False)
-    (directory / "research.json").write_text(json.dumps({"provider": "cursor", "findings": {"q1": {}, "q2": {}}}))
-    research_script.fill(ASK)
-    assert pushed == [] and "research is on the branch for every question" in capsys.readouterr().out
-
-
-def test_the_branch_itself_says_whether_a_request_is_waiting_and_whether_the_backup_has_run(
-        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    origin, clone, branch = tmp_path / "origin.git", tmp_path / "clone", "claude/daily-forecasts-20261104"
-    subprocess.run(["git", "init", "-q", "--bare", str(origin)], check=True)
-    subprocess.run(["git", "clone", "-q", str(origin), str(clone)], check=True, capture_output=True)
-    monkeypatch.setattr(research_script.git, "__kwdefaults__", {"cwd": clone, "check": True})
-    assert research_script.pending_request(branch) == {}  # no branch yet
-
-    def push(message: str, request: str | None) -> None:
-        if request is None:
-            (clone / research_script.REQUEST).unlink()
-        else:
-            (clone / research_script.REQUEST).write_text(request)
-        _git(clone, "add", "-A"), _git(clone, "commit", "-q", "-m", message)
-        _git(clone, "push", "-q", "origin", f"HEAD:refs/heads/{branch}")
-
-    push("Daily run: request research", '{"step": "research", "requested_at": "2026-11-04T12:40:00+00:00"}')
-    assert research_script.pending_request(branch)["step"] == "research"
-    assert not research_script.backup_ran(branch)  # asking is not having run
-    push(research_script.BACKUP_COMMIT, None)
-    assert research_script.pending_request(branch) == {} and research_script.backup_ran(branch)
-
-
-def test_the_daily_workflow_has_a_research_step_that_runs_fill_here_with_the_claude_key() -> None:
-    workflow = (ROOT / ".github" / "workflows" / "daily-run.yml").read_text()
-    assert "prepare|research|pool|probe|download|finish" in workflow
-    assert 'scripts/cursor_research.py fill --here --branch "$BRANCH"' in workflow
-    assert "ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}" in workflow
-    assert f'"{research_script.BACKUP_COMMIT.removesuffix("research")}$STEP"' in workflow  # the commit backup_ran looks for
-
-
-def test_fill_uses_the_main_model_five_passes_and_the_timeout_when_claude_researches(
-        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    live = json.loads((ROOT / cr.CONFIG_FILE).read_text())
-    calls, directory = fill_setup(tmp_path, monkeypatch, live)
-    research_script.fill(HERE)
-    assert calls[0]["model"] == "haiku" and calls[0]["timeout_s"] == 600
-    data = json.loads((directory / "research.json").read_text())
-    assert data["researched_by"]["q1"] == "claude-haiku" and data["passes"] == 5
-    assert data["findings"]["q1"]["passes_done"][:2] == ["rules", "outside"]
-    assert "primary_sources" in data["findings"]["q1"]  # the primary-source gate ran
-
-
-def test_the_committed_config_caps_a_cloud_fill_at_110_runs() -> None:
-    settings = cr.load_settings(ROOT / cr.CONFIG_FILE)
-    assert settings.cloud_run_cap == 110 and settings.daily_run_cap == 200
-    assert 18 * cr.runs_per_question(settings.passes) <= 110 < 19 * cr.runs_per_question(settings.passes)  # 18 questions of 6 runs
-    live = json.loads((ROOT / cr.CONFIG_FILE).read_text())
-    assert cr.load_settings(write_config({k: v for k, v in live.items() if k != "cloud_run_cap"})).cloud_run_cap is None
-
-
-def test_fill_honours_the_cloud_run_cap_and_falls_back_to_the_daily_cap(
-        tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    live = json.loads((ROOT / cr.CONFIG_FILE).read_text())
-    each = cr.runs_per_question(live["passes"])
-    args = HERE
-    # cloud_run_cap allows two questions although daily_run_cap would allow all four
-    calls, directory = fill_setup(tmp_path / "capped", monkeypatch, {**live, "daily_run_cap": 200, "cloud_run_cap": 2 * each}, count=4)
-    research_script.fill(args)
-    assert sorted(json.loads((directory / "research.json").read_text())["findings"]) == ["q1", "q2"]
-    assert "leaves 2 question(s) without research" in capsys.readouterr().out
-    # without the key, daily_run_cap is the cap
-    calls, directory = fill_setup(tmp_path / "fallback", monkeypatch,
-                                  {**{k: v for k, v in live.items() if k != "cloud_run_cap"}, "daily_run_cap": 3 * each}, count=4)
-    research_script.fill(args)
-    assert sorted(json.loads((directory / "research.json").read_text())["findings"]) == ["q1", "q2", "q3"]
-    assert "leaves 1 question(s) without research" in capsys.readouterr().out
-
-
-def test_fill_with_cursor_still_uses_the_sonnet_fallback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    calls, directory = fill_setup(tmp_path, monkeypatch, cursor_config())
-    research_script.fill(HERE)
-    assert calls[0]["model"] == "sonnet" and json.loads((directory / "research.json").read_text())["passes"] == 1
-
-
-def test_the_claude_agent_tells_the_model_how_to_get_exact_quotes_from_webfetch(tmp_path: Path) -> None:
-    fake = tmp_path / "claude"
-    fake.write_text("#!/bin/sh\nprintf '%s\\0' \"$@\" > \"$(dirname \"$0\")/args\"\ncat\n")
-    fake.chmod(0o755)
-    cr.claude_agent("haiku", 30, binary=str(fake))("x")
-    args = (tmp_path / "args").read_bytes().decode().split("\0")
-    assert args[args.index("--append-system-prompt") + 1] == cr.CLAUDE_TOOL_NOTES
-    assert "Copy word for word" in cr.CLAUDE_TOOL_NOTES and "never invent" in cr.CLAUDE_TOOL_NOTES
+    assert not settings.trial_model and not settings.fallback_model and settings.provider == "codex"
 
 
 def test_a_question_whose_research_opened_no_page_is_unresearched_and_one_with_quotes_is_not(tmp_path: Path) -> None:

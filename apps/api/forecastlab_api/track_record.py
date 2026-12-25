@@ -226,7 +226,7 @@ class CombinedCall(TypedDict):
 
 
 class ClaudeCall(TypedDict):
-    method: Literal["claude_call_v1", "claude_corrected_call_v1"]
+    method: Literal["codex_call_v1", "claude_call_v1", "claude_corrected_call_v1"]
     probability: float
     members: int
 
@@ -339,6 +339,7 @@ PRIOR_RESULTS = 10
 SUPPLEMENT_SUFFIX = " (post-freeze supplement)"
 COIN_FLIP_BRIER = 0.25
 FORECASTERS: dict[str, dict[str, str]] = {
+    "codex_forecaster_v1": {"label": "Codex", "about": "Independent web research before cutoff, without market prices."},
     "claude_code_forecaster_v1": {
         "label": "Claude alone", "about": "Claude researches each question on the web and states a probability, "
         "without seeing any market price. Tracked on its own beside our call, and our call itself for questions first "
@@ -604,6 +605,9 @@ def _new_call(question: dict[str, Any], day: date, weights: dict[str, float], ar
               research_files: dict[str, dict[str, Any] | None]) -> Call | None:
     """The call for a question first forecast on ``day``, under the rule in force that day (newest first)."""
     forecasts = question["forecasts"]
+    codex = next((f for f in forecasts if f["method"] == "codex_forecaster_v1"), None)
+    if codex is not None:
+        return {"method": "codex_call_v1", "probability": codex["probability"], "members": 1}
     if day < ANCHORED_FROM:
         rule = _corrected_call if day >= CORRECTED_CALL_FROM else _claude_call if day >= CLAUDE_CALL_FROM else _weighted_call
         return rule(forecasts, weights)

@@ -43,7 +43,7 @@ def good_week(root: Path, record: dict[str, Any] | None = None, trial: dict[str,
     (root / "data" / "track_record.json").write_text(json.dumps({**built, **(record or {})}))
     config = {k: v for k, v in json.loads((ROOT / cr.CONFIG_FILE).read_text()).items() if k != "trial"}
     (root / "configs").mkdir()
-    (root / "configs" / "research.json").write_text(json.dumps({**config, **({"trial": trial} if trial else {})}))
+    (root / "configs" / "research.json").write_text(json.dumps({**config, **({"provider":"claude", "model":"haiku", "trial": trial} if trial else {})}))
     return root
 
 

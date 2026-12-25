@@ -1,16 +1,17 @@
 {
   "mode": "live",
-  "provider": "claude",
-  "model": "haiku",
-  "model_family": "claude",
-  "passes": 5,
-  "parallel": 3,
+  "provider": "codex",
+  "model": "gpt-6.3-astra",
+  "model_family": "codex",
+  "passes": 1,
+  "parallel": 1,
   "timeout_s": 600,
-  "daily_run_cap": 200,
-  "cloud_run_cap": 110,
-  "trial": {"model": "sonnet", "one_in": 3, "until": "2027-01-16"},
-  "weekly_run_cap": 1000,
-  "window_hours": [2, 8],
+  "daily_run_cap": 20,
+  "weekly_run_cap": 100,
+  "window_hours": [
+    2,
+    8
+  ],
   "window_tz": "America/Los_Angeles",
   "base_branch": "grok/forecastlab-mvp"
 }

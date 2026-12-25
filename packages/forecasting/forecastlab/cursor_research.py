@@ -1,35 +1,12 @@
-"""Evidence gathered by Claude Haiku in the cloud routine (provider "claude", since 2026-11-10) or cursor-agent on
-Nico's Mac (provider "cursor"), one headless run per pass.
-
-The Mac job (``scripts/mac_research.sh``) builds a task for each new question, asks cursor-agent
-(a non-Claude model, ``configs/research.json``) to search, read the primary sources and reply with
-JSON evidence, checks every answer, and saves ``research.json``. The Actions ``download`` step then
-fetches each cited page and checks the quotes against it (``scripts/research_download.py``).
-
-Each question is researched in up to five passes, one agent run each, in order: the rules (the exact
-resolution rules, the source that settles it and its latest value), the outside view (the reference class
-and its counts), the inside view (what is different this time, with the topic's checklist from
-``configs/research_checklists.json``), the other side (the strongest evidence for the outcome the first
-three make less likely) and the gap pass (search specifically for the top open unknowns). If the merged
-result then has fewer than two primary sources with quotes, one extra round asks only for primary sources;
-if it is still short the result carries a warning. The replies are merged into one set of findings.
-``passes`` in ``configs/research.json`` picks how many: 5 = all of that, 4 = no gap pass, 3 = the original
-outside / inside / against (no rules pass, no primary-source round), 2 = outside and inside, 1 = one
-combined pass (the Claude fallback's, to save tokens).
-
-Cursor gathers evidence only: no probability, no lean. Claude forecasts from a digest of it and the
-judge panel, which may not include the research model's family, checks the forecast. No one sees a
-market price: tasks carry no market names, links or odds, and answers that cite a market site or
-odds are cleaned or rejected.
-
-Runs on the Mac's own Python, so this module uses the standard library only (3.9 or later).
-"""
+"""Blind evidence collection. Historical formats remain readable."""
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -121,7 +98,7 @@ class Settings:
     fallback_timeout_s: int = 600
     passes: int = 1  # agent runs per question, see PLANS: 5 = rules, outside, inside, against, gap; 3 = the first three without rules; 1 = one combined run
     fallback_passes: int = 1
-    provider: str = "cursor"  # "claude": the claude CLI researches (cloud routine, `fill`); "cursor": cursor-agent on the Mac
+    provider: str = "cursor"  # "codex": authenticated Codex CLI on the Mac; legacy "claude"/"cursor" remain readable
     # The cloud `fill` is the fallback to the Mac's research and is paid per run: when set, it caps one fill's runs
     # (provider claude) instead of daily_run_cap. None: not set, daily_run_cap applies.
     cloud_run_cap: int | None = None
@@ -161,13 +138,13 @@ class Settings:
 def load_settings(path: Path) -> Settings:
     data = json.loads(path.read_text())
     provider = data.get("provider")
-    if provider not in ("cursor", "claude"):
-        raise ValueError("configs/research.json: provider must be claude or cursor")
+    if provider not in ("cursor", "claude", "codex"):
+        raise ValueError("configs/research.json: provider must be claude, codex or cursor")
     if data["mode"] not in ("dry_run", "live"):
         raise ValueError("configs/research.json: mode must be dry_run or live")
     fallback = data.get("fallback") or {}
-    if fallback and provider == "claude":
-        raise ValueError("configs/research.json: a claude provider needs no fallback (remove it)")
+    if fallback and provider in ("claude", "codex"):
+        raise ValueError("configs/research.json: this provider needs no fallback (remove it)")
     if fallback and fallback.get("provider") != "claude":
         raise ValueError("configs/research.json: fallback provider must be claude")
     zone = data.get("window_tz") or "UTC"
@@ -681,7 +658,10 @@ def run_agent(name: str, command: list[str], timeout_s: int, stdin: str | None =
     for _ in range(TIMEOUT_TRIES):
         try:
             with tempfile.TemporaryDirectory() as folder:
-                return subprocess.run(command, input=stdin, cwd=folder, capture_output=True, text=True, timeout=timeout_s)
+                env = None
+                if name == "codex":
+                    env = {k:v for k,v in os.environ.items() if k not in {"OPENAI_API_KEY","ANTHROPIC_API_KEY","CODEX_API_KEY"}}
+                return subprocess.run(command, input=stdin, cwd=folder, capture_output=True, text=True, timeout=timeout_s, env=env)
         except subprocess.TimeoutExpired:
             continue
     raise TimeoutError(f"{name} timed out after {timeout_s} seconds, {TIMEOUT_TRIES} times in a row")
@@ -717,25 +697,41 @@ CLAUDE_TOOL_NOTES = (
 CLAUDE_TOOLS = "WebSearch,WebFetch,Agent,Bash,Read"
 
 
-def claude_agent(model: str, timeout_s: int, binary: str = "claude") -> Agent:
-    """A headless Claude Code run in an empty folder, given only CLAUDE_TOOLS and none of the machine's own setup.
+def codex_binary() -> Optional[str]:  # noqa: UP045 -- Mac Python 3.9
+    """Find the bundled authenticated Codex CLI before any older shell-installed copy."""
+    candidates = (
+        Path("/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"),
+        Path.home() / ".local" / "bin" / "codex",
+        Path.home() / ".npm-global" / "bin" / "codex",
+    )
+    for candidate in candidates:
+        if candidate.is_file():
+            return str(candidate)
+    found = shutil.which("codex")
+    if found:
+        return found
+    return None
 
-    ``--safe-mode`` leaves out the machine's CLAUDE.md, skills, plugins, hooks and MCP servers and ``--tools`` the other
-    built-in tools: research does not need them, and every request of a run would carry them (about 40,000 tokens).
+
+def codex_agent(model: str, timeout_s: int, binary: str = "codex") -> Agent:
+    """Run authenticated Codex non-interactively, with live web search and no API-key fallback.
+
+    The normal Codex auth store is used. The command is read-only and ephemeral; it cannot edit the
+    checkout or create a paid provider fallback. The response is written with ``-o`` so JSONL event
+    diagnostics never get mixed into the evidence object.
     """
-    def run(text: str) -> str | tuple[str, float | None]:
-        done = run_agent("claude", [binary, "-p", "--model", model, "--effort", "low", "--output-format", "json",
-                                    "--safe-mode", "--tools", CLAUDE_TOOLS,
-                                    "--append-system-prompt", CLAUDE_TOOL_NOTES, "--allowedTools", "WebSearch", "WebFetch"],
-                         timeout_s, stdin=text)
-        if done.returncode != 0:
-            raise RuntimeError(f"claude exited {done.returncode}: {(done.stderr or done.stdout).strip()[-300:]}")
-        try:  # the JSON envelope carries the reply and what the run cost
-            envelope = json.loads(done.stdout)
-        except ValueError:
-            return done.stdout
-        cost = envelope.get("total_cost_usd")
-        return str(envelope.get("result") or ""), float(cost) if isinstance(cost, (int, float)) else None
+    def run(text: str) -> str:
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "last-message.txt"
+            command = [binary, "exec", "--ephemeral", "--json", "--sandbox", "read-only",
+                       "--skip-git-repo-check", "-c", "notify=[]", "-c", "features.hooks=false",
+                       "-c", 'web_search="live"', "--model", model, "-C", folder, "-o", str(output), "-"]
+            done = run_agent("codex", command, timeout_s, stdin=text)
+            if done.returncode != 0:
+                raise RuntimeError(f"codex exited {done.returncode}: {(done.stderr or done.stdout).strip()[-300:]}")
+            if not output.exists():
+                raise RuntimeError("codex produced no final message")
+            return output.read_text()
     return run
 
 
@@ -794,7 +790,7 @@ def runs_per_question(passes: int) -> int:
 def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget: int,  # noqa: C901, PLR0913, PLR0915
              limit: int | None = None, by: str = "", passes: int = 1,
              checklists: dict[str, list[str]] | None = None, trial: Trial | None = None,
-             backup: bool = False) -> dict[str, Any]:
+             backup: bool = False, provider: str = "cursor") -> dict[str, Any]:
     """Research the directory's questions not yet in research.json, at most ``budget`` agent runs.
 
     ``passes`` picks the plan (``PLANS``): 5 = rules, outside view, inside view (with the topic's checklist),
@@ -811,7 +807,12 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
     """
     path = directory / RESEARCH_FILE
     saved = json.loads(path.read_text()) if path.exists() else {}
-    if saved and saved.get("provider") != "cursor":
+    if saved and provider == "codex":
+        authors = saved.get("researched_by", {})
+        if saved.get("provider") != provider or any(not authors.get(k, "").startswith("codex-")
+                                                    for k in saved.get("findings", {})):
+            raise ValueError("Isolate the existing research before running Codex")
+    if saved and saved.get("provider") != provider:
         saved = {}  # an older search provider's file is replaced
     done = set(saved.get("findings", {}))
     names = plan_for(passes)
@@ -926,7 +927,7 @@ def research(directory: Path, agent: Agent, today: str, *, parallel: int, budget
             researched_by[task["id"]] = trial.by if trial and trial.takes(task["id"]) else by
     # "provider" names the file format (research_download.py reads it); researched_by names the model.
     by_backup = sorted({*saved.get("backup", []), *(task["id"] for task in todo if backup)})
-    return {"provider": "cursor", "researched_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
+    return {"provider": provider, "researched_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
             "runs": sum(o.runs for o in results), "passes": total, "sources": sources, "findings": findings,
             **({"backup": by_backup} if by_backup else {}),
             "failed": failed, "researched_by": researched_by, "seconds": seconds, "cost_usd": costs}

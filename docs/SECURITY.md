@@ -9,6 +9,6 @@
 - **No secret is committed or logged.** Keys live in GitHub Actions secrets and Vercel's environment. The release
   script logs Vercel's status and error code, never an environment value.
 - **Forecasters never see market prices.** Research drops prediction-market sites and any sentence that quotes odds
-  (`forecastlab/research.py`), and the forecasting Claude is audited for what it opened (`scripts/forecaster_audit.py`).
+  (`forecastlab/research.py`), and Codex receives only the blind packet. The historical audit script applies to older runs.
 - **This repository is public.** Only the owner's branches are released: the release workflow runs on pushes to the
   base branch by the owner's account.

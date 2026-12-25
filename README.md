@@ -1,18 +1,13 @@
 # ForecastLab
 
-Yes-or-no questions about the real world, forecast by Claude before the answer is known and scored against the
-result and against the prediction market's price.
+ForecastLab records yes-or-no forecasts before outcomes are known and scores them against official results and market benchmarks.
 
 ## How it works
 
-1. **Every weekday a Claude routine picks the day's questions**: U.S. data releases (FRED) and prediction-market
-   questions (Polymarket, Kalshi). [docs/DAILY_CLAUDE_FORECASTS.md](docs/DAILY_CLAUDE_FORECASTS.md)
-2. **Claude Haiku researches each one on the web** in five passes and saves the pages it opened with the lines it
-   quotes. A question whose research opened no page is not forecast. [docs/CURSOR_RESEARCH.md](docs/CURSOR_RESEARCH.md)
-3. **A separate Claude that never sees the market price forecasts each question** from that research.
-4. **Every evening the results are scored** and the track record is rebuilt into `data/track_record.json`.
-   [docs/TRACK_RECORD.md](docs/TRACK_RECORD.md)
-5. **The site shows the record**: the score, each question with its research, and a form to ask Claude a question.
+1. GitHub Actions freezes weekday questions and benchmarks. The daily Codex task sees only the blind questions.
+2. Signed-in Codex researches each question once and records a probability, rationale and links before cutoff. Missing evidence gets a skip reason.
+3. The [daily workflow](docs/CODEX_DAILY.md) checks model attribution, cutoff and probabilities, then rebuilds the public record.
+4. Results are scored separately. The site preserves previous models and their original scores.
 
 The Metaculus tournament bot shares the research code. [docs/metaculus-bot.md](docs/metaculus-bot.md)
 

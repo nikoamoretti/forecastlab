@@ -1,13 +1,13 @@
 name: Metaculus standing
 
 # Read-only: prints the bot's FutureEval leaderboard rank and score and its resolved questions
-# (scripts/metaculus_standing.py). A push to a claude/metaculus-standing-** branch runs it; the answer is in the job log.
+# (scripts/metaculus_standing.py). A push to a codex/metaculus-standing-** branch runs it; the answer is in the job log.
 # Skips with a green run until the METACULUS_TOKEN secret exists. Never pushes or posts anything.
 on:
   workflow_dispatch:
   push:
     branches:
-      - "claude/metaculus-standing-**"
+      - "codex/metaculus-standing-**"
 
 permissions:
   contents: read

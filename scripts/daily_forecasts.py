@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Daily zero-cost forecasting set: deterministic questions, the statistical
-baseline, and Claude's own forecasts, stored as a scoreable artifact.
+baseline, and Codex forecasts, stored as a scoreable artifact.
 
   python scripts/daily_forecasts.py prepare            # writes artifacts/prospective_daily_<date>/
-  python scripts/daily_forecasts.py record <dir> <claude_forecasts.json> [--skip <id>[,<id>...]] [--skip-failed]
+  python scripts/daily_forecasts.py record <dir> <codex_forecasts.json> [--skip <id>[,<id>...]] [--skip-failed]
 
 ``prepare`` applies the current ``FAST_SELECTION_VERSION`` (at most one jobless
 claims and one week-ahead 10-year yield question, thresholds at the latest
@@ -19,7 +19,7 @@ scores, plus ``questions.json`` with each question's text and forecast cutoff.
 accepted for ``entry_id``, as in the market file). Every
 entry must be covered, probabilities must lie in [0.02, 0.98], and
 ``forecast_made_at`` must precede every entry's cutoff. It then writes
-``claude_code_supplement.json``, which the scorer reports as its own method.
+``codex_supplement.json``, which the scorer reports as its own method.
 ``--skip`` names entries that get no forecast today; ``--skip-failed`` adds the ids
 under ``failed`` in the directory's ``research.json``. Skipped entries are printed and
 written under ``skipped`` in the supplement with a reason; any other uncovered entry is
@@ -55,7 +55,7 @@ from forecastlab.statistical_baseline import (  # noqa: E402
 from forecastlab.timeutil import as_utc, utcnow  # noqa: E402
 
 DAILY_SCHEMA = "prospective_daily_v1"
-CLAUDE_METHOD = "claude_code_forecaster_v1"
+
 
 
 def entry_id(macro: dict[str, Any]) -> str:
@@ -154,14 +154,14 @@ def record(directory: Path, forecasts_path: Path, skip: set[str] | None = None, 
         cells.append({"entry_id": identifier, "release_event": events[identifier], "status": "forecasted",
                       "probability": probability, "computed_at": made_at.isoformat(),
                       "rationale": forecast.get("rationale", ""), "sources": forecast.get("sources", [])})
-    supplement = {"method": data.get("method", CLAUDE_METHOD), "generated_at": made_at.isoformat(),
+    supplement = {"method": data.get("method", "codex_forecaster_v1"), "generated_at": made_at.isoformat(),
                   "cohort_id": report["id"], "manifest_hash": report["manifest_hash"],
                   "note": "Recorded before every entry's cutoff; scored as a separate method.", "cells": cells}
     if skipped:
         supplement["skipped"] = [{"entry_id": i, "reason": r} for i, r in sorted(skipped.items())]
         for identifier, reason in sorted(skipped.items()):
             print(f"{directory.name}: skipped {identifier} ({reason})")
-    path = directory / "claude_code_supplement.json"
+    path = directory / ("codex_supplement.json" if supplement["method"] == "codex_forecaster_v1" else "claude_code_supplement.json")
     path.write_text(json.dumps(supplement, indent=2, sort_keys=True) + "\n")
     print(f"{directory.name}: recorded {len(cells)} forecasts")
     return path

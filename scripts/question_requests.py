@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Answer the owner's questions in the daily Claude run.
+"""Answer the owner's questions in the daily Codex run.
 
   FORECASTLAB_PASSPHRASE=... python scripts/question_requests.py waiting
   python scripts/question_requests.py record <answers.json>
   FORECASTLAB_PASSPHRASE=... python scripts/question_requests.py answered <id> [<id> ...]
   python scripts/question_requests.py outcome <artifact_dir> <id> yes|no --note "4.2%" --source <url>
 
-``waiting`` prints the questions waiting for Claude. ``record`` validates Claude's answers
+``waiting`` prints the questions waiting for Codex. ``record`` validates Codex's answers
 (``{"forecast_made_at", "answers": [{"id", "question", "topic", "resolution_criteria",
 "resolution_date", "resolution_source", "probability", "rationale", "sources"}]}``) and
 writes ``artifacts/prospective_requests_<date>/forecasts.json``, which the track record
@@ -28,7 +28,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get("FORECASTLAB_WEB", "https://forecastlab-web.vercel.app")
-METHOD = "claude_code_forecaster_v1"
+METHOD = "codex_forecaster_v1"
 FIELDS = ("id", "question", "topic", "resolution_criteria", "resolution_date", "resolution_source", "probability",
           "rationale", "sources")
 
@@ -85,7 +85,7 @@ def record(path: Path, today: date | None = None) -> Path:
     existing = json.loads(target.read_text())["questions"] if target.exists() else []
     known = {q["id"] for q in existing}
     data = {"schema": "owner_requests_v1", "created_at": today.isoformat(), "note": (
-        "Questions the owner asked in the app, answered by Claude in the daily run with web research. "
+        "Questions the owner asked in the app, answered by Codex in the daily run with web research. "
         "Each id matches its question request. Outcomes are recorded after the resolution date."),
             "questions": existing + [q for q in questions if q["id"] not in known]}
     target.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")

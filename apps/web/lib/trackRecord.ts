@@ -8,7 +8,7 @@ export type Forecast = { method: string; probability: number; rationale?: string
 // Our call on a question, by the rule that made it. The rule changed over time and a call is frozen when it is made,
 // so every rule that ever made a call is listed here.
 export type Call = { probability: number } & (
-  | { method: "claude_call_v1" | "claude_corrected_call_v1" }
+  | { method: "codex_call_v1" | "claude_call_v1" | "claude_corrected_call_v1" }
   | { method: "claude_second_look_call_v1"; claude: number; market: number }
   // Starts from the market's price. held: weak research kept it at the price. max_move: how far it could move
   // (0.10 on calls frozen before it was recorded). rule: the tested edge that set it. forecaster: whose probability
@@ -157,6 +157,7 @@ function anchoredCallText(call: AnchoredCall, edges: EdgeTest[] | undefined) {
 export function callBasis(call: Call, edges: EdgeTest[] | undefined): string {
   switch (call.method) {
     case "market_anchored_call_v1": return anchoredCallText(call, edges);
+    case "codex_call_v1": return "Codex forecast";
     case "claude_call_v1": return "Claude’s own forecast";
     case "claude_second_look_call_v1": return "Claude’s second look, made after seeing the market’s price because Claude and the market were 20 points or more apart";
     case "claude_corrected_call_v1": return "Claude’s forecast, corrected for how its past calls turned out";
@@ -192,6 +193,7 @@ export function callStep(call: Call, edges: EdgeTest[] | undefined): string {
   const yes = `${percent(call.probability)} yes`;
   switch (call.method) {
     case "market_anchored_call_v1": return anchoredStep(call, edges);
+    case "codex_call_v1": return `Our call uses the blind Codex forecast. ${yes}.`;
     case "claude_call_v1": return `Our call is Claude’s own forecast: ${yes}. ${BENCHMARK_ONLY}`;
     case "claude_corrected_call_v1": return `Our call is Claude’s forecast corrected for how its past calls turned out: ${yes}. ${BENCHMARK_ONLY}`;
     case "claude_second_look_call_v1": return `Claude’s first forecast (${percent(call.claude)}) and the market (${percent(call.market)}) were 20 points or more apart, so Claude took a second look with the market’s price in front of it. Our call is that second look: ${yes}.`;

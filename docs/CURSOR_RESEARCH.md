@@ -1,3 +1,5 @@
+> Historical procedure, retired December 25, 2026. Use [Codex daily](CODEX_DAILY.md) for all new runs.
+
 # Research (Claude Haiku; formerly Cursor)
 
 If Claude requests billing renewal and the Mac has no findings, the live job requests the capped Actions research step directly. It sends no account error to the daily branch. Partial results still go through download and the usual gap check. Verify the daily branch’s research.json, including findings, failed questions and verified quotes.

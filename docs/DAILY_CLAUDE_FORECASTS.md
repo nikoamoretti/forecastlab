@@ -1,3 +1,5 @@
+> Historical procedure, retired December 25, 2026. Use [Codex daily](CODEX_DAILY.md) for all new runs.
+
 # Daily Claude forecasts
 
 A scheduled Claude Code routine adds forecasts every weekday. From 2026-11-10 the research runs on Claude Haiku (a separate headless `claude -p` run per pass, five passes per question) on the owner's Mac (full web access, his Max subscription), with the routine's `fill` as the fallback, never by the forecaster itself; Grok and Cursor were dropped at the owner's request on 2026-11-09. Before that Cursor researched on the owner's Mac and Claude Sonnet filled the gaps (2026-10-23). The only metered calls are the judge panel's, capped at $2 a day. Since 2026-10-31 the panel is one judge, Claude Sonnet 5.5, run through the routine's own Claude Code session on the owner's Claude account instead of OpenRouter credit (owner's call; [JUDGE_PANEL.md](JUDGE_PANEL.md)), and data comes from keyless official sources and Polymarket's public API.

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - "claude/openai-models-**"
+      - "codex/openai-models-**"
 
 permissions:
   contents: read

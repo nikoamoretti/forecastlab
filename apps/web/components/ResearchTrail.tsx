@@ -39,6 +39,7 @@ export function ResearchTrail({ q, labels, edges }: { q: Question; labels: Recor
     api<Research>(`/api/research/${encodeURIComponent(q.source)}/${encodeURIComponent(q.id)}`).then(setResearch).catch(() => setResearch(null));
   }, [q.source, q.id]);
   if (research === undefined) return null;
+  const codex = q.forecasts.find(f => f.method === "codex_forecaster_v1");
   const claude = q.forecasts.find(f => f.method === "claude_code_forecaster_v1");
   const answered = research?.judges.filter(j => j.ok) ?? [];
   const failed = research?.judges.filter(j => !j.ok) ?? [];
@@ -49,7 +50,8 @@ export function ResearchTrail({ q, labels, edges }: { q: Question; labels: Recor
     <section className="card p-5 sm:p-6">
       <h3 className="font-serif text-2xl">How this forecast was made</h3>
       <ol className="mt-4">
-        {!research && <Step>No research log was saved for this question; it predates the research pipeline (Oct 14). Claude searched the web itself, and its sources are listed above.</Step>}
+        {codex && <Step at={codex.made_at ?? research?.researched_at}>Codex researched the question before cutoff and estimated a {Math.round(codex.probability * 100)}% chance of yes.</Step>}
+        {!codex && !research && <Step>No research log was saved for this question; it predates the research pipeline (Oct 14). Claude searched the web itself, and its sources are listed above.</Step>}
         {research?.researched_by && (research.research_failed
           ? <Step at={research.researched_at}>Research by {research.researched_by} failed: {research.research_failed}. No forecast was made from it.</Step>
           : research.facts.length > 0 && <Step at={research.researched_at}>{research.researched_by} researched the question on the web: {count(research.facts.length, "dated fact")} from {count(research.sources.length, "source")}, plus a base rate and open questions{effort(research)}. It never sees market odds.</Step>)}

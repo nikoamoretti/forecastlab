@@ -127,7 +127,7 @@ function LearningFromMisses({ learning: l }: { learning: Learning }) {
   const added = topics(l.latest.added), dropped = topics(l.latest.dropped);
   return <section aria-label="What we learned from misses">
     <h3 className="font-serif text-3xl">What we learned from misses</h3>
-    <p className="mt-2 max-w-3xl text-ink/65">Every Sunday Claude reviews each question it got wrong and names the cause. When misses share a pattern, it writes a research instruction for that topic, and every later question on that topic is researched with it. Before each forecast Claude also reads its own record, latest misses included.</p>
+    <p className="mt-2 max-w-3xl text-ink/65">Weekly reviews look for recurring mistakes and turn them into research instructions. Earlier reviews reflect the forecaster in use at the time.</p>
     <div className="card mt-5 grid grid-cols-1 gap-6 p-5 sm:p-6 md:grid-cols-2">
       <div className="min-w-0">
         <p className="eyebrow">{l.misses_reviewed} misses reviewed in {l.reviews} reviews since {shortDate(l.first_review)}</p>
@@ -305,6 +305,7 @@ export default function TrackRecordPage() {
       note="A score only compares fairly on the same questions: the market comparison at the top uses the questions the market also priced, while each row below covers the questions that forecaster answered.">
       <details className="border-b border-rule/60 px-5 py-3 text-sm sm:px-6">
         <summary className="cursor-pointer text-ink/70 hover:text-ink">How our call has changed over time</summary>
+        <p className="mt-2">From December 25, 2026, new daily calls use Codex research and forecasts made without market prices. Earlier results retain their original methods.</p>
         <p className="mt-2 max-w-3xl leading-relaxed text-ink/65">First it was the middle of the forecasters’ probabilities, then (from Oct 24) a median where better records counted for more, from Nov 5 Claude’s own forecast, and from Nov 10 the market’s price{policy.default_move > 0 ? ` moved toward Claude’s forecast by at most ${points(policy.default_move)}` : ", moved toward Claude’s forecast only under a tested edge"}, held at the price when the research was thin{policy.own_from
           ? <>, and from {shortDate(policy.own_from)} Claude’s own forecast again, with the market’s price beside it as the yardstick (a tested edge that has beaten the market takes its place on the questions it covers). Claude’s first forecast never sees the price.{policy.second_look_from ? ` From ${shortDate(policy.second_look_from)}, when it and the price are ${Math.round((policy.second_look_gap ?? 0.2) * 100)} points or more apart, our call is Claude’s second look, made after seeing the price.${techNote(policy)}` : ""} Each call is frozen when made. Claude alone stays on the list as its own forecaster, so the page shows both numbers for every period.</>
           : <>. Claude’s forecast never sees the price; it is added only when the call is fixed. Each call is frozen when made. Claude alone stays on the list as its own forecaster, so the page shows both numbers; it is the test of independent skill, because our call {policy.default_move > 0 ? `can no longer differ from the market by more than ${points(policy.default_move)}` : "is the market’s price unless a tested edge applies"}.</>}</p>
