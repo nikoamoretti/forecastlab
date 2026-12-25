@@ -123,9 +123,11 @@ def push_request(branch: str, step: str, dirs: list[str], message: str) -> list[
         pushed = git("push", "-q", "origin", f"HEAD:refs/heads/{branch}", cwd=WORK, check=False)
         if not pushed.returncode:
             return dirs
-        log(f"{branch}: push refused ({pushed.stderr.strip()[-200:]}); redoing it on top of the branch")
+        if step == "research":
+            raise RuntimeError(f"{branch}: backup request push refused; retry from the latest branch")
         if step != "download":
             return []  # the branch exists now; whoever created it asked for the same step
+        log(f"{branch}: push refused; redoing it on top of the branch")
         ours = {name: _read_json(WORK / name / RESEARCH_FILE) for name in dirs}
         git("fetch", "-q", "origin", branch, cwd=WORK)
         git("reset", "-q", "--hard", f"origin/{branch}", cwd=WORK)
@@ -220,6 +222,12 @@ def claude_binary() -> Optional[str]:  # noqa: UP045 -- the Mac may run Python 3
     return str(fallback) if fallback.is_file() else None
 
 
+BILLING_ERROR = re.compile(
+    r"claude\.ai/settings/billing|pay or renew|credit balance is too low|subscription (?:has )?expired|"
+    r"billing (?:is )?(?:disabled|required)|insufficient credits", re.IGNORECASE,
+)
+
+
 def daily(args: argparse.Namespace) -> None:  # noqa: C901, PLR0912, PLR0915
     settings = load_settings(ROOT / CONFIG_FILE)
     binary = None
@@ -268,10 +276,14 @@ def daily(args: argparse.Namespace) -> None:  # noqa: C901, PLR0912, PLR0915
         trial = Trial(claude_agent(settings.trial_model, settings.timeout_s, binary=binary),
                       f"claude-{settings.trial_model}", settings.trial_one_in)
     runs, changed = 0, []
+    billing_blocked = False
+    have_evidence = False
     for directory in dirs:
         result = research(directory, agent, f"{now:%Y-%m-%d}", parallel=settings.parallel, budget=budget - runs,
                           by=by, passes=settings.passes, checklists=checklists, trial=trial)
         runs += result["runs"]
+        have_evidence |= bool(result["findings"])
+        billing_blocked |= any(BILLING_ERROR.search(reason) for reason in result["failed"].values())
         if not result["runs"]:
             continue
         result.update(model=settings.model, model_family=settings.model_family, mode=settings.mode)
@@ -288,6 +300,14 @@ def daily(args: argparse.Namespace) -> None:  # noqa: C901, PLR0912, PLR0915
             for qid in data["findings"]:
                 print(f"\n{qid}\n{digest(data, qid)}")
         log(f"hand test done: {runs} runs, nothing pushed")
+        return
+    # With no evidence a download alone would succeed without checking a single page.
+    # Send only the request, leaving the failed local run and its account error off the public branch.
+    if binary and billing_blocked and not have_evidence and settings.mode == "live" and not branch.endswith("-dryrun"):
+        if not backup_ran(branch):
+            push_request(branch, "research", [], "Daily run: request research")
+            log(f"{branch}: local billing blocked research; requested the capped Actions backup")
+        marker.touch()
         return
     if changed:
         pushed = push_request(branch, "download", changed, f"Research: {label} evidence ({runs} runs)")
