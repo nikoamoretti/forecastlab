@@ -250,7 +250,7 @@ def record(directory: Path, forecasts_path: Path, skip: set[str] | None = None, 
             "forecasts": [
                 {"method": prices[qid].get("method", MARKET_METHOD), "probability": prices[qid]["yes_price"],
                  "created_at": snapshot["taken_at"]},
-                {"method": data.get("method", CLAUDE_METHOD), "probability": probability, "created_at": made_at.isoformat(),
+                {"method": data.get("method", "codex_forecaster_v1"), "probability": probability, "created_at": made_at.isoformat(),
                  "rationale": forecast.get("rationale", ""), "sources": forecast.get("sources", [])}]})
     target = directory / "forecasts.json"
     record_data = {"schema": "market_questions_v1", "selection": selected.get("selection", SELECTION_VERSION), "note": (

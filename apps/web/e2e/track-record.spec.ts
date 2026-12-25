@@ -103,14 +103,14 @@ test("a question page shows the research behind it, step by step", async ({ page
   await expect(page.getByText("The 10-year sits just above 5.28%.")).toBeVisible();
 });
 
-test("asking a question queues it for Claude and can be withdrawn", async ({ page }) => {
+test("asking a question queues it for Codex and can be withdrawn", async ({ page }) => {
   await page.goto("/ask");
-  const ask = page.getByRole("button", { name: "Ask Claude" });
+  const ask = page.getByRole("button", { name: "Ask Codex" });
   await expect(ask).toBeDisabled();
   const text = `Will the browser test question ${Date.now()} resolve yes by 2030?`;
   await page.getByLabel("Your question").fill(text);
   await ask.click();
-  await expect(page.getByRole("status")).toContainText("Got it. Claude will research it and answer by");
+  await expect(page.getByRole("status")).toContainText("Got it. Codex will research it and answer by");
   const waiting = page.getByRole("listitem").filter({ hasText: text });
   await expect(waiting).toBeVisible();
   await waiting.getByRole("button", { name: "Withdraw" }).click();

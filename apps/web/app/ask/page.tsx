@@ -12,7 +12,7 @@ const EXAMPLES = [
   "Will the ceasefire between Israel and Iran still hold on March 31, 2027?",
 ];
 
-// The daily Claude run starts at 12:37 UTC on weekdays and its answers are on the site about 40 minutes later,
+// The daily Codex run starts at 12:37 UTC on weekdays and its answers are on the site about 40 minutes later,
 // so the page promises 13:30 UTC. Keep this in step with the routine's start time (docs/CURSOR_RESEARCH.md).
 function nextRun(now = new Date()) {
   const run = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 13, 30));
@@ -37,7 +37,7 @@ export default function AskPage() {
     setBusy(true); setError(""); setNotice("");
     try {
       await api<Request>("/api/question-requests", { method: "POST", body: JSON.stringify({ text: text.trim() }) });
-      setText(""); setNotice(`Got it. Claude will research it and answer by ${nextRun()}.`); await load();
+      setText(""); setNotice(`Got it. Codex will research it and answer by ${nextRun()}.`); await load();
     } catch (e) { setError(e instanceof Error ? e.message : "Could not save the question"); }
     finally { setBusy(false); }
   }
@@ -51,7 +51,7 @@ export default function AskPage() {
     <header>
       <p className="eyebrow">Your own question</p>
       <h2 className="mt-3 font-serif text-4xl sm:text-5xl">Ask a question</h2>
-      <p className="mt-4 text-lg text-ink/75">Ask a yes-or-no question about the future. Claude researches it and gives you a call, like “No, 70% sure”, in the next daily run. It costs nothing.</p>
+      <p className="mt-4 text-lg text-ink/75">Ask a yes-or-no question about the future. Codex researches it and gives you a call, like “No, 70% sure”, in the next daily run. It costs nothing.</p>
     </header>
 
     <form onSubmit={submit} className="card space-y-4 p-5 sm:p-6">
@@ -60,19 +60,19 @@ export default function AskPage() {
         <textarea value={text} onChange={e => setText(e.target.value)} rows={3} maxLength={500} autoFocus
           placeholder="Will … happen by [date]?" className="mt-2 block w-full rounded-xl border border-rule bg-paper/40 p-4 text-lg placeholder:text-ink/35 focus:border-ink/60 focus:bg-white focus:outline-none" />
       </label>
-      <p className="text-sm text-ink/60">Include a date and something that can be checked. If anything is unclear, Claude writes down exactly how the question will be decided.</p>
+      <p className="text-sm text-ink/60">Include a date and something that can be checked. If anything is unclear, Codex writes down exactly how the question will be decided.</p>
       <div><p className="text-[13px] font-medium text-ink/55">Or start from an example</p>
         <div className="mt-2 flex flex-wrap gap-2">{EXAMPLES.map(example => <button type="button" key={example} onClick={() => setText(example)}
           className="rounded-full border border-rule bg-white px-3 py-1.5 text-left text-sm text-ink/80 transition hover:border-ink/40">{example}</button>)}</div></div>
       <button disabled={busy || tooShort} className="btn-primary w-full px-7 py-3.5 text-lg sm:w-auto">
-        {busy ? "Saving…" : "Ask Claude"}</button>
+        {busy ? "Saving…" : "Ask Codex"}</button>
       {notice && <p role="status" className="rounded-xl border border-pine/30 bg-pine/10 p-4 text-pine">{notice}</p>}
       {error && <p role="alert" className="text-brick">{error}</p>}
     </form>
 
     {waiting.length > 0 && <section className="card overflow-hidden">
       <div className="px-5 pb-4 pt-5 sm:px-6">
-        <h3 className="font-serif text-2xl">Waiting for Claude <span className="chip ml-1 align-middle font-sans">{waiting.length}</span></h3>
+        <h3 className="font-serif text-2xl">Waiting for Codex <span className="chip ml-1 align-middle font-sans">{waiting.length}</span></h3>
         <p className="mt-1.5 text-sm text-ink/60">Answers arrive by {nextRun()}.</p></div>
       <ul className="rows border-t border-rule/60">{waiting.map(r => <li key={r.id} className="flex items-start justify-between gap-4 px-5 py-4 sm:px-6">
         <span>{r.text}<span className="mt-1 block text-sm text-ink/50">Asked {shortDate(r.asked_at)}</span></span>

@@ -1,0 +1,22 @@
+{
+  "cells": [
+    {
+      "computed_at": "2026-12-25T15:20:10.807533+00:00",
+      "entry_id": "9b4bf901f8dd374e",
+      "probability": 0.53,
+      "rationale": "The December 23 Labor Department report put seasonally adjusted initial claims at 181,000 for two successive weeks, below the 184,500 four-week mean. A modest rebound would clear the threshold, but another unchanged print counts as no. Only five of the last twelve Christmas-week observations rose from the prior week in the FRED history available December 25, and those revised observations are imperfect proxies for first prints. I give mean reversion a small edge, with wide uncertainty from holiday filing patterns.",
+      "release_event": "claims-2026-12-31",
+      "sources": [
+        "https://www.dol.gov/ui/data.pdf",
+        "https://fred.stlouisfed.org/series/ICSA",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA"
+      ],
+      "status": "forecasted"
+    }
+  ],
+  "cohort_id": "prospective_daily_20261225",
+  "generated_at": "2026-12-25T15:20:10.807533+00:00",
+  "manifest_hash": "6fd64279f5fc78efb2bc8679ff36ae38ad88fa7ae6648998531f5a7aec86e74f",
+  "method": "codex_forecaster_v1",
+  "note": "Recorded before every entry's cutoff; scored as a separate method."
+}

@@ -1,0 +1,46 @@
+{
+  "failed": {},
+  "findings": {
+    "9b4bf901f8dd374e": {
+      "base_rate": "Christmas-week claims rose from the previous week in five of twelve years from 2014 through 2025.",
+      "facts": [
+        {
+          "fact": "The December 23 release put initial claims at 181,000 and the four-week average at 184,500.",
+          "source": 0
+        },
+        {
+          "fact": "The December 12 and 19 observations were both 181,000.",
+          "source": 1
+        }
+      ],
+      "uncertainties": [
+        "Historical observations include revisions. The outcome uses the first release only."
+      ]
+    }
+  },
+  "model": "gpt-6.3-astra",
+  "provider": "codex",
+  "researched_at": "2026-12-25T15:20:10.807533+00:00",
+  "researched_by": {
+    "9b4bf901f8dd374e": "codex-gpt-6.3-astra"
+  },
+  "sources": {
+    "9b4bf901f8dd374e": [
+      {
+        "quotes": [],
+        "title": "U.S. Department of Labor weekly claims release",
+        "url": "https://www.dol.gov/ui/data.pdf"
+      },
+      {
+        "quotes": [],
+        "title": "FRED initial claims",
+        "url": "https://fred.stlouisfed.org/series/ICSA"
+      },
+      {
+        "quotes": [],
+        "title": "Historical weekly initial claims (CSV)",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA"
+      }
+    ]
+  }
+}

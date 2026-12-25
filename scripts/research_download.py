@@ -104,8 +104,8 @@ def run(directories: list[Path], fetch: Fetch) -> None:
     for directory in directories:
         path = directory / RESEARCH_FILE
         data = json.loads(path.read_text())
-        if data.get("provider") != "cursor":
-            raise SystemExit(f"{directory.name}: research.json is not from the cursor-agent job")
+        if data.get("provider") not in ("cursor", "codex"):
+            raise SystemExit(f"{directory.name}: research.json has an unsupported provider")
         checked = {qid: [check_source(s, fetch) for s in items] for qid, items in data["sources"].items()}
         data.update(sources=checked, downloaded_at=utcnow().isoformat())
         path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")

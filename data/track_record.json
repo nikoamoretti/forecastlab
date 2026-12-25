@@ -1,23 +1,36 @@
 {
   "calibration": {
-    "as_of": "2026-12-24",
-    "intercept": 0.183085,
-    "results": 420,
-    "slope": 0.657461
+    "as_of": "2026-12-25",
+    "intercept": 0.189593,
+    "results": 421,
+    "slope": 0.652409
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
       "brier": 0.20529900690787334,
       "coin_flip_brier": 0.25,
-      "forecasts": 616,
+      "forecasts": 617,
       "label": "Combined forecast",
-      "last_forecast_on": "2026-12-24",
+      "last_forecast_on": "2026-12-25",
       "method": "combined_median_v1",
       "resolved": 426,
       "right": 290,
       "toss_ups": 11,
       "wrong": 125
+    },
+    {
+      "about": "Independent web research before cutoff, without market prices.",
+      "brier": null,
+      "coin_flip_brier": 0.25,
+      "forecasts": 1,
+      "label": "Codex",
+      "last_forecast_on": "2026-12-25",
+      "method": "codex_forecaster_v1",
+      "resolved": 0,
+      "right": 0,
+      "toss_ups": 0,
+      "wrong": 0
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
@@ -205,9 +218,9 @@
       "about": "A fixed rule based on past data, with no AI. The bar to beat.",
       "brier": 0.24352177852714033,
       "coin_flip_brier": 0.25,
-      "forecasts": 41,
+      "forecasts": 42,
       "label": "Statistical baseline",
-      "last_forecast_on": "2026-12-22",
+      "last_forecast_on": "2026-12-25",
       "method": "statistical_baseline_v1",
       "resolved": 33,
       "right": 16,
@@ -267,19 +280,19 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-24",
+  "generated_on": "2026-12-25",
   "learned_model": {
-    "as_of": "2026-12-24",
-    "intercept": -0.009577,
-    "results": 388,
-    "slope": 0.952337,
+    "as_of": "2026-12-25",
+    "intercept": -0.006263,
+    "results": 389,
+    "slope": 0.951727,
     "weights": {
-      "Crypto": -0.403627,
-      "Economy": -0.277513,
-      "Politics": -0.193888,
-      "Science": -0.04865,
-      "Tech": 0.516426,
-      "World": -0.319142
+      "Crypto": -0.402671,
+      "Economy": -0.314207,
+      "Politics": -0.193235,
+      "Science": -0.048753,
+      "Tech": 0.516936,
+      "World": -0.318971
     }
   },
   "learning": {
@@ -28783,6 +28796,45 @@
     {
       "actual": null,
       "call": {
+        "members": 1,
+        "method": "codex_call_v1",
+        "probability": 0.53
+      },
+      "detail": "Will the first published U.S. initial jobless claims (FRED ICSA) for the week ending 2026-12-26 be above 181,000 claims?",
+      "forecasts": [
+        {
+          "made_at": "2026-12-25T15:20:10.807533+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.53,
+          "rationale": "The December 23 Labor Department report put seasonally adjusted initial claims at 181,000 for two successive weeks, below the 184,500 four-week mean. A modest rebound would clear the threshold, but another unchanged print counts as no. Only five of the last twelve Christmas-week observations rose from the prior week in the FRED history available December 25, and those revised observations are imperfect proxies for first prints. I give mean reversion a small edge, with wide uncertainty from holiday filing patterns.",
+          "sources": [
+            "https://www.dol.gov/ui/data.pdf",
+            "https://fred.stlouisfed.org/series/ICSA",
+            "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA"
+          ]
+        },
+        {
+          "method": "statistical_baseline_v1",
+          "probability": 0.42628205128205127
+        }
+      ],
+      "id": "9b4bf901f8dd374e",
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "series": "jobless_claims",
+      "series_label": "Weekly U.S. jobless claims",
+      "source": "prospective_daily_20261225",
+      "source_url": "https://fred.stlouisfed.org/series/ICSA",
+      "status": "pending",
+      "title": "Will weekly U.S. jobless claims for the week ending Dec 26, 2026 come in above 181,000 claims?",
+      "topic": "Jobs",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
         "members": 3,
         "method": "combined_median_v1",
         "probability": 0.25
@@ -39100,7 +39152,7 @@
         "status": "testing"
       }
     ],
-    "pending": 185,
+    "pending": 186,
     "progress": {
       "changes": [
         {
@@ -39272,7 +39324,7 @@
       "questions": 9
     },
     "toss_ups": 11,
-    "total": 620,
+    "total": 621,
     "unscored": 7,
     "vs_market": {
       "claude": 0.20324575835475578,

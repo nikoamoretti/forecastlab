@@ -3,10 +3,10 @@
     miss_review.py export [--since YYYY-MM-DD] [--out FILE]
     miss_review.py apply <review.json>
 
-``export`` prints a compact packet (JSON) of Claude's misses: every resolved, scored question it got wrong,
+``export`` prints a compact packet (JSON) of the forecaster's misses: every resolved, scored question it got wrong,
 and any resolved forecast with a squared error of 0.36 or more (a call of 60 points or more off), each with
-the rule, Claude's probability and rationale, the outcome and the research it had (base rate, what was
-different, facts, the passes that ran). Each miss carries two days: ``forecast_day`` (when Claude forecast it) and
+the rule, the forecaster's probability and rationale, the outcome and the research it had (base rate, what was
+different, facts, the passes that ran). Each miss carries two days: ``forecast_day`` (when the model forecast it) and
 ``result_day`` (when it was decided), with ``days_ahead`` between them. The research is judged by what could be known
 on ``forecast_day``: on 2026-11-22 a reviewer read the single ``date`` the packet then had (the result day) as the
 forecast day and called five same-day price reads stale. By default it lists every miss that no review in
@@ -51,7 +51,7 @@ REVIEWS_DIR = "data/miss_reviews"
 BIG_ERROR = 0.36  # squared error; a forecast 0.6 or more away from the outcome
 CAUSES = ("stale_data", "wrong_base_rate", "misread_rules", "missed_scheduled_event", "overconfident",
           "unlucky", "other")
-HOW_TO_READ = ("forecast_day is the day Claude forecast the question; result_day is the day it was decided, days_ahead "
+HOW_TO_READ = ("forecast_day is the day the model forecast the question; result_day is the day it was decided, days_ahead "
                "days later. Judge the research by what could be known on forecast_day. stale_data means the latest "
                "figure the research had was already old on forecast_day; a figure read that day that moved afterwards "
                "is not stale (that is unlucky, or overconfident if the chance given left too little room for the move).")
@@ -87,7 +87,7 @@ def misses(track: dict[str, Any]) -> list[tuple[dict[str, Any], dict[str, Any]]]
             continue  # no longer asked (question_interest), so there is nothing to learn for the next run
         if question.get("status") != "resolved" or question.get("scored") is False or question.get("outcome") not in (0, 1):
             continue
-        mine = next((f for f in question.get("forecasts", []) if f.get("method") == FORECASTER), None)
+        mine = next((f for f in question.get("forecasts", []) if f.get("method") in ("codex_forecaster_v1", FORECASTER)), None)
         if not mine:
             continue
         p, outcome = float(mine["probability"]), int(question["outcome"])
@@ -157,7 +157,7 @@ def export(root: Path, since: str | None = None, today: str | None = None) -> di
         outcome = int(question["outcome"])
         actual = re.sub(r"^(Polymarket|Manifold|Kalshi|Metaculus):\s*", "", question.get("actual") or "")
         made = forecast_day(question, mine)
-        found.append({"id": question["id"], "forecast_day": made, "result_day": question["resolves_on"],
+        found.append({"id": question["id"], "method": mine["method"], "forecast_day": made, "result_day": question["resolves_on"],
                       "days_ahead": days_between(made, question["resolves_on"]),
                       "arrived_late": bool(since is None and last_review and question["resolves_on"] < last_review),
                       "topic": question.get("topic") or "Other",
@@ -167,7 +167,7 @@ def export(root: Path, since: str | None = None, today: str | None = None) -> di
                       "outcome": "yes" if outcome else "no", "actual": say(actual, 120),
                       "research": research_for(root, question.get("source") or "", question["id"])})
     checklist = root / CHECKLIST_FILE
-    return {"generated_on": today or datetime.now(UTC).date().isoformat(), "forecaster": FORECASTER,
+    return {"generated_on": today or datetime.now(UTC).date().isoformat(), "forecaster": next(iter({m["method"] for m in found})) if len({m["method"] for m in found}) == 1 else "per-question",
             "since": since, "last_review": last_review, "criteria": f"wrong calls, and any resolved forecast with squared error >= {BIG_ERROR}",
             "causes": list(CAUSES),
             "how_to_read": HOW_TO_READ,
@@ -215,7 +215,7 @@ def check_review(data: Any, questions: dict[str, dict[str, Any]] | None, today: 
             question = questions.get(qid)
             if question is None or question.get("status") != "resolved":
                 raise ValueError(f"misses[{n}]: {qid} is not a resolved question in {TRACK_RECORD}")
-            mine = next((f for f in question.get("forecasts", []) if f.get("method") == FORECASTER), None)
+            mine = next((f for f in question.get("forecasts", []) if f.get("method") in ("codex_forecaster_v1", FORECASTER)), None)
             entry |= {"topic": question.get("topic"), "resolves_on": question.get("resolves_on"),
                       "probability": mine["probability"] if mine else None, "outcome": question.get("outcome")}
         checked.append(entry)

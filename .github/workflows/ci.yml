@@ -39,6 +39,8 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
       - name: Install Python from lockfile
         run: uv sync --extra dev --frozen
+      - name: Verify published Codex calls
+        run: uv run --frozen python -m scripts.codex_daily --verify
       - name: Python tests
         run: uv run python -m pytest -q
       - name: Ruff

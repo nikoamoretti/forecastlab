@@ -50,7 +50,7 @@ def test_record_accepts_id_for_entry_id_and_names_a_missing_one(tmp_path: Path) 
     path.write_text(json.dumps({"forecast_made_at": "2026-10-06T11:30:00Z",
                                 "forecasts": [{"id": "a1", "probability": 0.6, "rationale": "r"}]}))
     module.record(tmp_path / "day", path)
-    supplement = json.loads((tmp_path / "day" / "claude_code_supplement.json").read_text())
+    supplement = json.loads((tmp_path / "day" / "codex_supplement.json").read_text())
     assert [(c["entry_id"], c["probability"]) for c in supplement["cells"]] == [("a1", 0.6)]
     path.write_text(json.dumps({"forecast_made_at": "2026-10-06T11:30:00Z", "forecasts": [{"probability": 0.6}]}))
     with pytest.raises(SystemExit, match="entry_id"):
