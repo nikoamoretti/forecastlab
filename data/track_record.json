@@ -8,14 +8,14 @@
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20529900690787334,
+      "brier": 0.20424796490152455,
       "coin_flip_brier": 0.25,
       "forecasts": 617,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-25",
       "method": "combined_median_v1",
-      "resolved": 426,
-      "right": 290,
+      "resolved": 429,
+      "right": 293,
       "toss_ups": 11,
       "wrong": 125
     },
@@ -34,42 +34,42 @@
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.2040807600950119,
+      "brier": 0.2027379716981132,
       "coin_flip_brier": 0.25,
       "forecasts": 611,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-24",
       "method": "claude_code_forecaster_v1",
-      "resolved": 421,
-      "right": 281,
+      "resolved": 424,
+      "right": 284,
       "toss_ups": 14,
       "wrong": 126
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
-      "brier": 0.17029473684210528,
+      "brier": 0.16906923076923078,
       "coin_flip_brier": 0.25,
       "forecasts": 163,
       "label": "Claude, second look",
       "last_forecast_on": "2026-12-24",
       "method": "claude_second_look_v1",
-      "resolved": 38,
-      "right": 26,
+      "resolved": 39,
+      "right": 27,
       "toss_ups": 3,
       "wrong": 9
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.16832515491804267,
+      "brier": 0.1677268658251497,
       "coin_flip_brier": 0.25,
       "forecasts": 331,
       "label": "Learned model",
       "last_forecast_on": "2026-12-24",
       "method": "learned_model_v1",
-      "resolved": 164,
-      "right": 120,
+      "resolved": 167,
+      "right": 122,
       "toss_ups": 0,
-      "wrong": 44
+      "wrong": 45
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -229,27 +229,27 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.1985805854828113,
+      "brier": 0.1963558699071814,
       "coin_flip_brier": 0.25,
       "forecasts": 386,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-24",
       "method": "claude_calibrated_v1",
-      "resolved": 212,
-      "right": 155,
+      "resolved": 215,
+      "right": 158,
       "toss_ups": 0,
       "wrong": 57
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16979589846153847,
+      "brier": 0.16873196417682929,
       "coin_flip_brier": 0.25,
       "forecasts": 468,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-24",
       "method": "market_price_v1",
-      "resolved": 325,
-      "right": 242,
+      "resolved": 328,
+      "right": 245,
       "toss_ups": 0,
       "wrong": 83
     },
@@ -407,6 +407,192 @@
     "reviews": 9
   },
   "questions": [
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.13
+      },
+      "detail": "This market will resolve according to the seasonally adjusted unemployment rate reported in the Statistics Bureau of Japan's Labour Force Survey for November 2026.\n\nThe resolution source for this market is the Labour Force Survey for November 2026. Upon release, the survey will be made available at: https://www.stat.go.jp/data/roudou/index.html.\n\nThe next data release is scheduled for December 25, 2026, according to the official calendar (https://www.stat.go.jp/english/data/roudou/1543.html). This market will resolve as soon as the relevant data is issued. Any revisions to the data after the first release will not count toward this market's resolution.\n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports unemployment to one decimal point. Thus, this is the level of precision that will be used when resolving the market.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-18T12:41:21+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "Japan's seasonally adjusted rate was 2.4% in both September and October 2026 (https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html, 2026-12-01; https://www.jil.go.jp/english/estatis/esaikin/2026/e202610.html), and the OECD series at 2.47% in October (https://fred.stlouisfed.org/series/LRUN74TTJPM156S, 2026-12-15) has not been at or below 2.3 since 2019. A YES needs a 0.1-point drop in one month; release is scheduled 2026-12-25 (https://www.stat.go.jp/english/data/roudou/1543.html). Single-month 0.1 drops happen occasionally, so not negligible.",
+          "sources": [
+            "https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html",
+            "https://www.jil.go.jp/english/estatis/esaikin/2026/e202610.html",
+            "https://fred.stlouisfed.org/series/LRUN74TTJPM156S",
+            "https://www.stat.go.jp/english/data/roudou/1543.html"
+          ]
+        },
+        {
+          "as_of": "2026-12-18",
+          "claude": 0.13,
+          "claude_weight": -0.293077,
+          "intercept": -0.013021,
+          "market": 0.15,
+          "method": "learned_model_v1",
+          "probability": 0.164008,
+          "results": 372,
+          "slope": 0.959551
+        },
+        {
+          "as_of": "2026-12-18",
+          "intercept": 0.175126,
+          "method": "claude_calibrated_v1",
+          "probability": 0.25391,
+          "raw": 0.13,
+          "results": 404,
+          "slope": 0.659138
+        },
+        {
+          "made_at": "2026-12-18T10:25:52.028227+00:00",
+          "method": "market_price_v1",
+          "probability": 0.15
+        }
+      ],
+      "id": "polymarket-7735652",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-25",
+      "scored": true,
+      "source": "prospective_markets_20261218",
+      "source_url": "https://polymarket.com/event/november-unemployment-rate-japan",
+      "status": "resolved",
+      "title": "Will Japan\u2019s November 2026 unemployment rate be \u22642.3%?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.84
+      },
+      "detail": "This market will resolve to \"Yes\" if the Close price for SpaceX (SPCX) on the final day of trading of the week specified in the title (normally Friday) is higher than the listed price. Otherwise, this market will resolve to \"No.\"\n\nIf the two specified prices are exactly equal, this market will resolve to \"No\".\n\nClosing prices will be used exactly as published by Pyth, without rounding.\n\nIf SpaceX (SPCX) does not trade at all during the regular session of the final trading day of the week, the market will resolve 50-50.\n\nFor a standard full trading session, the closing price refers to the Pyth \"Close\" value of the 1-minute candle corresponding to the final minute of regular trading hours on the primary exchange. If the relevant session is shortened (for example, due to a market-holiday schedule), the Pyth \"Close\" value of the 1-minute candle corresponding to the final minute of that shortened session will be used.\n\nIf the relevant day has no valid Pyth Close value for the 1-minute candle corresponding to the end of regular trading hours on the primary exchange, the market will use the last valid Pyth price achieved during the regular trading hours of the primary exchange as the effective closing price. If no valid Pyth price exists for that trading day due to a system outage, data failure, or other technical disruption, the official closing price published by the primary exchange on which the listed security trades will be used to determine the closing price for that day.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed security during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth. The target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market will be Pyth, specifically the \"Close\" values for the relevant 1-minute candle for SpaceX (SPCX) available at https://pythdata.app/explore/Equity.US.SPCX%2FUSD.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-23T12:39:37+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.84,
+          "rationale": "SPCX closed at 150.35 on 2026-12-22, about 3.6% above the line, and showed 152.98 pre-market on December 23 (https://stockanalysis.com/stocks/spcx/, 2026-12-23). Only one full session and a half-day ending 1:00 p.m. on December 24 remain (https://www.nyse.com/trade/hours-calendars), so a close at or below 145 needs an unusually large fall for that span, though this stock has had moves of that size.",
+          "sources": [
+            "https://stockanalysis.com/stocks/spcx/",
+            "https://www.nyse.com/trade/hours-calendars",
+            "https://uk.investing.com/equities/spacex-historical-data"
+          ]
+        },
+        {
+          "as_of": "2026-12-23",
+          "claude": 0.84,
+          "claude_weight": -0.283692,
+          "intercept": -0.035757,
+          "market": 0.9315,
+          "method": "learned_model_v1",
+          "probability": 0.938279,
+          "results": 385,
+          "slope": 0.952958
+        },
+        {
+          "as_of": "2026-12-23",
+          "intercept": 0.165832,
+          "method": "claude_calibrated_v1",
+          "probability": 0.778272,
+          "raw": 0.84,
+          "results": 417,
+          "slope": 0.657202
+        },
+        {
+          "made_at": "2026-12-23T10:20:29.402815+00:00",
+          "method": "market_price_v1",
+          "probability": 0.9315
+        }
+      ],
+      "id": "polymarket-7913014",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-25",
+      "scored": true,
+      "source": "prospective_markets_20261223",
+      "source_url": "https://polymarket.com/event/spcx-above-on-december-25-2026",
+      "status": "resolved",
+      "title": "Will SpaceX (SPCX) finish week of December 21 above $145?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "claude": 0.98,
+        "market": 0.635,
+        "members": 1,
+        "method": "claude_second_look_call_v1",
+        "probability": 0.65
+      },
+      "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of December 21 2026, any 1-minute candle for SpaceX (SPCX) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the SpaceX (SPCX) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.SPCX%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.SPCX%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-23T12:39:37+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.98,
+          "rationale": "The Monday December 21 regular session shows open 154.92 and high 156.76 (https://stockanalysis.com/stocks/SPCX/history/, 2026-12-22), matched by a second table (https://www.financialcontent.com/quote/NQ%3ASPCX/historical). That is about 1.1% above $155, far more than the usual gap between Pyth and exchange prints, although the Pyth 1-minute series itself was not read.",
+          "sources": [
+            "https://stockanalysis.com/stocks/SPCX/history/",
+            "https://www.financialcontent.com/quote/NQ%3ASPCX/historical",
+            "https://app.pyth.com/explore/Equity.US.SPCX%2FUSD"
+          ]
+        },
+        {
+          "made_at": "2026-12-23T12:41:26.457539+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.65,
+          "rationale": "Monday's 156.76 high would have put the market near certainty if it counted, so it probably predates market creation or otherwise does not qualify. That leaves a move from about 150-152 to 155 in the remaining sessions, where I defer largely to the market."
+        },
+        {
+          "as_of": "2026-12-23",
+          "claude": 0.98,
+          "claude_weight": -0.283692,
+          "intercept": -0.035757,
+          "market": 0.635,
+          "method": "learned_model_v1",
+          "probability": 0.388156,
+          "results": 385,
+          "slope": 0.952958
+        },
+        {
+          "as_of": "2026-12-23",
+          "intercept": 0.165832,
+          "method": "claude_calibrated_v1",
+          "probability": 0.938402,
+          "raw": 0.98,
+          "results": 417,
+          "slope": 0.657202
+        },
+        {
+          "made_at": "2026-12-23T10:20:29.402815+00:00",
+          "method": "market_price_v1",
+          "probability": 0.635
+        }
+      ],
+      "id": "polymarket-7966848",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-25",
+      "scored": true,
+      "source": "prospective_markets_20261223",
+      "source_url": "https://polymarket.com/event/will-spcx-hit-week-of-december-21-2026",
+      "status": "resolved",
+      "title": "Will SpaceX (SPCX) hit (HIGH) $155 Week of December 21 2026?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
     {
       "actual": "Polymarket: Yes",
       "call": {
@@ -28101,192 +28287,6 @@
     {
       "actual": null,
       "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.13
-      },
-      "detail": "This market will resolve according to the seasonally adjusted unemployment rate reported in the Statistics Bureau of Japan's Labour Force Survey for November 2026.\n\nThe resolution source for this market is the Labour Force Survey for November 2026. Upon release, the survey will be made available at: https://www.stat.go.jp/data/roudou/index.html.\n\nThe next data release is scheduled for December 25, 2026, according to the official calendar (https://www.stat.go.jp/english/data/roudou/1543.html). This market will resolve as soon as the relevant data is issued. Any revisions to the data after the first release will not count toward this market's resolution.\n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports unemployment to one decimal point. Thus, this is the level of precision that will be used when resolving the market.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-18T12:41:21+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.13,
-          "rationale": "Japan's seasonally adjusted rate was 2.4% in both September and October 2026 (https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html, 2026-12-01; https://www.jil.go.jp/english/estatis/esaikin/2026/e202610.html), and the OECD series at 2.47% in October (https://fred.stlouisfed.org/series/LRUN74TTJPM156S, 2026-12-15) has not been at or below 2.3 since 2019. A YES needs a 0.1-point drop in one month; release is scheduled 2026-12-25 (https://www.stat.go.jp/english/data/roudou/1543.html). Single-month 0.1 drops happen occasionally, so not negligible.",
-          "sources": [
-            "https://www.stat.go.jp/data/roudou/sokuhou/tsuki/index.html",
-            "https://www.jil.go.jp/english/estatis/esaikin/2026/e202610.html",
-            "https://fred.stlouisfed.org/series/LRUN74TTJPM156S",
-            "https://www.stat.go.jp/english/data/roudou/1543.html"
-          ]
-        },
-        {
-          "as_of": "2026-12-18",
-          "claude": 0.13,
-          "claude_weight": -0.293077,
-          "intercept": -0.013021,
-          "market": 0.15,
-          "method": "learned_model_v1",
-          "probability": 0.164008,
-          "results": 372,
-          "slope": 0.959551
-        },
-        {
-          "as_of": "2026-12-18",
-          "intercept": 0.175126,
-          "method": "claude_calibrated_v1",
-          "probability": 0.25391,
-          "raw": 0.13,
-          "results": 404,
-          "slope": 0.659138
-        },
-        {
-          "made_at": "2026-12-18T10:25:52.028227+00:00",
-          "method": "market_price_v1",
-          "probability": 0.15
-        }
-      ],
-      "id": "polymarket-7735652",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-25",
-      "scored": true,
-      "source": "prospective_markets_20261218",
-      "source_url": "https://polymarket.com/event/november-unemployment-rate-japan",
-      "status": "pending",
-      "title": "Will Japan\u2019s November 2026 unemployment rate be \u22642.3%?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.84
-      },
-      "detail": "This market will resolve to \"Yes\" if the Close price for SpaceX (SPCX) on the final day of trading of the week specified in the title (normally Friday) is higher than the listed price. Otherwise, this market will resolve to \"No.\"\n\nIf the two specified prices are exactly equal, this market will resolve to \"No\".\n\nClosing prices will be used exactly as published by Pyth, without rounding.\n\nIf SpaceX (SPCX) does not trade at all during the regular session of the final trading day of the week, the market will resolve 50-50.\n\nFor a standard full trading session, the closing price refers to the Pyth \"Close\" value of the 1-minute candle corresponding to the final minute of regular trading hours on the primary exchange. If the relevant session is shortened (for example, due to a market-holiday schedule), the Pyth \"Close\" value of the 1-minute candle corresponding to the final minute of that shortened session will be used.\n\nIf the relevant day has no valid Pyth Close value for the 1-minute candle corresponding to the end of regular trading hours on the primary exchange, the market will use the last valid Pyth price achieved during the regular trading hours of the primary exchange as the effective closing price. If no valid Pyth price exists for that trading day due to a system outage, data failure, or other technical disruption, the official closing price published by the primary exchange on which the listed security trades will be used to determine the closing price for that day.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed security during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth. The target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market will be Pyth, specifically the \"Close\" values for the relevant 1-minute candle for SpaceX (SPCX) available at https://pythdata.app/explore/Equity.US.SPCX%2FUSD.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-23T12:39:37+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.84,
-          "rationale": "SPCX closed at 150.35 on 2026-12-22, about 3.6% above the line, and showed 152.98 pre-market on December 23 (https://stockanalysis.com/stocks/spcx/, 2026-12-23). Only one full session and a half-day ending 1:00 p.m. on December 24 remain (https://www.nyse.com/trade/hours-calendars), so a close at or below 145 needs an unusually large fall for that span, though this stock has had moves of that size.",
-          "sources": [
-            "https://stockanalysis.com/stocks/spcx/",
-            "https://www.nyse.com/trade/hours-calendars",
-            "https://uk.investing.com/equities/spacex-historical-data"
-          ]
-        },
-        {
-          "as_of": "2026-12-23",
-          "claude": 0.84,
-          "claude_weight": -0.283692,
-          "intercept": -0.035757,
-          "market": 0.9315,
-          "method": "learned_model_v1",
-          "probability": 0.938279,
-          "results": 385,
-          "slope": 0.952958
-        },
-        {
-          "as_of": "2026-12-23",
-          "intercept": 0.165832,
-          "method": "claude_calibrated_v1",
-          "probability": 0.778272,
-          "raw": 0.84,
-          "results": 417,
-          "slope": 0.657202
-        },
-        {
-          "made_at": "2026-12-23T10:20:29.402815+00:00",
-          "method": "market_price_v1",
-          "probability": 0.9315
-        }
-      ],
-      "id": "polymarket-7913014",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-25",
-      "scored": true,
-      "source": "prospective_markets_20261223",
-      "source_url": "https://polymarket.com/event/spcx-above-on-december-25-2026",
-      "status": "pending",
-      "title": "Will SpaceX (SPCX) finish week of December 21 above $145?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "claude": 0.98,
-        "market": 0.635,
-        "members": 1,
-        "method": "claude_second_look_call_v1",
-        "probability": 0.65
-      },
-      "detail": "This market will resolve to \"Yes\" if, at any point after market creation and during the week of December 21 2026, any 1-minute candle for SpaceX (SPCX) has a final \"High\" or \"Low\" price equal to or beyond (above for \u2191 High Prices, below for \u2193 Low Prices) the listed price. Otherwise, this market will resolve to \"No\".\n\nOnly prices achieved during the regular trading hours of the primary exchange on which the listed security trades (typically 9:30 AM \u2013 4:00 PM ET) will be considered. Prices occurring during pre-market or after-hours trading will not qualify.\n\nPrices will be used exactly as published by Pyth, without rounding.\n\nIn the event of a stock split, reverse stock split, or similar corporate action affecting the listed company during the listed time frame, this market will resolve based on split-adjusted prices as displayed on Pyth.\n\nThe target price will be adjusted proportionally to reflect any stock splits. Resolution will be based on the historical price data as shown on Pyth after any adjustments have been applied.\n\nThe resolution source for this market is Pyth \u2014 specifically, the SpaceX (SPCX) \"High\" and \"Low\" prices available at https://pythdata.app/explore/Equity.US.SPCX%2FUSD, with the chart settings configured for 1-minute candles.\n\nHistorical 1-minute candles may be accessed by appending a Unix timestamp (seconds) to the Pyth chart URL using the \"t=\" parameter. Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.SPCX%2FUSD?t=1773432000)\n\nIf the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily high/low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-23T12:39:37+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.98,
-          "rationale": "The Monday December 21 regular session shows open 154.92 and high 156.76 (https://stockanalysis.com/stocks/SPCX/history/, 2026-12-22), matched by a second table (https://www.financialcontent.com/quote/NQ%3ASPCX/historical). That is about 1.1% above $155, far more than the usual gap between Pyth and exchange prints, although the Pyth 1-minute series itself was not read.",
-          "sources": [
-            "https://stockanalysis.com/stocks/SPCX/history/",
-            "https://www.financialcontent.com/quote/NQ%3ASPCX/historical",
-            "https://app.pyth.com/explore/Equity.US.SPCX%2FUSD"
-          ]
-        },
-        {
-          "made_at": "2026-12-23T12:41:26.457539+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.65,
-          "rationale": "Monday's 156.76 high would have put the market near certainty if it counted, so it probably predates market creation or otherwise does not qualify. That leaves a move from about 150-152 to 155 in the remaining sessions, where I defer largely to the market."
-        },
-        {
-          "as_of": "2026-12-23",
-          "claude": 0.98,
-          "claude_weight": -0.283692,
-          "intercept": -0.035757,
-          "market": 0.635,
-          "method": "learned_model_v1",
-          "probability": 0.388156,
-          "results": 385,
-          "slope": 0.952958
-        },
-        {
-          "as_of": "2026-12-23",
-          "intercept": 0.165832,
-          "method": "claude_calibrated_v1",
-          "probability": 0.938402,
-          "raw": 0.98,
-          "results": 417,
-          "slope": 0.657202
-        },
-        {
-          "made_at": "2026-12-23T10:20:29.402815+00:00",
-          "method": "market_price_v1",
-          "probability": 0.635
-        }
-      ],
-      "id": "polymarket-7966848",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-25",
-      "scored": true,
-      "source": "prospective_markets_20261223",
-      "source_url": "https://polymarket.com/event/will-spcx-hit-week-of-december-21-2026",
-      "status": "pending",
-      "title": "Will SpaceX (SPCX) hit (HIGH) $155 Week of December 21 2026?",
-      "topic": "Economy",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
         "claude": 0.41,
         "market": 0.615,
         "members": 1,
@@ -39020,7 +39020,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20529900690787334,
+    "brier": 0.20424796490152455,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -39081,16 +39081,16 @@
           "rule": 0.16315806337899544
         },
         "counted": {
-          "dates": 39,
-          "difference": -0.0013840874705882411,
+          "dates": 40,
+          "difference": -0.001635763699421977,
           "interval": [
-            -0.006176,
-            0.003621
+            -0.006239,
+            0.003295
           ],
-          "market": 0.1788878685882353,
+          "market": 0.17671303416184972,
           "meets_bar": false,
-          "questions": 170,
-          "rule": 0.17750378111764706
+          "questions": 173,
+          "rule": 0.17507727046242774
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -39135,16 +39135,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 38,
-          "difference": 0.0004373579799756,
+          "dates": 39,
+          "difference": 0.0018944349997425391,
           "interval": [
-            -0.004749,
-            0.005273
+            -0.003178,
+            0.007196
           ],
-          "market": 0.1737019049390244,
+          "market": 0.17154209377245508,
           "meets_bar": false,
-          "questions": 164,
-          "rule": 0.174139262919
+          "questions": 167,
+          "rule": 0.17343652877219762
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -39152,7 +39152,7 @@
         "status": "testing"
       }
     ],
-    "pending": 186,
+    "pending": 183,
     "progress": {
       "changes": [
         {
@@ -39198,10 +39198,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.2203421052631579,
-          "market": 0.17656172807017542,
-          "ours": 0.20982368421052633,
-          "questions": 114
+          "claude": 0.21505897435897436,
+          "market": 0.17340559188034188,
+          "ours": 0.20585384615384617,
+          "questions": 117
         },
         "before": {
           "claude": 0.19615854545454547,
@@ -39303,41 +39303,57 @@
           "wrong": 6
         },
         {
-          "claude": 0.28314285714285714,
-          "market": 0.22746607142857145,
-          "ours": 0.25197142857142857,
-          "questions": 14,
-          "right": 7,
+          "claude": 0.2653933333333333,
+          "market": 0.2138016666666667,
+          "ours": 0.23629999999999998,
+          "questions": 15,
+          "right": 8,
           "start": "2026-12-14",
           "wrong": 5
+        },
+        {
+          "claude": 0.013000000000000006,
+          "market": 0.068958625,
+          "ours": 0.07405,
+          "questions": 2,
+          "right": 2,
+          "start": "2026-12-21",
+          "wrong": 0
         }
       ]
     },
-    "research_models": [],
-    "resolved": 426,
-    "right": 290,
+    "research_models": [
+      {
+        "claude": 0.013000000000000006,
+        "market": 0.068958625,
+        "model": "claude-haiku",
+        "questions": 2
+      }
+    ],
+    "resolved": 429,
+    "right": 293,
     "second_look_check": {
-      "call": 0.2959,
-      "claude": 0.42913333333333337,
-      "dates": 7,
-      "market": 0.2420388888888889,
-      "questions": 9
+      "call": 0.27856000000000003,
+      "claude": 0.38626,
+      "dates": 8,
+      "market": 0.23115750000000004,
+      "questions": 10
     },
     "toss_ups": 11,
     "total": 621,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.20324575835475578,
-      "claude_questions": 389,
-      "market": 0.1626878913881748,
-      "ours": 0.20068776316771209,
-      "questions": 389,
+      "claude": 0.2017997448979592,
+      "claude_questions": 392,
+      "market": 0.16185205867346938,
+      "ours": 0.1995728057965306,
+      "questions": 392,
       "since_anchored": {
-        "claude": 0.21169941176470589,
+        "claude": 0.20827630057803467,
         "date": "2026-11-10",
-        "market": 0.1788878685882353,
-        "ours": 0.20119294505882354,
-        "questions": 170
+        "market": 0.17671303416184972,
+        "ours": 0.198657807283237,
+        "questions": 173
       }
     },
     "wrong": 125
