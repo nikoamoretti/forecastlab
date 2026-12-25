@@ -237,13 +237,15 @@ def test_only_the_words_of_a_limit_count_as_one(text: str, expected: bool) -> No
     assert not cr.limit_reached(TimeoutError(text))  # a timed-out run never counts, whatever its text says
 
 
-def test_claude_agent_reads_the_prompt_on_stdin_with_only_web_tools(tmp_path: Path) -> None:
+def test_claude_agent_reads_the_prompt_on_stdin_with_only_the_research_tools(tmp_path: Path) -> None:
     fake = tmp_path / "claude"
     fake.write_text("#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$(dirname \"$0\")/args\"\ncat\n")
     fake.chmod(0o755)
     assert cr.claude_agent("sonnet", 30, binary=str(fake))("evidence please") == "evidence please"
     args = (tmp_path / "args").read_text().split()
     assert args[:3] == ["-p", "--model", "sonnet"] and args[-3:] == ["--allowedTools", "WebSearch", "WebFetch"]
+    # without these two, every request of the run also carries the machine's own Claude setup (about 40,000 tokens)
+    assert "--safe-mode" in args and args[args.index("--tools") + 1] == "WebSearch,WebFetch,Agent,Bash,Read"
     failing = tmp_path / "broken"
     failing.write_text("#!/bin/sh\necho 'usage limit' >&2\nexit 1\n")
     failing.chmod(0o755)

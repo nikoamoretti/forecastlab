@@ -711,10 +711,21 @@ CLAUDE_TOOL_NOTES = (
 )
 
 
+# The only tools a run is given: search, page reading (which Claude Code does through a subagent when Agent is there),
+# Read, which opens the PDFs that WebFetch saves, and Bash, the curl fallback for a page WebFetch cannot open. Only the
+# two web tools are pre-approved, so Bash works only where the machine's own permission settings allow it.
+CLAUDE_TOOLS = "WebSearch,WebFetch,Agent,Bash,Read"
+
+
 def claude_agent(model: str, timeout_s: int, binary: str = "claude") -> Agent:
-    """A headless Claude Code run in an empty folder, allowed only its web search and fetch tools."""
+    """A headless Claude Code run in an empty folder, given only CLAUDE_TOOLS and none of the machine's own setup.
+
+    ``--safe-mode`` leaves out the machine's CLAUDE.md, skills, plugins, hooks and MCP servers and ``--tools`` the other
+    built-in tools: research does not need them, and every request of a run would carry them (about 40,000 tokens).
+    """
     def run(text: str) -> str | tuple[str, float | None]:
         done = run_agent("claude", [binary, "-p", "--model", model, "--effort", "low", "--output-format", "json",
+                                    "--safe-mode", "--tools", CLAUDE_TOOLS,
                                     "--append-system-prompt", CLAUDE_TOOL_NOTES, "--allowedTools", "WebSearch", "WebFetch"],
                          timeout_s, stdin=text)
         if done.returncode != 0:
