@@ -3,9 +3,12 @@ name: Metaculus bot
 # Forecasts open binary, multiple choice, numeric and discrete questions in the Metaculus FutureEval tournament and
 # the minibench series (docs/metaculus-bot.md). A separate workflow, metaculus-bot-practice.yml, rehearses the bot.
 # Skips with a green run until the METACULUS_TOKEN secret exists. Never pushes anything.
-# Each run is a "watch" run: it runs the bot at :08, :28 and :48 for up to 320 minutes, then starts the next run
-# of this workflow, so the bot keeps going without any machine of ours. Kill switch: repository variable
-# METACULUS_LOOP=off (one bot run per trigger, no chaining).
+# The bot keeps going without any machine of ours, in one of two ways (docs/metaculus-bot.md, Schedule):
+# - with a wait timer on the environment metaculus-watch, each run waits there without a runner, runs the bot once
+#   and starts the next run;
+# - without it, each run is a "watch" run: it runs the bot at :08, :28 and :48 for up to 320 minutes, sleeping on
+#   the runner in between, then starts the next run.
+# Kill switch: repository variable METACULUS_LOOP=off (one bot run per trigger, no chaining).
 on:
   # A push to the bot's own files starts the first watch run (see docs/metaculus-bot.md, Schedule).
   push:
@@ -43,10 +46,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Is there a timer to wait on? GitHub creates an environment that a workflow names but nobody set up, without any
+  # timer, and a chain of runs on that would never pause. So the timer is used only when the API shows it (and no
+  # rule that could hold a run for good); any other answer, or an error, leaves the output empty: the watch loop.
+  timer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      minutes: ${{ steps.check.outputs.minutes }}
+      checked_at: ${{ steps.check.outputs.checked_at }}
+    steps:
+      - name: Look for the wait timer
+        id: check
+        if: ${{ !inputs.dry_run && (inputs.tournament || '33121,minibench') == '33121,minibench' && vars.METACULUS_LOOP != 'off' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Reading an environment takes "actions: read", which "actions: write" above includes.
+          if MINUTES=$(gh api "repos/$GH_REPO/environments/metaculus-watch" --jq '.protection_rules
+               | select(length == 1 and .[0].type == "wait_timer") | .[0].wait_timer | select(. >= 15 and . <= 60)') \
+             && [[ "$MINUTES" =~ ^[0-9]+$ ]]; then
+            echo "Waiting $MINUTES minutes on the environment timer, then one bot run"
+            echo "checked_at=$(date +%s)" >> "$GITHUB_OUTPUT"
+            echo "minutes=$MINUTES" >> "$GITHUB_OUTPUT"
+          else
+            echo "No wait timer of 15 to 60 minutes on metaculus-watch; using the watch loop"
+          fi
+
   forecast:
+    needs: timer
+    if: ${{ !cancelled() && needs.timer.outputs.minutes == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 358
-    env:
+    env: &bot_env
       METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.FORECASTLAB_MODEL_API_KEY }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -62,7 +96,7 @@ jobs:
       TOURNAMENT: ${{ inputs.tournament || '33121,minibench' }}
       MAX_QUESTIONS: ${{ inputs.max_questions || '15' }}
       LOOP_SWITCH: ${{ vars.METACULUS_LOOP }}
-    steps:
+    steps: &bot_steps
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
         with:
@@ -89,6 +123,8 @@ jobs:
             || echo "search credits: unavailable"
       - name: Run bot (watch loop)
         id: loop
+        env:
+          WAIT_FROM: ${{ needs.timer.outputs.checked_at }}
         run: |
           # GitHub runs this step with `bash -e`; turn that off so a failed bot run does not end the loop.
           # Failures are recorded and shown at the end.
@@ -103,6 +139,16 @@ jobs:
           fi
           START=$(date +%s)
           DEADLINE=$((START + 320 * 60))
+          # After a wait on the environment timer, run the bot once. If the run got here early (timer removed or
+          # skipped by hand), wait on the runner instead, so that runs can never follow each other without a pause.
+          ONCE=false
+          if [ "$GITHUB_JOB" = "forecast-after-wait" ]; then
+            if [ $((START - ${WAIT_FROM:-$START})) -ge 600 ]; then
+              ONCE=true
+            else
+              echo "::warning::The wait timer did not hold this run; using the watch loop"
+            fi
+          fi
           CHAIN=$WATCH
           FAILED=false
           N=0
@@ -127,6 +173,7 @@ jobs:
             fi
             if [ "$WATCH" != "true" ]; then break; fi
             if [[ "$(date -u +%F)" > "2027-04-30" ]]; then CHAIN=false; break; fi
+            if [ "$ONCE" = "true" ]; then break; fi
             # Sleep until the next :08, :28 or :48 UTC (at least 30 seconds away).
             NOW=$(date +%s)
             HOUR=$((NOW - NOW % 3600))
@@ -153,7 +200,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh workflow run metaculus-bot.yml --ref grok/forecastlab-mvp
+        run: |
+          if [ "$GITHUB_JOB" = "forecast-after-wait" ]; then
+            # A run already on the timer carries on from here; starting another would leave two chains going.
+            WAITING=$(gh api "repos/$GH_REPO/actions/workflows/metaculus-bot.yml/runs?status=waiting" \
+              --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID)] | length") || WAITING=0
+            if [ "$WAITING" != "0" ]; then echo "The next run is already waiting"; exit 0; fi
+          fi
+          for TRY in 1 2 3 4 5; do
+            if gh workflow run metaculus-bot.yml --ref grok/forecastlab-mvp; then exit 0; fi
+            echo "::warning::Starting the next run failed (try $TRY of 5)"
+            sleep $((TRY * 15))
+          done
+          echo "::error::Could not start the next run; cron starts one later"
+          exit 1
       - name: Upload run log
         if: always()
         uses: actions/upload-artifact@v4
@@ -167,3 +227,15 @@ jobs:
         run: |
           echo "At least one bot run failed; see the log above."
           exit 1
+
+  # The same job behind the timer: GitHub holds it for the environment's wait time before it gets a runner.
+  forecast-after-wait:
+    needs: timer
+    if: ${{ !cancelled() && needs.timer.outputs.minutes != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    environment:
+      name: metaculus-watch
+      deployment: false  # no deployment record per run; the timer still applies
+    env: *bot_env
+    steps: *bot_steps

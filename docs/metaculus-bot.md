@@ -102,20 +102,36 @@ answer, and research highlights.
 `tournament`, `max_questions`). Read-only repo permissions; it never pushes. The run log JSON is uploaded as an
 artifact (30 days, one `iter-NN` folder per bot run) and never committed.
 
-**Watch loop:** each run of the workflow is a watch run. It runs the bot, sleeps until the next :08, :28 or :48 UTC,
-runs it again, and so on for up to 320 minutes, then dispatches the next run of the same workflow on
-`grok/forecastlab-mvp` (`actions: write`), so the bot keeps going without any machine of ours. The concurrency group
-keeps one run at a time; cron, the push trigger and the Mac timer just queue behind it (cron restarts the chain if it
-ever breaks). A failed bot run is logged and turns the run red but the loop continues; a 401/403 from Metaculus stops
-and does not chain. Dry runs, tournament inputs other than `33121,minibench`, a missing token and dates after
-2027-04-30 run once without chaining. **Kill switch:** set the repository variable `METACULUS_LOOP=off` (read when a
-run starts, so later runs do one bot run and do not chain) and cancel the running run to stop it now. The Mac timer is
-now only a backup.
+**Between runs:** a small first job (`timer`) reads the environment `metaculus-watch` through the API and picks one of
+two ways to wait. The bot, the state file, the concurrency group and every stop below are the same in both.
 
-**State.** The watch loop passes `--state-file`: a JSON file with a failure count per question id and the money
+* **Environment timer** (job `forecast-after-wait`), when the environment's only protection rule is a wait timer of 15
+  to 60 minutes. GitHub holds the job for that time without a runner; then it runs the bot once, saves the state and
+  starts the next run. With 17 minutes the bot runs about every 18-19 minutes, at no fixed minute; the first run
+  after a push or a restart waits too. No deployment records (`deployment: false`). If the job starts less than 10
+  minutes after the check (timer removed or skipped by hand), it falls back to the watch loop. It starts no next run
+  when another one is already waiting on the timer.
+* **Watch loop** (job `forecast`), in every other case, including an error in the check.
+
+One-time setup of the timer (needs repository admin; the next run to start picks it up):
+`gh api -X PUT repos/nikoamoretti/forecastlab/environments/metaculus-watch -F wait_timer=17`. To go back to the watch
+loop, delete the environment. How a run waiting on the timer counts in the concurrency group is not documented by
+GitHub and was not tried before this was written (2026-12-24): check the first runs after the setup.
+
+**Watch loop:** a run in this mode runs the bot, sleeps until the next :08, :28 or :48 UTC, runs it again, and so on
+for up to 320 minutes, then dispatches the next run of the same workflow on `grok/forecastlab-mvp` (`actions:
+write`), so the bot keeps going without any machine of ours. The concurrency group keeps one run at a time; cron, the
+push trigger and the Mac timer just queue behind it (cron restarts the chain if it ever breaks). A failed bot run is
+logged and turns the run red but the loop continues; a 401/403 from Metaculus stops and does not chain. Dry runs,
+tournament inputs other than `33121,minibench`, a missing token and dates after 2027-04-30 run once without chaining.
+Starting the next run is tried up to five times. **Kill switch:** set the repository variable `METACULUS_LOOP=off`
+(read when a run starts, so later runs do one bot run without waiting and do not chain) and cancel the running or
+waiting run to stop it now. The Mac timer is now only a backup.
+
+**State.** The workflow passes `--state-file`: a JSON file with a failure count per question id and the money
 spent by each run of the last 48 hours. A question that failed three times is skipped (`skipped_after_failures` in
 the run log) so one broken question cannot burn money every 20 minutes; counts are kept only while the question is
-open. The spend history drives the LEAN switch above. The file travels from one watch run to the next through the
+open. The spend history drives the LEAN switch above. The file travels from one run to the next through the
 Actions cache (`metaculus-bot-state-<run id>`, newest entry wins). A missing or corrupt file means empty state; it is
 written atomically at the end of a run and not on dry runs.
 
