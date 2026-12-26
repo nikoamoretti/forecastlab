@@ -1,21 +1,21 @@
 {
   "calibration": {
-    "as_of": "2026-12-25",
-    "intercept": 0.189593,
-    "results": 421,
-    "slope": 0.652409
+    "as_of": "2026-12-26",
+    "intercept": 0.191718,
+    "results": 424,
+    "slope": 0.658535
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20424796490152455,
+      "brier": 0.20410878358780007,
       "coin_flip_brier": 0.25,
       "forecasts": 617,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-25",
       "method": "combined_median_v1",
-      "resolved": 429,
-      "right": 293,
+      "resolved": 430,
+      "right": 294,
       "toss_ups": 11,
       "wrong": 125
     },
@@ -34,40 +34,40 @@
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.2027379716981132,
+      "brier": 0.20307999999999998,
       "coin_flip_brier": 0.25,
       "forecasts": 611,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-24",
       "method": "claude_code_forecaster_v1",
-      "resolved": 424,
+      "resolved": 425,
       "right": 284,
       "toss_ups": 14,
-      "wrong": 126
+      "wrong": 127
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
-      "brier": 0.16906923076923078,
+      "brier": 0.1684525,
       "coin_flip_brier": 0.25,
       "forecasts": 163,
       "label": "Claude, second look",
       "last_forecast_on": "2026-12-24",
       "method": "claude_second_look_v1",
-      "resolved": 39,
-      "right": 27,
+      "resolved": 40,
+      "right": 28,
       "toss_ups": 3,
       "wrong": 9
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.1677268658251497,
+      "brier": 0.16749826251529165,
       "coin_flip_brier": 0.25,
       "forecasts": 331,
       "label": "Learned model",
       "last_forecast_on": "2026-12-24",
       "method": "learned_model_v1",
-      "resolved": 167,
-      "right": 122,
+      "resolved": 168,
+      "right": 123,
       "toss_ups": 0,
       "wrong": 45
     },
@@ -229,27 +229,27 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.1963558699071814,
+      "brier": 0.19669065337468983,
       "coin_flip_brier": 0.25,
       "forecasts": 386,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-24",
       "method": "claude_calibrated_v1",
-      "resolved": 215,
+      "resolved": 216,
       "right": 158,
       "toss_ups": 0,
-      "wrong": 57
+      "wrong": 58
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16873196417682929,
+      "brier": 0.1686696329787234,
       "coin_flip_brier": 0.25,
       "forecasts": 468,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-24",
       "method": "market_price_v1",
-      "resolved": 328,
-      "right": 245,
+      "resolved": 329,
+      "right": 246,
       "toss_ups": 0,
       "wrong": 83
     },
@@ -280,19 +280,19 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-25",
+  "generated_on": "2026-12-26",
   "learned_model": {
-    "as_of": "2026-12-25",
-    "intercept": -0.006263,
-    "results": 389,
-    "slope": 0.951727,
+    "as_of": "2026-12-26",
+    "intercept": 0.012753,
+    "results": 392,
+    "slope": 0.962452,
     "weights": {
-      "Crypto": -0.402671,
-      "Economy": -0.314207,
-      "Politics": -0.193235,
-      "Science": -0.048753,
-      "Tech": 0.516936,
-      "World": -0.318971
+      "Crypto": -0.398646,
+      "Economy": -0.202747,
+      "Politics": -0.186557,
+      "Science": -0.049173,
+      "Tech": 0.526085,
+      "World": -0.315907
     }
   },
   "learning": {
@@ -407,6 +407,73 @@
     "reviews": 9
   },
   "questions": [
+    {
+      "actual": "Polymarket: Yes",
+      "call": {
+        "claude": 0.41,
+        "market": 0.615,
+        "members": 1,
+        "method": "claude_second_look_call_v1",
+        "probability": 0.62
+      },
+      "detail": "This market will resolve according to Donald Trump's approval rating as reported by RealClearPolling at 5:00 PM ET on December 25, 2026.\n\nThis market's resolution source will be RealClearPolling's presidential job approval poll average, https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating, specifically the value in the \"Approve\" column of the \"RCP Average\" row of the table titled \"President Trump Job Approval\" as displayed at 5:00 PM ET on the resolution date. Any updates or revisions to the RCP Average published after this time will not be considered, except for corrections of data integrity issues as described below. Changes in the methodology by which RealClearPolling calculates its average will have no bearing on the resolution of this market.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after the date on which such data is first released to allow for corrections. Data integrity issues refer only to clerical or other similar errors in the underlying data, and do not include cases where RealClearPolling differs from alternative sources.\n\nIf the RCP Average is unavailable at 5:00 PM ET on the resolution date, this market may remain open until the end of the third calendar day (ET) after the resolution date. If the RCP Average has not been updated by then, the most recent RCP Average published prior to 5:00 PM ET on the resolution date will be used.\n\nThe resolution source reports the rating value to only one decimal point (e.g., 42.8%, 33.9%, etc.). Thus, this is the level of precision that will be used when resolving the market.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-23T12:39:37+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.41,
+          "rationale": "The newest RCP figure in the research is 37.7 on a 'Wednesday' that is most likely December 16 (https://newsweek.com/every-pollster-showing-donald-trumps-approval-rating-at-a-record-low-12831639), after 38.2 through December 9 (https://newsweek.com/donald-trump-ends-year-record-low-approval-rating-12815638, 2026-12-11). It sits mid-bucket, but the bucket is only 0.5 wide and about nine days of poll turnover can easily move the average out, with recent record-low polls making a slip below 37.5 a real possibility. This fits my earlier call on at least 38.0 on December 18, which resolved no.",
+          "sources": [
+            "https://newsweek.com/every-pollster-showing-donald-trumps-approval-rating-at-a-record-low-12831639",
+            "https://newsweek.com/donald-trump-ends-year-record-low-approval-rating-12815638",
+            "https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating"
+          ]
+        },
+        {
+          "made_at": "2026-12-23T12:41:26.457539+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.62,
+          "rationale": "The latest reading of 37.7 is mid-bucket with about two quiet holiday days left. Its date is uncertain (Dec 16 or 23) and the bucket is narrow, so the market's price is a sound estimate."
+        },
+        {
+          "as_of": "2026-12-23",
+          "claude": 0.41,
+          "claude_weight": -0.199985,
+          "intercept": -0.035757,
+          "market": 0.615,
+          "method": "learned_model_v1",
+          "probability": 0.640387,
+          "results": 385,
+          "slope": 0.952958
+        },
+        {
+          "as_of": "2026-12-23",
+          "intercept": 0.165832,
+          "method": "claude_calibrated_v1",
+          "probability": 0.481667,
+          "raw": 0.41,
+          "results": 417,
+          "slope": 0.657202
+        },
+        {
+          "made_at": "2026-12-23T10:20:29.402815+00:00",
+          "method": "market_price_v1",
+          "probability": 0.615
+        }
+      ],
+      "id": "polymarket-7928724",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-26",
+      "scored": true,
+      "source": "prospective_markets_20261223",
+      "source_url": "https://polymarket.com/event/trump-approval-rating-on-december-25",
+      "status": "resolved",
+      "title": "Will Trump's approval rating be between 37.5 and 37.9 on December 25, 2026?",
+      "topic": "Politics",
+      "verdict": "right"
+    },
     {
       "actual": "Polymarket: No",
       "call": {
@@ -28287,73 +28354,6 @@
     {
       "actual": null,
       "call": {
-        "claude": 0.41,
-        "market": 0.615,
-        "members": 1,
-        "method": "claude_second_look_call_v1",
-        "probability": 0.62
-      },
-      "detail": "This market will resolve according to Donald Trump's approval rating as reported by RealClearPolling at 5:00 PM ET on December 25, 2026.\n\nThis market's resolution source will be RealClearPolling's presidential job approval poll average, https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating, specifically the value in the \"Approve\" column of the \"RCP Average\" row of the table titled \"President Trump Job Approval\" as displayed at 5:00 PM ET on the resolution date. Any updates or revisions to the RCP Average published after this time will not be considered, except for corrections of data integrity issues as described below. Changes in the methodology by which RealClearPolling calculates its average will have no bearing on the resolution of this market.\n\nIn case of obvious data integrity issues (i.e., erroneous data), the market may remain open until the end of the third calendar day (ET) after the date on which such data is first released to allow for corrections. Data integrity issues refer only to clerical or other similar errors in the underlying data, and do not include cases where RealClearPolling differs from alternative sources.\n\nIf the RCP Average is unavailable at 5:00 PM ET on the resolution date, this market may remain open until the end of the third calendar day (ET) after the resolution date. If the RCP Average has not been updated by then, the most recent RCP Average published prior to 5:00 PM ET on the resolution date will be used.\n\nThe resolution source reports the rating value to only one decimal point (e.g., 42.8%, 33.9%, etc.). Thus, this is the level of precision that will be used when resolving the market.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-23T12:39:37+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.41,
-          "rationale": "The newest RCP figure in the research is 37.7 on a 'Wednesday' that is most likely December 16 (https://newsweek.com/every-pollster-showing-donald-trumps-approval-rating-at-a-record-low-12831639), after 38.2 through December 9 (https://newsweek.com/donald-trump-ends-year-record-low-approval-rating-12815638, 2026-12-11). It sits mid-bucket, but the bucket is only 0.5 wide and about nine days of poll turnover can easily move the average out, with recent record-low polls making a slip below 37.5 a real possibility. This fits my earlier call on at least 38.0 on December 18, which resolved no.",
-          "sources": [
-            "https://newsweek.com/every-pollster-showing-donald-trumps-approval-rating-at-a-record-low-12831639",
-            "https://newsweek.com/donald-trump-ends-year-record-low-approval-rating-12815638",
-            "https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating"
-          ]
-        },
-        {
-          "made_at": "2026-12-23T12:41:26.457539+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.62,
-          "rationale": "The latest reading of 37.7 is mid-bucket with about two quiet holiday days left. Its date is uncertain (Dec 16 or 23) and the bucket is narrow, so the market's price is a sound estimate."
-        },
-        {
-          "as_of": "2026-12-23",
-          "claude": 0.41,
-          "claude_weight": -0.199985,
-          "intercept": -0.035757,
-          "market": 0.615,
-          "method": "learned_model_v1",
-          "probability": 0.640387,
-          "results": 385,
-          "slope": 0.952958
-        },
-        {
-          "as_of": "2026-12-23",
-          "intercept": 0.165832,
-          "method": "claude_calibrated_v1",
-          "probability": 0.481667,
-          "raw": 0.41,
-          "results": 417,
-          "slope": 0.657202
-        },
-        {
-          "made_at": "2026-12-23T10:20:29.402815+00:00",
-          "method": "market_price_v1",
-          "probability": 0.615
-        }
-      ],
-      "id": "polymarket-7928724",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-26",
-      "scored": true,
-      "source": "prospective_markets_20261223",
-      "source_url": "https://polymarket.com/event/trump-approval-rating-on-december-25",
-      "status": "pending",
-      "title": "Will Trump's approval rating be between 37.5 and 37.9 on December 25, 2026?",
-      "topic": "Politics",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
         "members": 1,
         "method": "claude_call_v1",
         "probability": 0.48
@@ -39020,7 +39020,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20424796490152455,
+    "brier": 0.20410878358780007,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -39081,16 +39081,16 @@
           "rule": 0.16315806337899544
         },
         "counted": {
-          "dates": 40,
-          "difference": -0.001635763699421977,
+          "dates": 41,
+          "difference": -0.0016263627586206864,
           "interval": [
-            -0.006239,
-            0.003295
+            -0.006158,
+            0.003378
           ],
-          "market": 0.17671303416184972,
+          "market": 0.1765493098275862,
           "meets_bar": false,
-          "questions": 173,
-          "rule": 0.17507727046242774
+          "questions": 174,
+          "rule": 0.17492294706896552
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -39135,16 +39135,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 39,
-          "difference": 0.0018944349997425391,
+          "dates": 40,
+          "difference": 0.001883158600934548,
           "interval": [
-            -0.003178,
-            0.007196
+            -0.003531,
+            0.007259
           ],
-          "market": 0.17154209377245508,
+          "market": 0.17140330154761904,
           "meets_bar": false,
-          "questions": 167,
-          "rule": 0.17343652877219762
+          "questions": 168,
+          "rule": 0.1732864601485536
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -39152,7 +39152,7 @@
         "status": "testing"
       }
     ],
-    "pending": 183,
+    "pending": 182,
     "progress": {
       "changes": [
         {
@@ -39198,10 +39198,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.21505897435897436,
-          "market": 0.17340559188034188,
-          "ours": 0.20585384615384617,
-          "questions": 117
+          "claude": 0.2161864406779661,
+          "market": 0.17319219703389832,
+          "ours": 0.20533305084745762,
+          "questions": 118
         },
         "before": {
           "claude": 0.19615854545454547,
@@ -39312,11 +39312,11 @@
           "wrong": 5
         },
         {
-          "claude": 0.013000000000000006,
-          "market": 0.068958625,
-          "ours": 0.07405,
-          "questions": 2,
-          "right": 2,
+          "claude": 0.12470000000000003,
+          "market": 0.09538075,
+          "ours": 0.09749999999999999,
+          "questions": 3,
+          "right": 3,
           "start": "2026-12-21",
           "wrong": 0
         }
@@ -39328,32 +39328,38 @@
         "market": 0.068958625,
         "model": "claude-haiku",
         "questions": 2
+      },
+      {
+        "claude": 0.3481000000000001,
+        "market": 0.148225,
+        "model": "claude-sonnet",
+        "questions": 1
       }
     ],
-    "resolved": 429,
-    "right": 293,
+    "resolved": 430,
+    "right": 294,
     "second_look_check": {
-      "call": 0.27856000000000003,
-      "claude": 0.38626,
-      "dates": 8,
-      "market": 0.23115750000000004,
-      "questions": 10
+      "call": 0.26636363636363636,
+      "claude": 0.3827909090909091,
+      "dates": 9,
+      "market": 0.22361818181818183,
+      "questions": 11
     },
     "toss_ups": 11,
     "total": 621,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.2017997448979592,
-      "claude_questions": 392,
-      "market": 0.16185205867346938,
-      "ours": 0.1995728057965306,
-      "questions": 392,
+      "claude": 0.20217201017811703,
+      "claude_questions": 393,
+      "market": 0.16181738422391856,
+      "ours": 0.19943241697770991,
+      "questions": 393,
       "since_anchored": {
-        "claude": 0.20827630057803467,
+        "claude": 0.20907988505747127,
         "date": "2026-11-10",
-        "market": 0.17671303416184972,
-        "ours": 0.198657807283237,
-        "questions": 173
+        "market": 0.1765493098275862,
+        "ours": 0.1983459808045977,
+        "questions": 174
       }
     },
     "wrong": 125
