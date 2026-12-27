@@ -26,4 +26,4 @@ jobs:
       - name: Install Python from lockfile
         run: uv sync --frozen
       - name: Standing
-        run: uv run --frozen python scripts/metaculus_standing.py
+        run: uv run --frozen python scripts/metaculus_standing.py --score-project 33228 --score-project 33204

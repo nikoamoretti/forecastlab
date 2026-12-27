@@ -64,3 +64,16 @@ def test_no_token_does_nothing(monkeypatch, capsys) -> None:
     monkeypatch.delenv("METACULUS_TOKEN", raising=False)
     assert standing.main([]) == 0
     assert "METACULUS_TOKEN is not set" in capsys.readouterr().out
+
+
+def test_contributions_only_report_scored_resolutions() -> None:
+    scored = {
+        "post_id": 7,
+        "question_type": "binary",
+        "question_resolution": "no",
+        "score": 0,
+        "comment_text": "private",
+    }
+    rows = [scored, dict(scored, score=None), dict(scored, question_resolution=None)]
+    lines = standing.contribution_lines(123, {"contributions": rows})
+    assert len(lines) == 1 and '"post": 7' in lines[0] and "private" not in lines[0]
