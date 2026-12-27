@@ -1286,7 +1286,7 @@ def test_web_research_replaces_tavily_searches() -> None:
     web = fake.of("POST", "/v1/responses")
     assert len(web) == 1
     body = web[0]
-    assert body["model"] == "gpt-6.2-sol" and body["max_tool_calls"] == 10
+    assert body["model"] == "gpt-6.2-sol" and body["max_tool_calls"] == 6
     assert body["tools"] == [{"type": "web_search", "filters": {"blocked_domains": list(EXCLUDED_DOMAINS)}}]
     assert "0.7731" not in body["input"] and "4217" not in body["input"]  # blind to the community prediction
     assert "Run at least 5 separate searches" in body["input"]
@@ -1329,3 +1329,84 @@ def test_web_research_needs_an_openai_research_model() -> None:
     config = RunConfig(question_workers=1, research_backend="openai-web")  # an OpenRouter model: Tavily as before
     log = run(config, metaculus_token="tok", openrouter_key="or", tavily_key="tv", client=fake.client())
     assert fake.of("POST", "/v1/responses") == [] and log["results"][0]["posted"]
+
+
+def test_web_billing_pause_preserves_question_retries(tmp_path: Path) -> None:
+    state = tmp_path / "state.json"
+    state.write_text(json.dumps({"failures": {"1001": 2}}))
+    fake = Fake([post(1), post(2)], web_status=402)
+    for hour in range(12, 16):
+        log = run(
+            RunConfig(question_workers=1, research_backend="openai-web", state_path=str(state), **WEB_CONFIG),
+            metaculus_token="tok", openrouter_key="", openai_key="oa", tavily_key="tv",
+            client=fake.client(), now=NOW.replace(hour=hour),
+        )
+        assert log["results"][0]["deferred"] and len(log["results"]) == 1
+        assert "credits unavailable" in log["stopped"]
+        assert log["usage"]["cost_usd"] == 0
+        assert load_state(str(state)) == {"1001": 2}
+    assert not fake.of("POST", "tavily.com/search")
+    assert not fake.of("POST", "/questions/forecast/")
+    fake.web_status = 200
+    recovered = run(
+        RunConfig(question_workers=1, research_backend="openai-web", state_path=str(state), **WEB_CONFIG),
+        metaculus_token="tok", openrouter_key="", openai_key="oa", tavily_key="tv",
+        client=fake.client(), now=NOW.replace(hour=16),
+    )
+    assert [r["posted"] for r in recovered["results"]] == [True, True]
+    assert load_state(str(state)) == {}
+
+
+@pytest.mark.parametrize("status", [402, 429])
+def test_panel_credit_failure_defers_without_losing_spend(tmp_path: Path, status: int) -> None:
+    class Depleted(Fake):
+        def __call__(self, request: httpx.Request) -> httpx.Response:
+            if "openrouter.ai" in str(request.url) and b"superforecaster" in request.content:
+                return httpx.Response(status, json={"error": {"code": "insufficient_quota"}})
+            return super().__call__(request)
+
+    state = str(tmp_path / "state.json")
+    fake = Depleted([post(1), post(2)])
+    log = go(fake, RunConfig(question_workers=1, state_path=state))
+    assert len(log["results"]) == 1 and log["results"][0]["deferred"]
+    assert not fake.of("POST", "/questions/forecast/")
+    assert not load_state(state)
+    assert load_spend(state)[0][1] == log["usage"]["cost_usd"] > 0
+    # No repeated research charges on the next timer tick.
+    fresh = Fake([post(1), post(2)])
+    assert go(fresh, RunConfig(state_path=state))["stopped"] == "provider credit cooldown"
+    assert not fresh.prompts()
+    recovered = run(
+        RunConfig(state_path=state), metaculus_token="tok", openrouter_key="or", tavily_key="tv",
+        client=fresh.client(), now=NOW.replace(hour=13),
+    )
+    assert len(recovered["results"]) == 2 and all(r["posted"] for r in recovered["results"])
+    assert "credit_retry_at" not in json.loads(Path(state).read_text())
+
+
+def test_partial_panel_with_billing_failure_cannot_post() -> None:
+    class Partial(Fake):
+        def __call__(self, request: httpx.Request) -> httpx.Response:
+            if "openrouter.ai" in str(request.url) and b"superforecaster" in request.content:
+                with self.lock:
+                    self.count = getattr(self, "count", 0) + 1
+                    if self.count == 2:
+                        return httpx.Response(402, json={})
+            return super().__call__(request)
+
+    fake = Partial([post(1)])
+    result = go(fake, RunConfig(panel_size=3, critic=True))["results"][0]
+    assert result["deferred"] and not result["posted"]
+    assert not fake.of("POST", "/questions/forecast/")
+
+
+def test_submission_deadline_is_separate_from_event_window() -> None:
+    fake = Fake([post(1)])
+    log = go(fake, RunConfig(panel_size=3, critic=True))
+    assert log["strategy"] == "event_window_v1"
+    prompts = [p for p in fake.prompts() if "superforecaster" in p or "lead forecaster" in p]
+    assert len(prompts) == 4
+    for prompt in prompts:
+        assert "event window in the resolution criteria" in prompt
+        assert "FORECAST SUBMISSION CLOSES" in prompt
+        assert "official claim" in prompt

@@ -102,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:  # noqa: PLR0915
         choices=list(RESEARCH_BACKENDS),
         help="tavily: planned queries on the Tavily key; openai-web: the research model searches the web itself",
     )
-    parser.add_argument("--web-searches", type=int, default=10, help="openai-web: most searches per full-mode question")
+    parser.add_argument("--web-searches", type=int, default=6, help="openai-web: most searches per full-mode question")
     parser.add_argument("--web-searches-lean", type=int, default=4, help="openai-web: most searches per lean question")
     parser.add_argument(
         "--no-lenses", action="store_true", help="full mode: give every panel member the same prompt (no angles)"

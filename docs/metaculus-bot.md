@@ -135,6 +135,15 @@ open. The spend history drives the LEAN switch above. The file travels from one 
 Actions cache (`metaculus-bot-state-<run id>`, newest entry wins). A missing or corrupt file means empty state; it is
 written atomically at the end of a run and not on dry runs.
 
+Provider HTTP 402 and explicit quota errors pause paid requests for 30 minutes. In-flight requests can
+finish and their costs are logged. A panel interrupted by billing cannot submit a partial result. Billing
+failures do not count toward the three question failures. After the pause the next eligible question runs
+alone before parallel processing resumes. No paid test request is made. Ordinary rate limits are separate.
+
+Run logs label the revised prompts `event_window_v1`. The time available to an event comes from its
+resolution criteria. Submission and adjudication dates are distinct. Compare forecasts only after resolution,
+separating models, prompt versions, question types and tournament rounds.
+
 **Practice:** `.github/workflows/metaculus-bot-practice.yml` (manual dispatch, or a push to a branch named
 `claude/metaculus-bot-practice-**`) runs (a) real posts in `bot-testing-area` with `--include-forecasted`, up to 6
 questions, all FULL, $3 ceiling, then (b) a dry run on the real tournaments, 4 questions with `--full-per-24h 2` (two
@@ -144,10 +153,12 @@ directories are uploaded as an artifact (7 days). Step (b) runs even if (a) fail
 failed. Read the job log or the artifact before trusting a change to the bot.
 
 **Standing:** `.github/workflows/metaculus-standing.yml` (manual dispatch, or a push to a branch named
-`claude/metaculus-standing-**`) runs `scripts/metaculus_standing.py`, read-only. Its job log shows the bot's line on the
+`codex/metaculus-standing-**`) runs `scripts/metaculus_standing.py`, read-only. Its job log shows the bot's line on the
 Fall 2026 leaderboard (`ours: rank=... score=... questions=...`, spot peer score summed over scored questions), the top
 5 bots, the Preseen bots (`watch:`), how many bots are on the board, and our forecasts still waiting to resolve by
-month. It never prints the token, community predictions or open questions.
+month. For numeric project IDs and the extra rounds passed with `--score-project`, use the
+`contribution` lines for settled scores. Match by project and post ID and reconcile totals to the leaderboard.
+The filtered posts listing alone can omit resolved questions.
 
 **Token:** add the repo secret `METACULUS_TOKEN` (the bot account's API token; sent as `Authorization: Token ...`).
 Without it every run prints `METACULUS_TOKEN not set; skipping` and stays green. Model and search keys use the same
@@ -168,9 +179,9 @@ tokens, Sol 6.2 $2 and $10); an unlisted OpenAI model counts at the dearest rate
 
 **Research backend** (`--research-backend`, env `METACULUS_BOT_RESEARCH_BACKEND`; the workflows choose
 `openai-web` since 2026-12-20, the script's default is `tavily`). With `openai-web` and an OpenAI research model, the
-research model searches the web itself in one Responses API call with the `web_search` tool, at most 10 searches in
+research model searches the web itself in one Responses API call with the `web_search` tool, at most 6 searches in
 FULL mode and 4 in LEAN (`--web-searches`, `--web-searches-lean`; the prompt asks for at least 5 and 2), with `filters.blocked_domains` set to
-`EXCLUDED_DOMAINS` (accepted by the API on 2026-12-20). It writes notes (facts with dates and URLs, at most 900 or 500
+`EXCLUDED_DOMAINS` (accepted by the API on 2026-12-20). It writes notes (facts with dates and URLs, at most 700 or 400
 words, no forecast), and the usual digest step makes the digest from them, dropping any market or forecasting-site
 odds. A cited URL on a blocked site adds a run-log warning. If the call fails, the question falls back to the Tavily
 passes with a warning. Tavily credits then no longer limit how many questions a run starts. Spend counts the call's

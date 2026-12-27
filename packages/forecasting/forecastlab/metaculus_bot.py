@@ -157,7 +157,7 @@ TYPE_LABELS = {
 QUERY_FOCUS = {
     "binary": "the facts that decide a yes/no outcome",
     "multiple_choice": "the evidence for and against each of the options",
-    "numeric": "the latest observed values of the quantity, its trend and its usual range",
+    "numeric": "dated source readings, reference units, matched-horizon changes and tail events",
     "discrete": "the latest observed values of the quantity, its trend and its usual range",
 }
 
@@ -202,8 +202,8 @@ SEARCH RESULTS
 WEB_RESEARCH_PROMPT = """You research a forecasting question for a forecaster. Today is {today}.
 Search the web for {focus}. Run at least {min_searches} separate searches, one for each item below, and more where
 a fact is missing or stale. Find, with dates: the current state of affairs and the latest developments; the official
-data, source or statement the resolution criteria name, at its latest release; scheduled events and deadlines before
-the question closes and resolves; history and base rates for similar past cases; and what could change the outcome.
+data, source or statement the resolution criteria name, at its latest release; events through the outcome deadline
+in the resolution criteria; history and base rates for similar past cases; and what could change the outcome.
 Read the resolution criteria and fine print closely and research exactly what decides them. Never use or report
 forecasting or prediction-market sites or their odds (Metaculus, Polymarket, Manifold, Kalshi, PredictIt, Good
 Judgment and the like). Write research notes of at most {words} words: facts with their dates and source URLs, then
@@ -226,34 +226,35 @@ nothing of them. Say plainly when the results are thin or conflicting.
 FORECAST_COMMON = """You are a careful superforecaster. Today is {today}.
 You see only the question and a research digest. The question is still open: never answer as if it were already
 decided, even when the digest suggests the outcome is nearly settled, and stay inside the allowed range of answers.
-Weigh the status quo and how slowly the world changes, base rates for similar events, the time left until the
-question closes, and the exact wording of the resolution criteria. Weigh the evidence in the digest by its
-reliability and state what is unknown.
+Use the event window in the resolution criteria. Forecast submission closes earlier in many tournaments.
+Check the time zone, exact threshold and source. Start with a matched base rate, adjust for reliable evidence
+and state what is unknown.
 """
 
-BINARY_FORECAST_TAIL = """Avoid both overconfidence and reflexive 50% answers; extreme values are right only with strong evidence.
+BINARY_FORECAST_TAIL = """Test both YES and NO. Distinguish an official claim from the underlying event. Check all qualifying paths,
+including repeat opportunities, before assigning a low probability. Reserve extremes for strong evidence.
 
 Return JSON only, with the reasoning first and the number after it:
-{"reasoning": "<concise reasoning, under 300 words>", "probability": <number between 0.01 and 0.99, the chance the question resolves YES>}
+{"reasoning": "<concise reasoning, under 180 words>", "probability": <number between 0.01 and 0.99, the chance the question resolves YES>}
 """
 
-MC_FORECAST_TAIL = """Good forecasters put extra weight on the status quo outcome and leave some probability on every option to
-account for unexpected outcomes.
+MC_FORECAST_TAIL = """Check how often the leader changes over this horizon. Account for new entrants and pooled options.
+Before assigning near-zero mass, identify what would actually rule that option out.
 
 Return JSON only, with the reasoning first and the numbers after it. Use every option exactly as written, give each
 a probability between 0 and 1, and make them sum to 1:
-{"reasoning": "<concise reasoning, under 300 words>", "probabilities": {"<option exactly as written>": <0-1>, "...": <0-1>}}
+{"reasoning": "<concise reasoning, under 180 words>", "probabilities": {"<option exactly as written>": <0-1>, "...": <0-1>}}
 """
 
-NUMERIC_FORECAST_TAIL = """Before answering, consider (a) the time left until the outcome is known, (b) the outcome if nothing changed,
-(c) the outcome if the current trend continued, (d) the expectations of experts, (e) a low scenario and (f) a high
-scenario. Good forecasters are humble and set wide intervals to account for unknown unknowns.
+NUMERIC_FORECAST_TAIL = """Anchor to the latest observation and estimate changes over comparable time windows in the same units.
+Check both tails against historical changes and scheduled shocks. For water levels check upstream trends,
+inflows, releases and travel time. Account for shared source uncertainty.
 
 Give values in the question's unit as plain numbers: no scientific notation, no thousands separators, no unit
 strings. Values must be strictly increasing from the 2.5th to the 97.5th percentile.
 
 Return JSON only, with the reasoning first and the numbers after it:
-{"reasoning": "<concise reasoning, under 300 words>", "percentiles": {"2.5": <v>, "5": <v>, "10": <v>, "20": <v>, "30": <v>, "40": <v>, "50": <v>, "60": <v>, "70": <v>, "80": <v>, "90": <v>, "95": <v>, "97.5": <v>}}
+{"reasoning": "<concise reasoning, under 180 words>", "percentiles": {"2.5": <v>, "5": <v>, "10": <v>, "20": <v>, "30": <v>, "40": <v>, "50": <v>, "60": <v>, "70": <v>, "80": <v>, "90": <v>, "95": <v>, "97.5": <v>}}
 """
 
 
@@ -269,7 +270,7 @@ PANEL_LENSES = (
     (
         "inside view",
         "Your angle: the INSIDE VIEW. Work out exactly what has to happen, by whom and by when, for each outcome under "
-        "the resolution criteria and the time left, and how likely each step is; the status quo wins ties.",
+        "the resolution criteria. Estimate each step conditional on earlier steps and check exceptions.",
     ),
     (
         "red team",
@@ -282,9 +283,8 @@ PANEL_LENSES = (
 CRITIC_PROMPT = """You are the lead forecaster reviewing a panel. Today is {today}. The question is still open: never
 answer as if it were already decided, and stay inside the allowed range of answers.
 Below are the question, the research digest the panel used, and {count} independent forecasts with their reasoning.
-Check each forecast against the resolution criteria and fine print word by word, against the dates (time left until
-the question closes and resolves), against the facts the digest does and does not support, and against base rates
-and arithmetic. Name the most important errors or omissions, then give your own final forecast. Do not simply
+Check the event window in the resolution criteria separately from submission and adjudication dates.
+Verify thresholds, units, fine print, base rates and arithmetic. Flag shared assumptions unsupported by the digest. Name the most important errors or omissions, then give your own final forecast. Do not simply
 average the panel: move away from it only where an argument is better supported.
 """
 
@@ -325,6 +325,24 @@ class MetaculusBotError(Exception):
     pass
 
 
+class CreditUnavailable(MetaculusBotError):
+    """Provider-wide billing failure, independent of question quality."""
+
+
+def check_credit(response: httpx.Response) -> None:
+    if response.status_code == 402:
+        raise CreditUnavailable("HTTP 402: provider credits unavailable")
+    if response.status_code in (403, 429):
+        try:
+            body = response.json()
+        except ValueError:
+            return
+        error = body.get("error") if isinstance(body, dict) else None
+        codes = ("insufficient_quota", "billing_hard_limit_reached", "insufficient_credits")
+        if isinstance(error, dict) and (error.get("code") in codes or error.get("type") in codes):
+            raise CreditUnavailable("provider quota exhausted")
+
+
 @dataclass
 class Question:
     post_id: int
@@ -354,6 +372,7 @@ class CostTracker:
     reasoning_fallbacks: int = 0
     searches: int = 0
     search_usd: float = 0.0
+    credit_pause: threading.Event = field(default_factory=threading.Event, repr=False, compare=False)
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
     @property
@@ -389,6 +408,7 @@ class QuestionResult:
     forecast: Any = None
     posted: bool = False
     dry_run: bool = False
+    deferred: bool = False
     error: str | None = None
     queries: list[str] = field(default_factory=list)
     searches: int = 0
@@ -427,7 +447,7 @@ class RunConfig:
     forecast_reasoning_effort: str | None = "medium"
     followup_search_depth: str = "basic"
     research_backend: str = RESEARCH_TAVILY  # RESEARCH_BACKENDS; the workflows choose openai-web
-    web_searches_full: int = 10  # openai-web: most search calls in one research pass, full mode
+    web_searches_full: int = 6  # openai-web: most search calls in one research pass, full mode
     web_searches_lean: int = 4
     panel_lenses: bool = False  # full mode: give each panel member one angle (PANEL_LENSES); the script turns it on
     critic: bool = False  # full mode: a lead forecaster reviews the panel (CRITIC_PROMPT); the script turns it on
@@ -613,7 +633,7 @@ def render_question_view(view: dict[str, Any]) -> str:
         ("lower_bound_message", "LOWER BOUND"),
         ("upper_bound_message", "UPPER BOUND"),
         ("open_time", "OPENED"),
-        ("close_time", "CLOSES"),
+        ("close_time", "FORECAST SUBMISSION CLOSES"),
         ("scheduled_resolve_time", "SCHEDULED TO RESOLVE"),
     ]
     blocks = []
@@ -949,7 +969,19 @@ class OpenRouterChat:
         if self.also is not None:
             self.also.add_search(fee)
 
+    def _check_response(self, response: httpx.Response) -> None:
+        try:
+            check_credit(response)
+        except CreditUnavailable:
+            self.costs.credit_pause.set()
+            raise
+
+    def check_available(self) -> None:
+        if self.costs.credit_pause.is_set():
+            raise CreditUnavailable("provider paused for this run")
+
     def _post(self, body: dict[str, Any]) -> httpx.Response:
+        self.check_available()
         base = DEFAULT_OPENAI_BASE if self.openai else DEFAULT_OPENROUTER_BASE
         return self.client.post(
             f"{base}/chat/completions",
@@ -974,9 +1006,11 @@ class OpenRouterChat:
             "reasoning": {"effort": OPENAI_LOW_EFFORT},
             "max_output_tokens": WEB_NOTES_MAX_OUTPUT_TOKENS + OPENAI_REASONING_HEADROOM_TOKENS,
         }
+        self.check_available()
         response = self.client.post(
             f"{DEFAULT_OPENAI_BASE}/responses", headers={"Authorization": f"Bearer {self.api_key}"}, json=body
         )
+        self._check_response(response)
         if response.status_code >= 400:
             raise MetaculusBotError(
                 f"OpenAI web search HTTP {response.status_code}: {redact_secrets(response.text[:200])}"
@@ -1043,6 +1077,7 @@ class OpenRouterChat:
             body["temperature"] = 0.3
             body["max_tokens"] = min(max_tokens, REASONING_FALLBACK_MAX_TOKENS)
             response = self._post(body)
+        self._check_response(response)
         if response.status_code >= 400:
             raise MetaculusBotError(
                 f"{self.provider} HTTP {response.status_code}: {redact_secrets(response.text[:200])}"
@@ -1094,6 +1129,7 @@ def tavily_search(
             "exclude_domains": EXCLUDED_DOMAINS,
         },
     )
+    check_credit(response)
     if response.status_code >= 400:
         raise MetaculusBotError(f"Tavily HTTP {response.status_code}: {redact_secrets(response.text[:200])}")
     hits = []
@@ -1319,11 +1355,15 @@ def _search_all(  # noqa: PLR0913
     hits: list[dict[str, str]] = []
     succeeded = 0
     for query in queries:
+        chat.check_available()
         result.searches += 1
         try:
             hits.extend(tavily_search(http, tavily_key, query, config.search_results_per_query, depth))
             succeeded += 1
             chat.note_search(depth)
+        except CreditUnavailable:
+            chat.costs.credit_pause.set()
+            raise
         except (MetaculusBotError, httpx.HTTPError) as exc:
             result.warnings.append(f"search failed: {type(exc).__name__}")
     return hits, succeeded
@@ -1422,7 +1462,7 @@ def _research_web(
             today=today,
             focus=QUERY_FOCUS[question.qtype],
             min_searches=5 if full else 2,
-            words=900 if full else 500,
+            words=700 if full else 400,
             question=rendered,
         ),
         config.web_searches_full if full else config.web_searches_lean,
@@ -1456,7 +1496,7 @@ def run_member(
     mode: str,
     effort_override: str | None = None,
 ) -> Member:
-    """One independent forecast. Never raises: a failure comes back as a Member with an error."""
+    """Only billing interruptions propagate. Other failures return a member with an error."""
     full = mode == MODE_FULL
     effort = (effort_override or config.forecast_reasoning_effort) if full else None
     max_tokens = config.forecast_max_tokens if full else config.lean_forecast_max_tokens
@@ -1476,6 +1516,8 @@ def run_member(
         points, reasoning = parse_percentiles_json(text)
         cdf = build_cdf(points, question.bounds)
         return Member(ok=True, percentiles=points, cdf=cdf, reasoning=reasoning, reasoning_fallback=fallback)
+    except CreditUnavailable:
+        raise
     except Exception as exc:  # a failed member is dropped, never fatal  # noqa: BLE001
         return Member(ok=False, error=redact_secrets(f"{type(exc).__name__}: {exc}")[:200], reasoning_fallback=fallback)
 
@@ -1546,6 +1588,8 @@ def forecast_question(  # noqa: PLR0913
     if config.research_backend == RESEARCH_OPENAI_WEB and researcher.openai:
         try:
             digest = _research_web(question, researcher, config, result, mode)
+        except CreditUnavailable:
+            raise
         except (MetaculusBotError, httpx.HTTPError) as exc:
             result.warnings.append(redact_secrets(f"web research failed, Tavily used: {exc}")[:300])
     if not digest:
@@ -1624,13 +1668,30 @@ def load_spend(path: str | None) -> list[tuple[float, float, int]]:
         return []
 
 
-def save_state(path: str, failures: dict[str, int], spend: list[tuple[float, float, int]] | None = None) -> None:
+def credit_retry_at(path: str | None) -> float:
+    if path:
+        try:
+            with open(path, encoding="utf-8") as handle:
+                data = json.load(handle)
+            if isinstance(data, dict) and _is_number(data.get("credit_retry_at")):
+                return float(data["credit_retry_at"])
+        except (OSError, ValueError, TypeError):
+            pass
+    return 0.0
+
+
+def save_state(
+    path: str, failures: dict[str, int], spend: list[tuple[float, float, int]] | None = None,
+    retry_at: float = 0.0,
+) -> None:
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     handle = tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=directory, delete=False, suffix=".tmp")
     try:
         with handle:
-            payload = {"failures": failures, "spend": [list(item) for item in (spend or [])]}
+            payload: dict[str, Any] = {"failures": failures, "spend": [list(item) for item in (spend or [])]}
+            if retry_at:
+                payload["credit_retry_at"] = retry_at
             json.dump(payload, handle, indent=2, sort_keys=True)
         os.replace(handle.name, path)
     except BaseException:
@@ -1689,6 +1750,7 @@ def run(  # noqa: C901, PLR0912, PLR0913, PLR0915
         "max_questions": config.max_questions,
         "max_per_24h": config.max_per_24h,
         "cost_ceiling_usd": config.cost_ceiling_usd,
+        "strategy": "event_window_v1",
         "panel_size": config.panel_size,
         "full_per_24h": config.full_per_24h,
         "daily_full_budget_usd": config.daily_full_budget_usd,
@@ -1756,6 +1818,10 @@ def run(  # noqa: C901, PLR0912, PLR0913, PLR0915
         if listing_only:
             log["note"] = "dry run without model or search keys: listed questions only"
         batch = [] if listing_only else todo[:allowance]
+        retry_at = credit_retry_at(config.state_path) if not config.dry_run else 0.0
+        if batch and retry_at > now.timestamp():
+            log["stopped"] = "provider credit cooldown"
+            batch = []
 
         # Pace the searches on the credits the search key has left this month (docs/metaculus-bot.md, Search credits).
         search_budget = MAX_SEARCHES
@@ -1781,6 +1847,8 @@ def run(  # noqa: C901, PLR0912, PLR0913, PLR0915
         def process(question: Question) -> QuestionResult | None:
             nonlocal started, ceiling_hit
             with lock:
+                if costs.credit_pause.is_set():
+                    return None
                 if costs.exceeded:
                     ceiling_hit = True
                     return None
@@ -1814,6 +1882,9 @@ def run(  # noqa: C901, PLR0912, PLR0913, PLR0915
                     metaculus.post_forecast(question.question_id, forecast.payload())
                     result.posted = True
                     metaculus.post_private_comment(question.post_id, build_comment(question, forecast, forecast_model))
+            except CreditUnavailable as exc:
+                result.error = str(exc)
+                result.deferred = True
             except Exception as exc:  # one question never stops the run  # noqa: BLE001
                 result.error = redact_secrets(f"{type(exc).__name__}: {exc}")[:300]
             result.cost_usd = round(spent.spent_usd, 6)
@@ -1821,9 +1892,19 @@ def run(  # noqa: C901, PLR0912, PLR0913, PLR0915
 
         if batch:
             with ThreadPoolExecutor(max_workers=max(1, config.question_workers)) as pool:
-                outcomes = list(pool.map(process, batch))
+                # After a billing interruption, test recovery with the next real question alone.
+                # No synthetic probes or extra calls. Resume parallel work only after a successful post.
+                if retry_at:
+                    first = process(batch[0])
+                    outcomes = [first]
+                    if first and first.posted:
+                        outcomes.extend(pool.map(process, batch[1:]))
+                else:
+                    outcomes = list(pool.map(process, batch))
             log["results"] = [asdict(r) for r in outcomes if r is not None]
-            if ceiling_hit:
+            if costs.credit_pause.is_set():
+                log["stopped"] = "provider credits unavailable; pending questions deferred"
+            elif ceiling_hit:
                 log["stopped"] = "cost ceiling reached"
             if config.state_path and not config.dry_run:
                 done = sum(1 for r in outcomes if r is not None)
@@ -1831,7 +1912,7 @@ def run(  # noqa: C901, PLR0912, PLR0913, PLR0915
                     if r is None:
                         continue
                     key = str(r.question_id)
-                    if r.error and not r.posted:
+                    if r.error and not r.posted and not r.deferred:
                         failures[key] = failures.get(key, 0) + 1
                     elif r.posted:
                         failures.pop(key, None)
@@ -1841,7 +1922,12 @@ def run(  # noqa: C901, PLR0912, PLR0913, PLR0915
                 if costs.spent_usd > 0 or done:
                     spend.append((now.timestamp(), round(costs.spent_usd, 6), done))
                 oldest = (now - timedelta(hours=SPEND_HISTORY_HOURS)).timestamp()
-                save_state(config.state_path, failures, [item for item in spend if item[0] >= oldest])
+                # Don't keep buying the same research when a downstream model is out of credit.
+                paused = costs.credit_pause.is_set()
+                save_state(
+                    config.state_path, failures, [item for item in spend if item[0] >= oldest],
+                    retry_at=now.timestamp() + 1800 if paused else 0.0,
+                )
     finally:
         if owns_client:
             http.close()
