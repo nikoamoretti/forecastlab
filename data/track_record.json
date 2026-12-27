@@ -1,21 +1,21 @@
 {
   "calibration": {
-    "as_of": "2026-12-26",
-    "intercept": 0.191718,
-    "results": 424,
-    "slope": 0.658535
+    "as_of": "2026-12-27",
+    "intercept": 0.196164,
+    "results": 426,
+    "slope": 0.660677
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20410878358780007,
+      "brier": 0.20364658223376808,
       "coin_flip_brier": 0.25,
       "forecasts": 617,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-25",
       "method": "combined_median_v1",
-      "resolved": 430,
-      "right": 294,
+      "resolved": 431,
+      "right": 295,
       "toss_ups": 11,
       "wrong": 125
     },
@@ -34,14 +34,14 @@
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.20307999999999998,
+      "brier": 0.20261478873239439,
       "coin_flip_brier": 0.25,
       "forecasts": 611,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-24",
       "method": "claude_code_forecaster_v1",
-      "resolved": 425,
-      "right": 284,
+      "resolved": 426,
+      "right": 285,
       "toss_ups": 14,
       "wrong": 127
     },
@@ -60,14 +60,14 @@
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.16749826251529165,
+      "brier": 0.1666206759216864,
       "coin_flip_brier": 0.25,
       "forecasts": 331,
       "label": "Learned model",
       "last_forecast_on": "2026-12-24",
       "method": "learned_model_v1",
-      "resolved": 168,
-      "right": 123,
+      "resolved": 169,
+      "right": 124,
       "toss_ups": 0,
       "wrong": 45
     },
@@ -229,27 +229,27 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.19669065337468983,
+      "brier": 0.1959339819147327,
       "coin_flip_brier": 0.25,
       "forecasts": 386,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-24",
       "method": "claude_calibrated_v1",
-      "resolved": 216,
-      "right": 158,
+      "resolved": 217,
+      "right": 159,
       "toss_ups": 0,
       "wrong": 58
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.1686696329787234,
+      "brier": 0.168209725,
       "coin_flip_brier": 0.25,
       "forecasts": 468,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-24",
       "method": "market_price_v1",
-      "resolved": 329,
-      "right": 246,
+      "resolved": 330,
+      "right": 247,
       "toss_ups": 0,
       "wrong": 83
     },
@@ -280,19 +280,19 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-26",
+  "generated_on": "2026-12-27",
   "learned_model": {
-    "as_of": "2026-12-26",
-    "intercept": 0.012753,
-    "results": 392,
-    "slope": 0.962452,
+    "as_of": "2026-12-27",
+    "intercept": 0.015609,
+    "results": 394,
+    "slope": 0.96614,
     "weights": {
-      "Crypto": -0.398646,
-      "Economy": -0.202747,
-      "Politics": -0.186557,
-      "Science": -0.049173,
-      "Tech": 0.526085,
-      "World": -0.315907
+      "Crypto": -0.398262,
+      "Economy": -0.201615,
+      "Politics": -0.201346,
+      "Science": -0.017346,
+      "Tech": 0.528365,
+      "World": -0.315152
     }
   },
   "learning": {
@@ -472,6 +472,66 @@
       "status": "resolved",
       "title": "Will Trump's approval rating be between 37.5 and 37.9 on December 25, 2026?",
       "topic": "Politics",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.07
+      },
+      "detail": "This market will resolve to \"Yes\" if the National Weather Service Daily Climate Report (CLI) for Central Park, NY headed \"CLIMATE SUMMARY FOR DECEMBER 25 2026\" and issued on December 26, 2026 reports a \"YESTERDAY\" value under \"SNOWFALL (IN)\" of 0.1 or more. Otherwise, this market will resolve to \"No\". A trace (\"T\") or a missing value (\"MM\") counts as less than 0.1.\n\nThat report covers the full day of December 25, 2026. CLI reports issued on December 25, 2026, which cover only part of the day and label it \"TODAY\", will not be considered, nor will any CLI headed with another date.\n\nThis market will resolve after 11:59 PM ET on December 26, 2026, based on the reports the National Weather Service has published by that time. If no such report is available by that time, this market will resolve to \"No\". Missing data is not treated as a clearly erroneous report under the following paragraph.\n\nIf the Resolution Source publishes a clearly erroneous report because of a technical or operational error or unauthorized interference, this market may remain open for up to seven (7) calendar days ET awaiting a correction. A correction published in that window is eligible. Otherwise, Polymarket will issue a Clarification.\n\nChanges to the December 25, 2026 snowfall value, including a corrected CLI, will be considered until 11:59 PM ET on December 26, 2026, after which any alterations will not be considered. The only exception is a correction of a clearly erroneous report under the preceding paragraph, which will be used even if published after that point.\n\nResolution Source: National Weather Service Daily Climate Report for Central Park, NY (CLINYC): https://forecast.weather.gov/product.php?site=NWS&issuedby=NYC&product=CLI&format=CI&version=1&glossary=0. Archive of past CLINYC reports: https://mesonet.agron.iastate.edu/wx/afos/list.phtml?by=pil&pil=CLINYC",
+      "forecasts": [
+        {
+          "made_at": "2026-12-16T12:42:18+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.07,
+          "rationale": "Central Park has had at least 1 inch on the ground at Christmas in only 18 of about 113 years (https://project.wnyc.org/white-christmas), and falling snow of 0.1 inch or more on the day itself is rarer; T counts as No. The NWS Upton discussion of 2026-12-16 shows seasonably chilly weather through Dec 20 and no moderation until Dec 22 but no snow signal (https://forecast.weather.gov/product.php?site=OKX&issuedby=OKX&product=AFD&format=CI&version=1&glossary=0), and Fox Weather noted a strong El Nino and mild December (2026-12-08). No forecast exists yet for Dec 25.",
+          "sources": [
+            "https://project.wnyc.org/white-christmas",
+            "https://forecast.weather.gov/product.php?site=OKX&issuedby=OKX&product=AFD&format=CI&version=1&glossary=0",
+            "https://www.fox5ny.com/news/will-snow-next-week-what-noaas-latest-outlook-shows-nyc-region",
+            "https://www.cpc.ncep.noaa.gov/products/predictions/814day/"
+          ]
+        },
+        {
+          "as_of": "2026-12-16",
+          "claude": 0.07,
+          "claude_weight": 0.0,
+          "intercept": 0.002495,
+          "market": 0.13,
+          "method": "learned_model_v1",
+          "probability": 0.138514,
+          "results": 366,
+          "slope": 0.962766
+        },
+        {
+          "as_of": "2026-12-16",
+          "intercept": 0.18151,
+          "method": "claude_calibrated_v1",
+          "probability": 0.180258,
+          "raw": 0.07,
+          "results": 398,
+          "slope": 0.655708
+        },
+        {
+          "made_at": "2026-12-16T10:26:57.746646+00:00",
+          "method": "market_price_v1",
+          "probability": 0.13
+        }
+      ],
+      "id": "polymarket-7348610",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-25",
+      "scored": true,
+      "source": "prospective_markets_20261216",
+      "source_url": "https://polymarket.com/event/where-will-it-snow-on-christmas-2026",
+      "status": "resolved",
+      "title": "Will it snow in New York City on Christmas 2026?",
+      "topic": "Science",
       "verdict": "right"
     },
     {
@@ -28296,66 +28356,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.07
-      },
-      "detail": "This market will resolve to \"Yes\" if the National Weather Service Daily Climate Report (CLI) for Central Park, NY headed \"CLIMATE SUMMARY FOR DECEMBER 25 2026\" and issued on December 26, 2026 reports a \"YESTERDAY\" value under \"SNOWFALL (IN)\" of 0.1 or more. Otherwise, this market will resolve to \"No\". A trace (\"T\") or a missing value (\"MM\") counts as less than 0.1.\n\nThat report covers the full day of December 25, 2026. CLI reports issued on December 25, 2026, which cover only part of the day and label it \"TODAY\", will not be considered, nor will any CLI headed with another date.\n\nThis market will resolve after 11:59 PM ET on December 26, 2026, based on the reports the National Weather Service has published by that time. If no such report is available by that time, this market will resolve to \"No\". Missing data is not treated as a clearly erroneous report under the following paragraph.\n\nIf the Resolution Source publishes a clearly erroneous report because of a technical or operational error or unauthorized interference, this market may remain open for up to seven (7) calendar days ET awaiting a correction. A correction published in that window is eligible. Otherwise, Polymarket will issue a Clarification.\n\nChanges to the December 25, 2026 snowfall value, including a corrected CLI, will be considered until 11:59 PM ET on December 26, 2026, after which any alterations will not be considered. The only exception is a correction of a clearly erroneous report under the preceding paragraph, which will be used even if published after that point.\n\nResolution Source: National Weather Service Daily Climate Report for Central Park, NY (CLINYC): https://forecast.weather.gov/product.php?site=NWS&issuedby=NYC&product=CLI&format=CI&version=1&glossary=0. Archive of past CLINYC reports: https://mesonet.agron.iastate.edu/wx/afos/list.phtml?by=pil&pil=CLINYC",
-      "forecasts": [
-        {
-          "made_at": "2026-12-16T12:42:18+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.07,
-          "rationale": "Central Park has had at least 1 inch on the ground at Christmas in only 18 of about 113 years (https://project.wnyc.org/white-christmas), and falling snow of 0.1 inch or more on the day itself is rarer; T counts as No. The NWS Upton discussion of 2026-12-16 shows seasonably chilly weather through Dec 20 and no moderation until Dec 22 but no snow signal (https://forecast.weather.gov/product.php?site=OKX&issuedby=OKX&product=AFD&format=CI&version=1&glossary=0), and Fox Weather noted a strong El Nino and mild December (2026-12-08). No forecast exists yet for Dec 25.",
-          "sources": [
-            "https://project.wnyc.org/white-christmas",
-            "https://forecast.weather.gov/product.php?site=OKX&issuedby=OKX&product=AFD&format=CI&version=1&glossary=0",
-            "https://www.fox5ny.com/news/will-snow-next-week-what-noaas-latest-outlook-shows-nyc-region",
-            "https://www.cpc.ncep.noaa.gov/products/predictions/814day/"
-          ]
-        },
-        {
-          "as_of": "2026-12-16",
-          "claude": 0.07,
-          "claude_weight": 0.0,
-          "intercept": 0.002495,
-          "market": 0.13,
-          "method": "learned_model_v1",
-          "probability": 0.138514,
-          "results": 366,
-          "slope": 0.962766
-        },
-        {
-          "as_of": "2026-12-16",
-          "intercept": 0.18151,
-          "method": "claude_calibrated_v1",
-          "probability": 0.180258,
-          "raw": 0.07,
-          "results": 398,
-          "slope": 0.655708
-        },
-        {
-          "made_at": "2026-12-16T10:26:57.746646+00:00",
-          "method": "market_price_v1",
-          "probability": 0.13
-        }
-      ],
-      "id": "polymarket-7348610",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-25",
-      "scored": true,
-      "source": "prospective_markets_20261216",
-      "source_url": "https://polymarket.com/event/where-will-it-snow-on-christmas-2026",
-      "status": "pending",
-      "title": "Will it snow in New York City on Christmas 2026?",
-      "topic": "Science",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.48
       },
       "detail": "This market will resolve according to the total number of earthquakes with a magnitude of 5.5 or higher that occur anywhere on Earth between December 21, 2026, 12:00 AM UTC and December 27, 2026, 11:59 PM UTC.\n\nThe resolution source for this market is the United States Geological Survey (USGS) Earthquake Hazards Program, with the minimum magnitude set to 5.5 and the date parameters set to the relevant dates for this market's timeframe (https://earthquake.usgs.gov/earthquakes/search/).\n\nIf an earthquake of substantial size has occurred within this market's timeframe but not yet appeared on the resolution source, this market may remain open until 48 hours after the market's closing time, or until the earthquake in question otherwise appears on the resolution source. If such an earthquake has not appeared on the resolution source by that time, another credible resolution source will be used.\n\nThis market may not resolve until the timeframe of this market has concluded. If a qualifying earthquake has been recorded on the final day, this market may remain open for 24 hours to allow for revisions to the recorded magnitude. After 24 hours, this market will resolve according to the latest provided data.\n\nIf no earthquake data for this market's timeframe has been published on the resolution source by 48 hours after the market's closing time, this market will resolve to the lowest bracket.",
@@ -39020,7 +39020,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20410878358780007,
+    "brier": 0.20364658223376808,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -39082,15 +39082,15 @@
         },
         "counted": {
           "dates": 41,
-          "difference": -0.0016263627586206864,
+          "difference": -0.0016856406857142792,
           "interval": [
-            -0.006158,
-            0.003378
+            -0.006203,
+            0.003312
           ],
-          "market": 0.1765493098275862,
+          "market": 0.17563702805714285,
           "meets_bar": false,
-          "questions": 174,
-          "rule": 0.17492294706896552
+          "questions": 175,
+          "rule": 0.17395138737142857
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -39136,15 +39136,15 @@
         },
         "counted": {
           "dates": 40,
-          "difference": 0.001883158600934548,
+          "difference": 0.0018855430364083103,
           "interval": [
-            -0.003531,
-            0.007259
+            -0.003503,
+            0.007203
           ],
-          "market": 0.17140330154761904,
+          "market": 0.17048908082840236,
           "meets_bar": false,
-          "questions": 168,
-          "rule": 0.1732864601485536
+          "questions": 169,
+          "rule": 0.17237462386481067
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -39152,7 +39152,7 @@
         "status": "testing"
       }
     ],
-    "pending": 182,
+    "pending": 181,
     "progress": {
       "changes": [
         {
@@ -39198,10 +39198,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.2161864406779661,
-          "market": 0.17319219703389832,
-          "ours": 0.20533305084745762,
-          "questions": 118
+          "claude": 0.2144109243697479,
+          "market": 0.17187881722689077,
+          "ours": 0.20364873949579834,
+          "questions": 119
         },
         "before": {
           "claude": 0.19615854545454547,
@@ -39303,11 +39303,11 @@
           "wrong": 6
         },
         {
-          "claude": 0.2653933333333333,
-          "market": 0.2138016666666667,
-          "ours": 0.23629999999999998,
-          "questions": 15,
-          "right": 8,
+          "claude": 0.24911250000000001,
+          "market": 0.2014953125,
+          "ours": 0.2218375,
+          "questions": 16,
+          "right": 9,
           "start": "2026-12-14",
           "wrong": 5
         },
@@ -39336,8 +39336,8 @@
         "questions": 1
       }
     ],
-    "resolved": 430,
-    "right": 294,
+    "resolved": 431,
+    "right": 295,
     "second_look_check": {
       "call": 0.26636363636363636,
       "claude": 0.3827909090909091,
@@ -39349,17 +39349,17 @@
     "total": 621,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.20217201017811703,
-      "claude_questions": 393,
-      "market": 0.16181738422391856,
-      "ours": 0.19943241697770991,
-      "questions": 393,
+      "claude": 0.20167131979695432,
+      "claude_questions": 394,
+      "market": 0.1614495736040609,
+      "ours": 0.19893867987878175,
+      "questions": 394,
       "since_anchored": {
-        "claude": 0.20907988505747127,
+        "claude": 0.20791314285714285,
         "date": "2026-11-10",
-        "market": 0.1765493098275862,
-        "ours": 0.1983459808045977,
-        "questions": 174
+        "market": 0.17563702805714285,
+        "ours": 0.1972405752,
+        "questions": 175
       }
     },
     "wrong": 125
