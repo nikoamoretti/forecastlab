@@ -2,12 +2,13 @@
 
 Read-only: it only GETs from the Metaculus API with the bot's token (METACULUS_TOKEN) and prints ranks, scores,
 counts and the outcomes of RESOLVED questions. It never prints the token, community predictions or open questions.
-Run by .github/workflows/metaculus-standing.yml (push to ``claude/metaculus-standing-**``).
+Run by .github/workflows/metaculus-standing.yml (push to ``codex/metaculus-standing-**``).
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 import time
@@ -111,9 +112,30 @@ def question_line(post: dict[str, Any]) -> str | None:
     )
 
 
+def contribution_lines(project: int, data: dict[str, Any]) -> list[str]:
+    """Only print scored resolutions, never forecasts, comments or raw API responses."""
+    lines = []
+    for row in data.get("contributions") or []:
+        if not isinstance(row, dict) or not isinstance(row.get("score"), (float, int)):
+            continue
+        resolution = row.get("question_resolution")
+        if resolution in (None, "", "annulled", "ambiguous") or not isinstance(row.get("post_id"), int):
+            continue
+        summary = {
+            "project": project,
+            "post": row["post_id"],
+            "type": row.get("question_type"),
+            "resolution": resolution,
+            "score": row["score"],
+        }
+        lines.append("contribution " + json.dumps(summary))
+    return lines
+
+
 def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0912, PLR0915
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tournament", action="append", help="tournament id or slug (repeatable)")
+    parser.add_argument("--score-project", type=int, action="append", help="Additional completed round ID")
     args = parser.parse_args(argv)
     token = os.environ.get("METACULUS_TOKEN", "").strip()
     if not token:
@@ -165,6 +187,15 @@ def main(argv: list[str] | None = None) -> int:  # noqa: C901, PLR0912, PLR0915
         me_id = body.get("id") if isinstance(body.get("id"), int) else None
         me_name = body.get("username")
     print(f"me: status={response.status_code} id={me_id} name={me_name}")
+
+    if me_id is not None:
+        projects_to_score = [int(t) for t in args.tournament or DEFAULT_TOURNAMENTS if t.isdigit()]
+        for project_id in dict.fromkeys(projects_to_score + (args.score_project or [])):
+            response = get("/medals/contributions/", {"for_user": me_id, "project": project_id})
+            print(f"contributions {project_id}: status={response.status_code}")
+            if response.status_code == 200:
+                for summary in contribution_lines(project_id, response.json()):
+                    print(summary)
 
     # Which bot tournaments exist and what they hold now (all questions, not only ours): a new season or MiniBench
     # round shows here before the bot's default list knows it.
