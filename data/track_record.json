@@ -1,6 +1,6 @@
 {
   "calibration": {
-    "as_of": "2026-12-27",
+    "as_of": "2026-12-28",
     "intercept": 0.196164,
     "results": 426,
     "slope": 0.660677
@@ -10,9 +10,9 @@
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
       "brier": 0.20364658223376808,
       "coin_flip_brier": 0.25,
-      "forecasts": 617,
+      "forecasts": 622,
       "label": "Combined forecast",
-      "last_forecast_on": "2026-12-25",
+      "last_forecast_on": "2026-12-28",
       "method": "combined_median_v1",
       "resolved": 431,
       "right": 295,
@@ -23,9 +23,9 @@
       "about": "Independent web research before cutoff, without market prices.",
       "brier": null,
       "coin_flip_brier": 0.25,
-      "forecasts": 1,
+      "forecasts": 6,
       "label": "Codex",
-      "last_forecast_on": "2026-12-25",
+      "last_forecast_on": "2026-12-28",
       "method": "codex_forecaster_v1",
       "resolved": 0,
       "right": 0,
@@ -218,9 +218,9 @@
       "about": "A fixed rule based on past data, with no AI. The bar to beat.",
       "brier": 0.24352177852714033,
       "coin_flip_brier": 0.25,
-      "forecasts": 42,
+      "forecasts": 43,
       "label": "Statistical baseline",
-      "last_forecast_on": "2026-12-25",
+      "last_forecast_on": "2026-12-28",
       "method": "statistical_baseline_v1",
       "resolved": 33,
       "right": 16,
@@ -244,9 +244,9 @@
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
       "brier": 0.168209725,
       "coin_flip_brier": 0.25,
-      "forecasts": 468,
+      "forecasts": 472,
       "label": "Prediction market (benchmark)",
-      "last_forecast_on": "2026-12-24",
+      "last_forecast_on": "2026-12-28",
       "method": "market_price_v1",
       "resolved": 330,
       "right": 247,
@@ -280,9 +280,9 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-27",
+  "generated_on": "2026-12-28",
   "learned_model": {
-    "as_of": "2026-12-27",
+    "as_of": "2026-12-28",
     "intercept": 0.015609,
     "results": 394,
     "slope": 0.96614,
@@ -30300,6 +30300,44 @@
       "actual": null,
       "call": {
         "members": 1,
+        "method": "codex_call_v1",
+        "probability": 0.58
+      },
+      "detail": "Will the first published U.S. 10-year Treasury constant-maturity yield (FRED DGS10) for 2026-12-31 be above 5.02 percent?",
+      "forecasts": [
+        {
+          "made_at": "2026-12-28T12:43:11.858513+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.58,
+          "rationale": "FRED was at 5.02% on Dec 22 and Treasury reported 5.04% on Dec 24. A four-session move of at least -1 bp would clear the strict threshold on the Dec 31 first print. That happened in 434 of 739 rolling four-session DGS10 changes since Jan 2024 through Dec 22. Thin holiday trading could readily erase the two-basis-point cushion.",
+          "sources": [
+            "https://fred.stlouisfed.org/series/DGS10",
+            "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+          ]
+        },
+        {
+          "method": "statistical_baseline_v1",
+          "probability": 0.5010638297872341
+        }
+      ],
+      "id": "b7298833a3e8c11c",
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2027-01-01",
+      "scored": true,
+      "series": "treasury_10y",
+      "series_label": "10-year U.S. Treasury yield",
+      "source": "prospective_daily_20261228",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10",
+      "status": "pending",
+      "title": "Will the 10-year U.S. Treasury yield on Dec 31, 2026 be above 5.02%?",
+      "topic": "Interest rates",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
         "method": "claude_call_v1",
         "probability": 0.4
       },
@@ -37713,6 +37751,84 @@
     {
       "actual": null,
       "call": {
+        "members": 1,
+        "method": "codex_call_v1",
+        "probability": 0.28
+      },
+      "detail": "This market will resolve according to the total number of earthquakes with a magnitude of 5.5 or higher that occur anywhere on Earth between December 28, 2026, 12:00 AM UTC and January 3, 2027, 11:59 PM UTC.\n\nThe resolution source for this market is the United States Geological Survey (USGS) Earthquake Hazards Program, with the minimum magnitude set to 5.5 and the date parameters set to the relevant dates for this market's timeframe (https://earthquake.usgs.gov/earthquakes/search/).\n\nIf an earthquake of substantial size has occurred within this market's timeframe but not yet appeared on the resolution source, this market may remain open until 48 hours after the market's closing time, or until the earthquake in question otherwise appears on the resolution source. If such an earthquake has not appeared on the resolution source by that time, another credible resolution source will be used.\n\nThis market may not resolve until the timeframe of this market has concluded. If a qualifying earthquake has been recorded on the final day, this market may remain open for 24 hours to allow for revisions to the recorded magnitude. After 24 hours, this market will resolve according to the latest provided data.\n\nIf no earthquake data for this market's timeframe has been published on the resolution source by 48 hours after the market's closing time, this market will resolve to the lowest bracket.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-28T12:43:11.858513+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.28,
+          "rationale": "USGS recorded six or fewer M5.5+ earthquakes in 77 of 260 complete UTC weeks from Jan 4, 2021 through Dec 28, 2025. One was listed by 12:39 UTC Dec 28, 2026, leaving room for five through Jan 3. That start is slightly ahead of the historical pace. Clustering makes quiet weeks more common than a constant-rate model suggests, and revisions near 5.5 can shift the count.",
+          "sources": [
+            "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2021-01-04&endtime=2025-12-29&minmagnitude=5.5&eventtype=earthquake",
+            "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-28&endtime=2026-12-28T12:39:00&minmagnitude=5.5&eventtype=earthquake",
+            "https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-sequence-product"
+          ]
+        },
+        {
+          "made_at": "2026-12-28T12:40:15.939629+00:00",
+          "method": "market_price_v1",
+          "probability": 0.265
+        }
+      ],
+      "id": "polymarket-8056086",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2027-01-03",
+      "scored": true,
+      "source": "prospective_markets_20261228",
+      "source_url": "https://polymarket.com/event/how-many-5pt5-or-above-earthquakes-worldwide-december-28-january-3",
+      "status": "pending",
+      "title": "Will there be \u22646 earthquakes of 5.5 or above magnitude worldwide?",
+      "topic": "Science",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "codex_call_v1",
+        "probability": 0.52
+      },
+      "detail": "This market will resolve according to the total number of earthquakes with a magnitude of 6.5 or higher that occur anywhere on Earth between December 28, 2026, 12:00 AM UTC and January 3, 2027, 11:59 PM UTC.\n\nThe resolution source for this market is the United States Geological Survey (USGS) Earthquake Hazards Program, with the minimum magnitude set to 6.5 and the date parameters set to the relevant dates for this market's timeframe (https://earthquake.usgs.gov/earthquakes/search/).\n\nIf an earthquake of substantial size has occurred within this market's timeframe but not yet appeared on the resolution source, this market may remain open until 48 hours after the market's closing time, or until the earthquake in question otherwise appears on the resolution source. If such an earthquake has not appeared on the resolution source by that time, another credible resolution source will be used.\n\nThis market may not resolve until the timeframe of this market has concluded. If a qualifying earthquake has been recorded on the final day, this market may remain open for 24 hours to allow for revisions to the recorded magnitude. After 24 hours, this market will resolve according to the latest provided data.\n\nIf no earthquake data for this market's timeframe has been published on the resolution source by 48 hours after the market's closing time, this market will resolve to the lowest bracket.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-28T12:43:11.858513+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.52,
+          "rationale": "USGS showed zero M6.5+ events in 127 of 260 Monday-Sunday UTC weeks from Jan 4, 2021 through Dec 28, 2025. None was listed through 12:39 UTC Dec 28, 2026. The shorter remaining exposure raises the historical 49% slightly. One event anywhere through Jan 3, including an upward magnitude revision, defeats zero.",
+          "sources": [
+            "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2021-01-04&endtime=2025-12-29&minmagnitude=5.5&eventtype=earthquake",
+            "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-28&endtime=2026-12-28T12:39:00&minmagnitude=5.5&eventtype=earthquake",
+            "https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-sequence-product"
+          ]
+        },
+        {
+          "made_at": "2026-12-28T12:40:15.939629+00:00",
+          "method": "market_price_v1",
+          "probability": 0.44
+        }
+      ],
+      "id": "polymarket-8056081",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2027-01-03",
+      "scored": true,
+      "source": "prospective_markets_20261228",
+      "source_url": "https://polymarket.com/event/how-many-6pt5-or-above-earthquakes-worldwide-december-28-january-3",
+      "status": "pending",
+      "title": "Will there be 0 earthquakes of 6.5 or above magnitude worldwide?",
+      "topic": "Science",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
         "members": 4,
         "method": "combined_median_v1",
         "probability": 0.10500000000000001
@@ -38152,6 +38268,83 @@
       "status": "pending",
       "title": "Any member-elect blocked from being sworn in?",
       "topic": "Politics",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "codex_call_v1",
+        "probability": 0.52
+      },
+      "detail": "This market will resolve to \"Yes\" if Anthropic's private market valuation, as measured by the NPM Price reported by Nasdaq Private Market, LLC (NPM) for any date between market creation and December 31, 2026, is equal to or beyond (equal to or above for \u2191 HIGH valuations, equal to or below for \u2193 LOW valuations) the listed amount. Otherwise, this market will resolve to \"No\".\n\nNPM Prices are published for trading days only and are updated once daily at 1:00 PM ET on the following calendar day.\n\nIf NPM has not published relevant data for all business dates in the specified period by 1:00 PM ET on January 1, 2027, this market may remain open until 11:59 PM ET on January 4, 2027. If no further data is released by that time, the market will resolve according to the data available.\n\nIf NPM ceases publishing relevant data prior to the end of the specified period, this market will resolve based on the NPM data published for the period prior to the cessation of coverage, as well as any applicable public market capitalization data following an IPO or direct listing.\n\nIf the company completes an IPO or direct listing before the end of the specified period, this market will consider, in addition to the relevant NPM valuations published between market creation and the IPO or direct listing date, the valuation implied by the official IPO or direct listing price, and the company's public market capitalization between the IPO or direct listing date and the end of the specified period.\n\nPublic market capitalization will be determined using the highest/lowest official regular-hours trading price published for the company's primary listed common equity on its primary exchange for any trading day during the specified period, multiplied by the company's total outstanding common shares at the relevant time.\n\nIf the listed company merges with or acquires another entity and remains the parent company, no change to resolution methodology applies.\n\nIf the listed company is acquired, merges into another entity and is no longer the surviving parent company, or otherwise ceases to exist as an independent entity prior to the end of the period, only NPM valuations and applicable public market capitalizations achieved prior to completion of the transaction will be considered for resolution. No transaction, acquisition, or merger consideration will be considered for resolution.\n\nThe resolution source for this market is NPM data published here: (https://fe.secondmarket.com/companies/company-3e197763-4ff8-4d8c-bd1f-cc2792937757/data). The resolution source for any period following an IPO, direct listing, or relevant corporate action, will be official exchange trading data and publicly reported share counts.\n\nRevisions to previously published NPM data made after their initial release will not be considered, unless made to correct clearly erroneous data.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-28T12:43:11.858513+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.52,
+          "rationale": "The Nov 19 IPO switches the test to regular-session highs. With 13.68 billion shares, ANT needs about $164.47, above the $161.87 high and 4.7% above the Dec 24 close of $157.05. A single touch in four sessions is plausible given the Dec 18 gain of 12.8% and Dec 21 intraday reversal of over 10%. Index inclusion amplified those swings, so I put only a slight edge on a touch.",
+          "sources": [
+            "https://www.nasdaqprivatemarket.com/company/anthropic/",
+            "https://stockanalysis.com/stocks/ant/?ksid=2022540461",
+            "https://www.axios.com/2026/12/22/anthropic-nasdaq-100-stock"
+          ]
+        },
+        {
+          "made_at": "2026-12-28T12:40:15.939629+00:00",
+          "method": "market_price_v1",
+          "probability": 0.173
+        }
+      ],
+      "id": "polymarket-6072056",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2027-01-05",
+      "scored": true,
+      "source": "prospective_markets_20261228",
+      "source_url": "https://polymarket.com/event/will-anthropics-valuation-hit-by-december-31",
+      "status": "pending",
+      "title": "Will Anthropic's valuation hit (HIGH) $2.25T by December 31?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "codex_call_v1",
+        "probability": 0.23
+      },
+      "detail": "This is a market about the seasonally adjusted total number of job openings in the United States in November 2026, as reported by the Bureau of Labor Statistics (BLS) Job Openings and Labor Turnover Survey (JOLTS).\n\nThis market will resolve to the bracket containing the seasonally adjusted total number of job openings for the total nonfarm sector in November 2026, as reported in the monthly JOLTS report published by the BLS.\n\nThe resolution source for this market will be the BLS Job Openings and Labor Turnover Survey report released for November 2026 (https://www.bls.gov/jlt/), currently scheduled to be released on January 5, 2027, at 10:00 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: the resolution source for this market will be the official monthly JOLTS report, which reports job openings in thousands of openings. Thus, this is the level of precision that will be used when resolving the market. Rounding employed in the headline figure will not impact settlement, where a more precise figure is reported.\n\nIf the reported value falls exactly between two brackets, this market will resolve to the higher range bracket.\n\nIf the BLS does not release the relevant figures on the scheduled date, this market may remain open up until the scheduled release time of the next JOLTS report (https://www.bls.gov/schedule/2027/home.htm). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-28T12:43:11.858513+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.23,
+          "rationale": "The Dec 1 BLS release put October seasonally adjusted openings at 7.739 million, up from 7.525 million in September. November must print at most 7,399 thousand on Jan 5. Only four of 33 monthly changes since Jan 2024 fell at least 340 thousand. Two consecutive gains from August\u2019s 7.190 million leave room for a reversal, and first estimates can differ from revised history.",
+          "sources": [
+            "https://www.bls.gov/news.release/jolts.nr0.htm",
+            "https://fred.stlouisfed.org/series/JTSJOL"
+          ]
+        },
+        {
+          "made_at": "2026-12-28T12:40:15.939629+00:00",
+          "method": "market_price_v1",
+          "probability": 0.275
+        }
+      ],
+      "id": "polymarket-7536960",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2027-01-05",
+      "scored": true,
+      "source": "prospective_markets_20261228",
+      "source_url": "https://polymarket.com/event/jolts-job-openings-november-2026",
+      "status": "pending",
+      "title": "Will JOLTS Job Openings be below 7.4M in November?",
+      "topic": "Economy",
       "verdict": null
     },
     {
@@ -39152,7 +39345,7 @@
         "status": "testing"
       }
     ],
-    "pending": 181,
+    "pending": 186,
     "progress": {
       "changes": [
         {
@@ -39346,7 +39539,7 @@
       "questions": 11
     },
     "toss_ups": 11,
-    "total": 621,
+    "total": 626,
     "unscored": 7,
     "vs_market": {
       "claude": 0.20167131979695432,

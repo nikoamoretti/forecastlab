@@ -1,0 +1,21 @@
+{
+  "cells": [
+    {
+      "computed_at": "2026-12-28T12:43:11.858513+00:00",
+      "entry_id": "b7298833a3e8c11c",
+      "probability": 0.58,
+      "rationale": "FRED was at 5.02% on Dec 22 and Treasury reported 5.04% on Dec 24. A four-session move of at least -1 bp would clear the strict threshold on the Dec 31 first print. That happened in 434 of 739 rolling four-session DGS10 changes since Jan 2024 through Dec 22. Thin holiday trading could readily erase the two-basis-point cushion.",
+      "release_event": "dgs10-2026-12-31",
+      "sources": [
+        "https://fred.stlouisfed.org/series/DGS10",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+      ],
+      "status": "forecasted"
+    }
+  ],
+  "cohort_id": "prospective_daily_20261228",
+  "generated_at": "2026-12-28T12:43:11.858513+00:00",
+  "manifest_hash": "950f017b0055f11d34bf24b83c8f4162debc9eaecc719fc97d95609977f044fb",
+  "method": "codex_forecaster_v1",
+  "note": "Recorded before every entry's cutoff; scored as a separate method."
+}
