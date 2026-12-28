@@ -1,0 +1,94 @@
+{
+  "failed": {
+    "polymarket-2300139": "Databricks announced a $236B financing on Dec 16. The required NPM daily valuation history was inaccessible, and its Dec 9 per-share estimate cannot establish the $225B crossing without a matching share count."
+  },
+  "findings": {
+    "polymarket-6072056": {
+      "facts": []
+    },
+    "polymarket-7536960": {
+      "facts": []
+    },
+    "polymarket-8056081": {
+      "facts": []
+    },
+    "polymarket-8056086": {
+      "facts": []
+    }
+  },
+  "model": "gpt-6",
+  "provider": "codex",
+  "researched_at": "2026-12-28T12:43:11.858513+00:00",
+  "researched_by": {
+    "polymarket-2300139": "codex-gpt-6",
+    "polymarket-6072056": "codex-gpt-6",
+    "polymarket-7536960": "codex-gpt-6",
+    "polymarket-8056081": "codex-gpt-6",
+    "polymarket-8056086": "codex-gpt-6"
+  },
+  "sources": {
+    "polymarket-6072056": [
+      {
+        "quotes": [],
+        "title": "https://www.nasdaqprivatemarket.com/company/anthropic/",
+        "url": "https://www.nasdaqprivatemarket.com/company/anthropic/"
+      },
+      {
+        "quotes": [],
+        "title": "https://stockanalysis.com/stocks/ant/?ksid=2022540461",
+        "url": "https://stockanalysis.com/stocks/ant/?ksid=2022540461"
+      },
+      {
+        "quotes": [],
+        "title": "https://www.axios.com/2026/12/22/anthropic-nasdaq-100-stock",
+        "url": "https://www.axios.com/2026/12/22/anthropic-nasdaq-100-stock"
+      }
+    ],
+    "polymarket-7536960": [
+      {
+        "quotes": [],
+        "title": "https://www.bls.gov/news.release/jolts.nr0.htm",
+        "url": "https://www.bls.gov/news.release/jolts.nr0.htm"
+      },
+      {
+        "quotes": [],
+        "title": "https://fred.stlouisfed.org/series/JTSJOL",
+        "url": "https://fred.stlouisfed.org/series/JTSJOL"
+      }
+    ],
+    "polymarket-8056081": [
+      {
+        "quotes": [],
+        "title": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2021-01-04&endtime=2025-12-29&minmagnitude=5.5&eventtype=earthquake",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2021-01-04&endtime=2025-12-29&minmagnitude=5.5&eventtype=earthquake"
+      },
+      {
+        "quotes": [],
+        "title": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-28&endtime=2026-12-28T12:39:00&minmagnitude=5.5&eventtype=earthquake",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-28&endtime=2026-12-28T12:39:00&minmagnitude=5.5&eventtype=earthquake"
+      },
+      {
+        "quotes": [],
+        "title": "https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-sequence-product",
+        "url": "https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-sequence-product"
+      }
+    ],
+    "polymarket-8056086": [
+      {
+        "quotes": [],
+        "title": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2021-01-04&endtime=2025-12-29&minmagnitude=5.5&eventtype=earthquake",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2021-01-04&endtime=2025-12-29&minmagnitude=5.5&eventtype=earthquake"
+      },
+      {
+        "quotes": [],
+        "title": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-28&endtime=2026-12-28T12:39:00&minmagnitude=5.5&eventtype=earthquake",
+        "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-28&endtime=2026-12-28T12:39:00&minmagnitude=5.5&eventtype=earthquake"
+      },
+      {
+        "quotes": [],
+        "title": "https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-sequence-product",
+        "url": "https://www.usgs.gov/programs/earthquake-hazards/science/earthquake-sequence-product"
+      }
+    ]
+  }
+}

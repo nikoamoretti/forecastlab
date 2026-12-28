@@ -1,0 +1,27 @@
+{
+  "frozen_at": "2026-12-28T12:40:08.585120+00:00",
+  "manifest": {
+    "created_at": "2026-12-28T12:40:08.585120+00:00",
+    "entries": [
+      {
+        "cutoff": "2026-12-28T18:40:00+00:00",
+        "entry_id": "b7298833a3e8c11c",
+        "macro": {
+          "comparison": "gt",
+          "indicator": "treasury_10y",
+          "observation_period": "2026-12-31",
+          "release_at": "2027-01-01T21:00:00Z",
+          "revision_policy": "first_release",
+          "threshold": 5.02
+        },
+        "release_event": "dgs10-2026-12-31"
+      }
+    ],
+    "methods": [
+      "statistical_baseline_v1"
+    ],
+    "schema_version": "prospective_daily_v1",
+    "selection": "fast_fred_question_selection_v3"
+  },
+  "manifest_hash": "950f017b0055f11d34bf24b83c8f4162debc9eaecc719fc97d95609977f044fb"
+}
