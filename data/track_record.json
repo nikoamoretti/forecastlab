@@ -1,18 +1,18 @@
 {
   "calibration": {
-    "as_of": "2026-12-28",
-    "intercept": 0.196164,
-    "results": 426,
-    "slope": 0.660677
+    "as_of": "2026-12-29",
+    "intercept": 0.175056,
+    "results": 429,
+    "slope": 0.650032
   },
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
       "brier": 0.20414303443030885,
       "coin_flip_brier": 0.25,
-      "forecasts": 622,
+      "forecasts": 626,
       "label": "Combined forecast",
-      "last_forecast_on": "2026-12-28",
+      "last_forecast_on": "2026-12-29",
       "method": "combined_median_v1",
       "resolved": 434,
       "right": 297,
@@ -23,9 +23,9 @@
       "about": "Independent web research before cutoff, without market prices.",
       "brier": null,
       "coin_flip_brier": 0.25,
-      "forecasts": 6,
+      "forecasts": 10,
       "label": "Codex",
-      "last_forecast_on": "2026-12-28",
+      "last_forecast_on": "2026-12-29",
       "method": "codex_forecaster_v1",
       "resolved": 0,
       "right": 0,
@@ -244,9 +244,9 @@
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
       "brier": 0.16806723873873874,
       "coin_flip_brier": 0.25,
-      "forecasts": 472,
+      "forecasts": 476,
       "label": "Prediction market (benchmark)",
-      "last_forecast_on": "2026-12-28",
+      "last_forecast_on": "2026-12-29",
       "method": "market_price_v1",
       "resolved": 333,
       "right": 249,
@@ -280,19 +280,19 @@
       "wrong": 0
     }
   ],
-  "generated_on": "2026-12-28",
+  "generated_on": "2026-12-29",
   "learned_model": {
-    "as_of": "2026-12-28",
-    "intercept": 0.015609,
-    "results": 394,
-    "slope": 0.96614,
+    "as_of": "2026-12-29",
+    "intercept": -0.014373,
+    "results": 397,
+    "slope": 0.959873,
     "weights": {
-      "Crypto": -0.398262,
-      "Economy": -0.201615,
-      "Politics": -0.201346,
-      "Science": -0.017346,
-      "Tech": 0.528365,
-      "World": -0.315152
+      "Crypto": -0.405675,
+      "Economy": -0.209678,
+      "Politics": -0.209922,
+      "Science": -0.017051,
+      "Tech": 0.4701,
+      "World": -0.318397
     }
   },
   "learning": {
@@ -38614,6 +38614,118 @@
     {
       "actual": null,
       "call": {
+        "members": 1,
+        "method": "codex_call_v1",
+        "probability": 0.21
+      },
+      "detail": "This is a market about the ISM Services Purchasing Managers' Index (PMI) for December 2026, as reported by the Institute for Supply Management (ISM). A reading above 50 indicates expansion in the services sector relative to the previous month; a reading below 50 indicates contraction.\n\nThis market will resolve to the bracket containing the ISM Services PMI for December 2026 according to the monthly ISM Services PMI Report On Business.\n\nThe resolution source for this market will be the ISM Services PMI Report On Business released for December 2026 (https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/), currently scheduled to be released on January 7, 2027, at 10:00 AM ET. Resolution of this market will take place upon release of the aforementioned data.\n\nNote: although ISM describes the PMI reading using the term \"percent\" in its official release (e.g., \"The Services PMI registered 53.6 percent\"), the PMI is a diffusion index, not a true percentage. For the purposes of this market, the PMI reading will be treated as a plain numerical value, consistent with how the index is universally quoted in financial markets.\n\nNote: The ISM Services PMI is reported to one decimal point. Thus, this is the level of precision that will be used when resolving this market.\n\nIf ISM does not release the relevant figures on the scheduled date, this market may remain open until the scheduled release time of the next ISM Services PMI report (https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/). If the information is not released by that time, this market will resolve according to the figures of the most recent previous month with available data.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-29T16:33:48.690521+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.21,
+          "rationale": "ISM reported 55.8 in November 2026 after 54.5 in October. New orders at 61.9 support continued strength, but employment fell to 48.9. A partial return toward the 12-month average of 54.5 could land inside 55.0\u201355.9, though November\u2019s 1.3-point move exceeded the entire bracket.",
+          "sources": [
+            "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/november/"
+          ]
+        },
+        {
+          "made_at": "2026-12-29T16:31:40.980628+00:00",
+          "method": "market_price_v1",
+          "probability": 0.23
+        }
+      ],
+      "id": "polymarket-8028125",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2027-01-07",
+      "scored": true,
+      "source": "prospective_markets_20261229",
+      "source_url": "https://polymarket.com/event/ism-services-pmi-december-2026",
+      "status": "pending",
+      "title": "Will ISM Services PMI be between 55.0 and 55.9 in December?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "codex_call_v1",
+        "probability": 0.16
+      },
+      "detail": "This is a market about the monthly variation of consumer prices in China as reported by the National Bureau of Statistics (NBS) of China.\n\nThis market will resolve according to the number the Consumer Price Index (CPI) increased by in December 2026 (% change from the previous month) according to the monthly NBS report.\n\nThe resolution source for this market will be the NBS Consumer Price Index monthly report released for December 2026 (https://www.stats.gov.cn/english/PressRelease/). It is expected around January 9, 2027. Resolution of this market will take place upon release of the aforementioned data. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nYou can find the relevant figure by locating the report for December 2026 on the Press Releases page (see: https://www.stats.gov.cn/english/PressRelease/), locating the table named \"Consumer Price Index in December 2026\", and finding the consumer price index figure in the column labeled \"Growth Rate M/M (%)\".\n\nNote: the resolution source for this market will be the official monthly NBS CPI news release which reports monthly inflation to only one decimal point (e.g. 1.9%). Thus, this is the level of precision that will be used when resolving the market. For the full release schedule, see: https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/",
+      "forecasts": [
+        {
+          "made_at": "2026-12-29T16:33:48.690521+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.16,
+          "rationale": "China\u2019s NBS reported a 0.2% monthly CPI decline in November 2026, with food down 0.6%. December 2025 saw a 0.2% monthly rise. A modest seasonal food rebound could offset underlying weakness, but even a small net increase or decline would miss the exact rounded 0.0% reading.",
+          "sources": [
+            "https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html",
+            "https://www.stats.gov.cn/english/PressRelease/202601/t20260112_1962292.html"
+          ]
+        },
+        {
+          "made_at": "2026-12-29T16:31:40.980628+00:00",
+          "method": "market_price_v1",
+          "probability": 0.315
+        }
+      ],
+      "id": "polymarket-8030092",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2027-01-08",
+      "scored": true,
+      "source": "prospective_markets_20261229",
+      "source_url": "https://polymarket.com/event/december-inflation-china-monthly-2026",
+      "status": "pending",
+      "title": "Will China's monthly inflation increase by 0.0% in December?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
+        "members": 1,
+        "method": "codex_call_v1",
+        "probability": 0.15
+      },
+      "detail": "This market will resolve according to the seasonally adjusted unemployment rate (15 years and over, total) reported by Statistics Canada in the Labour Force Survey for December 2026.\n\nThe resolution source for this market is the Labour Force Survey, published by Statistics Canada every month at https://www150.statcan.gc.ca/n1/dai-quo/cal1-eng.htm.\n\nThe next data release is scheduled for January 8, 2027. This market will resolve as soon as the relevant data is issued. Any revisions to the data after the first release will not count toward this market's resolution.\n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nNote: the resolution source for this market reports unemployment to one decimal point. Thus, this is the level of precision that will be used when resolving the market.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-29T16:33:48.690521+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.15,
+          "rationale": "Statistics Canada reported on December 4 that November unemployment fell from 6.7% to 6.4%, reversing the August\u2013October rise. Employment rose only 24,000 while 57,000 fewer people sought work. Returning job seekers could lift the rate, but a smaller rebound to 6.5% or stability looks more likely than exactly 6.6% on first release.",
+          "sources": [
+            "https://www150.statcan.gc.ca/n1/daily-quotidien/261204/dq261204a-eng.htm?HPA=1"
+          ]
+        },
+        {
+          "made_at": "2026-12-29T16:31:40.980628+00:00",
+          "method": "market_price_v1",
+          "probability": 0.22
+        }
+      ],
+      "id": "polymarket-7911509",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2027-01-08",
+      "scored": true,
+      "source": "prospective_markets_20261229",
+      "source_url": "https://polymarket.com/event/december-unemployment-rate-canada",
+      "status": "pending",
+      "title": "Will Canada\u2019s December 2026 unemployment rate be 6.6%?",
+      "topic": "Economy",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
         "claude": 0.11,
         "market": 0.56,
         "members": 1,
@@ -39055,6 +39167,44 @@
     {
       "actual": null,
       "call": {
+        "members": 1,
+        "method": "codex_call_v1",
+        "probability": 0.73
+      },
+      "detail": "In December 2024, China's Ministry of Commerce (MOFCOM) banned exports of gallium, germanium, antimony and certain superhard materials to the United States (MOFCOM Announcement No. 46 of 2024). China later suspended this ban, and the suspension is currently set to expire on January 27, 2027.\n\nThis market will resolve to \"Yes\" if, between market creation and January 27, 2027, 11:59 PM ET, MOFCOM officially extends the suspension of, or otherwise revokes or postpones, the ban on exports of gallium and germanium to the United States under MOFCOM Announcement No. 46 of 2024. Otherwise, this market will resolve to \"No\".\n\nOnly a formal numbered announcement or notice of such an extension, revocation, or postponement, issued by MOFCOM, whether alone or in conjunction with another Chinese government authority, will qualify. Remarks at press conferences or other statements by officials will not qualify.\n\nMOFCOM must extend the suspension of, or otherwise revoke or postpone, the ban for both gallium and germanium for a \"Yes\" resolution. An action covering only one of them, or covering only antimony or superhard materials, will not qualify. The removal of China's separate licensing requirements for gallium and germanium exports is not required for this market to resolve \"Yes\".\n\nThe repeal and concurrent replacement or consolidation of the referenced ban with a new ban covering the same items, taking effect on or before January 27, 2027, will not be considered a revocation or postponement.\n\nAn extension or postponement of any duration will qualify.\n\nThe primary resolution source for this market will be official information from the government of China, including MOFCOM.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-29T16:33:48.690521+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.73,
+          "rationale": "MOFCOM suspended paragraph two of Announcement 46 on November 9, 2025 and renewed it on November 23, 2026 through January 27, 2027. Renewing the same clause would cover both metals while retaining licensing leverage. The much shorter renewal suggests bargaining risk, and talks alone cannot substitute for a numbered notice by the deadline.",
+          "sources": [
+            "https://www.mofcom.gov.cn/zfxxgk/fdzdgknr/ztfl/blgg/art/2026/art_0e8007c6f4754545aeab8cf37d190e1e.html",
+            "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2025/art_43489ca6f2094b70954c25249702b4cc.html"
+          ]
+        },
+        {
+          "made_at": "2026-12-29T16:31:40.980628+00:00",
+          "method": "market_price_v1",
+          "probability": 0.715
+        }
+      ],
+      "id": "polymarket-7881680",
+      "note": null,
+      "outcome": null,
+      "report_url": null,
+      "resolves_on": "2027-01-28",
+      "scored": true,
+      "source": "prospective_markets_20261229",
+      "source_url": "https://polymarket.com/event/will-china-extend-its-gallium-and-germanium-export-ban-pause-by-january-27",
+      "status": "pending",
+      "title": "Will China extend its gallium and germanium export ban pause by January 27?",
+      "topic": "World",
+      "verdict": null
+    },
+    {
+      "actual": null,
+      "call": {
         "members": 3,
         "method": "combined_median_v1",
         "probability": 0.2
@@ -39345,7 +39495,7 @@
         "status": "testing"
       }
     ],
-    "pending": 183,
+    "pending": 187,
     "progress": {
       "changes": [
         {
@@ -39539,7 +39689,7 @@
       "questions": 12
     },
     "toss_ups": 11,
-    "total": 626,
+    "total": 630,
     "unscored": 7,
     "vs_market": {
       "claude": 0.20274886649874055,
