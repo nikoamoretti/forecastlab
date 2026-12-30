@@ -1,0 +1,189 @@
+{
+  "note": "Questions borrowed from a prediction market (Polymarket, Manifold or Kalshi) and resolved by it. The market price at selection is a benchmark, not part of our call; our forecasters did not look at it.",
+  "questions": [
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-30T13:54:09.114666+00:00",
+          "method": "market_price_v1",
+          "probability": 0.08
+        },
+        {
+          "created_at": "2026-12-30T13:57:14.989835+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.12,
+          "rationale": "INEGI reported a first-half December 2026 index of 149.754 on Dec 23. Against December 2025's 143.042, the second half must fall about 0.38% just to get below 4.50% annual inflation after rounding. Last December's second half fell only 0.02%. A reversal in tomatoes and airfares could still bring the monthly average into range.",
+          "sources": [
+            "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_1q2026_12.pdf",
+            "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_01.pdf"
+          ]
+        }
+      ],
+      "id": "polymarket-1353325",
+      "market_id": "1353325",
+      "outcome": null,
+      "question": "Will Mexico\u2019s 2026 Annual Inflation be between 4.00% and 4.49%?",
+      "resolution_criteria": "This is a market about the variation of consumer prices in Mexico over the 12-month period ending December 2026, as reported by the Mexican National Institute of Statistics and Geography (INEGI).\n\nThis market will resolve according to the percentage change in Mexico\u2019s Consumer Price Index over the 12-month period ending December 2026 (annual inflation for the month of December 2026), according to the monthly INEGI National Consumer Price Index (INPC) report for the specified month.\n\nThe resolution source for this market will be the INEGI INPC report released for December 2026, expected to be released in January 2027. Resolution of this market will take place upon release of the aforementioned data. If no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe relevant report will be made available upon release at: https://en.www.inegi.org.mx/app/saladeprensa/\n\nNote: This market\u2019s resolution source reports percentage change in the Mexican Consumer Price Index to two decimal points (e.g. 2.01%). Thus this is the level of precision that will be used when resolving this market. For the full release schedule, see: https://en.www.inegi.org.mx/app/saladeprensa/calendario",
+      "resolution_date": "2027-01-09",
+      "resolution_source": "https://polymarket.com/event/mexico-annual-inflation-2026",
+      "topic": "Economy",
+      "volume": 60053.491108,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-30T13:54:09.114666+00:00",
+          "method": "market_price_v1",
+          "probability": 0.525
+        },
+        {
+          "created_at": "2026-12-30T13:57:14.989835+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.42,
+          "rationale": "The Senate lists El-Sayed as senator-elect. On Jan 3, 2025, Alsobrooks shook the vice president's hand at her oath. A posed greeting could easily clear two seconds, but ordinary handshakes often last under three. A quick grip or missing same-day footage of either endpoint would fail. The longest filmed grip must also stay below eight seconds and a filmed hug overrides it.",
+          "sources": [
+            "https://www.dailypress.senate.gov/2027-senators-elect/",
+            "https://www.alsobrooks.senate.gov/news/in-the-news/the-baltimore-sun-angela-alsobrooks-takes-historic-oath-of-office-as-maryland-lawmakers-begin-session/",
+            "https://pubmed.ncbi.nlm.nih.gov/31594473/"
+          ]
+        }
+      ],
+      "id": "polymarket-7976302",
+      "market_id": "7976302",
+      "outcome": null,
+      "question": "Will the JD Vance and Abdul El-Sayed handshake last 2\u20138 seconds at the Senate swearing-in?",
+      "resolution_criteria": "Abdul El-Sayed, who won the 2026 United States Senate election in Michigan, is expected to be sworn in as a United States Senator at the opening of the 120th Congress, currently scheduled for January 3, 2027, with Vice President JD Vance expected to administer the oath of office.\n\nThis market will resolve according to the length of the longest filmed handshake between JD Vance and Abdul El-Sayed during the day of Abdul El-Sayed's swearing-in. Any handshake recorded on that date will qualify.\n\nIf no handshake occurs during the day of the swearing-in, or if Abdul El-Sayed is not sworn in as a United States Senator by January 31, 2027, 11:59 PM ET, this market will resolve to \u201cNo Handshake\u201d.\n\nNotwithstanding the above, if JD Vance and Abdul El-Sayed are filmed hugging during the day of the swearing-in, with the video released during the calendar day (ET) of the swearing-in, this market will resolve to \"Hug\", regardless of whether any handshake also occurs. For the purposes of this market, a hug is a voluntary, intentional, in-person embrace in which either person wraps one or both arms around the other's back or shoulders, including a handshake that turns into such an embrace.\n\nIf a handshake is photographed but not captured on video, this market will resolve to \"Photographed only\".\n\nDuration will be measured from the exact moment their hands make initial physical contact until the exact moment either breaks contact.\n\nIf the measured duration falls exactly on the boundary between two duration brackets, this market will resolve to the higher bracket.\n\nQualifying Requirements:\nThe handshake must be voluntary, intentional, and in person.\nDirect hand-to-hand contact is required (gloves or mittens are permitted).\nThe handshake must be clearly visible on video from start to finish.\n\nNon-qualifying examples:\nFist bumps, hugs, waves, or other non-handshake greetings.\nAny handshake that is too unclear to measure.\nOnly photographic evidence exists without a way to measure duration.\n\nVideo or photographic evidence of the handshake must be released during the calendar day (ET) of the swearing-in to qualify.\n\nThis market may resolve at the end of the calendar day (ET) of the swearing-in. If Abdul El-Sayed is not sworn in as a United States Senator by January 31, 2027, 11:59 PM ET, this market will resolve to \u201cNo Handshake\u201d.\n\nThe resolution source will be video footage.",
+      "resolution_date": "2027-01-04",
+      "resolution_source": "https://polymarket.com/event/how-long-will-jd-vance-and-abdul-el-sayed-shake-hands-at-the-senate-swearing-in",
+      "topic": "Politics",
+      "volume": 3826.995529,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-30T13:54:09.114666+00:00",
+          "method": "market_price_v1",
+          "probability": 0.555
+        },
+        {
+          "created_at": "2026-12-30T13:57:14.989835+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.46,
+          "rationale": "Throughput estimates 41.6T tokens per day for the week through Dec 29, barely above the 41.43T pace needed. OpenRouter shows 121T for the leading DeepSeek variant, down 8%, while a new Tencent variant added 21.6T. New Year usage could dip, though automated traffic may hold up. The rolling week overlaps only two days of the qualifying UTC week.",
+          "sources": [
+            "https://openrouter.ai/rankings",
+            "https://www.throughputindex.com/now/"
+          ]
+        }
+      ],
+      "id": "polymarket-8091522",
+      "market_id": "8091522",
+      "outcome": null,
+      "question": "Will OpenRouter process 290T or more tokens the week of December 28?",
+      "resolution_criteria": "This market will resolve according to the total number of tokens processed on OpenRouter for the week of December 28, 2026 to January 3, 2027.\n\nThe total number of tokens is the weekly total displayed in the Top Models chart on OpenRouter's AI Model Rankings page (https://openrouter.ai/rankings#top-models). OpenRouter's weeks run from 12:00 AM UTC on Monday to 11:59 PM UTC on Sunday, and a week's figures continue to update until the following week's figures are first displayed.\n\nThis market will resolve according to the total displayed for the week of December 28, 2026 to January 3, 2027 once the figures for the week of January 4, 2027 are first displayed. If the figures for the week of January 4, 2027 have not been displayed by 11:59 PM ET on January 8, 2027, this market will resolve according to the total displayed for the week of December 28, 2026 to January 3, 2027 at that time.\n\nThis market will resolve based on the total as displayed on the chart, including any rounding applied by OpenRouter. If the displayed total falls exactly on the boundary between two brackets, this market will resolve to the higher bracket.\n\nThe resolution source for this market is https://openrouter.ai/rankings.",
+      "resolution_date": "2027-01-04",
+      "resolution_source": "https://polymarket.com/event/openrouter-token-usage-week-of-december-28",
+      "topic": "Tech",
+      "volume": 1626.896693,
+      "volume_floor": 1000
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-30T13:54:09.114666+00:00",
+          "method": "market_price_v1",
+          "probability": 0.1
+        },
+        {
+          "created_at": "2026-12-30T13:57:14.989835+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.34,
+          "rationale": "The Dec 4 BLS release showed November payrolls down 6,000 against an average gain of 67,000 over the prior year. Weak hiring makes another loss plausible, but Labor reported just 181,000 initial claims for both weeks ending Dec 12 and 19. Stable layoffs favor a small gain. The initial December print must be strictly negative.",
+          "sources": [
+            "https://www.bls.gov/news.release/empsit.nr0.htm",
+            "https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20261898.pdf"
+          ]
+        }
+      ],
+      "id": "polymarket-7578669",
+      "market_id": "7578669",
+      "outcome": null,
+      "question": "Will the US lose jobs in December?",
+      "resolution_criteria": "This market will resolve according to the change in the total nonfarm payroll employment reported by the BLS \"Employment Situation Summary\" for December 2026, scheduled to be released on January 8, 2027, at 8:30 AM ET.\n\nIf the reported value falls exactly between two brackets, then this market will resolve to the higher range bracket. \n\nIf no data for the specified month is released by the date the next month's data is scheduled to be released, this market will resolve based on data from the last available month.\n\nThe BLS \"Employment Situation Summary\" may be found here: https://www.bls.gov/bls/newsrels.htm",
+      "resolution_date": "2027-01-09",
+      "resolution_source": "https://polymarket.com/event/how-many-jobs-added-in-december-20270108",
+      "topic": "Economy",
+      "volume": 5294.046624,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-30T13:54:09.114666+00:00",
+          "method": "market_price_v1",
+          "probability": 0.06
+        },
+        {
+          "created_at": "2026-12-30T13:57:14.989835+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.1,
+          "rationale": "Finhacker's CNN tracker showed 51 early Dec 30, close to its historical median of 49. Reaching 66 requires a 15-point rise in seven trading sessions. A broad rally could do it, but only part of the historical Greed range qualifies and a surge to 76 also misses. CNN's Jan 8 timeline entry controls once the next session appears.",
+          "sources": [
+            "https://www.finhacker.cz/en/fear-and-greed-index-historical-%20data-and-chart/",
+            "https://www.cnn.com/markets/fear-and-greed"
+          ]
+        }
+      ],
+      "id": "polymarket-7330458",
+      "market_id": "7330458",
+      "outcome": null,
+      "question": "Will the Fear & Greed Index be between 66 and 75 on January 8?",
+      "resolution_criteria": "This market will resolve according to the CNN Fear & Greed Index closing value for January 8, 2027.\n\nThe closing value is the value shown for January 8, 2027 in the \"Timeline\" tab (the historical chart) of the Fear & Greed Index at https://www.cnn.com/markets/fear-and-greed at the time CNN first shows a value for the next trading day after January 8, 2027. Changes CNN makes to the value for January 8, 2027 after that time are not considered, unless the value shown at that time was clearly erroneous, in which case the correction paragraph below applies. Values shown for January 8, 2027 before then, while the index is still updating, and the separate previous-close and other summary figures CNN displays, are not used. If the value is shown with decimals, the decimals are dropped (e.g., 24.9 counts as 24).\n\nThe brackets are whole-number ranges that include both numbers shown (e.g., \"25\u201334\" includes 25 and 34). They follow CNN's own rating zones: 0\u201324 Extreme Fear; 25\u201344 Fear; 45\u201355 Neutral; 56\u201375 Greed; 76\u2013100 Extreme Greed.\n\nIf CNN has not shown a value for the next trading day within seven (7) calendar days after January 8, 2027, the value shown for January 8, 2027 at the end of that period will be used. If CNN shows no value for January 8, 2027 within that period, this market will resolve according to the value for January 8, 2027 published by a successor index from CNN under the same or a substantially similar name, if one exists. Otherwise, this market will resolve to the \"45\u201355\" bracket.\n\nThe resolution source for this market is CNN's Fear & Greed Index, available at https://www.cnn.com/markets/fear-and-greed.\n\nIn the case that the Resolution Source publishes data, sufficient to settle a Market, that is clearly erroneous and the result of technical or operational error, or of unauthorized interference with the Resolution Source or its data, the Market may remain open for a period of up to seven (7) calendar days (ET) from the time of the original release, in anticipation of a correction by the Resolution Source. If the Resolution Source publishes a corrected value within that period, that value will be eligible for resolution. If no corrected value is published within that period, Polymarket will issue a Clarification to determine whether the originally published value may be eligible for resolution, or whether other action is required to preserve the orderly functioning of the Market.",
+      "resolution_date": "2027-01-09",
+      "resolution_source": "https://polymarket.com/event/fear-greed-index-on-january-8-2027",
+      "topic": "Economy",
+      "volume": 4900.129854,
+      "volume_floor": 2500
+    },
+    {
+      "forecasts": [
+        {
+          "created_at": "2026-12-30T13:54:09.114666+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.5
+        },
+        {
+          "created_at": "2026-12-30T13:57:14.989835+00:00",
+          "method": "codex_forecaster_v1",
+          "probability": 0.27,
+          "rationale": "SpaceX's news archive lists Grok 4.7 on Sep 21 after successive July and August releases. On Dec 28, Tesla North reported Musk limited the 4.8 beta to SpaceX, Tesla and trusted partners. Testing makes a quick paid rollout plausible, but there is little time before Jan 8 and private access alone fails the rule.",
+          "sources": [
+            "https://x.ai/news",
+            "https://teslanorth.com/2026/12/28/musk-grok-4-8-beta-limited-spacex-tesla-partners/"
+          ]
+        }
+      ],
+      "id": "kalshi-KXGROK-GROK48-27JAN08",
+      "market_id": "KXGROK-GROK48-27JAN08",
+      "outcome": null,
+      "question": "Will SpaceX release Grok 4.8 or greater before Jan 8, 2027?",
+      "resolution_criteria": "If SpaceX releases Grok 4.8 or greater before Jan 8, 2027, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable.",
+      "resolution_date": "2027-01-08",
+      "resolution_source": "https://kalshi.com/events/KXGROK-GROK48",
+      "topic": "Tech",
+      "volume": 10280.8,
+      "volume_floor": 1000,
+      "volume_unit": "contracts"
+    }
+  ],
+  "schema": "market_questions_v1",
+  "selection": "polymarket_selection_v12+manifold_selection_v6+kalshi_selection_v4",
+  "skipped": [
+    {
+      "id": "polymarket-2300159",
+      "reason": "no research"
+    }
+  ]
+}
