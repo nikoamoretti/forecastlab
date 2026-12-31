@@ -8,16 +8,16 @@
   "forecasters": [
     {
       "about": "Our call: the middle of the forecasters' probabilities; from Oct 24 forecasters with better records counted for more. From Nov 5 it was Claude's own forecast, which had beaten the combination. For questions first forecast 2026-11-10 to 2026-11-22 it was the market's price unless a tested edge applied. From 2026-11-23 it is Claude's own forecast again, with the market's price beside it as the yardstick; a tested edge that has beaten the market takes its place on the questions it covers.",
-      "brier": 0.20421315932290213,
+      "brier": 0.20266150431723118,
       "coin_flip_brier": 0.25,
       "forecasts": 635,
       "label": "Combined forecast",
       "last_forecast_on": "2026-12-31",
       "method": "combined_median_v1",
-      "resolved": 439,
-      "right": 300,
-      "toss_ups": 11,
-      "wrong": 128
+      "resolved": 450,
+      "right": 309,
+      "toss_ups": 12,
+      "wrong": 129
     },
     {
       "about": "Independent web research before cutoff, without market prices.",
@@ -34,42 +34,42 @@
     },
     {
       "about": "Claude researches each question on the web and states a probability, without seeing any market price. Tracked on its own beside our call, and our call itself for questions first forecast from 2026-11-23; the test of independent skill.",
-      "brier": 0.20434400921658985,
+      "brier": 0.20315797752808987,
       "coin_flip_brier": 0.25,
       "forecasts": 611,
       "label": "Claude alone",
       "last_forecast_on": "2026-12-24",
       "method": "claude_code_forecaster_v1",
-      "resolved": 434,
-      "right": 289,
+      "resolved": 445,
+      "right": 298,
       "toss_ups": 14,
-      "wrong": 131
+      "wrong": 133
     },
     {
       "about": "Claude's forecast after also seeing the market's price and its own first forecast. An edge under test on Tech questions; it is part of our call only if it proves it beats the market.",
-      "brier": 0.1741340909090909,
+      "brier": 0.16963333333333333,
       "coin_flip_brier": 0.25,
       "forecasts": 163,
       "label": "Claude, second look",
       "last_forecast_on": "2026-12-24",
       "method": "claude_second_look_v1",
-      "resolved": 44,
-      "right": 31,
-      "toss_ups": 3,
-      "wrong": 10
+      "resolved": 54,
+      "right": 39,
+      "toss_ups": 4,
+      "wrong": 11
     },
     {
       "about": "A small model that re-fits itself on every decided question: the market's price, corrected by how prices have turned out and by how much Claude's disagreement has been worth on each topic. An edge under test; it is part of our call only if it proves it beats the market.",
-      "brier": 0.17016144578442616,
+      "brier": 0.16822776160009092,
       "coin_flip_brier": 0.25,
       "forecasts": 331,
       "label": "Learned model",
       "last_forecast_on": "2026-12-24",
       "method": "learned_model_v1",
-      "resolved": 176,
-      "right": 129,
+      "resolved": 187,
+      "right": 139,
       "toss_ups": 0,
-      "wrong": 47
+      "wrong": 48
     },
     {
       "about": "Free open-weights model (NVIDIA Nemotron 3 Ultra) that forecasts from Claude's research notes.",
@@ -229,27 +229,27 @@
     },
     {
       "about": "Claude's probability adjusted by how its past calls at each confidence level turned out. Our call for questions first forecast 2026-11-06 to 2026-11-09; a tracked shadow since.",
-      "brier": 0.19975758314436606,
+      "brier": 0.19824265825710213,
       "coin_flip_brier": 0.25,
       "forecasts": 386,
       "label": "Claude, confidence-corrected",
       "last_forecast_on": "2026-12-24",
       "method": "claude_calibrated_v1",
-      "resolved": 224,
-      "right": 163,
+      "resolved": 235,
+      "right": 172,
       "toss_ups": 0,
-      "wrong": 61
+      "wrong": 63
     },
     {
       "about": "Polymarket's price when we forecast. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast. The toughest bar to beat.",
-      "brier": 0.16871927662721894,
+      "brier": 0.16823603392330383,
       "coin_flip_brier": 0.25,
       "forecasts": 484,
       "label": "Prediction market (benchmark)",
       "last_forecast_on": "2026-12-31",
       "method": "market_price_v1",
-      "resolved": 338,
-      "right": 252,
+      "resolved": 339,
+      "right": 253,
       "toss_ups": 0,
       "wrong": 86
     },
@@ -268,16 +268,16 @@
     },
     {
       "about": "Kalshi's price when we forecast: the midpoint of its best bid and ask. Used for questions that come from Kalshi. For questions first forecast 2026-11-10 to 2026-11-22 our call was this price unless a tested edge applied; from 2026-11-23 it is the yardstick beside Claude's own forecast.",
-      "brier": 0.0187375,
+      "brier": 0.11443221428571429,
       "coin_flip_brier": 0.25,
       "forecasts": 39,
       "label": "Kalshi (benchmark)",
       "last_forecast_on": "2026-12-30",
       "method": "kalshi_price_v1",
-      "resolved": 4,
-      "right": 4,
+      "resolved": 14,
+      "right": 12,
       "toss_ups": 0,
-      "wrong": 0
+      "wrong": 2
     }
   ],
   "generated_on": "2026-12-31",
@@ -407,6 +407,731 @@
     "reviews": 9
   },
   "questions": [
+    {
+      "actual": "Kalshi: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.15
+      },
+      "detail": "If Anthropic has the top-ranked LLM on Dec 31, 2026, then the market resolves to Yes.\n\nIf two models are tied under Rank (UB), then the model with the highest Arena Score will win. If two models are still tied after that, then the model with the most votes will win. If two models are still tied after that, the model that was released earlier will win.  Important information: When checking the source for this market, check the 'Remove Style Control' toggle.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-07T12:42:33+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.15,
+          "rationale": "On the style-control-off Text board of 2026-11-22 Gemini 4 Carbon (High) led at 1,527 and Claude Fable 5.2 (Max) was #8 at 1,502 (https://arena.ai/leaderboard/text?styleControl=off; https://arena.ai/leaderboard/chat/text/models/claude-fable-5.2-max-n8f7). Anthropic's last rank-1 snapshot was 2026-09-25 and its newsroom shows no model after Nov 9 (https://www.anthropic.com/news). I keep extra probability because the question's 'Remove Style Control toggled off' wording may point to the default style-controlled view, where an undated snippet and a 2026-12-04 dataset row list Fable 5.2 first (https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset).",
+          "sources": [
+            "https://arena.ai/leaderboard/text?styleControl=off",
+            "https://arena.ai/leaderboard/chat/text/models/claude-fable-5.2-max-n8f7",
+            "https://www.anthropic.com/news",
+            "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+          ]
+        },
+        {
+          "made_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.11,
+          "rationale": "Google led by 7 points on the Nov 22 style-control-off board with Claude Fable 5.2 around #8 at 1,502; Anthropic needs a new release to flip it in 24 days."
+        },
+        {
+          "as_of": "2026-12-07",
+          "claude": 0.15,
+          "claude_weight": 0.452018,
+          "intercept": 0.051669,
+          "market": 0.126,
+          "method": "learned_model_v1",
+          "probability": 0.158121,
+          "results": 320,
+          "slope": 0.937289
+        },
+        {
+          "as_of": "2026-12-07",
+          "intercept": 0.193765,
+          "method": "claude_calibrated_v1",
+          "probability": 0.275869,
+          "raw": 0.15,
+          "results": 351,
+          "slope": 0.668056
+        },
+        {
+          "made_at": "2026-12-07T10:30:49.644793+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.126
+        }
+      ],
+      "id": "kalshi-KXLLM1-26DEC31-A",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261207",
+      "source_url": "https://kalshi.com/events/KXLLM1-26DEC31",
+      "status": "resolved",
+      "title": "Best AI on Dec 31, 2026: Claude?",
+      "topic": "Tech",
+      "verdict": "right"
+    },
+    {
+      "actual": "Kalshi: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.38
+      },
+      "detail": "If Anthropic has the top-ranked model on LiveBench.ai ranked by \"Coding Average\" on Dec 31, 2026, then the market resolves to Yes.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-07T12:42:33+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.38,
+          "rationale": "I could not verify the current LiveBench Coding Average leader because the table is client-rendered (https://livebench.ai). The only leader data is an aggregator through June 2026 listing Claude Fable 5 Max first at 86.0 ahead of GPT 5.6 Sol Max at 83.9 (https://llmrun.dev/benchmark/livebench-coding?show=all), and Anthropic released Fable 5.2 on 2026-11-09 claiming a new coding bar (https://www.anthropic.com/news). Against that, LiveBench 2.0 launched on 2026-12-01 as an agent benchmark with v1 frozen (https://github.com/LiveBench/LiveBench/blob/main/changelog.md), Gemini 4 Carbon (2026-10-28) claims coding gains, and it is unclear that a Coding Average column still exists.",
+          "sources": [
+            "https://livebench.ai",
+            "https://llmrun.dev/benchmark/livebench-coding?show=all",
+            "https://github.com/LiveBench/LiveBench/blob/main/changelog.md",
+            "https://www.anthropic.com/news",
+            "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
+          ]
+        },
+        {
+          "made_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.37,
+          "rationale": "Leader on LiveBench coding is unverified; an aggregator showed Fable 5 Max ahead of GPT 5.6 Sol, but LiveBench 2.0 launched Dec 1 and may change the ranking; close to the market."
+        },
+        {
+          "as_of": "2026-12-07",
+          "claude": 0.38,
+          "claude_weight": 0.452018,
+          "intercept": 0.051669,
+          "market": 0.375,
+          "method": "learned_model_v1",
+          "probability": 0.397114,
+          "results": 320,
+          "slope": 0.937289
+        },
+        {
+          "as_of": "2026-12-07",
+          "intercept": 0.193765,
+          "method": "claude_calibrated_v1",
+          "probability": 0.466729,
+          "raw": 0.38,
+          "results": 351,
+          "slope": 0.668056
+        },
+        {
+          "made_at": "2026-12-07T10:30:49.644793+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.375
+        }
+      ],
+      "id": "kalshi-KXCODINGMODEL-26DEC-ANTH",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261207",
+      "source_url": "https://kalshi.com/events/KXCODINGMODEL-26DEC",
+      "status": "resolved",
+      "title": "Which AI company will have the best coding model on Dec 31, 2026: Anthropic?",
+      "topic": "Tech",
+      "verdict": "right"
+    },
+    {
+      "actual": "Kalshi: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.04
+      },
+      "detail": "If Anthropic releases Claude 6+ (any family) before Dec 31, 2026, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-07T12:42:33+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.04,
+          "rationale": "The models overview and newsroom on 2026-12-07 list Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 with no Claude 6 (https://platform.claude.com/docs/en/about-claude/models/overview; https://www.anthropic.com/news). Whole-number generations have been 8-14.5 months apart, the last (Claude 5) in July 2026 (https://www.anthropic.com/news/claude-opus-5). Anthropic's 2026-12-05 statement refers to unreleased models under test and its 5.x cadence is fast, and a Fable or Mythos 6 would count, but no source schedules a 6-series launch before Dec 31.",
+          "sources": [
+            "https://platform.claude.com/docs/en/about-claude/models/overview",
+            "https://www.anthropic.com/news",
+            "https://www.anthropic.com/news/claude-opus-5",
+            "https://anthropic.com/research/measuring-capabilities-pacing-frontier"
+          ]
+        },
+        {
+          "made_at": "2026-12-07T12:49:16.713750+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.05,
+          "rationale": "No Claude 6 listed on newsroom or models page; generation jumps have been 8-14 months apart and Claude 5 launched in July 2026; unreleased models exist but nothing signals a 6 launch by Dec 31."
+        },
+        {
+          "as_of": "2026-12-07",
+          "claude": 0.04,
+          "claude_weight": 0.452018,
+          "intercept": 0.051669,
+          "market": 0.185,
+          "method": "learned_model_v1",
+          "probability": 0.108666,
+          "results": 320,
+          "slope": 0.937289
+        },
+        {
+          "as_of": "2026-12-07",
+          "intercept": 0.193765,
+          "method": "claude_calibrated_v1",
+          "probability": 0.126822,
+          "raw": 0.04,
+          "results": 351,
+          "slope": 0.668056
+        },
+        {
+          "made_at": "2026-12-07T10:30:49.644793+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.185
+        }
+      ],
+      "id": "kalshi-KXCLAUDE-CLAUDE6-26DEC31",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261207",
+      "source_url": "https://kalshi.com/events/KXCLAUDE-CLAUDE6",
+      "status": "resolved",
+      "title": "Will Anthropic release Claude 6+ (any family) before Dec 31, 2026?",
+      "topic": "Tech",
+      "verdict": "right"
+    },
+    {
+      "actual": "Kalshi: Yes",
+      "call": {
+        "claude": 0.38,
+        "market": 0.85,
+        "members": 1,
+        "method": "claude_second_look_call_v1",
+        "probability": 0.65
+      },
+      "detail": "If OpenAI releases Astra 6.3 or greater before Dec 31, 2026, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-08T12:43:08+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.38,
+          "rationale": "GPT-6.2 Astra launched on 2026-11-17, 75 days after GPT-6 Astra on 2026-09-03 (https://openai.com/index/introducing-gpt-6-2-astra-sol/), which on cadence points to late January 2027. But TestingCatalog (2026-12-07) reports some Codex users being routed to an unannounced model when selecting GPT-6.2 Astra, and CellCog (2026-12-06) reports ChatGPT routing to GPT-6.3 Astra, with nothing official from OpenAI (https://www.testingcatalog.com/openai-routes-some-codex-users-to-gpt-6-3-astra/). Such routing often precedes launch by weeks, and paid-tier rollouts count, but OpenAI scrapped GPT-6.1 on safety grounds and the release notes show no 6.3 entry.",
+          "sources": [
+            "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+            "https://www.testingcatalog.com/openai-routes-some-codex-users-to-gpt-6-3-astra/",
+            "https://cellcog.ai/blog/gpt-6-3-astra-release-date/",
+            "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "https://aljazeera.com/economy/2026/9/29/openai-scraps-release-of-latest-ai-model-over-safety-concerns"
+          ]
+        },
+        {
+          "made_at": "2026-12-08T12:49:13.150208+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.65,
+          "rationale": "GPT-6.2 Astra shipped 2026-11-17 and cadence points to late January, but TestingCatalog and CellCog report routing to an unannounced GPT-6.3 Astra in Codex and ChatGPT; the market at 0.85 likely weighs this, I discount for no official sign and a 23-day window."
+        },
+        {
+          "as_of": "2026-12-08",
+          "claude": 0.38,
+          "claude_weight": 0.443964,
+          "intercept": 0.037327,
+          "market": 0.85,
+          "method": "learned_model_v1",
+          "probability": 0.658804,
+          "results": 329,
+          "slope": 0.927062
+        },
+        {
+          "as_of": "2026-12-08",
+          "intercept": 0.184559,
+          "method": "claude_calibrated_v1",
+          "probability": 0.469458,
+          "raw": 0.38,
+          "results": 361,
+          "slope": 0.626865
+        },
+        {
+          "made_at": "2026-12-08T10:24:49.504947+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.85
+        }
+      ],
+      "id": "kalshi-KXGPT-ASTRA63-26DEC31",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261208",
+      "source_url": "https://kalshi.com/events/KXGPT-ASTRA63",
+      "status": "resolved",
+      "title": "Will OpenAI release Astra 6.3 or greater before Dec 31, 2026?",
+      "topic": "Tech",
+      "verdict": "right"
+    },
+    {
+      "actual": "Kalshi: Yes",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.08
+      },
+      "detail": "If OpenAI's top model has a higher Arena Score than Meta's top model on the LM Arena text leaderboard on Dec 31, 2026 at 10:00 AM ET, then the market resolves to Yes.\n\nEach company's top model is its highest-ranked model in the Overall category of the leaderboard, with style control removed (Adjustments: None). A model belongs to the company the leaderboard lists as its organization. Preliminary models count.\n\nIf the two top models show the same Arena Score, the one ranked higher on the leaderboard wins.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.08,
+          "rationale": "On the 2026-11-22 Text Arena board Meta's Muse Wonder (Max) is rank 4 at 1,512 while no OpenAI model appears in the top 15, so OpenAI's best is at or below 1,493 and a secondary source puts GPT-6.2 Astra at 1,466.66 (https://arena.ai/leaderboard/text, https://www.stephanmiller.com/model-buzz-roundup-week-of-1118/). OpenAI's cadence (GPT-6.1 Terra 2026-10-26, GPT-6.2 on 2026-11-17) makes a late-December release plausible, but it would need to gain about 45 points. Style-control settings may shift scores a little.",
+          "sources": [
+            "https://arena.ai/leaderboard/text",
+            "https://www.stephanmiller.com/model-buzz-roundup-week-of-1118/",
+            "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+          ]
+        },
+        {
+          "made_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.07,
+          "rationale": "Meta Muse Wonder (Max) was at 1,512 versus OpenAI best at or below 1,493 (about 1,467 reported); OpenAI needs a new top model within three weeks."
+        },
+        {
+          "as_of": "2026-12-11",
+          "claude": 0.08,
+          "claude_weight": 0.506944,
+          "intercept": 0.005794,
+          "market": 0.085,
+          "method": "learned_model_v1",
+          "probability": 0.095694,
+          "results": 347,
+          "slope": 0.933526
+        },
+        {
+          "as_of": "2026-12-11",
+          "intercept": 0.176461,
+          "method": "claude_calibrated_v1",
+          "probability": 0.199349,
+          "raw": 0.08,
+          "results": 379,
+          "slope": 0.641527
+        },
+        {
+          "made_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.085
+        }
+      ],
+      "id": "kalshi-KXLLMH2H-26DEC31METAOPEN-OPEN",
+      "note": null,
+      "outcome": 1,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261211",
+      "source_url": "https://kalshi.com/events/KXLLMH2H-26DEC31METAOPEN",
+      "status": "resolved",
+      "title": "Will OpenAI have a higher Arena Score than Meta at the end of 2026?",
+      "topic": "Tech",
+      "verdict": "wrong"
+    },
+    {
+      "actual": "Kalshi: No",
+      "call": {
+        "claude": 0.4,
+        "market": 0.605,
+        "members": 1,
+        "method": "claude_second_look_call_v1",
+        "probability": 0.5
+      },
+      "detail": "If OpenAI releases Sol 6.3 or greater before Dec 31, 2026, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.4,
+          "rationale": "OpenAI's Sol line shipped GPT-6 Sol on 2026-09-22, GPT-6.1 Sol on 2026-09-29 and GPT-6.2 Sol on 2026-11-17, with a chat-tuned 6.2 Sol in ChatGPT on 2026-11-23 (https://techcrunch.com/2026/09/29/openai-launches-gpt-6-1-sol-says-it-nearly-matches-gpt-6-astra-and-costs-less/, https://digitaltrends.com/computing/chatgpt-is-getting-a-chat-tuned-gpt-6-2-sol-and-it-can-offer-to-watch-for-a-price-drop). An unconfirmed 2026-12-06 report rumors a GPT-6.3 Sol before Christmas (https://emergent.sh/news/gpt-6-3-sol-rumors-cheaper-openai-model), but no official announcement exists and the release notes show nothing after Nov 24. Gaps of one to eight weeks between releases make a release inside the remaining 19 days roughly even-minus.",
+          "sources": [
+            "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "https://emergent.sh/news/gpt-6-3-sol-rumors-cheaper-openai-model",
+            "https://techcrunch.com/2026/09/29/openai-launches-gpt-6-1-sol-says-it-nearly-matches-gpt-6-astra-and-costs-less/",
+            "https://digitaltrends.com/computing/chatgpt-is-getting-a-chat-tuned-gpt-6-2-sol-and-it-can-offer-to-watch-for-a-price-drop"
+          ]
+        },
+        {
+          "made_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.5,
+          "rationale": "Sol cadence is fast (6 on Sep 22, 6.1 Sep 29, 6.2 Nov 17) and a pre-Christmas 6.3 Sol rumor exists, but no official announcement; the market at 60.5% likely prices rumors, so I trim moderately."
+        },
+        {
+          "as_of": "2026-12-11",
+          "claude": 0.4,
+          "claude_weight": 0.506944,
+          "intercept": 0.005794,
+          "market": 0.605,
+          "method": "learned_model_v1",
+          "probability": 0.495529,
+          "results": 347,
+          "slope": 0.933526
+        },
+        {
+          "as_of": "2026-12-11",
+          "intercept": 0.176461,
+          "method": "claude_calibrated_v1",
+          "probability": 0.479098,
+          "raw": 0.4,
+          "results": 379,
+          "slope": 0.641527
+        },
+        {
+          "made_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.605
+        }
+      ],
+      "id": "kalshi-KXGPT-SOL63-26DEC31",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261211",
+      "source_url": "https://kalshi.com/events/KXGPT-SOL63",
+      "status": "resolved",
+      "title": "Will OpenAI release Sol 6.3 or greater before Dec 31, 2026?",
+      "topic": "Tech",
+      "verdict": "toss_up"
+    },
+    {
+      "actual": "Kalshi: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.08
+      },
+      "detail": "If Anthropic's top model has a higher Arena Score than Google's top model on the LM Arena text leaderboard on Dec 31, 2026 at 10:00 AM ET, then the market resolves to Yes.\n\nEach company's top model is its highest-ranked model in the Overall category of the leaderboard, with style control removed (Adjustments: None). A model belongs to the company the leaderboard lists as its organization. Preliminary models count.\n\nIf the two top models show the same Arena Score, the one ranked higher on the leaderboard wins.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-12T07:11:19+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.08,
+          "rationale": "On the 2026-11-22 Text Arena board Google's Gemini 4 Carbon (High) leads at 1,527 while Anthropic's best, Claude Opus 5.5 (High), is rank 5 at 1,507, a 20-point gap, with two more Google Gemini 4 models also above Anthropic (https://arena.ai/leaderboard/text). Anthropic's latest release was 2026-11-09 and its next pretraining run was delayed to January (https://gcn.com/anthropic-delays-next-claude-model/23710/), so no known event lifts Anthropic before the Dec 31 check. Fable 5.2 (Max) was added 2026-11-19 but its score was not seen.",
+          "sources": [
+            "https://arena.ai/leaderboard/text",
+            "https://arena.ai/blog/leaderboard-changelog/",
+            "https://www.anthropic.com/news",
+            "https://gcn.com/anthropic-delays-next-claude-model/23710/"
+          ]
+        },
+        {
+          "made_at": "2026-12-12T07:17:07.502956+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.05,
+          "rationale": "Google leads at 1,527 with three Gemini 4 models above Anthropic best 1,507 (20-point gap) and Anthropic next model is delayed to January."
+        },
+        {
+          "as_of": "2026-12-11",
+          "claude": 0.08,
+          "claude_weight": 0.506944,
+          "intercept": 0.005794,
+          "market": 0.05,
+          "method": "learned_model_v1",
+          "probability": 0.076677,
+          "results": 347,
+          "slope": 0.933526
+        },
+        {
+          "as_of": "2026-12-11",
+          "intercept": 0.176461,
+          "method": "claude_calibrated_v1",
+          "probability": 0.199349,
+          "raw": 0.08,
+          "results": 379,
+          "slope": 0.641527
+        },
+        {
+          "made_at": "2026-12-11T11:48:10.659380+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.05
+        }
+      ],
+      "id": "kalshi-KXLLMH2H-26DEC31ANTHGOOG-ANTH",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261211",
+      "source_url": "https://kalshi.com/events/KXLLMH2H-26DEC31ANTHGOOG",
+      "status": "resolved",
+      "title": "Will Anthropic have a higher Arena Score than Google at the end of 2026?",
+      "topic": "Tech",
+      "verdict": "right"
+    },
+    {
+      "actual": "Kalshi: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.35
+      },
+      "detail": "If Alibaba is the Highest Ranked Chinese AI Company model on Arena AI Text Score (Remove Style Control) on Dec 31, 2026 at 10:00am ET, then the market resolves to Yes.\n\nQualifying Chinese AI companies are defined as a company whose global or primary operational headquarters is located in mainland China.\n\nTied rankings shall be resolved using the publisher's official tie-breaking methodology; if none exists, all tied entities share the highest rank among them.\n\nIf multiple candidates are tied for a given rank, then their Contracts will resolve to $1/(the number of candidates tied), rounded down.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.35,
+          "rationale": "On the 2026-11-22 Chinese view, Moonshot's Kimi K3 (Max) was 15th at 1,542 and Alibaba's Qwen3.8-Max 16th at 1,541 (https://arena.ai/leaderboard/text/chinese), while the general Text board's top 15 held no Chinese model (https://arena.ai/leaderboard/text). Alibaba announced Qwen4-Max on 2026-11-16 with a 6th place on Code Arena only (https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max), and no style-control-off company ranking was read. Alibaba is level with Moonshot and ships often, but the evidence does not separate them and other Chinese labs are not covered.",
+          "sources": [
+            "https://arena.ai/leaderboard/text/chinese",
+            "https://arena.ai/leaderboard/text",
+            "https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max",
+            "https://arena.ai/leaderboard/chat/text/chinese/models/qwen3.8-max-0sei"
+          ]
+        },
+        {
+          "made_at": "2026-12-14T12:48:15.621149+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.3,
+          "rationale": "Nov 22 Chinese view had Kimi K3 Max 1,542 vs Alibaba Qwen3.8-Max 1,541, essentially tied, and Alibaba announced Qwen4-Max Nov 16 and ships often; other Chinese labs lower."
+        },
+        {
+          "as_of": "2026-12-14",
+          "claude": 0.35,
+          "claude_weight": 0.516895,
+          "intercept": 0.006036,
+          "market": 0.26,
+          "method": "learned_model_v1",
+          "probability": 0.316923,
+          "results": 356,
+          "slope": 0.950948
+        },
+        {
+          "as_of": "2026-12-14",
+          "intercept": 0.171675,
+          "method": "claude_calibrated_v1",
+          "probability": 0.442022,
+          "raw": 0.35,
+          "results": 388,
+          "slope": 0.65365
+        },
+        {
+          "made_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.26
+        }
+      ],
+      "id": "kalshi-KXCHINAAI-26DEC31-ALIB",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261214",
+      "source_url": "https://kalshi.com/events/KXCHINAAI-26DEC31",
+      "status": "resolved",
+      "title": "Top Chinese AI company on December 31st: Alibaba?",
+      "topic": "Tech",
+      "verdict": "right"
+    },
+    {
+      "actual": "Kalshi: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.07
+      },
+      "detail": "If Tencent has a model on the Pareto frontier of Artificial Analysis's Intelligence Index vs. Cost per Intelligence Index Task chart on Dec 31, 2026, then the market resolves to Yes.\n\nResolves at 10:00 AM ET on Dec 31, 2026, using the chart on artificialanalysis.ai with the Pareto line shown. A model counts for the creator Artificial Analysis lists for it. A model is on the frontier if the chart's Pareto line passes through it: no other plotted model has an Intelligence Index at least as high and a Cost per Task at least as low, both unrounded, with one of the two strictly better; models with identical values are both on it. A model without a positive Cost per Task is not plotted and cannot be on the frontier.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-14T12:42:17+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.07,
+          "rationale": "Artificial Analysis lists Tencent Hy4 at Intelligence Index 35 and $1.03 per task, and Hy4 Flash at 24 and $0.0562 (https://artificialanalysis.ai/leaderboards/models), but the Pareto chart itself was not read. Other labs sit at or above those scores for less: the v4.3 summary names GLM-5.3-Flash at 42 and MiMo-V2.5-Pro at 26 on the frontier (https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3), and OpenAI's GPT-6.3 Astra is cheap per task (https://artificialanalysis.ai/). No new Tencent model is dated after the 2026-11-03 Hy4 release (https://artificialanalysis.ai/models/releases/tencent-hy4), so a Tencent point on the line is unlikely.",
+          "sources": [
+            "https://artificialanalysis.ai/leaderboards/models",
+            "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3",
+            "https://artificialanalysis.ai/models/releases/tencent-hy4",
+            "https://artificialanalysis.ai/models/creators/tencent"
+          ]
+        },
+        {
+          "made_at": "2026-12-14T12:48:15.621149+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.05,
+          "rationale": "Tencent's Hy4 (35, $1.03) and Hy4 Flash (24, $0.056) are likely dominated by cheaper OpenAI/Google/GLM/MiMo points; no new Tencent model since Nov 3."
+        },
+        {
+          "as_of": "2026-12-14",
+          "claude": 0.07,
+          "claude_weight": 0.516895,
+          "intercept": 0.006036,
+          "market": 0.05,
+          "method": "learned_model_v1",
+          "probability": 0.068558,
+          "results": 356,
+          "slope": 0.950948
+        },
+        {
+          "as_of": "2026-12-14",
+          "intercept": 0.171675,
+          "method": "claude_calibrated_v1",
+          "probability": 0.179592,
+          "raw": 0.07,
+          "results": 388,
+          "slope": 0.65365
+        },
+        {
+          "made_at": "2026-12-14T10:09:51.974125+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.05
+        }
+      ],
+      "id": "kalshi-KXAIPARETO-26DEC31-TENC",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261214",
+      "source_url": "https://kalshi.com/events/KXAIPARETO-26DEC31",
+      "status": "resolved",
+      "title": "Which AI companies will have a Pareto efficient model at the end of 2026: Tencent?",
+      "topic": "Tech",
+      "verdict": "right"
+    },
+    {
+      "actual": "Kalshi: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.1
+      },
+      "detail": "If OpenAI has the highest-ranked AI model on the applicable index at 10:00 AM ET on Dec 31, 2026, then the market resolves to Yes.\n\nThe Artificial Analysis Intelligence Index is used first, followed by Epoch AI's General ECI and LiveBench Overall under the fallback rules. The default leaderboard is used, excluding preliminary or provisional scores. For example, if OpenAI leads the Artificial Analysis Intelligence Index outright and Anthropic leads Epoch at the same moment, OpenAI counts as the leader. Only the ranking at the stated time counts; leading earlier does not. Ties follow the contract's tiebreakers.",
+      "forecasts": [
+        {
+          "made_at": "2026-12-17T12:41:04+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.1,
+          "rationale": "On the Artificial Analysis leaderboard read 2026-12-17, Claude Fable 5.2 Max leads at 65 and GPT-6.3 Astra Max is second at 64 (https://artificialanalysis.ai/leaderboards/models, https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence, 2026-12-11). OpenAI would have to ship a stronger model or see a rescoring or index-version change before 10:00 AM ET on 2026-12-31; The Decoder reported only possible further OpenAI releases this year with the flagship possibly later (https://the-decoder.com/openai-will-reportedly-ship-at-least-one-model-this-year-but-its-flagship-still-needs-alignment-work/, 2026-10-14). Anthropic has delayed its next model, so the one-point gap is more likely to hold than to flip in two weeks.",
+          "sources": [
+            "https://artificialanalysis.ai/leaderboards/models",
+            "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+            "https://simonwillison.net/2026/dec/11/gpt-63-astra/",
+            "https://the-decoder.com/openai-will-reportedly-ship-at-least-one-model-this-year-but-its-flagship-still-needs-alignment-work/"
+          ]
+        },
+        {
+          "made_at": "2026-12-17T12:45:39.697772+00:00",
+          "method": "claude_second_look_v1",
+          "probability": 0.12,
+          "rationale": "Claude Fable 5.2 Max leads at 65 against GPT-6.3 Astra Max at 64, and the Dec 11 AA article calls Astra the new number two. OpenAI would need a new model or a rescore in two weeks, but the one-point gap leaves some tail."
+        },
+        {
+          "as_of": "2026-12-17",
+          "claude": 0.1,
+          "claude_weight": 0.521541,
+          "intercept": -0.003581,
+          "market": 0.195,
+          "method": "learned_model_v1",
+          "probability": 0.145253,
+          "results": 370,
+          "slope": 0.960804
+        },
+        {
+          "as_of": "2026-12-17",
+          "intercept": 0.178045,
+          "method": "claude_calibrated_v1",
+          "probability": 0.219474,
+          "raw": 0.1,
+          "results": 402,
+          "slope": 0.658457
+        },
+        {
+          "made_at": "2026-12-17T10:13:05.734598+00:00",
+          "method": "kalshi_price_v1",
+          "probability": 0.195
+        }
+      ],
+      "id": "kalshi-KXBESTLLM-26DEC31-OAI",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261217",
+      "source_url": "https://kalshi.com/events/KXBESTLLM-26DEC31",
+      "status": "resolved",
+      "title": "Best LLM end of December? (Artificial Analysis): OpenAI?",
+      "topic": "Tech",
+      "verdict": "right"
+    },
+    {
+      "actual": "Polymarket: No",
+      "call": {
+        "members": 1,
+        "method": "claude_call_v1",
+        "probability": 0.13
+      },
+      "detail": "This market will resolve to \"Yes\" if the Treasury 30-year yield is lower than the listed value for any date between September 2, 2026 and December 31, 2026. Otherwise this market will resolve to \"No\".\n\nThis market will resolve as soon as the Treasury 30-year yield is lower than the listed value, or once data is available for December 31, 2026. If no qualifying value is published and data is not available for December 31, 2026 by January 14, 2027, 11:59 PM ET, this market will resolve to \"No\".\n\nThe resolution source for this market is the Department of the treasury, specially the data listed under \"Daily Treasury Par Yield Curve Rates\" for the column \"30 Yr\" (see: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026).",
+      "forecasts": [
+        {
+          "made_at": "2026-12-21T12:39:54+00:00",
+          "method": "claude_code_forecaster_v1",
+          "probability": 0.13,
+          "rationale": "Treasury's 30 Yr was 5.37% on 2026-12-18 and has not printed below 5.20% in any of 73 sessions since Sep 2 (low 5.24% on Sep 4, Nov 25, Dec 14, Dec 15). A 18 bp drop in about 8 sessions is roughly a 1.1-1.3 sigma barrier touch at recent 5-6 bp daily moves, and the Fed's 12-0 Dec 9 hike points against it. Sources: https://home.treasury.gov/sites/default/files/interest-rates/yield.xml, https://fred.stlouisfed.org/data/DGS30 (2026-12-18), https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm.",
+          "sources": [
+            "https://home.treasury.gov/sites/default/files/interest-rates/yield.xml",
+            "https://fred.stlouisfed.org/data/DGS30",
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          ]
+        },
+        {
+          "as_of": "2026-12-21",
+          "claude": 0.13,
+          "claude_weight": -0.306092,
+          "intercept": -0.058161,
+          "market": 0.07,
+          "method": "learned_model_v1",
+          "probability": 0.061771,
+          "results": 381,
+          "slope": 0.948126
+        },
+        {
+          "as_of": "2026-12-21",
+          "intercept": 0.156673,
+          "method": "claude_calibrated_v1",
+          "probability": 0.252399,
+          "raw": 0.13,
+          "results": 413,
+          "slope": 0.653634
+        },
+        {
+          "made_at": "2026-12-21T10:07:12.114447+00:00",
+          "method": "market_price_v1",
+          "probability": 0.07
+        }
+      ],
+      "id": "polymarket-4178740",
+      "note": null,
+      "outcome": 0,
+      "report_url": null,
+      "resolves_on": "2026-12-31",
+      "scored": true,
+      "source": "prospective_markets_20261221",
+      "source_url": "https://polymarket.com/event/how-low-will-30-year-treasury-yield-get-before-2027",
+      "status": "resolved",
+      "title": "Will the 30-year Treasury yield dip below 5.20% before 2027?",
+      "topic": "Economy",
+      "verdict": "right"
+    },
     {
       "actual": "Polymarket: No",
       "call": {
@@ -28894,72 +29619,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.15
-      },
-      "detail": "If Anthropic has the top-ranked LLM on Dec 31, 2026, then the market resolves to Yes.\n\nIf two models are tied under Rank (UB), then the model with the highest Arena Score will win. If two models are still tied after that, then the model with the most votes will win. If two models are still tied after that, the model that was released earlier will win.  Important information: When checking the source for this market, check the 'Remove Style Control' toggle.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-07T12:42:33+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.15,
-          "rationale": "On the style-control-off Text board of 2026-11-22 Gemini 4 Carbon (High) led at 1,527 and Claude Fable 5.2 (Max) was #8 at 1,502 (https://arena.ai/leaderboard/text?styleControl=off; https://arena.ai/leaderboard/chat/text/models/claude-fable-5.2-max-n8f7). Anthropic's last rank-1 snapshot was 2026-09-25 and its newsroom shows no model after Nov 9 (https://www.anthropic.com/news). I keep extra probability because the question's 'Remove Style Control toggled off' wording may point to the default style-controlled view, where an undated snippet and a 2026-12-04 dataset row list Fable 5.2 first (https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset).",
-          "sources": [
-            "https://arena.ai/leaderboard/text?styleControl=off",
-            "https://arena.ai/leaderboard/chat/text/models/claude-fable-5.2-max-n8f7",
-            "https://www.anthropic.com/news",
-            "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
-          ]
-        },
-        {
-          "made_at": "2026-12-07T12:49:16.713750+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.11,
-          "rationale": "Google led by 7 points on the Nov 22 style-control-off board with Claude Fable 5.2 around #8 at 1,502; Anthropic needs a new release to flip it in 24 days."
-        },
-        {
-          "as_of": "2026-12-07",
-          "claude": 0.15,
-          "claude_weight": 0.452018,
-          "intercept": 0.051669,
-          "market": 0.126,
-          "method": "learned_model_v1",
-          "probability": 0.158121,
-          "results": 320,
-          "slope": 0.937289
-        },
-        {
-          "as_of": "2026-12-07",
-          "intercept": 0.193765,
-          "method": "claude_calibrated_v1",
-          "probability": 0.275869,
-          "raw": 0.15,
-          "results": 351,
-          "slope": 0.668056
-        },
-        {
-          "made_at": "2026-12-07T10:30:49.644793+00:00",
-          "method": "kalshi_price_v1",
-          "probability": 0.126
-        }
-      ],
-      "id": "kalshi-KXLLM1-26DEC31-A",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-31",
-      "scored": true,
-      "source": "prospective_markets_20261207",
-      "source_url": "https://kalshi.com/events/KXLLM1-26DEC31",
-      "status": "pending",
-      "title": "Best AI on Dec 31, 2026: Claude?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.03
       },
       "detail": "If any object is confirmed to be an interstellar visitor before Jan 1, 2027, then the market resolves to Yes.",
@@ -29018,73 +29677,6 @@
       "source_url": "https://kalshi.com/events/KXINTERSTELLAR-26",
       "status": "pending",
       "title": "Will a new interstellar visitor be confirmed in 2026: Before 2027?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.38
-      },
-      "detail": "If Anthropic has the top-ranked model on LiveBench.ai ranked by \"Coding Average\" on Dec 31, 2026, then the market resolves to Yes.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-07T12:42:33+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.38,
-          "rationale": "I could not verify the current LiveBench Coding Average leader because the table is client-rendered (https://livebench.ai). The only leader data is an aggregator through June 2026 listing Claude Fable 5 Max first at 86.0 ahead of GPT 5.6 Sol Max at 83.9 (https://llmrun.dev/benchmark/livebench-coding?show=all), and Anthropic released Fable 5.2 on 2026-11-09 claiming a new coding bar (https://www.anthropic.com/news). Against that, LiveBench 2.0 launched on 2026-12-01 as an agent benchmark with v1 frozen (https://github.com/LiveBench/LiveBench/blob/main/changelog.md), Gemini 4 Carbon (2026-10-28) claims coding gains, and it is unclear that a Coding Average column still exists.",
-          "sources": [
-            "https://livebench.ai",
-            "https://llmrun.dev/benchmark/livebench-coding?show=all",
-            "https://github.com/LiveBench/LiveBench/blob/main/changelog.md",
-            "https://www.anthropic.com/news",
-            "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
-          ]
-        },
-        {
-          "made_at": "2026-12-07T12:49:16.713750+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.37,
-          "rationale": "Leader on LiveBench coding is unverified; an aggregator showed Fable 5 Max ahead of GPT 5.6 Sol, but LiveBench 2.0 launched Dec 1 and may change the ranking; close to the market."
-        },
-        {
-          "as_of": "2026-12-07",
-          "claude": 0.38,
-          "claude_weight": 0.452018,
-          "intercept": 0.051669,
-          "market": 0.375,
-          "method": "learned_model_v1",
-          "probability": 0.397114,
-          "results": 320,
-          "slope": 0.937289
-        },
-        {
-          "as_of": "2026-12-07",
-          "intercept": 0.193765,
-          "method": "claude_calibrated_v1",
-          "probability": 0.466729,
-          "raw": 0.38,
-          "results": 351,
-          "slope": 0.668056
-        },
-        {
-          "made_at": "2026-12-07T10:30:49.644793+00:00",
-          "method": "kalshi_price_v1",
-          "probability": 0.375
-        }
-      ],
-      "id": "kalshi-KXCODINGMODEL-26DEC-ANTH",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-31",
-      "scored": true,
-      "source": "prospective_markets_20261207",
-      "source_url": "https://kalshi.com/events/KXCODINGMODEL-26DEC",
-      "status": "pending",
-      "title": "Which AI company will have the best coding model on Dec 31, 2026: Anthropic?",
       "topic": "Tech",
       "verdict": null
     },
@@ -29161,341 +29753,6 @@
       "call": {
         "members": 1,
         "method": "claude_call_v1",
-        "probability": 0.04
-      },
-      "detail": "If Anthropic releases Claude 6+ (any family) before Dec 31, 2026, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-07T12:42:33+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.04,
-          "rationale": "The models overview and newsroom on 2026-12-07 list Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 with no Claude 6 (https://platform.claude.com/docs/en/about-claude/models/overview; https://www.anthropic.com/news). Whole-number generations have been 8-14.5 months apart, the last (Claude 5) in July 2026 (https://www.anthropic.com/news/claude-opus-5). Anthropic's 2026-12-05 statement refers to unreleased models under test and its 5.x cadence is fast, and a Fable or Mythos 6 would count, but no source schedules a 6-series launch before Dec 31.",
-          "sources": [
-            "https://platform.claude.com/docs/en/about-claude/models/overview",
-            "https://www.anthropic.com/news",
-            "https://www.anthropic.com/news/claude-opus-5",
-            "https://anthropic.com/research/measuring-capabilities-pacing-frontier"
-          ]
-        },
-        {
-          "made_at": "2026-12-07T12:49:16.713750+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.05,
-          "rationale": "No Claude 6 listed on newsroom or models page; generation jumps have been 8-14 months apart and Claude 5 launched in July 2026; unreleased models exist but nothing signals a 6 launch by Dec 31."
-        },
-        {
-          "as_of": "2026-12-07",
-          "claude": 0.04,
-          "claude_weight": 0.452018,
-          "intercept": 0.051669,
-          "market": 0.185,
-          "method": "learned_model_v1",
-          "probability": 0.108666,
-          "results": 320,
-          "slope": 0.937289
-        },
-        {
-          "as_of": "2026-12-07",
-          "intercept": 0.193765,
-          "method": "claude_calibrated_v1",
-          "probability": 0.126822,
-          "raw": 0.04,
-          "results": 351,
-          "slope": 0.668056
-        },
-        {
-          "made_at": "2026-12-07T10:30:49.644793+00:00",
-          "method": "kalshi_price_v1",
-          "probability": 0.185
-        }
-      ],
-      "id": "kalshi-KXCLAUDE-CLAUDE6-26DEC31",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-31",
-      "scored": true,
-      "source": "prospective_markets_20261207",
-      "source_url": "https://kalshi.com/events/KXCLAUDE-CLAUDE6",
-      "status": "pending",
-      "title": "Will Anthropic release Claude 6+ (any family) before Dec 31, 2026?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "claude": 0.38,
-        "market": 0.85,
-        "members": 1,
-        "method": "claude_second_look_call_v1",
-        "probability": 0.65
-      },
-      "detail": "If OpenAI releases Astra 6.3 or greater before Dec 31, 2026, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-08T12:43:08+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.38,
-          "rationale": "GPT-6.2 Astra launched on 2026-11-17, 75 days after GPT-6 Astra on 2026-09-03 (https://openai.com/index/introducing-gpt-6-2-astra-sol/), which on cadence points to late January 2027. But TestingCatalog (2026-12-07) reports some Codex users being routed to an unannounced model when selecting GPT-6.2 Astra, and CellCog (2026-12-06) reports ChatGPT routing to GPT-6.3 Astra, with nothing official from OpenAI (https://www.testingcatalog.com/openai-routes-some-codex-users-to-gpt-6-3-astra/). Such routing often precedes launch by weeks, and paid-tier rollouts count, but OpenAI scrapped GPT-6.1 on safety grounds and the release notes show no 6.3 entry.",
-          "sources": [
-            "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
-            "https://www.testingcatalog.com/openai-routes-some-codex-users-to-gpt-6-3-astra/",
-            "https://cellcog.ai/blog/gpt-6-3-astra-release-date/",
-            "https://help.openai.com/en/articles/9624314-model-release-notes",
-            "https://aljazeera.com/economy/2026/9/29/openai-scraps-release-of-latest-ai-model-over-safety-concerns"
-          ]
-        },
-        {
-          "made_at": "2026-12-08T12:49:13.150208+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.65,
-          "rationale": "GPT-6.2 Astra shipped 2026-11-17 and cadence points to late January, but TestingCatalog and CellCog report routing to an unannounced GPT-6.3 Astra in Codex and ChatGPT; the market at 0.85 likely weighs this, I discount for no official sign and a 23-day window."
-        },
-        {
-          "as_of": "2026-12-08",
-          "claude": 0.38,
-          "claude_weight": 0.443964,
-          "intercept": 0.037327,
-          "market": 0.85,
-          "method": "learned_model_v1",
-          "probability": 0.658804,
-          "results": 329,
-          "slope": 0.927062
-        },
-        {
-          "as_of": "2026-12-08",
-          "intercept": 0.184559,
-          "method": "claude_calibrated_v1",
-          "probability": 0.469458,
-          "raw": 0.38,
-          "results": 361,
-          "slope": 0.626865
-        },
-        {
-          "made_at": "2026-12-08T10:24:49.504947+00:00",
-          "method": "kalshi_price_v1",
-          "probability": 0.85
-        }
-      ],
-      "id": "kalshi-KXGPT-ASTRA63-26DEC31",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-31",
-      "scored": true,
-      "source": "prospective_markets_20261208",
-      "source_url": "https://kalshi.com/events/KXGPT-ASTRA63",
-      "status": "pending",
-      "title": "Will OpenAI release Astra 6.3 or greater before Dec 31, 2026?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.08
-      },
-      "detail": "If OpenAI's top model has a higher Arena Score than Meta's top model on the LM Arena text leaderboard on Dec 31, 2026 at 10:00 AM ET, then the market resolves to Yes.\n\nEach company's top model is its highest-ranked model in the Overall category of the leaderboard, with style control removed (Adjustments: None). A model belongs to the company the leaderboard lists as its organization. Preliminary models count.\n\nIf the two top models show the same Arena Score, the one ranked higher on the leaderboard wins.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-12T07:11:19+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.08,
-          "rationale": "On the 2026-11-22 Text Arena board Meta's Muse Wonder (Max) is rank 4 at 1,512 while no OpenAI model appears in the top 15, so OpenAI's best is at or below 1,493 and a secondary source puts GPT-6.2 Astra at 1,466.66 (https://arena.ai/leaderboard/text, https://www.stephanmiller.com/model-buzz-roundup-week-of-1118/). OpenAI's cadence (GPT-6.1 Terra 2026-10-26, GPT-6.2 on 2026-11-17) makes a late-December release plausible, but it would need to gain about 45 points. Style-control settings may shift scores a little.",
-          "sources": [
-            "https://arena.ai/leaderboard/text",
-            "https://www.stephanmiller.com/model-buzz-roundup-week-of-1118/",
-            "https://help.openai.com/en/articles/9624314-model-release-notes",
-            "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
-          ]
-        },
-        {
-          "made_at": "2026-12-12T07:17:07.502956+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.07,
-          "rationale": "Meta Muse Wonder (Max) was at 1,512 versus OpenAI best at or below 1,493 (about 1,467 reported); OpenAI needs a new top model within three weeks."
-        },
-        {
-          "as_of": "2026-12-11",
-          "claude": 0.08,
-          "claude_weight": 0.506944,
-          "intercept": 0.005794,
-          "market": 0.085,
-          "method": "learned_model_v1",
-          "probability": 0.095694,
-          "results": 347,
-          "slope": 0.933526
-        },
-        {
-          "as_of": "2026-12-11",
-          "intercept": 0.176461,
-          "method": "claude_calibrated_v1",
-          "probability": 0.199349,
-          "raw": 0.08,
-          "results": 379,
-          "slope": 0.641527
-        },
-        {
-          "made_at": "2026-12-11T11:48:10.659380+00:00",
-          "method": "kalshi_price_v1",
-          "probability": 0.085
-        }
-      ],
-      "id": "kalshi-KXLLMH2H-26DEC31METAOPEN-OPEN",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-31",
-      "scored": true,
-      "source": "prospective_markets_20261211",
-      "source_url": "https://kalshi.com/events/KXLLMH2H-26DEC31METAOPEN",
-      "status": "pending",
-      "title": "Will OpenAI have a higher Arena Score than Meta at the end of 2026?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "claude": 0.4,
-        "market": 0.605,
-        "members": 1,
-        "method": "claude_second_look_call_v1",
-        "probability": 0.5
-      },
-      "detail": "If OpenAI releases Sol 6.3 or greater before Dec 31, 2026, then the market resolves to Yes.\n\nRelease must be to the public, outside of a closed beta, though limiting it to a high-cost subscription tier is acceptable.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-12T07:11:19+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.4,
-          "rationale": "OpenAI's Sol line shipped GPT-6 Sol on 2026-09-22, GPT-6.1 Sol on 2026-09-29 and GPT-6.2 Sol on 2026-11-17, with a chat-tuned 6.2 Sol in ChatGPT on 2026-11-23 (https://techcrunch.com/2026/09/29/openai-launches-gpt-6-1-sol-says-it-nearly-matches-gpt-6-astra-and-costs-less/, https://digitaltrends.com/computing/chatgpt-is-getting-a-chat-tuned-gpt-6-2-sol-and-it-can-offer-to-watch-for-a-price-drop). An unconfirmed 2026-12-06 report rumors a GPT-6.3 Sol before Christmas (https://emergent.sh/news/gpt-6-3-sol-rumors-cheaper-openai-model), but no official announcement exists and the release notes show nothing after Nov 24. Gaps of one to eight weeks between releases make a release inside the remaining 19 days roughly even-minus.",
-          "sources": [
-            "https://help.openai.com/en/articles/9624314-model-release-notes",
-            "https://emergent.sh/news/gpt-6-3-sol-rumors-cheaper-openai-model",
-            "https://techcrunch.com/2026/09/29/openai-launches-gpt-6-1-sol-says-it-nearly-matches-gpt-6-astra-and-costs-less/",
-            "https://digitaltrends.com/computing/chatgpt-is-getting-a-chat-tuned-gpt-6-2-sol-and-it-can-offer-to-watch-for-a-price-drop"
-          ]
-        },
-        {
-          "made_at": "2026-12-12T07:17:07.502956+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.5,
-          "rationale": "Sol cadence is fast (6 on Sep 22, 6.1 Sep 29, 6.2 Nov 17) and a pre-Christmas 6.3 Sol rumor exists, but no official announcement; the market at 60.5% likely prices rumors, so I trim moderately."
-        },
-        {
-          "as_of": "2026-12-11",
-          "claude": 0.4,
-          "claude_weight": 0.506944,
-          "intercept": 0.005794,
-          "market": 0.605,
-          "method": "learned_model_v1",
-          "probability": 0.495529,
-          "results": 347,
-          "slope": 0.933526
-        },
-        {
-          "as_of": "2026-12-11",
-          "intercept": 0.176461,
-          "method": "claude_calibrated_v1",
-          "probability": 0.479098,
-          "raw": 0.4,
-          "results": 379,
-          "slope": 0.641527
-        },
-        {
-          "made_at": "2026-12-11T11:48:10.659380+00:00",
-          "method": "kalshi_price_v1",
-          "probability": 0.605
-        }
-      ],
-      "id": "kalshi-KXGPT-SOL63-26DEC31",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-31",
-      "scored": true,
-      "source": "prospective_markets_20261211",
-      "source_url": "https://kalshi.com/events/KXGPT-SOL63",
-      "status": "pending",
-      "title": "Will OpenAI release Sol 6.3 or greater before Dec 31, 2026?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.08
-      },
-      "detail": "If Anthropic's top model has a higher Arena Score than Google's top model on the LM Arena text leaderboard on Dec 31, 2026 at 10:00 AM ET, then the market resolves to Yes.\n\nEach company's top model is its highest-ranked model in the Overall category of the leaderboard, with style control removed (Adjustments: None). A model belongs to the company the leaderboard lists as its organization. Preliminary models count.\n\nIf the two top models show the same Arena Score, the one ranked higher on the leaderboard wins.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-12T07:11:19+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.08,
-          "rationale": "On the 2026-11-22 Text Arena board Google's Gemini 4 Carbon (High) leads at 1,527 while Anthropic's best, Claude Opus 5.5 (High), is rank 5 at 1,507, a 20-point gap, with two more Google Gemini 4 models also above Anthropic (https://arena.ai/leaderboard/text). Anthropic's latest release was 2026-11-09 and its next pretraining run was delayed to January (https://gcn.com/anthropic-delays-next-claude-model/23710/), so no known event lifts Anthropic before the Dec 31 check. Fable 5.2 (Max) was added 2026-11-19 but its score was not seen.",
-          "sources": [
-            "https://arena.ai/leaderboard/text",
-            "https://arena.ai/blog/leaderboard-changelog/",
-            "https://www.anthropic.com/news",
-            "https://gcn.com/anthropic-delays-next-claude-model/23710/"
-          ]
-        },
-        {
-          "made_at": "2026-12-12T07:17:07.502956+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.05,
-          "rationale": "Google leads at 1,527 with three Gemini 4 models above Anthropic best 1,507 (20-point gap) and Anthropic next model is delayed to January."
-        },
-        {
-          "as_of": "2026-12-11",
-          "claude": 0.08,
-          "claude_weight": 0.506944,
-          "intercept": 0.005794,
-          "market": 0.05,
-          "method": "learned_model_v1",
-          "probability": 0.076677,
-          "results": 347,
-          "slope": 0.933526
-        },
-        {
-          "as_of": "2026-12-11",
-          "intercept": 0.176461,
-          "method": "claude_calibrated_v1",
-          "probability": 0.199349,
-          "raw": 0.08,
-          "results": 379,
-          "slope": 0.641527
-        },
-        {
-          "made_at": "2026-12-11T11:48:10.659380+00:00",
-          "method": "kalshi_price_v1",
-          "probability": 0.05
-        }
-      ],
-      "id": "kalshi-KXLLMH2H-26DEC31ANTHGOOG-ANTH",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-31",
-      "scored": true,
-      "source": "prospective_markets_20261211",
-      "source_url": "https://kalshi.com/events/KXLLMH2H-26DEC31ANTHGOOG",
-      "status": "pending",
-      "title": "Will Anthropic have a higher Arena Score than Google at the end of 2026?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
         "probability": 0.02
       },
       "detail": "If OpenAI or Anthropic announces it has achieved recursive self-improvement before Jan 1, 2027, then the market resolves to Yes.\n\nThe statement must describe an achieved capability in which the company's AI autonomously conducts the research and development needed to materially improve the general capabilities of its most capable or near-frontier AI systems, or produce a more capable successor, with the improved system able to drive further such improvements.\n\nToy, narrow, sandboxed, proof-of-concept, prompt, skill, or benchmark-only improvements do not qualify. Humans may provide high-level goals, resources, oversight, and approval, but must not supply the substantive research choices or technical solution.\n\nThe capability must be affirmatively described as currently achieved in an official company communication or by an executive or research leader speaking about the company's capabilities. Future plans, speculation, offhand remarks, interviewer characterizations, leaks, model outputs, and third-party claims do not qualify.\n\nA public release, named model, technical demonstration, or independent verification is not required.",
@@ -29554,138 +29811,6 @@
       "source_url": "https://kalshi.com/events/KXRSIANNOUNCE-29",
       "status": "pending",
       "title": "Will OpenAI or Anthropic announces it has achieved recursive self-improvement before Jan 1, 2027?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.35
-      },
-      "detail": "If Alibaba is the Highest Ranked Chinese AI Company model on Arena AI Text Score (Remove Style Control) on Dec 31, 2026 at 10:00am ET, then the market resolves to Yes.\n\nQualifying Chinese AI companies are defined as a company whose global or primary operational headquarters is located in mainland China.\n\nTied rankings shall be resolved using the publisher's official tie-breaking methodology; if none exists, all tied entities share the highest rank among them.\n\nIf multiple candidates are tied for a given rank, then their Contracts will resolve to $1/(the number of candidates tied), rounded down.\n\nKalshi is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Governing League. All trademarks, logos, and brand names are the property of their respective owners.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-14T12:42:17+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.35,
-          "rationale": "On the 2026-11-22 Chinese view, Moonshot's Kimi K3 (Max) was 15th at 1,542 and Alibaba's Qwen3.8-Max 16th at 1,541 (https://arena.ai/leaderboard/text/chinese), while the general Text board's top 15 held no Chinese model (https://arena.ai/leaderboard/text). Alibaba announced Qwen4-Max on 2026-11-16 with a 6th place on Code Arena only (https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max), and no style-control-off company ranking was read. Alibaba is level with Moonshot and ships often, but the evidence does not separate them and other Chinese labs are not covered.",
-          "sources": [
-            "https://arena.ai/leaderboard/text/chinese",
-            "https://arena.ai/leaderboard/text",
-            "https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max",
-            "https://arena.ai/leaderboard/chat/text/chinese/models/qwen3.8-max-0sei"
-          ]
-        },
-        {
-          "made_at": "2026-12-14T12:48:15.621149+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.3,
-          "rationale": "Nov 22 Chinese view had Kimi K3 Max 1,542 vs Alibaba Qwen3.8-Max 1,541, essentially tied, and Alibaba announced Qwen4-Max Nov 16 and ships often; other Chinese labs lower."
-        },
-        {
-          "as_of": "2026-12-14",
-          "claude": 0.35,
-          "claude_weight": 0.516895,
-          "intercept": 0.006036,
-          "market": 0.26,
-          "method": "learned_model_v1",
-          "probability": 0.316923,
-          "results": 356,
-          "slope": 0.950948
-        },
-        {
-          "as_of": "2026-12-14",
-          "intercept": 0.171675,
-          "method": "claude_calibrated_v1",
-          "probability": 0.442022,
-          "raw": 0.35,
-          "results": 388,
-          "slope": 0.65365
-        },
-        {
-          "made_at": "2026-12-14T10:09:51.974125+00:00",
-          "method": "kalshi_price_v1",
-          "probability": 0.26
-        }
-      ],
-      "id": "kalshi-KXCHINAAI-26DEC31-ALIB",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-31",
-      "scored": true,
-      "source": "prospective_markets_20261214",
-      "source_url": "https://kalshi.com/events/KXCHINAAI-26DEC31",
-      "status": "pending",
-      "title": "Top Chinese AI company on December 31st: Alibaba?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.07
-      },
-      "detail": "If Tencent has a model on the Pareto frontier of Artificial Analysis's Intelligence Index vs. Cost per Intelligence Index Task chart on Dec 31, 2026, then the market resolves to Yes.\n\nResolves at 10:00 AM ET on Dec 31, 2026, using the chart on artificialanalysis.ai with the Pareto line shown. A model counts for the creator Artificial Analysis lists for it. A model is on the frontier if the chart's Pareto line passes through it: no other plotted model has an Intelligence Index at least as high and a Cost per Task at least as low, both unrounded, with one of the two strictly better; models with identical values are both on it. A model without a positive Cost per Task is not plotted and cannot be on the frontier.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-14T12:42:17+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.07,
-          "rationale": "Artificial Analysis lists Tencent Hy4 at Intelligence Index 35 and $1.03 per task, and Hy4 Flash at 24 and $0.0562 (https://artificialanalysis.ai/leaderboards/models), but the Pareto chart itself was not read. Other labs sit at or above those scores for less: the v4.3 summary names GLM-5.3-Flash at 42 and MiMo-V2.5-Pro at 26 on the frontier (https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3), and OpenAI's GPT-6.3 Astra is cheap per task (https://artificialanalysis.ai/). No new Tencent model is dated after the 2026-11-03 Hy4 release (https://artificialanalysis.ai/models/releases/tencent-hy4), so a Tencent point on the line is unlikely.",
-          "sources": [
-            "https://artificialanalysis.ai/leaderboards/models",
-            "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3",
-            "https://artificialanalysis.ai/models/releases/tencent-hy4",
-            "https://artificialanalysis.ai/models/creators/tencent"
-          ]
-        },
-        {
-          "made_at": "2026-12-14T12:48:15.621149+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.05,
-          "rationale": "Tencent's Hy4 (35, $1.03) and Hy4 Flash (24, $0.056) are likely dominated by cheaper OpenAI/Google/GLM/MiMo points; no new Tencent model since Nov 3."
-        },
-        {
-          "as_of": "2026-12-14",
-          "claude": 0.07,
-          "claude_weight": 0.516895,
-          "intercept": 0.006036,
-          "market": 0.05,
-          "method": "learned_model_v1",
-          "probability": 0.068558,
-          "results": 356,
-          "slope": 0.950948
-        },
-        {
-          "as_of": "2026-12-14",
-          "intercept": 0.171675,
-          "method": "claude_calibrated_v1",
-          "probability": 0.179592,
-          "raw": 0.07,
-          "results": 388,
-          "slope": 0.65365
-        },
-        {
-          "made_at": "2026-12-14T10:09:51.974125+00:00",
-          "method": "kalshi_price_v1",
-          "probability": 0.05
-        }
-      ],
-      "id": "kalshi-KXAIPARETO-26DEC31-TENC",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-31",
-      "scored": true,
-      "source": "prospective_markets_20261214",
-      "source_url": "https://kalshi.com/events/KXAIPARETO-26DEC31",
-      "status": "pending",
-      "title": "Which AI companies will have a Pareto efficient model at the end of 2026: Tencent?",
       "topic": "Tech",
       "verdict": null
     },
@@ -29867,131 +29992,6 @@
       "status": "pending",
       "title": "Will Steve Witkoff attend a US x Iran diplomatic meeting by December 31, 2026?",
       "topic": "World",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.1
-      },
-      "detail": "If OpenAI has the highest-ranked AI model on the applicable index at 10:00 AM ET on Dec 31, 2026, then the market resolves to Yes.\n\nThe Artificial Analysis Intelligence Index is used first, followed by Epoch AI's General ECI and LiveBench Overall under the fallback rules. The default leaderboard is used, excluding preliminary or provisional scores. For example, if OpenAI leads the Artificial Analysis Intelligence Index outright and Anthropic leads Epoch at the same moment, OpenAI counts as the leader. Only the ranking at the stated time counts; leading earlier does not. Ties follow the contract's tiebreakers.",
-      "forecasts": [
-        {
-          "made_at": "2026-12-17T12:41:04+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.1,
-          "rationale": "On the Artificial Analysis leaderboard read 2026-12-17, Claude Fable 5.2 Max leads at 65 and GPT-6.3 Astra Max is second at 64 (https://artificialanalysis.ai/leaderboards/models, https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence, 2026-12-11). OpenAI would have to ship a stronger model or see a rescoring or index-version change before 10:00 AM ET on 2026-12-31; The Decoder reported only possible further OpenAI releases this year with the flagship possibly later (https://the-decoder.com/openai-will-reportedly-ship-at-least-one-model-this-year-but-its-flagship-still-needs-alignment-work/, 2026-10-14). Anthropic has delayed its next model, so the one-point gap is more likely to hold than to flip in two weeks.",
-          "sources": [
-            "https://artificialanalysis.ai/leaderboards/models",
-            "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-            "https://simonwillison.net/2026/dec/11/gpt-63-astra/",
-            "https://the-decoder.com/openai-will-reportedly-ship-at-least-one-model-this-year-but-its-flagship-still-needs-alignment-work/"
-          ]
-        },
-        {
-          "made_at": "2026-12-17T12:45:39.697772+00:00",
-          "method": "claude_second_look_v1",
-          "probability": 0.12,
-          "rationale": "Claude Fable 5.2 Max leads at 65 against GPT-6.3 Astra Max at 64, and the Dec 11 AA article calls Astra the new number two. OpenAI would need a new model or a rescore in two weeks, but the one-point gap leaves some tail."
-        },
-        {
-          "as_of": "2026-12-17",
-          "claude": 0.1,
-          "claude_weight": 0.521541,
-          "intercept": -0.003581,
-          "market": 0.195,
-          "method": "learned_model_v1",
-          "probability": 0.145253,
-          "results": 370,
-          "slope": 0.960804
-        },
-        {
-          "as_of": "2026-12-17",
-          "intercept": 0.178045,
-          "method": "claude_calibrated_v1",
-          "probability": 0.219474,
-          "raw": 0.1,
-          "results": 402,
-          "slope": 0.658457
-        },
-        {
-          "made_at": "2026-12-17T10:13:05.734598+00:00",
-          "method": "kalshi_price_v1",
-          "probability": 0.195
-        }
-      ],
-      "id": "kalshi-KXBESTLLM-26DEC31-OAI",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-31",
-      "scored": true,
-      "source": "prospective_markets_20261217",
-      "source_url": "https://kalshi.com/events/KXBESTLLM-26DEC31",
-      "status": "pending",
-      "title": "Best LLM end of December? (Artificial Analysis): OpenAI?",
-      "topic": "Tech",
-      "verdict": null
-    },
-    {
-      "actual": null,
-      "call": {
-        "members": 1,
-        "method": "claude_call_v1",
-        "probability": 0.13
-      },
-      "detail": "This market will resolve to \"Yes\" if the Treasury 30-year yield is lower than the listed value for any date between September 2, 2026 and December 31, 2026. Otherwise this market will resolve to \"No\".\n\nThis market will resolve as soon as the Treasury 30-year yield is lower than the listed value, or once data is available for December 31, 2026. If no qualifying value is published and data is not available for December 31, 2026 by January 14, 2027, 11:59 PM ET, this market will resolve to \"No\".\n\nThe resolution source for this market is the Department of the treasury, specially the data listed under \"Daily Treasury Par Yield Curve Rates\" for the column \"30 Yr\" (see: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026).",
-      "forecasts": [
-        {
-          "made_at": "2026-12-21T12:39:54+00:00",
-          "method": "claude_code_forecaster_v1",
-          "probability": 0.13,
-          "rationale": "Treasury's 30 Yr was 5.37% on 2026-12-18 and has not printed below 5.20% in any of 73 sessions since Sep 2 (low 5.24% on Sep 4, Nov 25, Dec 14, Dec 15). A 18 bp drop in about 8 sessions is roughly a 1.1-1.3 sigma barrier touch at recent 5-6 bp daily moves, and the Fed's 12-0 Dec 9 hike points against it. Sources: https://home.treasury.gov/sites/default/files/interest-rates/yield.xml, https://fred.stlouisfed.org/data/DGS30 (2026-12-18), https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm.",
-          "sources": [
-            "https://home.treasury.gov/sites/default/files/interest-rates/yield.xml",
-            "https://fred.stlouisfed.org/data/DGS30",
-            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
-          ]
-        },
-        {
-          "as_of": "2026-12-21",
-          "claude": 0.13,
-          "claude_weight": -0.306092,
-          "intercept": -0.058161,
-          "market": 0.07,
-          "method": "learned_model_v1",
-          "probability": 0.061771,
-          "results": 381,
-          "slope": 0.948126
-        },
-        {
-          "as_of": "2026-12-21",
-          "intercept": 0.156673,
-          "method": "claude_calibrated_v1",
-          "probability": 0.252399,
-          "raw": 0.13,
-          "results": 413,
-          "slope": 0.653634
-        },
-        {
-          "made_at": "2026-12-21T10:07:12.114447+00:00",
-          "method": "market_price_v1",
-          "probability": 0.07
-        }
-      ],
-      "id": "polymarket-4178740",
-      "note": null,
-      "outcome": null,
-      "report_url": null,
-      "resolves_on": "2026-12-31",
-      "scored": true,
-      "source": "prospective_markets_20261221",
-      "source_url": "https://polymarket.com/event/how-low-will-30-year-treasury-yield-get-before-2027",
-      "status": "pending",
-      "title": "Will the 30-year Treasury yield dip below 5.20% before 2027?",
-      "topic": "Economy",
       "verdict": null
     },
     {
@@ -39706,7 +39706,7 @@
     }
   ],
   "summary": {
-    "brier": 0.20421315932290213,
+    "brier": 0.20266150431723118,
     "call_policy": {
       "bar": {
         "dates": 10,
@@ -39737,16 +39737,16 @@
           "rule": 0.11353462161290323
         },
         "counted": {
-          "dates": 17,
-          "difference": -0.008150738484848513,
+          "dates": 18,
+          "difference": -0.0073075667441860614,
           "interval": [
-            -0.021284,
-            0.004741
+            -0.018523,
+            0.003027
           ],
-          "market": 0.16053659454545458,
+          "market": 0.15871647953488374,
           "meets_bar": false,
-          "questions": 33,
-          "rule": 0.15238585606060606
+          "questions": 43,
+          "rule": 0.15140891279069768
         },
         "id": "tech_move_v1",
         "label": "Tech questions",
@@ -39767,16 +39767,16 @@
           "rule": 0.16248189036363636
         },
         "counted": {
-          "dates": 43,
-          "difference": -0.0011885281318681218,
+          "dates": 44,
+          "difference": -0.0012930731606217438,
           "interval": [
-            -0.006224,
-            0.003841
+            -0.006321,
+            0.003705
           ],
-          "market": 0.17720212175824174,
+          "market": 0.1750403479792746,
           "meets_bar": false,
-          "questions": 182,
-          "rule": 0.17601359362637362
+          "questions": 193,
+          "rule": 0.17374727481865285
         },
         "id": "every_question_move_v1",
         "label": "Every question",
@@ -39794,16 +39794,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 16,
-          "difference": -0.002354081874999997,
+          "dates": 17,
+          "difference": -0.0024793242857143183,
           "interval": [
-            -0.024458,
-            0.021921
+            -0.021511,
+            0.015778
           ],
-          "market": 0.16454086312500002,
+          "market": 0.1617240147619048,
           "meets_bar": false,
-          "questions": 32,
-          "rule": 0.16218678125000002
+          "questions": 42,
+          "rule": 0.15924469047619047
         },
         "id": "tech_second_look_v1",
         "label": "Second look on Tech",
@@ -39821,16 +39821,16 @@
           "rule": null
         },
         "counted": {
-          "dates": 42,
-          "difference": 0.0036233918642102347,
+          "dates": 43,
+          "difference": 0.0032935450762513196,
           "interval": [
-            -0.00199,
-            0.009206
+            -0.002316,
+            0.009033
           ],
-          "market": 0.17231227789772727,
+          "market": 0.1703687802673797,
           "meets_bar": false,
-          "questions": 176,
-          "rule": 0.1759356697619375
+          "questions": 187,
+          "rule": 0.17366232534363102
         },
         "id": "learned_model_call_v1",
         "label": "Learned from results",
@@ -39838,7 +39838,7 @@
         "status": "testing"
       }
     ],
-    "pending": 191,
+    "pending": 180,
     "progress": {
       "changes": [
         {
@@ -39884,10 +39884,10 @@
       ],
       "since_last_change": {
         "after": {
-          "claude": 0.22120555555555554,
-          "market": 0.17434829761904763,
-          "ours": 0.20712460317460318,
-          "questions": 126
+          "claude": 0.2159992700729927,
+          "market": 0.17153201824817518,
+          "ours": 0.20179416058394162,
+          "questions": 137
         },
         "before": {
           "claude": 0.1955,
@@ -39980,29 +39980,29 @@
           "wrong": 15
         },
         {
-          "claude": 0.16884347826086957,
-          "market": 0.13211308695652174,
-          "ours": 0.13568260869565218,
-          "questions": 23,
-          "right": 16,
+          "claude": 0.1816366666666667,
+          "market": 0.1485859,
+          "ours": 0.15048333333333333,
+          "questions": 30,
+          "right": 21,
           "start": "2026-12-07",
-          "wrong": 6
+          "wrong": 7
         },
         {
-          "claude": 0.2782555555555556,
-          "market": 0.2021138888888889,
-          "ours": 0.24254444444444445,
-          "questions": 18,
-          "right": 10,
+          "claude": 0.24504761904761904,
+          "market": 0.17838928571428572,
+          "ours": 0.21443809523809523,
+          "questions": 21,
+          "right": 13,
           "start": "2026-12-14",
           "wrong": 6
         },
         {
-          "claude": 0.2135375,
-          "market": 0.1732904375,
-          "ours": 0.16745,
-          "questions": 8,
-          "right": 6,
+          "claude": 0.1916888888888889,
+          "market": 0.1545803888888889,
+          "ours": 0.1507222222222222,
+          "questions": 9,
+          "right": 7,
           "start": "2026-12-21",
           "wrong": 2
         }
@@ -40022,33 +40022,33 @@
         "questions": 3
       }
     ],
-    "resolved": 439,
-    "right": 300,
+    "resolved": 450,
+    "right": 309,
     "second_look_check": {
-      "call": 0.2840384615384615,
-      "claude": 0.4205153846153846,
-      "dates": 10,
-      "market": 0.2187,
-      "questions": 13
+      "call": 0.271,
+      "claude": 0.40074,
+      "dates": 11,
+      "market": 0.21544166666666667,
+      "questions": 15
     },
-    "toss_ups": 11,
+    "toss_ups": 12,
     "total": 639,
     "unscored": 7,
     "vs_market": {
-      "claude": 0.20355696517412933,
-      "claude_questions": 402,
-      "market": 0.162012532960199,
-      "ours": 0.19965109420955224,
-      "questions": 402,
+      "claude": 0.2023,
+      "claude_questions": 413,
+      "market": 0.16140687469733656,
+      "ours": 0.19808193673665858,
+      "questions": 413,
       "since_anchored": {
-        "claude": 0.21286703296703297,
+        "claude": 0.20964663212435236,
         "date": "2026-11-10",
-        "market": 0.17720212175824174,
-        "ours": 0.19989341021978022,
-        "questions": 182
+        "market": 0.1750403479792746,
+        "ours": 0.19652176507772018,
+        "questions": 193
       }
     },
-    "wrong": 128
+    "wrong": 129
   },
   "version": "track_record_v2"
 }
