@@ -1,0 +1,63 @@
+{
+  "failed": {
+    "polymarket-2300098": "Stripe's February 2026 tender valued it at $159B. I could not verify the daily Nasdaq Private Market valuation history needed to determine whether it ever reached $190B."
+  },
+  "findings": {
+    "polymarket-6403179": {
+      "facts": []
+    },
+    "polymarket-8091498": {
+      "facts": []
+    },
+    "polymarket-8091505": {
+      "facts": []
+    }
+  },
+  "model": "gpt-6.3-astra",
+  "provider": "codex",
+  "researched_at": "2026-12-31T12:44:51.409096+00:00",
+  "researched_by": {
+    "polymarket-2300098": "codex-gpt-6.3-astra",
+    "polymarket-6403179": "codex-gpt-6.3-astra",
+    "polymarket-8091498": "codex-gpt-6.3-astra",
+    "polymarket-8091505": "codex-gpt-6.3-astra"
+  },
+  "sources": {
+    "polymarket-6403179": [
+      {
+        "quotes": [],
+        "title": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+        "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf"
+      },
+      {
+        "quotes": [],
+        "title": "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+        "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf"
+      }
+    ],
+    "polymarket-8091498": [
+      {
+        "quotes": [],
+        "title": "https://portwatch.imf.org/pages/44d73fd00bbc4f73a16d46d5beb11b4d",
+        "url": "https://portwatch.imf.org/pages/44d73fd00bbc4f73a16d46d5beb11b4d"
+      },
+      {
+        "quotes": [],
+        "title": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0",
+        "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0"
+      }
+    ],
+    "polymarket-8091505": [
+      {
+        "quotes": [],
+        "title": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730",
+        "url": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+      },
+      {
+        "quotes": [],
+        "title": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0",
+        "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0"
+      }
+    ]
+  }
+}
