@@ -1,0 +1,21 @@
+{
+  "cells": [
+    {
+      "computed_at": "2027-01-01T12:43:27.935775+00:00",
+      "entry_id": "ca12398b881a1545",
+      "probability": 0.47,
+      "rationale": "On Dec 31 Labor reported 188,000 advance claims for Dec 26 and a four-week mean of 186,250. Only one of the last four readings exceeded 188,000. Two consecutive rises and holiday filing delays leave room for a rebound, but the recent average and the strict threshold put the Jan 2 first print just below even odds of clearing it.",
+      "release_event": "claims-2027-01-07",
+      "sources": [
+        "https://www.dol.gov/ui/data.pdf",
+        "https://fred.stlouisfed.org/series/ICSA"
+      ],
+      "status": "forecasted"
+    }
+  ],
+  "cohort_id": "prospective_daily_20270101",
+  "generated_at": "2027-01-01T12:43:27.935775+00:00",
+  "manifest_hash": "ee2dd39afe297008692c9fe8be93fed9eda0c11500a00ddceec5e8b7346d9115",
+  "method": "codex_forecaster_v1",
+  "note": "Recorded before every entry's cutoff; scored as a separate method."
+}
