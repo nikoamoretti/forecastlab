@@ -1,0 +1,51 @@
+{
+  "cells": [
+    {
+      "entry_id": "ca12398b881a1545",
+      "method": "statistical_baseline_v1",
+      "outcome": null,
+      "probability": 0.4326923076923077,
+      "release_event": "claims-2027-01-07",
+      "status": "forecasted"
+    },
+    {
+      "entry_id": "ca12398b881a1545",
+      "method": "codex_forecaster_v1 (post-freeze supplement)",
+      "outcome": null,
+      "probability": 0.47,
+      "release_event": "claims-2027-01-07",
+      "status": "forecasted"
+    }
+  ],
+  "cohort_id": "prospective_daily_20270101",
+  "interpretation": "Small, correlated sample; operational evidence only, not an accuracy or calibration claim.",
+  "manifest_hash": "ee2dd39afe297008692c9fe8be93fed9eda0c11500a00ddceec5e8b7346d9115",
+  "methods": {
+    "codex_forecaster_v1 (post-freeze supplement)": {
+      "assigned": 1,
+      "forecasted": 1,
+      "mean_brier": null,
+      "mean_log_loss": null,
+      "resolved_forecasts": 0,
+      "uninformed_50pct_brier": null
+    },
+    "statistical_baseline_v1": {
+      "assigned": 1,
+      "forecasted": 1,
+      "mean_brier": null,
+      "mean_log_loss": null,
+      "resolved_forecasts": 0,
+      "uninformed_50pct_brier": null
+    }
+  },
+  "outcomes": {
+    "ca12398b881a1545": {
+      "reason": "fred_initial_release_not_yet_published",
+      "status": "pending"
+    }
+  },
+  "resolved_entries": 0,
+  "scored_on": "2027-01-01",
+  "scoring_version": "prospective_artifact_scoring_v1",
+  "total_entries": 1
+}

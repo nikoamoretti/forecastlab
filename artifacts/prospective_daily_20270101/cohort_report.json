@@ -1,0 +1,34 @@
+{
+  "id": "prospective_daily_20270101",
+  "interpretation": "Daily zero-cost set; small, correlated sample.",
+  "manifest_hash": "ee2dd39afe297008692c9fe8be93fed9eda0c11500a00ddceec5e8b7346d9115",
+  "methods": [
+    "statistical_baseline_v1"
+  ],
+  "questions": [
+    {
+      "cells": [
+        {
+          "interval_80": [
+            177000,
+            201000
+          ],
+          "method": "statistical_baseline_v1",
+          "probability": 0.4326923076923077,
+          "snapshot": {
+            "observations": 156,
+            "raw_hash": "7b3548fafd2f2b7ca22db14e89cd676ac9dce78c136a773327bedad39a81152d",
+            "request_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA&cosd=2023-12-15",
+            "retrieved_at": "2027-01-01T12:41:32.960500+00:00",
+            "revision_basis": "latest_observed_revisions_not_first_release",
+            "source_lineage": "agency:dol",
+            "source_url": "https://fred.stlouisfed.org/series/ICSA"
+          },
+          "status": "forecasted"
+        }
+      ],
+      "id": "ca12398b881a1545",
+      "release_event": "claims-2027-01-07"
+    }
+  ]
+}
